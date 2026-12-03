@@ -1,0 +1,24 @@
+PCAPNG ANALYSIS SUMMARY
+File: Task3_Network_Capture.pcapng
+SHA256: 6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca
+Packets parsed: 34,857
+Interface link type: Ethernet
+Configured snap length: 128 bytes
+Packets truncated (original length > captured length): 34,794
+Capture window: 2026-09-17 07:36:12.000 to 2026-09-17 08:46:07.090 UTC
+
+C2 / BEACON CANDIDATE
+Destination: 203.0.113.44:443 (telemetry-sync.example)
+Outbound sessions: 12
+Inter-session interval: mean 300.3s; range 295.0-308.0s
+Session start times (UTC): 07:51:04, 07:56:06, 08:01:02, 08:06:09, 08:11:05, 08:16:11, 08:21:06, 08:26:08, 08:31:09, 08:36:04, 08:41:12, 08:46:07
+
+UPLOAD FLOWS TO 192.0.2.145:443 (vaultshare-files.example)
+10.24.16.57:53701  08:13:17-08:17:02 UTC  TCP payload 32,505,856 bytes; upstream reset
+10.24.16.57:53722  08:17:18-08:19:07 UTC  TCP payload 16,143,832 bytes; resume candidate / FIN
+10.24.17.57:54111  08:34:11-08:34:44 UTC  TCP payload 2,097,152 bytes; DLP reset
+
+First two sessions total: 48,649,688 bytes
+EDR archive size: 48,371,944 bytes
+Difference: 277,744 bytes (0.57%)
+Note: TCP payload lengths are calculated from captured IP total length minus IP/TCP headers. TLS application content is encrypted and not inspected.
