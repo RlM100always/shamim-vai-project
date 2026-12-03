@@ -5,32 +5,34 @@ PCAP="$ROOT/work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capt
 OUT="$ROOT/screenshots"
 mkdir -p "$OUT"
 test -f "$PCAP"
-
-capture_one() {
-  local label="$1"
-  local filter="$2"
-  export PCAP FILTER="$filter" SCREEN="$OUT/$label.png" LABEL="$label"
-  xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
-    wireshark -r "$PCAP" -Y "$FILTER" >/tmp/wireshark-"$LABEL".log 2>&1 &
-    app_pid=$!
-    window=""
-    for i in $(seq 1 60); do
-      window=$(xdotool search --onlyvisible --name "Wireshark" 2>/dev/null | head -n1 || true)
-      if [[ -n "$window" ]]; then break; fi
-      sleep 2
-    done
-    if [[ -z "$window" ]]; then
-      cat /tmp/wireshark-"$LABEL".log || true
-      kill "$app_pid" 2>/dev/null || true
-      exit 3
-    fi
-    xdotool windowactivate --sync "$window" || true
-    sleep 8
-    import -window "$window" "$SCREEN"
-    identify "$SCREEN"
+export PCAP OUT
+xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  wireshark -r "$PCAP" -Y "ip.addr == 203.0.113.44" >/tmp/wireshark-session.log 2>&1 &
+  app_pid=$!
+  window=""
+  for i in $(seq 1 90); do
+    window=$(xdotool search --onlyvisible --name "Wireshark" 2>/dev/null | head -n1 || true)
+    if [[ -n "$window" ]]; then break; fi
+    sleep 2
+  done
+  if [[ -z "$window" ]]; then
+    cat /tmp/wireshark-session.log || true
     kill "$app_pid" 2>/dev/null || true
-  '
-}
+    exit 3
+  fi
+  xdotool windowactivate --sync "$window" || true
+  sleep 8
+  import -window "$window" "$OUT/Wireshark_C2_beacon_filter.png"
+  identify "$OUT/Wireshark_C2_beacon_filter.png"
 
-capture_one "Wireshark_C2_beacon_filter" "ip.addr == 203.0.113.44"
-capture_one "Wireshark_upload_endpoint_filter" "ip.addr == 192.0.2.145"
+  # Reuse the same real Wireshark window; change its display filter via the GUI.
+  xdotool mousemove --window "$window" 330 72 click 1
+  xdotool key ctrl+a
+  xdotool type --clearmodifiers "ip.addr == 192.0.2.145"
+  xdotool key Return
+  sleep 8
+  import -window "$window" "$OUT/Wireshark_upload_endpoint_filter.png"
+  identify "$OUT/Wireshark_upload_endpoint_filter.png"
+  kill "$app_pid" 2>/dev/null || true
+  pkill -f "wireshark -r $PCAP" 2>/dev/null || true
+';
