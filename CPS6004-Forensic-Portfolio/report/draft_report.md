@@ -5,9 +5,9 @@
 **Incident date:** 17 September 2026  
 **Prepared by:** [Student name / ID]  
 **Submission date:** [Date]  
-**Status:** Working draft — Wireshark/TShark and Sleuth Kit examination completed; Autopsy case creation and ingest verification remain incomplete.
+**Status:** Working draft — Wireshark/TShark and Sleuth Kit analysis completed; Autopsy ingest is being retried.
 
-> **Scope note:** The original synthetic student dataset and supplementary Evidence Support Pack are now stored in the GitHub repository. The Ubuntu runner completed TShark analysis and captured two screenshots from the actual Wireshark GUI. Sleuth Kit examined the reduced disk image and recovered the listed file entries. The first Autopsy command-line ingest attempt exceeded its 35-minute timeout (exit code 124), so no successful Autopsy ingest or Autopsy GUI screenshot is claimed. A revised run is separating case creation/data-source addition from full ingest. The raw 8 GB memory image is not included in the student archive; memory findings are based on the supplied Volatility 3 triage export and notes. The supplied support-pack PNGs are not Wireshark or Autopsy application screenshots. This remains a working draft and must not be submitted as final until Autopsy checks, genuine screenshots, template formatting and word-count review are complete.
+> **Scope note:** The original student dataset and support pack are stored in the GitHub repository. The Ubuntu runner completed TShark analysis and captured genuine screenshots from the Wireshark 4.2.2 GUI. Sleuth Kit CLI 4.12.1 examined the reduced disk image. Autopsy 4.23.1 and its matching 4.15.0 Java/JNI library installed successfully, but the earlier command-line ingest timed out (exit code 124). A revised run uses the ingest options and virtual display. Do not claim successful Autopsy ingest or an Autopsy screenshot until that run completes. The raw 8 GB memory image is absent; memory findings rely on the supplied Volatility 3 triage export and notes.
 
 ## Executive Summary
 
@@ -62,13 +62,13 @@ The evidence is synthetic and was supplied as an assessment dataset. No real-wor
 
 ## 3. Methodology and Tools
 
-The original ZIP was inspected with Python's read-only ZIP handling and SHA-256/MD5 calculations. A custom read-only PCAPNG parser independently counted packet records, captured/original lengths, TCP/UDP packets, TCP conversations and TCP payload bytes using the IP total length and protocol header lengths. A separate read-only FAT16 parser checked the MBR, partition entry, BPB and directory entries in the 32 MiB raw disk image. These checks are independent parser results; they are not substitutes for the requested Wireshark and Autopsy application examination.
+Analysis ran on an Ubuntu 24.04 GitHub Actions runner against extracted working copies. Wireshark/TShark 4.2.2 examined the PCAPNG; TShark generated protocol hierarchy, TCP conversations, DNS, endpoint and payload-flow outputs. Two screenshots were captured from the actual Wireshark GUI using the filters ip.addr == 203.0.113.44 and ip.addr == 192.0.2.145. Sleuth Kit CLI 4.12.1 ran mmls, fsstat, fls and tsk_recover against the 32 MiB image. Autopsy 4.23.1 was installed, but the first ingest attempt timed out; the current retry is in progress. Do not attribute Sleuth Kit results to Autopsy.
 
-The GitHub Actions Ubuntu 24.04 runner successfully installed and validated Wireshark/TShark 4.2.2, The Sleuth Kit 4.15.0 and Autopsy 4.23.1, including the matching Sleuth Kit Java/JNI library. However, the workflow skipped the dataset-analysis, Wireshark GUI screenshot and Autopsy ingest steps because the original ZIP was not present in the repository's data folder. No TShark or Autopsy findings are claimed in this draft.
+GNU coreutils 9.7 calculated MD5/SHA-256 values. Python's standard email and hashlib libraries parsed the EML and attachment. The supplied Volatility 3 triage export and memory notes were reviewed; the raw 8 GB memory image is not included, so Volatility 3 was not rerun against a dump.
 
 The full 8 GB memory image is not included in the student archive. The supplied Task3_Volatility3_Triage_Output.txt and Task3_MemoryDump_Notes.txt are treated as examiner-provided outputs. Volatility 3 was not rerun against a raw memory image.
 
-**Required before final submission:** open the original PCAPNG in Wireshark, capture genuine application screenshots of the C2-like and upload conversations, add the raw disk image to an Autopsy case, run ingest and capture genuine screenshots of the relevant file listings and deleted artefacts. Record the exact commands, filters, versions and output paths actually used.
+**Remaining verification:** complete the Autopsy ingest retry, verify that a native case was created and the disk image was added, and capture a genuine Autopsy application screenshot if the application opens successfully. Record the actual outcome and do not label Sleuth Kit output as Autopsy output.
 
 ## 4. Forensic Analysis and Correlation
 
@@ -206,7 +206,7 @@ The investigator should distinguish facts from interpretations and avoid oversta
 
 - **Appendix A:** Selected extracts from the email, network/proxy/DLP log, memory triage export and incident log.
 - **Appendix B:** Original archive hash, Task 1 MD5/SHA-256, supplementary SHA-256 manifest and evidence register.
-- **Appendix C:** Genuine Wireshark screenshots, TShark output, Autopsy screenshots, Autopsy report/export and relevant file metadata. The supplied support-pack PNGs must be labelled as supplementary parser/console images, not application screenshots.
+- **Appendix C:** Genuine Wireshark screenshots, TShark output, Sleuth Kit command output, Autopsy screenshot/report only if successfully produced, and relevant file metadata. The supplied support-pack PNGs are supplementary parser summaries, not application screenshots.
 - **Appendix D:** Completed consolidated timeline, retaining source timezone and any conflicting timestamps.
 - **Appendix E:** Analyst summary sheet with confidence ratings and limitations.
 
