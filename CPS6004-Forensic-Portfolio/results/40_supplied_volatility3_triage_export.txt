@@ -1,0 +1,48 @@
+CPS6004 - Volatility 3 Triage Export (Synthetic)
+Case: INC-2026-441 | Host: WS-LPATEL
+Source memory acquisition: WS-LPATEL_20260917.mem (8,589,934,592 bytes)
+Acquisition completed: 17 Sep 2026 10:05:51 BST
+SHA256: 4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3
+
+IMPORTANT: This is a supplied examiner triage export generated from the original memory acquisition.
+The full 8 GB memory image is not included in the student archive. Treat this output as one evidence source and correlate it with Task3_MemoryDump_Notes.txt and other artefacts.
+
+[windows.pslist.PsList]
+PID    PPID   ImageFileName       Threads  Handles  Session  CreateTime (BST)        ExitTime
+884    760    explorer.exe        62       2140     1        2026-09-17 08:11:42     -
+4020   884    OUTLOOK.EXE         48       1611     1        2026-09-17 08:12:09     -
+5208   4020   msedge.exe          37       1012     1        2026-09-17 08:47:52     -
+6124   884    powershell.exe      0        -        1        2026-09-17 08:50:18     2026-09-17 09:38:17
+7884   6124   7z.exe              0        -        1        2026-09-17 09:09:12     2026-09-17 09:11:34
+6760   884    OneDrive.exe        31       902      1        2026-09-17 08:11:51     -
+
+[windows.cmdline.CmdLine]
+PID  Process          Args
+5208 msedge.exe       "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --single-argument file:///C:/Users/lpatel/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/.../Tender_Clarification_17Sep.html
+6124 powershell.exe   powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand <redacted-for-training>
+7884 7z.exe           7z.exe a -tzip C:\Users\lpatel\AppData\Local\Temp\SMR_Tender_2026-09-17.zip C:\Users\lpatel\AppData\Local\Temp\NSAE_work\*
+6760 OneDrive.exe     "C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background
+
+[windows.netscan.NetScan]
+Offset             Proto  LocalAddr      LocalPort ForeignAddr      ForeignPort State        PID   Owner
+0x9f010010         TCPv4  10.24.17.57    53409     203.0.113.44     443         CLOSED       6124  powershell.exe
+0x9f010190         TCPv4  10.24.17.57    54111     192.0.2.145      443         CLOSED       6124  powershell.exe
+0x9f011200         TCPv4  10.24.17.57    51122     192.0.2.40       443         ESTABLISHED  6760  OneDrive.exe
+0x9f011a90         TCPv4  10.24.17.57    49721     192.0.2.30       443         CLOSED       5208  msedge.exe
+
+[windows.filescan.FileScan - selected]
+0x7e1101a0  \Users\lpatel\AppData\Local\Temp\SMR_Tender_2026-09-17.zip
+0x7e114bc0  \Users\lpatel\AppData\Roaming\sync.ps1
+0x7e118800  \Users\lpatel\Downloads\Tender_Clarification_Viewer.zip
+0x7e11c2a0  \Windows\System32\Tasks\Microsoft\Windows\Update\TelemetrySync
+0x7e11d840  \Users\lpatel\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\OneDrive.lnk
+
+[windows.registry.printkey.PrintKey - selected]
+Hive Offset  Key                                                      Last Write (BST)
+0xb9012000   HKCU\Software\Microsoft\Windows\CurrentVersion\Run    2026-09-01 11:04:33
+Values:
+  OneDrive = "C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background
+Note: no TelemetrySync value observed in Run key. Scheduled-task persistence should be assessed separately.
+
+[Analyst caveat]
+Memory capture occurred after PID 6124 was terminated and after EDR quarantined sync.ps1 and deleted the TelemetrySync scheduled task. Absence from a live list is therefore not evidence that the artefact never existed.

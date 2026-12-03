@@ -1,0 +1,60 @@
+FILE SYSTEM INFORMATION
+--------------------------------------------
+File System Type: FAT16
+
+OEM Name: MSWIN4.1
+Volume ID: 0x26091744
+Volume Label (Boot Sector): SMR_EVID26 
+Volume Label (Root Directory): SMR_EVID26 
+File System Type Label: FAT16   
+
+Sectors before file system: 2048
+
+File System Layout (in sectors)
+Total Range: 0 - 63487
+* Reserved: 0 - 0
+** Boot Sector: 0
+* FAT 0: 1 - 62
+* FAT 1: 63 - 124
+* Data Area: 125 - 63487
+** Root Directory: 125 - 156
+** Cluster Area: 157 - 63484
+** Non-clustered: 63485 - 63487
+
+METADATA INFORMATION
+--------------------------------------------
+Range: 2 - 1013814
+Root Directory: 2
+
+CONTENT INFORMATION
+--------------------------------------------
+Sector Size: 512
+Cluster Size: 2048
+Total Cluster Range: 2 - 15833
+
+FAT CONTENTS (in sectors)
+--------------------------------------------
+157-160 (4) -> EOF
+161-164 (4) -> EOF
+165-168 (4) -> EOF
+169-172 (4) -> EOF
+173-176 (4) -> EOF
+177-180 (4) -> EOF
+181-184 (4) -> EOF
+185-188 (4) -> EOF
+189-192 (4) -> EOF
+193-196 (4) -> EOF
+197-200 (4) -> EOF
+201-204 (4) -> EOF
+205-208 (4) -> EOF
+209-212 (4) -> EOF
+217-220 (4) -> EOF
+221-224 (4) -> EOF
+225-228 (4) -> EOF
+229-232 (4) -> EOF
+233-236 (4) -> EOF
+237-240 (4) -> EOF
+241-244 (4) -> EOF
+245-248 (4) -> EOF
+249-252 (4) -> EOF
+257-260 (4) -> EOF

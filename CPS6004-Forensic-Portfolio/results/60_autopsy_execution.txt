@@ -1,0 +1,7 @@
+Autopsy executable: /opt/autopsy/autopsy-4.23.1/bin/autopsy
+Autopsy package version: 4.23.1 (release archive SHA-256 verified during installation)
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+Autopsy case creation and data-source add exit code: 124
+Autopsy ingest did not finish (exit 124); checking whether the native case and source were created before timeout.

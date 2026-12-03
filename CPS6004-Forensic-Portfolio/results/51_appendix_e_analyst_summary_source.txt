@@ -1,0 +1,109 @@
+APPENDIX E - ANALYST SUMMARY SHEET
+Case: St Mary’s Renewables Ltd. (SMR-FOR26-0917)
+Incident date: 17 Sep 2026
+Focus host: WS-LPATEL
+Primary user: L. Patel (lpatel@stmarysrenewables.co.uk)
+Host interfaces observed: wired 10.24.16.57; Wi-Fi 10.24.17.57
+
+PURPOSE
+This sheet provides triage starting points and initial SOC-labelled indicators. It is not an answer key. Students must validate indicators against the supplied artefacts and distinguish malicious, benign and uncertain activity.
+
+TIMEZONE QUICK REFERENCE
+- Task3_Network_Log.txt = UTC (Z)
+- Task3_MemoryDump_Notes.txt = BST (UTC+1)
+- Task4_Incident_Log_St Marys.txt = BST (UTC+1)
+- Task3_Phish_Alert.eml = mixed standard email headers; Date is +0100 and Received headers are +0000
+
+INITIAL IOC / TRIAGE CANDIDATES
+High-confidence starting points:
+- secure-greengrid.example -> 198.51.100.77 (phishing/landing infrastructure)
+- telemetry-sync.example -> 203.0.113.44 (repeated low-volume TLS sessions; investigate as possible C2)
+- vaultshare-files.example -> 192.0.2.145 (unauthorised file-sharing/upload destination)
+- 198.51.100.62 / 203.0.113.62 (mail relay/origin infrastructure associated with the delivered message)
+- Tender_Clarification_17Sep.html (email attachment)
+- Tender_Clarification_Viewer.zip / Tender_Clarification_Viewer.lnk (download/launch artefacts)
+- C:\Users\lpatel\AppData\Roaming\sync.ps1
+- \Microsoft\Windows\Update\TelemetrySync (scheduled task)
+- C:\Users\lpatel\AppData\Local\Temp\SMR_Tender_2026-09-17.zip
+
+Known-good / likely background candidates (validate rather than blindly exclude):
+- sharepoint.corp.example -> 192.0.2.40
+- teams-cdn.corp.example -> 192.0.2.30
+- ocsp.vendor.example / updates.vendor.example -> 198.51.100.30-32
+- portal.greengrid-energy.example -> 198.51.100.201 (established supplier portal; distinct from the suspicious lookalike infrastructure)
+- OneDrive.exe startup entry under HKCU Run
+
+Potential false-positive / unrelated item:
+- LAB-ENG07 -> 198.51.100.199 rare-destination alert. Incident log records later validation against an approved engineering test service.
+
+EMAIL TRIAGE
+Check:
+- From vs Return-Path alignment
+- Received chain and originating IPs
+- SPF/DKIM results versus DMARC outcome
+- Reply-To domain
+- Message-ID domain
+- attachment name/hash and MIME encoding
+- URL/domain embedded in the decoded HTML attachment
+Do not assume SPF/DKIM pass means the displayed sender identity is trustworthy.
+
+NETWORK TRIAGE / WIRESHARK-STYLE FILTER IDEAS
+- ip.addr == 203.0.113.44
+- ip.addr == 192.0.2.145
+- tls.handshake.extensions_server_name contains "telemetry-sync.example"
+- tls.handshake.extensions_server_name contains "vaultshare-files.example"
+- dns.qry.name contains "greengrid"
+- dns.qry.name == "telemetry-sync.example"
+- ip.addr == 10.24.16.57 || ip.addr == 10.24.17.57
+Questions to answer:
+- Does the repeated traffic pattern support C2 beaconing?
+- What changed when the wired interface was quarantined?
+- What evidence supports or limits a claim of successful exfiltration?
+- Which alerts/flows are unrelated or routine?
+
+MEMORY / VOLATILITY3 STARTING POINTS
+- windows.pslist / windows.pstree
+- windows.cmdline
+- windows.netscan
+- windows.filescan
+- windows.registry.hivelist / windows.registry.printkey
+- windows.malfind (interpret heuristics cautiously)
+Look for:
+- terminated PowerShell evidence retained in EDR/cache strings
+- encoded-command content and decoded script fragments
+- archive staging path and file size/hash
+- persistence artefacts and legitimate lookalikes
+- browser/download evidence
+- endpoints on both wired and Wi-Fi interfaces
+
+AUTOPSY / SLEUTH KIT STARTING POINTS
+Search or timeline around:
+- 08:45-10:15 BST on 17 Sep 2026
+- Tender_Clarification_Viewer
+- sync.ps1
+- TelemetrySync
+- SMR_Tender_2026-09-17.zip
+- NSAE_Tender_Pricing_v7.xlsx
+- WTG_Cable_Route_RevC.dwg
+- Risk_Register_Internal.xlsx
+- Bid_Strategy_Notes.docx
+- Supplier_Discount_Schedule.xlsx
+Consider browser download history, RecentDocs, scheduled-task artefacts, temporary directories and file-system timestamps.
+
+INCIDENT-RESPONSE EVALUATION PROMPTS
+Assess not only whether an action was reasonable, but also its timing and evidential consequence:
+- wired-only quarantine versus complete endpoint containment
+- process termination before memory capture
+- automated quarantine/deletion of suspected persistence before forensic acquisition
+- session revocation and password reset
+- emergency destination blocking and later narrowing of an over-broad rule
+- acquisition sequencing: live volatile capture followed by offline imaging
+- evidence register amendment rather than silent correction
+
+CONFIDENCE / REPORTING NOTE
+A strong answer should separate:
+1. observed fact (e.g., byte counts, file size, process record),
+2. interpretation (e.g., likely C2 or likely completed upload), and
+3. limitation (e.g., encrypted payload, retries, protocol overhead, pre-capture remediation).
+
+Training notice: All indicators are synthetic and reserved for this assessment dataset.

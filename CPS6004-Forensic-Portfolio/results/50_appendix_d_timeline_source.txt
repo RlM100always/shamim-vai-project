@@ -1,0 +1,45 @@
+Appendix D - Forensic Timeline Master Reference
+Case ID: SMR-FOR26-0917 | Incident date: 17 Sep 2026
+Purpose: Provide high-confidence anchor points for chronology. This is NOT a complete incident timeline and should not replace student correlation.
+
+TIME NORMALISATION
+- Network/Proxy/DNS/DLP log: UTC (Z)
+- Memory/EDR endpoint times: BST (UTC+1)
+- Incident-response log: BST (UTC+1)
+- Email Date header: BST (+0100); mail-gateway Received stamps: UTC (+0000)
+- When building a master timeline, normalise all entries to one timezone and retain the original source time where useful.
+
+Normalised UTC | Source | High-confidence anchor | Evidence reference
+07:44:58 | MAIL-GW1 | Supplier-themed message delivered to L. Patel | Task3_Phish_Alert.eml / Task3_Network_Log.txt
+07:47:52 | Endpoint/EDR | HTML attachment opened; Edge launched from Outlook context | Task3_Network_Log.txt / Task3_MemoryDump_Notes.txt
+07:48:03 | Proxy | First TLS connection to secure-greengrid.example | Task3_Network_Log.txt
+07:49:11 | Proxy | Tender_Clarification_Viewer.zip downloaded | Task3_Network_Log.txt
+07:50:22 | Endpoint/EDR | Hidden encoded PowerShell process started | Task3_MemoryDump_Notes.txt
+07:50:39 | DNS | telemetry-sync.example resolved to 203.0.113.44 | Task3_Network_Log.txt
+07:51:04 | Firewall | First selected short TLS flow to 203.0.113.44 | Task3_Network_Log.txt
+07:54:11 | Endpoint/EDR | TelemetrySync scheduled task created (08:54:11 BST source time) | Task3_MemoryDump_Notes.txt
+07:55:18 | File audit | First selected confidential project file read | Task3_Network_Log.txt
+08:09:12 | Endpoint/EDR | 7z.exe started archive creation | Task3_Network_Log.txt / Task3_MemoryDump_Notes.txt
+08:11:33 | Endpoint/EDR | SMR_Tender_2026-09-17.zip created (48,371,944 bytes) | Task3_Network_Log.txt / Task3_MemoryDump_Notes.txt
+08:13:17 | Firewall | First large TLS upload segment to 192.0.2.145 | Task3_Network_Log.txt
+08:17:02 | Proxy | First upload session reset after ~32.5 MB observed | Task3_Network_Log.txt
+08:17:18 | Proxy | Second TLS session shows resume indicator | Task3_Network_Log.txt
+08:19:09 | Proxy | Second session returns HTTP status 200; TLS content itself not inspected | Task3_Network_Log.txt
+08:20:05 | DLP | High-severity alert with 48,649,688 observed outbound bytes | Task3_Network_Log.txt
+08:31:02 | Network response | Wired switch port moved to quarantine VLAN (09:31:02 BST incident time) | Task4_Incident_Log_St Marys.txt
+08:32:25 | Wi-Fi | WS-LPATEL renews corporate Wi-Fi lease despite wired quarantine | Task3_Network_Log.txt / Task4_Incident_Log_St Marys.txt
+08:34:44 | DLP | Emergency rule blocks a further 2,097,152-byte cloud attempt | Task3_Network_Log.txt
+08:38:17 | EDR response | Suspicious PowerShell process terminated before memory acquisition | Task4_Incident_Log_St Marys.txt
+08:39:02 | EDR response | sync.ps1 quarantined before disk acquisition | Task4_Incident_Log_St Marys.txt
+08:40:09 | EDR response | TelemetrySync scheduled task deleted by automated remediation | Task4_Incident_Log_St Marys.txt
+08:47:30 | EDR response | Full network containment applied to all adapters | Task4_Incident_Log_St Marys.txt
+09:02:14 | IR collection | Memory acquisition started | Task4_Incident_Log_St Marys.txt
+09:05:51 | IR collection | Memory acquisition completed and later hash-verified | Task4_Incident_Log_St Marys.txt
+09:28:11 | IR collection | Offline E01 imaging started through hardware write blocker | Task4_Incident_Log_St Marys.txt
+10:41:22 | IR collection | E01 imaging completed; verification passed | Task4_Incident_Log_St Marys.txt
+
+Correlation prompts
+- Which events indicate initial access, execution, persistence, discovery/collection, staging, exfiltration and containment?
+- Which anchor events support a conclusion directly, and which require interpretation of ambiguous telemetry?
+- How does the wired/Wi-Fi distinction affect the assessment of containment effectiveness?
+- Do not treat total network bytes as a guaranteed exact copy of the staged archive; explain protocol overhead, retries and visibility limitations.

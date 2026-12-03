@@ -1,0 +1,1 @@
+<Task><Description>Approved browser updater</Description><Actions><Exec><Command>MicrosoftEdgeUpdate.exe</Command></Exec></Actions></Task>

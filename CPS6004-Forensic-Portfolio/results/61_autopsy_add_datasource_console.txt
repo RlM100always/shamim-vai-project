@@ -1,0 +1,4 @@
+WARNING: Unknown module: javafx.base specified to --add-exports
+WARNING: Unknown module: javafx.controls specified to --add-exports
+WARNING: Unknown module: javafx.controls specified to --add-opens
+2026-12-03T17:54:45.432471640Z main ERROR Log4j API could not find a logging provider.

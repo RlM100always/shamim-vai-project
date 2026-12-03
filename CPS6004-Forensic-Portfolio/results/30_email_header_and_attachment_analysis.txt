@@ -1,0 +1,13 @@
+From: Aaron Mills - GreenGrid Procurement <aaron.mills@greengrid-energy.co.uk>
+Return-Path: <notifications@greengrid-docs.example>
+Reply-To: tenderdesk@greengrid-docs.example
+To: Leena Patel <lpatel@stmarysrenewables.co.uk>
+Subject: RE: North Sea Array - tender clarification and revised cable schedule
+Date: Thu, 17 Sep 2026 08:44:41 +0100
+Message-ID: <RNL-4821-170926@greengrid-docs.example>
+Authentication-Results: MAIL-GW1.stmarysrenewables.internal;    spf=pass smtp.mailfrom=greengrid-docs.example;    dkim=pass header.d=greengrid-docs.example header.s=s1;    dmarc=fail (p=reject) header.from=greengrid-energy.co.uk
+
+Attachment: Tender_Clarification_17Sep.html
+Content-Type: text/html
+Decoded bytes: 512
+SHA256: ac4d5f2498cbf96f1f140873b8cedc8446a75047bcfed8c05ad19cc344300bf9

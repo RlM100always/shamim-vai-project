@@ -1,0 +1,205 @@
+﻿time_utc,time_bst,source_time,source_timezone,source,event,detail
+2026-09-17 07:35:00 UTC,2026-09-17 08:35:00 BST,2026-09-17T07:35:00Z,UTC,SYSTEM,NOTE,Log excerpt begins; network/security infrastructure timestamps are UTC
+2026-09-17 07:36:12 UTC,2026-09-17 08:36:12 BST,2026-09-17T07:36:12Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=teams-cdn.corp.example type=A
+2026-09-17 07:36:12 UTC,2026-09-17 08:36:12 BST,2026-09-17T07:36:12Z,UTC,DNS-SRV1,RESP,q=teams-cdn.corp.example a=192.0.2.30 ttl=300
+2026-09-17 07:37:05 UTC,2026-09-17 08:37:05 BST,2026-09-17T07:37:05Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=teams-cdn.corp.example:443 bytes_out=1842 bytes_in=28244 category=Business
+2026-09-17 07:38:40 UTC,2026-09-17 08:38:40 BST,2026-09-17T07:38:40Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=weather-api.corp.example type=A
+2026-09-17 07:38:40 UTC,2026-09-17 08:38:40 BST,2026-09-17T07:38:40Z,UTC,DNS-SRV1,RESP,q=weather-api.corp.example a=192.0.2.180 ttl=120
+2026-09-17 07:39:04 UTC,2026-09-17 08:39:04 BST,2026-09-17T07:39:04Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53120 dst=192.0.2.180:443 proto=TLS bytes_out=612 bytes_in=4812
+2026-09-17 07:40:18 UTC,2026-09-17 08:40:18 BST,2026-09-17T07:40:18Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=sharepoint.corp.example:443 bytes_out=4221 bytes_in=38155 category=Corporate-Cloud
+2026-09-17 07:41:07 UTC,2026-09-17 08:41:07 BST,2026-09-17T07:41:07Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=ocsp.vendor.example type=A
+2026-09-17 07:41:08 UTC,2026-09-17 08:41:08 BST,2026-09-17T07:41:08Z,UTC,DNS-SRV1,RESP,q=ocsp.vendor.example a=198.51.100.30 ttl=600
+2026-09-17 07:42:50 UTC,2026-09-17 08:42:50 BST,2026-09-17T07:42:50Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53141 dst=198.51.100.30:443 proto=TLS bytes_out=512 bytes_in=1740 note=certificate-check
+2026-09-17 07:44:41 UTC,2026-09-17 08:44:41 BST,"Thu, 17 Sep 2026 08:44:41 +0100",Email Date header,Task3_Phish_Alert.eml,MESSAGE_DATE,Sender-supplied Date header
+2026-09-17 07:44:54 UTC,2026-09-17 08:44:54 BST,2026-09-17T07:44:54Z,UTC,MAIL-GW1,SMTP,received-from=203.0.113.62 via=198.51.100.62 sender=notifications@greengrid-docs.example msgid=RNL-4821-170926
+2026-09-17 07:44:54 UTC,2026-09-17 08:44:54 BST,"Thu, 17 Sep 2026 07:44:54 +0000 (UTC)",Received header timezone,Task3_Phish_Alert.eml,RECEIVED,"from submit-17.mailhost.example (unknown [203.0.113.62])    by relay-02.greengrid-docs.example with ESMTPS id GGD-4821; Thu, 17 Sep 2026 07:44:54 +0000 (UTC)"
+2026-09-17 07:44:58 UTC,2026-09-17 08:44:58 BST,2026-09-17T07:44:58Z,UTC,MAIL-GW1,RECV,"delivered-to=lpatel@stmarysrenewables.co.uk subject=""RE: North Sea Array - tender clarification and revised cable schedule"" spam_score=3.7 action=DELIVER"
+2026-09-17 07:44:58 UTC,2026-09-17 08:44:58 BST,"Thu, 17 Sep 2026 07:44:58 +0000 (UTC)",Received header timezone,Task3_Phish_Alert.eml,RECEIVED,"from relay-02.greengrid-docs.example (relay-02.greengrid-docs.example [198.51.100.62])    by MAIL-GW1.stmarysrenewables.internal (Postfix) with ESMTPS id 7F22A42C91    for <lpatel@stmarysrenewables.co.uk>; Thu, 17 Sep 2026 07:44:58 +0000 (UTC)"
+2026-09-17 07:45:15 UTC,2026-09-17 08:45:15 BST,2026-09-17T07:45:15Z,UTC,MAIL-GW1,AUTH,spf=pass dkim=pass dmarc=fail header_from=greengrid-energy.co.uk envelope_from=greengrid-docs.example
+2026-09-17 07:46:31 UTC,2026-09-17 08:46:31 BST,2026-09-17T07:46:31Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=mail-assets.corp.example type=A
+2026-09-17 07:46:31 UTC,2026-09-17 08:46:31 BST,2026-09-17T07:46:31Z,UTC,DNS-SRV1,RESP,q=mail-assets.corp.example a=192.0.2.35 ttl=300
+2026-09-17 07:47:46 UTC,2026-09-17 08:47:46 BST,2026-09-17T07:47:46Z,UTC,EDR-NET,INFO,host=WS-LPATEL user=lpatel process=OUTLOOK.EXE action=attachment_open name=Tender_Clarification_17Sep.html
+2026-09-17 07:47:52 UTC,2026-09-17 08:47:52 BST,2026-09-17T07:47:52Z,UTC,EDR-NET,INFO,host=WS-LPATEL process=msedge.exe parent=OUTLOOK.EXE url=file:///C:/Users/lpatel/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/.../Tender_Clarification_17Sep.html
+2026-09-17 07:47:52 UTC,2026-09-17 08:47:52 BST,08:47:52,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Outlook-associated HTML attachment opened; Edge launched.
+2026-09-17 07:48:01 UTC,2026-09-17 08:48:01 BST,2026-09-17T07:48:01Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=secure-greengrid.example type=A
+2026-09-17 07:48:01 UTC,2026-09-17 08:48:01 BST,2026-09-17T07:48:01Z,UTC,DNS-SRV1,RESP,q=secure-greengrid.example a=198.51.100.77 ttl=60
+2026-09-17 07:48:03 UTC,2026-09-17 08:48:03 BST,2026-09-17T07:48:03Z,UTC,PROXY-SVR1,CONNECT,src=10.24.16.57 host=secure-greengrid.example:443 sni=secure-greengrid.example bytes_out=862 bytes_in=6311 category=Newly-Registered
+2026-09-17 07:48:03 UTC,2026-09-17 08:48:03 BST,08:48:03,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Browser established TLS to secure-greengrid.example.
+2026-09-17 07:48:07 UTC,2026-09-17 08:48:07 BST,2026-09-17T07:48:07Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 method=GET host=secure-greengrid.example path=/review?ref=RNL-4821 status=200 bytes_in=18492
+2026-09-17 07:48:44 UTC,2026-09-17 08:48:44 BST,2026-09-17T07:48:44Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 method=POST host=secure-greengrid.example path=/session status=302 bytes_out=1440 bytes_in=734 referer=/review?ref=RNL-4821
+2026-09-17 07:49:11 UTC,2026-09-17 08:49:11 BST,2026-09-17T07:49:11Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 method=GET host=secure-greengrid.example path=/d/Tender_Clarification_Viewer.zip status=200 bytes_in=12184 content_type=application/zip
+2026-09-17 07:49:11 UTC,2026-09-17 08:49:11 BST,08:49:11,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Tender_Clarification_Viewer.zip downloaded.
+2026-09-17 07:49:12 UTC,2026-09-17 08:49:12 BST,2026-09-17T07:49:12Z,UTC,IDS01,NOTICE,"host=WS-LPATEL signature=""User download from low-reputation domain"" dst=198.51.100.77 severity=medium"
+2026-09-17 07:49:35 UTC,2026-09-17 08:49:35 BST,2026-09-17T07:49:35Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=cdn-greengrid.example type=A
+2026-09-17 07:49:35 UTC,2026-09-17 08:49:35 BST,2026-09-17T07:49:35Z,UTC,DNS-SRV1,RESP,q=cdn-greengrid.example a=203.0.113.88 ttl=120
+2026-09-17 07:49:36 UTC,2026-09-17 08:49:36 BST,2026-09-17T07:49:36Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=cdn-greengrid.example:443 bytes_out=812 bytes_in=9322 category=Uncategorised
+2026-09-17 07:50:22 UTC,2026-09-17 08:50:22 BST,2026-09-17T07:50:22Z,UTC,EDR-NET,PROCESS,host=WS-LPATEL pid=6124 image=powershell.exe parent=explorer.exe network_capable=true
+2026-09-17 07:50:22 UTC,2026-09-17 08:50:22 BST,08:50:22,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Suspicious powershell.exe started (EDR cached record).
+2026-09-17 07:50:39 UTC,2026-09-17 08:50:39 BST,2026-09-17T07:50:39Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=telemetry-sync.example type=A
+2026-09-17 07:50:39 UTC,2026-09-17 08:50:39 BST,2026-09-17T07:50:39Z,UTC,DNS-SRV1,RESP,q=telemetry-sync.example a=203.0.113.44 ttl=45
+2026-09-17 07:51:04 UTC,2026-09-17 08:51:04 BST,2026-09-17T07:51:04Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53312 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1298 bytes_in=847
+2026-09-17 07:52:30 UTC,2026-09-17 08:52:30 BST,2026-09-17T07:52:30Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=sharepoint.corp.example:443 dst=192.0.2.40 bytes_out=5912 bytes_in=88421 category=Known-Good
+2026-09-17 07:54:11 UTC,2026-09-17 08:54:11 BST,08:54:11,BST,Task3_MemoryDump_Notes.txt,TIMELINE,TelemetrySync scheduled task created.
+2026-09-17 07:55:18 UTC,2026-09-17 08:55:18 BST,2026-09-17T07:55:18Z,UTC,FILE-AUDIT,READ,user=SMR\lpatel host=WS-LPATEL path=\\FILES-SRV1\\NorthSea\\Tender\\NSAE_Tender_Pricing_v7.xlsx size=2421880
+2026-09-17 07:56:06 UTC,2026-09-17 08:56:06 BST,2026-09-17T07:56:06Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53400 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1184 bytes_in=702 session=short
+2026-09-17 07:56:42 UTC,2026-09-17 08:56:42 BST,2026-09-17T07:56:42Z,UTC,FILE-AUDIT,READ,user=SMR\lpatel host=WS-LPATEL path=\\FILES-SRV1\\NorthSea\\Engineering\\WTG_Cable_Route_RevC.dwg size=18224960
+2026-09-17 07:57:17 UTC,2026-09-17 08:57:17 BST,2026-09-17T07:57:17Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=client-vpn-check.vendor.example:443 dst=198.51.100.31 bytes_out=712 bytes_in=2804 category=Known-Good
+2026-09-17 07:58:11 UTC,2026-09-17 08:58:11 BST,2026-09-17T07:58:11Z,UTC,FILE-AUDIT,READ,user=SMR\lpatel host=WS-LPATEL path=\\FILES-SRV1\\NorthSea\\PMO\\Risk_Register_Internal.xlsx size=987244
+2026-09-17 08:00:31 UTC,2026-09-17 09:00:31 BST,2026-09-17T08:00:31Z,UTC,FILE-AUDIT,READ,user=SMR\lpatel host=WS-LPATEL path=\\FILES-SRV1\\NorthSea\\Tender\\Bid_Strategy_Notes.docx size=642119
+2026-09-17 08:01:02 UTC,2026-09-17 09:01:02 BST,2026-09-17T08:01:02Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53401 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1321 bytes_in=811 session=short
+2026-09-17 08:02:44 UTC,2026-09-17 09:02:44 BST,2026-09-17T08:02:44Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=teams-cdn.corp.example:443 dst=192.0.2.30 bytes_out=2380 bytes_in=31344 category=Known-Good
+2026-09-17 08:03:57 UTC,2026-09-17 09:03:57 BST,2026-09-17T08:03:57Z,UTC,FILE-AUDIT,READ,user=SMR\lpatel host=WS-LPATEL path=\\FILES-SRV1\\NorthSea\\Commercial\\Supplier_Discount_Schedule.xlsx size=1134933
+2026-09-17 08:05:14 UTC,2026-09-17 09:05:14 BST,2026-09-17T08:05:14Z,UTC,FILE-AUDIT,READ,user=SMR\lpatel host=WS-LPATEL path=\\FILES-SRV1\NorthSea\Tender\Public_Client_Questions.pdf size=441220 classification=PUBLIC
+2026-09-17 08:06:09 UTC,2026-09-17 09:06:09 BST,2026-09-17T08:06:09Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53402 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1268 bytes_in=764 session=short
+2026-09-17 08:07:03 UTC,2026-09-17 09:07:03 BST,2026-09-17T08:07:03Z,UTC,EDR-NET,FILE,host=WS-LPATEL create=C:\Users\lpatel\AppData\Local\Temp\NSAE_work\ file_count=6
+2026-09-17 08:07:29 UTC,2026-09-17 09:07:29 BST,2026-09-17T08:07:29Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=updates.vendor.example:443 dst=198.51.100.32 bytes_out=861 bytes_in=51882 category=Known-Good
+2026-09-17 08:09:12 UTC,2026-09-17 09:09:12 BST,2026-09-17T08:09:12Z,UTC,EDR-NET,PROCESS,"host=WS-LPATEL pid=7884 image=7z.exe parent=powershell.exe cmd=""7z.exe a -tzip C:\Users\lpatel\AppData\Local\Temp\SMR_Tender_2026-09-17.zip C:\Users\lpatel\AppData\Local\Temp\NSAE_work\*"""
+2026-09-17 08:09:12 UTC,2026-09-17 09:09:12 BST,09:09:12,BST,Task3_MemoryDump_Notes.txt,TIMELINE,7z.exe started to create SMR_Tender_2026-09-17.zip.
+2026-09-17 08:11:05 UTC,2026-09-17 09:11:05 BST,2026-09-17T08:11:05Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53403 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1402 bytes_in=903 session=short
+2026-09-17 08:11:33 UTC,2026-09-17 09:11:33 BST,2026-09-17T08:11:33Z,UTC,EDR-NET,FILE,host=WS-LPATEL create=C:\Users\lpatel\AppData\Local\Temp\SMR_Tender_2026-09-17.zip size=48371944 sha256=88b0f6d88be6e264f741728d8f0c60c3d0b581d3d50f5f9eaf2a2fa0a6c31f24
+2026-09-17 08:11:33 UTC,2026-09-17 09:11:33 BST,09:11:33,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Archive creation recorded by EDR.
+2026-09-17 08:12:01 UTC,2026-09-17 09:12:01 BST,2026-09-17T08:12:01Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=vaultshare-files.example type=A
+2026-09-17 08:12:01 UTC,2026-09-17 09:12:01 BST,2026-09-17T08:12:01Z,UTC,DNS-SRV1,RESP,q=vaultshare-files.example a=192.0.2.145 ttl=45
+2026-09-17 08:12:14 UTC,2026-09-17 09:12:14 BST,2026-09-17T08:12:14Z,UTC,PROXY-SVR1,CONNECT,src=10.24.16.57 host=vaultshare-files.example:443 sni=vaultshare-files.example category=File-Sharing-New
+2026-09-17 08:12:50 UTC,2026-09-17 09:12:50 BST,2026-09-17T08:12:50Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=sharepoint.corp.example:443 dst=192.0.2.40 bytes_out=4472 bytes_in=100214 category=Known-Good
+2026-09-17 08:13:17 UTC,2026-09-17 09:13:17 BST,2026-09-17T08:13:17Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53701 dst=192.0.2.145:443 proto=TLS bytes_out=8388608 bytes_in=2214 session=VS-7781
+2026-09-17 08:13:17 UTC,2026-09-17 09:13:17 BST,09:13:17,BST,Task3_MemoryDump_Notes.txt,TIMELINE,First large TLS upload flow to vaultshare-files.example (network source uses UTC 08:13:17).
+2026-09-17 08:14:19 UTC,2026-09-17 09:14:19 BST,2026-09-17T08:14:19Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53701 dst=192.0.2.145:443 proto=TLS bytes_out=8388608 bytes_in=913 session=VS-7781
+2026-09-17 08:15:20 UTC,2026-09-17 09:15:20 BST,2026-09-17T08:15:20Z,UTC,DLP01,OBSERVE,host=WS-LPATEL channel=TLS destination=vaultshare-files.example rule=Confidential-Archive matched_labels=3 action=monitor
+2026-09-17 08:15:21 UTC,2026-09-17 09:15:21 BST,2026-09-17T08:15:21Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53701 dst=192.0.2.145:443 proto=TLS bytes_out=8388608 bytes_in=944 session=VS-7781
+2026-09-17 08:16:11 UTC,2026-09-17 09:16:11 BST,2026-09-17T08:16:11Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53404 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1210 bytes_in=722 session=short
+2026-09-17 08:16:25 UTC,2026-09-17 09:16:25 BST,2026-09-17T08:16:25Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53701 dst=192.0.2.145:443 proto=TLS bytes_out=7340032 bytes_in=1002 session=VS-7781
+2026-09-17 08:17:02 UTC,2026-09-17 09:17:02 BST,2026-09-17T08:17:02Z,UTC,PROXY-SVR1,RESET,src=10.24.16.57 host=vaultshare-files.example upstream_reset=true session=VS-7781 observed_out=32505856
+2026-09-17 08:17:18 UTC,2026-09-17 09:17:18 BST,2026-09-17T08:17:18Z,UTC,PROXY-SVR1,CONNECT,src=10.24.16.57 host=vaultshare-files.example:443 session=VS-7782 resume_header=true
+2026-09-17 08:17:26 UTC,2026-09-17 09:17:26 BST,2026-09-17T08:17:26Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=maps-data.corp.example:443 dst=192.0.2.181 bytes_out=1701 bytes_in=12055 category=Known-Good
+2026-09-17 08:18:04 UTC,2026-09-17 09:18:04 BST,2026-09-17T08:18:04Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53722 dst=192.0.2.145:443 proto=TLS bytes_out=8388608 bytes_in=1101 session=VS-7782
+2026-09-17 08:19:07 UTC,2026-09-17 09:19:07 BST,2026-09-17T08:19:07Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53722 dst=192.0.2.145:443 proto=TLS bytes_out=7755224 bytes_in=2288 session=VS-7782 fin=true
+2026-09-17 08:19:09 UTC,2026-09-17 09:19:09 BST,2026-09-17T08:19:09Z,UTC,PROXY-SVR1,INFO,src=10.24.16.57 host=vaultshare-files.example status=200 session=VS-7782 bytes_out=16143832 note=TLS payload opaque
+2026-09-17 08:20:05 UTC,2026-09-17 09:20:05 BST,2026-09-17T08:20:05Z,UTC,DLP01,ALERT,host=WS-LPATEL user=lpatel destination=vaultshare-files.example rule=Confidential-Archive severity=high observed_upload_bytes=48649688 action=alert-only
+2026-09-17 08:20:05 UTC,2026-09-17 09:20:05 BST,09:20:05,BST,DLP01,ALERT,High-severity encrypted archive upload alert for WS-LPATEL -> vaultshare-files.example; alert-only policy did not block transfer.
+2026-09-17 08:20:05 UTC,2026-09-17 09:20:05 BST,09:20:05,BST,Task3_MemoryDump_Notes.txt,TIMELINE,DLP high-severity alert generated (network source uses UTC 08:20:05).
+2026-09-17 08:20:49 UTC,2026-09-17 09:20:49 BST,2026-09-17T08:20:49Z,UTC,IDS01,ALERT,"host=WS-LPATEL signature=""Encrypted archive upload to newly observed file-sharing service"" severity=high"
+2026-09-17 08:20:49 UTC,2026-09-17 09:20:49 BST,09:20:49,BST,IDS01,ALERT,Encrypted archive upload to newly observed file-sharing service; correlated to WS-LPATEL.
+2026-09-17 08:21:06 UTC,2026-09-17 09:21:06 BST,2026-09-17T08:21:06Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53405 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1355 bytes_in=788 session=short
+2026-09-17 08:21:10 UTC,2026-09-17 09:21:10 BST,2026-09-17T08:21:10Z,UTC,IDS01,ALERT,"src=10.24.60.19 dst=198.51.100.199:443 signature=""Rare external destination"" host=LAB-ENG07 severity=medium correlation=none"
+2026-09-17 08:21:10 UTC,2026-09-17 09:21:10 BST,09:21:10,BST,IDS01,ALERT,Separate rare-destination alert for LAB-ENG07; initially attached to same SIEM queue.
+2026-09-17 08:21:34 UTC,2026-09-17 09:21:34 BST,2026-09-17T08:21:34Z,UTC,DNS-SRV1,QUERY,src=10.24.16.57 q=portal.greengrid-energy.example type=A
+2026-09-17 08:21:34 UTC,2026-09-17 09:21:34 BST,2026-09-17T08:21:34Z,UTC,DNS-SRV1,RESP,q=portal.greengrid-energy.example a=198.51.100.201 ttl=300
+2026-09-17 08:21:38 UTC,2026-09-17 09:21:38 BST,2026-09-17T08:21:38Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=portal.greengrid-energy.example:443 bytes_out=1502 bytes_in=20480 category=Supplier-Portal known_vendor=true
+2026-09-17 08:22:03 UTC,2026-09-17 09:22:03 BST,09:22:03,BST,SOC-T1,ACTION,Opened incident INC-2026-441; priority set P2 pending validation.
+2026-09-17 08:22:41 UTC,2026-09-17 09:22:41 BST,09:22:41,BST,SOC-T1,NOTE,Confirmed WS-LPATEL assigned to project manager L. Patel; host has wired and corporate Wi-Fi adapters.
+2026-09-17 08:22:51 UTC,2026-09-17 09:22:51 BST,2026-09-17T08:22:51Z,UTC,PROXY-SVR1,ALLOW,src=10.24.16.57 host=teams-cdn.corp.example:443 dst=192.0.2.30 bytes_out=1812 bytes_in=25590 category=Known-Good
+2026-09-17 08:23:17 UTC,2026-09-17 09:23:17 BST,2026-09-17T08:23:17Z,UTC,EDR-NET,ALERT,host=WS-LPATEL rule=Suspicious_PowerShell_EncodedCommand pid=6124 severity=high
+2026-09-17 08:23:17 UTC,2026-09-17 09:23:17 BST,09:23:17,BST,EDR-SRV1,ALERT,"Encoded/hidden PowerShell activity detected on WS-LPATEL, PID 6124; severity high."
+2026-09-17 08:24:02 UTC,2026-09-17 09:24:02 BST,09:24:02,BST,SOC-T1,ACTION,Escalated incident to Tier 2; priority changed to P1.
+2026-09-17 08:24:55 UTC,2026-09-17 09:24:55 BST,09:24:55,BST,SOC-T2,NOTE,"Requested proxy, DNS, DLP and EDR telemetry for previous 90 minutes."
+2026-09-17 08:25:33 UTC,2026-09-17 09:25:33 BST,09:25:33,BST,SOC-T2,NOTE,Supplier-themed email identified in mailbox; preservation request sent to messaging administrator.
+2026-09-17 08:26:08 UTC,2026-09-17 09:26:08 BST,2026-09-17T08:26:08Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53406 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1288 bytes_in=751 session=short
+2026-09-17 08:26:12 UTC,2026-09-17 09:26:12 BST,2026-09-17T08:26:12Z,UTC,SIEM01,CASE,case=INC-2026-441 opened host=WS-LPATEL priority=P1
+2026-09-17 08:26:12 UTC,2026-09-17 09:26:12 BST,09:26:12,BST,SIEM01,CASE,Incident INC-2026-441 created in central case system; evidence workstream assigned to IR analyst K. Morgan.
+2026-09-17 08:27:20 UTC,2026-09-17 09:27:20 BST,09:27:20,BST,SOC-T2,DECISION,Proposed immediate host isolation. IR lead asked to preserve volatile data if containment could be achieved without shutdown.
+2026-09-17 08:28:11 UTC,2026-09-17 09:28:11 BST,09:28:11,BST,IR-LEAD,ACTION,Approved network isolation and identity containment; instructed team not to reboot WS-LPATEL.
+2026-09-17 08:29:04 UTC,2026-09-17 09:29:04 BST,09:29:04,BST,MAIL-ADMIN,ACTION,Exported original message MSGID RNL-4821-170926 from mail gateway to evidence share EV-02; gateway export hash recorded.
+2026-09-17 08:29:58 UTC,2026-09-17 09:29:58 BST,09:29:58,BST,NETOPS,NOTE,Located switch port Gi1/0/18 for WS-LPATEL wired MAC 00-16-3E-71-4A-2C.
+2026-09-17 08:31:02 UTC,2026-09-17 09:31:02 BST,2026-09-17T08:31:02Z,UTC,SW-ACCESS-22,ACTION,port=Gi1/0/18 mac=00-16-3E-71-4A-2C host=WS-LPATEL action=quarantine_vlan result=success interface=wired
+2026-09-17 08:31:02 UTC,2026-09-17 09:31:02 BST,09:31:02,BST,NETOPS,ACTION,Moved Gi1/0/18 to quarantine VLAN. Command returned success. No check made for secondary wireless connectivity at this time.
+2026-09-17 08:31:02 UTC,2026-09-17 09:31:02 BST,09:31:02,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Wired switch port quarantined.
+2026-09-17 08:31:09 UTC,2026-09-17 09:31:09 BST,2026-09-17T08:31:09Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53407 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1199 bytes_in=740 session=short
+2026-09-17 08:31:09 UTC,2026-09-17 09:31:09 BST,2026-09-17T08:31:09Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.16.57:53407 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1199 bytes_in=740 note=connection-established-before-port-quarantine
+2026-09-17 08:31:40 UTC,2026-09-17 09:31:40 BST,09:31:40,BST,SOC-T2,NOTE,Assumed host isolated based on switch result; incident channel updated 'network isolated'.
+2026-09-17 08:32:25 UTC,2026-09-17 09:32:25 BST,2026-09-17T08:32:25Z,UTC,DHCP-WIFI,LEASE,host=WS-LPATEL mac=8C-85-90-11-62-A7 ip=10.24.17.57 ssid=SMR-CORP-WIFI lease=renewed
+2026-09-17 08:32:25 UTC,2026-09-17 09:32:25 BST,09:32:25,BST,WLC01,INFO,Wi-Fi lease renewed for WS-LPATEL MAC 8C-85-90-11-62-A7 at 10.24.17.57.
+2026-09-17 08:32:25 UTC,2026-09-17 09:32:25 BST,09:32:25,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Wi-Fi lease renewed for the same workstation.
+2026-09-17 08:33:04 UTC,2026-09-17 09:33:04 BST,2026-09-17T08:33:04Z,UTC,DNS-SRV1,QUERY,src=10.24.17.57 q=telemetry-sync.example type=A
+2026-09-17 08:33:04 UTC,2026-09-17 09:33:04 BST,2026-09-17T08:33:04Z,UTC,DNS-SRV1,RESP,q=telemetry-sync.example a=203.0.113.44 ttl=45
+2026-09-17 08:33:36 UTC,2026-09-17 09:33:36 BST,09:33:36,BST,SOC-T2,NOTE,Proxy telemetry still showing traffic from 10.24.17.57; analyst queried whether source belongs to same asset.
+2026-09-17 08:34:11 UTC,2026-09-17 09:34:11 BST,2026-09-17T08:34:11Z,UTC,PROXY-SVR1,CONNECT,src=10.24.17.57 host=vaultshare-files.example:443 sni=vaultshare-files.example
+2026-09-17 08:34:39 UTC,2026-09-17 09:34:39 BST,2026-09-17T08:34:39Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.17.57:54111 dst=192.0.2.145:443 proto=TLS bytes_out=2097152 bytes_in=811 session=VS-7790
+2026-09-17 08:34:44 UTC,2026-09-17 09:34:44 BST,2026-09-17T08:34:44Z,UTC,DLP01,BLOCK,host=WS-LPATEL src=10.24.17.57 destination=vaultshare-files.example rule=Emergency-Block bytes_observed=2097152 action=reset
+2026-09-17 08:34:44 UTC,2026-09-17 09:34:44 BST,09:34:44,BST,DLP01,BLOCK,"Emergency rule reset a 2,097,152-byte attempt to vaultshare-files.example from 10.24.17.57."
+2026-09-17 08:35:01 UTC,2026-09-17 09:35:01 BST,2026-09-17T08:35:01Z,UTC,PROXY-SVR1,BLOCK,src=10.24.17.57 host=vaultshare-files.example reason=Emergency-Block
+2026-09-17 08:35:01 UTC,2026-09-17 09:35:01 BST,09:35:01,BST,PROXY-SVR1,ACTION,Applied emergency block for vaultshare-files.example. Existing sessions may not be retroactively terminated.
+2026-09-17 08:35:22 UTC,2026-09-17 09:35:22 BST,09:35:22,BST,SOC-T2,NOTE,DHCP/WLC mapping confirmed 10.24.17.57 is WS-LPATEL Wi-Fi interface. Earlier isolation incomplete.
+2026-09-17 08:36:04 UTC,2026-09-17 09:36:04 BST,2026-09-17T08:36:04Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.17.57:53408 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1314 bytes_in=799 session=short
+2026-09-17 08:36:04 UTC,2026-09-17 09:36:04 BST,2026-09-17T08:36:04Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.17.57:53408 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1314 bytes_in=799
+2026-09-17 08:36:07 UTC,2026-09-17 09:36:07 BST,09:36:07,BST,IR-LEAD,DECISION,Requested EDR full containment but instructed team to capture process details first if available.
+2026-09-17 08:36:41 UTC,2026-09-17 09:36:41 BST,09:36:41,BST,EDR-ANALYST,ACTION,Collected live process list and network connection snapshot through EDR console.
+2026-09-17 08:37:12 UTC,2026-09-17 09:37:12 BST,09:37:12,BST,EDR-ANALYST,NOTE,Suspicious PowerShell PID 6124 still active; 7z.exe no longer active. Command line visible in EDR cache.
+2026-09-17 08:38:17 UTC,2026-09-17 09:38:17 BST,2026-09-17T08:38:17Z,UTC,EDR-NET,ACTION,host=WS-LPATEL pid=6124 image=powershell.exe action=terminate result=success
+2026-09-17 08:38:17 UTC,2026-09-17 09:38:17 BST,09:38:17,BST,EDR-ANALYST,ACTION,Terminated powershell.exe PID 6124 to stop further outbound activity before memory capture was started.
+2026-09-17 08:38:17 UTC,2026-09-17 09:38:17 BST,09:38:17,BST,Task3_MemoryDump_Notes.txt,TIMELINE,powershell.exe terminated by EDR operator.
+2026-09-17 08:38:36 UTC,2026-09-17 09:38:36 BST,09:38:36,BST,IR-LEAD,NOTE,Termination acknowledged as containment action; potential volatile-evidence loss recorded for later review.
+2026-09-17 08:39:02 UTC,2026-09-17 09:39:02 BST,2026-09-17T08:39:02Z,UTC,EDR-NET,ACTION,host=WS-LPATEL file=C:\Users\lpatel\AppData\Roaming\sync.ps1 action=quarantine result=success preserved_sha256=5d4f6e48a2db35321b3c20e89f50e2070f8036237cf8c0be2de14d784d7ff27a
+2026-09-17 08:39:02 UTC,2026-09-17 09:39:02 BST,09:39:02,BST,EDR-SRV1,AUTO,Quarantined C:\Users\lpatel\AppData\Roaming\sync.ps1 under high-confidence script policy; original hash retained in EDR record.
+2026-09-17 08:39:02 UTC,2026-09-17 09:39:02 BST,09:39:02,BST,Task3_MemoryDump_Notes.txt,TIMELINE,sync.ps1 quarantined by EDR.
+2026-09-17 08:39:18 UTC,2026-09-17 09:39:18 BST,09:39:18,BST,EDR-ANALYST,NOTE,Automated quarantine was not disabled when forensic preservation request was issued.
+2026-09-17 08:40:09 UTC,2026-09-17 09:40:09 BST,2026-09-17T08:40:09Z,UTC,EDR-NET,ACTION,host=WS-LPATEL scheduled_task=\Microsoft\Windows\Update\TelemetrySync action=delete result=success policy=auto-remediation
+2026-09-17 08:40:09 UTC,2026-09-17 09:40:09 BST,09:40:09,BST,EDR-SRV1,AUTO,Deleted scheduled task \Microsoft\Windows\Update\TelemetrySync under persistence-remediation policy.
+2026-09-17 08:40:09 UTC,2026-09-17 09:40:09 BST,09:40:09,BST,Task3_MemoryDump_Notes.txt,TIMELINE,scheduled task removed by automated remediation.
+2026-09-17 08:40:21 UTC,2026-09-17 09:40:21 BST,09:40:21,BST,IR-LEAD,NOTE,Ordered automatic remediation disabled for WS-LPATEL to prevent further evidence alteration.
+2026-09-17 08:41:12 UTC,2026-09-17 09:41:12 BST,2026-09-17T08:41:12Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.17.57:53409 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1251 bytes_in=730 session=short
+2026-09-17 08:41:12 UTC,2026-09-17 09:41:12 BST,2026-09-17T08:41:12Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.17.57:53409 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1251 bytes_in=730 note=process-termination-lag
+2026-09-17 08:41:12 UTC,2026-09-17 09:41:12 BST,09:41:12,BST,FIREWALL-EDGE1,INFO,Small TLS session to 203.0.113.44 observed after PowerShell termination; may reflect connection teardown/cached telemetry.
+2026-09-17 08:42:08 UTC,2026-09-17 09:42:08 BST,09:42:08,BST,IDENTITY,DECISION,Chose session revocation before password reset to invalidate active tokens quickly.
+2026-09-17 08:43:21 UTC,2026-09-17 09:43:21 BST,2026-09-17T08:43:21Z,UTC,IDP01,ACTION,user=lpatel@stmarysrenewables.co.uk action=revoke_sessions result=success
+2026-09-17 08:43:21 UTC,2026-09-17 09:43:21 BST,09:43:21,BST,IDP01,ACTION,Revoked active sessions for lpatel@stmarysrenewables.co.uk; result success.
+2026-09-17 08:44:06 UTC,2026-09-17 09:44:06 BST,2026-09-17T08:44:06Z,UTC,IDP01,ACTION,user=lpatel@stmarysrenewables.co.uk action=password_reset result=success
+2026-09-17 08:44:06 UTC,2026-09-17 09:44:06 BST,09:44:06,BST,IDP01,ACTION,Forced password reset and temporary sign-in block for L. Patel; result success.
+2026-09-17 08:45:15 UTC,2026-09-17 09:45:15 BST,2026-09-17T08:45:15Z,UTC,FIREWALL-EDGE1,BLOCK,dst=192.0.2.145:443 reason=IOC-emergency rule=IR-2026-441 scope=enterprise
+2026-09-17 08:45:15 UTC,2026-09-17 09:45:15 BST,09:45:15,BST,FIREWALL-EDGE1,ACTION,Enterprise block applied for 192.0.2.145 (vaultshare-files.example endpoint).
+2026-09-17 08:46:07 UTC,2026-09-17 09:46:07 BST,2026-09-17T08:46:07Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.17.57:53410 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1377 bytes_in=820 session=short
+2026-09-17 08:46:07 UTC,2026-09-17 09:46:07 BST,2026-09-17T08:46:07Z,UTC,FIREWALL-EDGE1,ALLOW,src=10.24.17.57:53410 dst=203.0.113.44:443 proto=TLS sni=telemetry-sync.example bytes_out=1377 bytes_in=820
+2026-09-17 08:46:07 UTC,2026-09-17 09:46:07 BST,09:46:07,BST,FIREWALL-EDGE1,INFO,One further short TLS session from Wi-Fi address to 203.0.113.44 observed.
+2026-09-17 08:47:30 UTC,2026-09-17 09:47:30 BST,2026-09-17T08:47:30Z,UTC,EDR-NET,ACTION,host=WS-LPATEL action=network_contain result=success adapters=all
+2026-09-17 08:47:30 UTC,2026-09-17 09:47:30 BST,09:47:30,BST,EDR-SRV1,ACTION,"Full network containment applied to WS-LPATEL, all adapters; management channel only allowed."
+2026-09-17 08:47:30 UTC,2026-09-17 09:47:30 BST,09:47:30,BST,Task3_MemoryDump_Notes.txt,TIMELINE,EDR full network containment applied.
+2026-09-17 08:48:01 UTC,2026-09-17 09:48:01 BST,2026-09-17T08:48:01Z,UTC,WLC01,ACTION,client_mac=8C-85-90-11-62-A7 host=WS-LPATEL action=deauth result=success
+2026-09-17 08:48:01 UTC,2026-09-17 09:48:01 BST,09:48:01,BST,WLC01,ACTION,Deauthenticated WS-LPATEL wireless client; result success.
+2026-09-17 08:48:08 UTC,2026-09-17 09:48:08 BST,2026-09-17T08:48:08Z,UTC,FIREWALL-EDGE1,DROP,src=10.24.17.57 dst=203.0.113.44:443 reason=EDR-containment
+2026-09-17 08:48:34 UTC,2026-09-17 09:48:34 BST,09:48:34,BST,SOC-T2,VERIFY,No further business-network egress seen from wired or Wi-Fi addresses after 09:48 BST.
+2026-09-17 08:49:10 UTC,2026-09-17 09:49:10 BST,2026-09-17T08:49:10Z,UTC,FIREWALL-EDGE1,BLOCK,dst=203.0.113.44:443 reason=IOC-emergency rule=IR-2026-441 scope=enterprise
+2026-09-17 08:49:10 UTC,2026-09-17 09:49:10 BST,09:49:10,BST,FIREWALL-EDGE1,ACTION,Enterprise block applied for 203.0.113.44 (telemetry-sync.example endpoint).
+2026-09-17 08:50:44 UTC,2026-09-17 09:50:44 BST,09:50:44,BST,SOC-T2,NOTE,"secure-greengrid.example, telemetry-sync.example and vaultshare-files.example added to incident IOC list. portal.greengrid-energy.example remains under review."
+2026-09-17 08:52:13 UTC,2026-09-17 09:52:13 BST,09:52:13,BST,MAIL-ADMIN,ACTION,Searched mailboxes for same Message-ID/domain combination; three additional messages quarantined before user interaction.
+2026-09-17 08:52:33 UTC,2026-09-17 09:52:33 BST,2026-09-17T08:52:33Z,UTC,EDR-NET,INFO,host=WS-LPATEL heartbeat=restricted_management_channel status=online
+2026-09-17 08:54:20 UTC,2026-09-17 09:54:20 BST,09:54:20,BST,SOC-T2,NOTE,LAB-ENG07 rare-destination alert reviewed and separated from INC-2026-441; destination linked to approved engineering test service.
+2026-09-17 08:55:32 UTC,2026-09-17 09:55:32 BST,09:55:32,BST,IR-ANALYST,PREP,Prepared memory collection to EV-02. Evidence ID allocated EV-2026-441-MEM01.
+2026-09-17 08:57:06 UTC,2026-09-17 09:57:06 BST,09:57:06,BST,IR-ANALYST,NOTE,Host kept powered on and EDR-contained. No reboot performed.
+2026-09-17 09:00:11 UTC,2026-09-17 10:00:11 BST,10:00:11,BST,IR-ANALYST,ACTION,"Recorded visible system clock, logged-in user, hostname, IP/MAC mappings and EDR containment status in acquisition notes."
+2026-09-17 09:02:14 UTC,2026-09-17 10:02:14 BST,2026-09-17T09:02:14Z,UTC,IR-COLLECT,START,host=WS-LPATEL artefact=memory output=WS-LPATEL_20260917.mem collector=MagnetRAMCapture-training
+2026-09-17 09:02:14 UTC,2026-09-17 10:02:14 BST,10:02:14,BST,IR-COLLECT,ACTION,Began memory acquisition to WS-LPATEL_20260917.mem over restricted management channel.
+2026-09-17 09:02:14 UTC,2026-09-17 10:02:14 BST,10:02:14,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Memory acquisition started.
+2026-09-17 09:05:51 UTC,2026-09-17 10:05:51 BST,2026-09-17T09:05:51Z,UTC,IR-COLLECT,COMPLETE,host=WS-LPATEL artefact=memory size=8589934592 sha256=4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3
+2026-09-17 09:05:51 UTC,2026-09-17 10:05:51 BST,10:05:51,BST,IR-COLLECT,ACTION,"Memory acquisition completed; size 8,589,934,592 bytes; SHA256 4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3."
+2026-09-17 09:05:51 UTC,2026-09-17 10:05:51 BST,10:05:51,BST,Task3_MemoryDump_Notes.txt,TIMELINE,Memory acquisition completed.
+2026-09-17 09:06:22 UTC,2026-09-17 10:06:22 BST,10:06:22,BST,IR-ANALYST,VERIFY,Recomputed memory SHA256 after copy to EV-02; match confirmed.
+2026-09-17 09:08:05 UTC,2026-09-17 10:08:05 BST,10:08:05,BST,IR-ANALYST,NOTE,Memory capture occurred after PowerShell termination and automated persistence remediation; limitations entered in case notes.
+2026-09-17 09:11:40 UTC,2026-09-17 10:11:40 BST,10:11:40,BST,IR-ANALYST,NOTE,Scheduled task no longer present in live scheduler. EDR history retains task name/action and deletion timestamp.
+2026-09-17 09:12:33 UTC,2026-09-17 10:12:33 BST,10:12:33,BST,IR-ANALYST,ACTION,"Exported EDR quarantine metadata for sync.ps1, including original path and SHA256 5d4f6e48a2db35321b3c20e89f50e2070f8036237cf8c0be2de14d784d7ff27a."
+2026-09-17 09:12:40 UTC,2026-09-17 10:12:40 BST,2026-09-17T09:12:40Z,UTC,EDR-NET,EXPORT,host=WS-LPATEL artefact=quarantine_record file=sync.ps1 original_path=C:\Users\lpatel\AppData\Roaming\sync.ps1
+2026-09-17 09:15:07 UTC,2026-09-17 10:15:07 BST,10:15:07,BST,SOC-MGR,DECISION,Approved shutdown for offline acquisition after volatile capture completed.
+2026-09-17 09:18:09 UTC,2026-09-17 10:18:09 BST,2026-09-17T09:18:09Z,UTC,IR-COLLECT,INFO,host=WS-LPATEL action=shutdown-for-offline-imaging approved_by=IR-Lead
+2026-09-17 09:18:09 UTC,2026-09-17 10:18:09 BST,10:18:09,BST,IR-COLLECT,ACTION,Initiated controlled shutdown; photographed cable state and asset label before power removal.
+2026-09-17 09:23:40 UTC,2026-09-17 10:23:40 BST,10:23:40,BST,IR-COLLECT,ACTION,"Removed NVMe device, labelled EV-2026-441-SSD01, and connected through hardware write blocker Tableau-T356789."
+2026-09-17 09:25:13 UTC,2026-09-17 10:25:13 BST,10:25:13,BST,IR-COLLECT,VERIFY,Write blocker read-only status checked and recorded.
+2026-09-17 09:28:11 UTC,2026-09-17 10:28:11 BST,2026-09-17T09:28:11Z,UTC,IR-COLLECT,START,host=WS-LPATEL artefact=SSD-image output=WS-LPATEL_NVMe.E01 write_blocker=Tableau-T356789
+2026-09-17 09:28:11 UTC,2026-09-17 10:28:11 BST,10:28:11,BST,IR-COLLECT,ACTION,Began E01 image: WS-LPATEL_NVMe.E01.
+2026-09-17 10:41:22 UTC,2026-09-17 11:41:22 BST,2026-09-17T10:41:22Z,UTC,IR-COLLECT,COMPLETE,host=WS-LPATEL artefact=SSD-image sha256=3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31 verification=pass
+2026-09-17 10:41:22 UTC,2026-09-17 11:41:22 BST,11:41:22,BST,IR-COLLECT,ACTION,Imaging completed; SHA256 3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31; verification pass.
+2026-09-17 10:44:03 UTC,2026-09-17 11:44:03 BST,11:44:03,BST,EVIDENCE-CUSTODIAN,ACTION,Sealed original NVMe in bag EVB-2026-441-07; signed by K. Morgan and J. Blake.
+2026-09-17 10:47:50 UTC,2026-09-17 11:47:50 BST,11:47:50,BST,EVIDENCE-CUSTODIAN,NOTE,Initial evidence register entry listed host as WS-LPTAEL (typo). Corrected to WS-LPATEL without deleting original entry; amendment signed and timestamped.
+2026-09-17 10:55:10 UTC,2026-09-17 11:55:10 BST,11:55:10,BST,IR-ANALYST,ACTION,"Created verified working copies of memory image, E01 image, EML export and EDR export; originals set read-only."
+2026-09-17 11:02:03 UTC,2026-09-17 12:02:03 BST,2026-09-17T11:02:03Z,UTC,SIEM01,IOC,indicator=203.0.113.44 type=ip confidence=high distributed=true
+2026-09-17 11:02:03 UTC,2026-09-17 12:02:03 BST,12:02:03,BST,SIEM01,ACTION,"High-confidence IOC package distributed: secure-greengrid.example, 198.51.100.77, telemetry-sync.example, 203.0.113.44, vaultshare-files.example, 192.0.2.145."
+2026-09-17 11:02:05 UTC,2026-09-17 12:02:05 BST,2026-09-17T11:02:05Z,UTC,SIEM01,IOC,indicator=192.0.2.145 type=ip confidence=high distributed=true
+2026-09-17 11:02:08 UTC,2026-09-17 12:02:08 BST,2026-09-17T11:02:08Z,UTC,SIEM01,IOC,indicator=secure-greengrid.example type=domain confidence=high distributed=true
+2026-09-17 11:02:49 UTC,2026-09-17 12:02:49 BST,12:02:49,BST,SIEM01,NOTE,198.51.100.201 (portal.greengrid-energy.example) withheld from block list pending validation because it is an established supplier portal.
+2026-09-17 11:08:15 UTC,2026-09-17 12:08:15 BST,12:08:15,BST,SOC-MGR,ACTION,Temporary category block applied to newly registered file-sharing sites; change approved for 4 hours and logged under CHG-2026-883.
+2026-09-17 11:11:49 UTC,2026-09-17 12:11:49 BST,2026-09-17T11:11:49Z,UTC,PROXY-SVR1,BLOCK,src=10.24.11.88 host=portal.greengrid-energy.example reason=temporary-supplier-category-block note=business-impact-review-requested
+2026-09-17 11:11:49 UTC,2026-09-17 12:11:49 BST,12:11:49,BST,SERVICE-DESK,IMPACT,Supplier portal access issue reported by separate user after broad category block; incident team reviewing scope.
+2026-09-17 11:18:33 UTC,2026-09-17 12:18:33 BST,12:18:33,BST,SOC-MGR,ACTION,Narrowed emergency web-control rule to validated IOC domains/IPs plus DLP enforcement; supplier portal restored.
+2026-09-17 11:30:00 UTC,2026-09-17 12:30:00 BST,2026-09-17T11:30:00Z,UTC,SYSTEM,NOTE,End of selected network/security events
+2026-09-17 11:30:07 UTC,2026-09-17 12:30:07 BST,12:30:07,BST,IR-LEAD,NOTE,"Preliminary assessment: likely targeted phishing-led intrusion; archive upload strongly indicated, but completion/remote possession to be stated with confidence and limitations."
+2026-09-17 11:42:56 UTC,2026-09-17 12:42:56 BST,12:42:56,BST,LEGAL,NOTE,"Requested preservation of relevant mailbox, proxy, identity and file-access records; advised minimisation of unrelated employee content in reporting."
+2026-09-17 12:05:20 UTC,2026-09-17 13:05:20 BST,13:05:20,BST,MANAGEMENT,INFO,Business impact review started for North Sea tender. Client notification decision deferred pending evidence review.
+2026-09-17 12:30:00 UTC,2026-09-17 13:30:00 BST,13:30:00,BST,IR-LEAD,HANDOVER,"Day-one containment complete. Outstanding: confirm upload completeness, identify any secondary persistence, assess credential/session exposure, and review response actions for evidential impact."

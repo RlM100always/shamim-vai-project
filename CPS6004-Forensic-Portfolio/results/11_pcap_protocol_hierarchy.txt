@@ -1,0 +1,17 @@
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+eth                                      frames:34857 bytes:52636489
+  ip                                     frames:34857 bytes:52636489
+    udp                                  frames:14 bytes:1288
+      dns                                frames:14 bytes:1288
+    tcp                                  frames:34843 bytes:52635201
+      http                               frames:6 bytes:1003
+        _ws.short                        frames:5 bytes:793
+        data-text-lines                  frames:1 bytes:210
+          _ws.short                      frames:1 bytes:210
+      tls                                frames:34788 bytes:52631552
+        _ws.short                        frames:34788 bytes:52631552
+===================================================================
