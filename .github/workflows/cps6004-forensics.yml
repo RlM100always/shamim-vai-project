@@ -1,0 +1,101 @@
+name: CPS6004 Linux forensic analysis
+
+on:
+  push:
+    paths:
+      - 'CPS6004-Forensic-Portfolio/**'
+      - '.github/workflows/cps6004-forensics.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cps6004-forensics-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    if: ${{ !contains(github.event.head_commit.message, '[bot]') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Install Linux forensic tools and GUI dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            tshark wireshark sleuthkit \
+            xvfb xdotool x11-utils wmctrl imagemagick \
+            openjdk-17-jdk openjdk-17-jre \
+            build-essential autoconf libtool automake git zip unzip wget curl ant jq xz-utils \
+            libde265-dev libheif-dev libpq-dev testdisk libafflib-dev libewf-dev \
+            libvhdi-dev libvmdk-dev libvslvm-dev \
+            libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
+            gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav \
+            gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl \
+            gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio fonts-dejavu-core
+
+      - name: Install Sleuth Kit Java bindings for Autopsy
+        run: |
+          curl --fail --location --retry 3 \
+            -o /tmp/sleuthkit-java_4.14.0-1_amd64.deb \
+            https://github.com/sleuthkit/sleuthkit/releases/download/sleuthkit-4.14.0/sleuthkit-java_4.14.0-1_amd64.deb
+          sudo apt-get install -y /tmp/sleuthkit-java_4.14.0-1_amd64.deb
+
+      - name: Install Autopsy 4.23.1 for Linux
+        env:
+          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+        run: |
+          curl --fail --location --retry 3 \
+            -o /tmp/autopsy-4.23.1.zip \
+            https://github.com/sleuthkit/autopsy/releases/download/autopsy-4.23.1/autopsy-4.23.1.zip
+          echo "b58cd4c04f42f49823488f05f6a5b43ada470ff7343c2d71dd2e154114d09eae  /tmp/autopsy-4.23.1.zip" | sha256sum --check
+          curl --fail --location --retry 3 \
+            -o /tmp/install_application.sh \
+            https://raw.githubusercontent.com/sleuthkit/autopsy/develop/linux_macos_install_scripts/install_application.sh
+          chmod +x /tmp/install_application.sh
+          sudo /tmp/install_application.sh -z /tmp/autopsy-4.23.1.zip -i /opt/autopsy -j "$JAVA_HOME"
+
+      - name: Restore the uploaded St Mary's dataset
+        run: |
+          chmod +x CPS6004-Forensic-Portfolio/scripts/*.sh
+          CPS6004-Forensic-Portfolio/scripts/restore_dataset.sh
+
+      - name: Run TShark, Sleuth Kit, email and integrity analysis
+        run: |
+          CPS6004-Forensic-Portfolio/scripts/run_forensics.sh
+
+      - name: Capture genuine Wireshark GUI screenshots
+        run: |
+          CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh
+
+      - name: Run Autopsy ingest and capture its GUI
+        run: |
+          CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
+
+      - name: Commit generated logs and genuine screenshots
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "CPS6004-Forensic-Portfolio/results" "CPS6004-Forensic-Portfolio/screenshots"
+          git commit -m "[bot] add CPS6004 forensic tool outputs and screenshots" || echo "No generated changes to commit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload forensic outputs even if a tool step fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cps6004-forensic-run-${{ github.run_number }}
+          if-no-files-found: warn
+          path: |
+            CPS6004-Forensic-Portfolio/results/
+            CPS6004-Forensic-Portfolio/screenshots/
+            CPS6004-Forensic-Portfolio/cases/
