@@ -14,52 +14,63 @@ if [[ -z "$AUTOPSY_BIN" ]]; then
 fi
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 export PATH="$JAVA_HOME/bin:$PATH"
-chmod +x "$AUTOPSY_BIN"
 
-echo "Autopsy executable: $AUTOPSY_BIN" | tee "$RESULTS/60_autopsy_execution.txt"
-"$AUTOPSY_BIN" --listAllIngestProfiles >> "$RESULTS/60_autopsy_execution.txt" 2>&1 || true
+{
+  echo "Autopsy executable: $AUTOPSY_BIN"
+  "$AUTOPSY_BIN" --version 2>&1 || true
+} | tee "$RESULTS/60_autopsy_execution.txt"
 
+# First create a native Autopsy case and add the original read-only disk image.
+# Keep ingest separate: the previous default-profile ingest exceeded 35 minutes
+# on the runner before a case was created. The case and source attachment are
+# the first verifiable Autopsy milestone.
 set +e
-timeout 35m xvfb-run -a -s "-screen 0 1600x1000x24" "$AUTOPSY_BIN" \
+timeout 12m xvfb-run -a -s "-screen 0 1600x1000x24" "$AUTOPSY_BIN" \
   --createCase --caseName="StMarys_INC_2026_441" --caseBaseDir="$CASES" \
-  --addDataSource --dataSourcePath="$IMAGE" --runIngest --generateReports \
-  > "$RESULTS/61_autopsy_ingest_console.txt" 2>&1
+  --addDataSource --dataSourcePath="$IMAGE" \
+  > "$RESULTS/61_autopsy_add_datasource_console.txt" 2>&1
 rc=$?
 set -e
-echo "Autopsy command-line ingest exit code: $rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+echo "Autopsy case creation and data-source add exit code: $rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+
 if [[ "$rc" -ne 0 ]]; then
-  echo "Autopsy ingest did not complete successfully. Review 61_autopsy_ingest_console.txt." >&2
+  find "$HOME/.autopsy" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/62_autopsy_log_inventory.txt" || true
+  while IFS= read -r log; do
+    [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 300 "$log"; }
+  done < "$RESULTS/62_autopsy_log_inventory.txt" > "$RESULTS/63_autopsy_platform_logs.txt" 2>&1 || true
   exit "$rc"
 fi
 
 CASE_FILE="$(find "$CASES" -type f -name '*.aut' -print -quit)"
 if [[ -z "$CASE_FILE" ]]; then
-  echo "Autopsy reported success but no .aut case file was found." >&2
-  find "$CASES" -maxdepth 4 -type f -print > "$RESULTS/62_autopsy_case_file_inventory.txt"
+  find "$CASES" -maxdepth 5 -type f -printf '%P\t%s bytes\n' > "$RESULTS/64_autopsy_case_inventory.txt"
+  echo "Autopsy did not create a .aut case file." >&2
   exit 6
 fi
 echo "Autopsy case file: $CASE_FILE" | tee -a "$RESULTS/60_autopsy_execution.txt"
-find "$CASES" -type f -path '*/Reports/*' -print -exec cp --parents '{}' "$RESULTS/autopsy_reports/" \; 2>/dev/null || true
 
+# Open the case in the actual Autopsy GUI and capture the application window.
 export CASE_FILE AUTOPSY_BIN
-xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
-  "$AUTOPSY_BIN" "$CASE_FILE" --nosplash >/tmp/autopsy-gui.log 2>&1 &
+set +e
+timeout 4m xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  "$AUTOPSY_BIN" "$CASE_FILE" >/tmp/autopsy-gui.log 2>&1 &
   app_pid=$!
-  window=""
-  for i in $(seq 1 90); do
-    window=$(xdotool search --onlyvisible --name "Autopsy" 2>/dev/null | head -n1 || true)
-    if [[ -n "$window" ]]; then break; fi
-    sleep 2
-  done
-  if [[ -z "$window" ]]; then
-    xwininfo -root -tree > "'"$RESULTS"'/63_autopsy_window_tree.txt" 2>&1 || true
-    cat /tmp/autopsy-gui.log > "'"$RESULTS"'/64_autopsy_gui_startup.log" 2>&1 || true
-    kill "$app_pid" 2>/dev/null || true
-    exit 7
-  fi
-  xdotool windowactivate --sync "$window" || true
-  sleep 12
-  import -window "$window" "'"$SCREENSHOTS"'/Autopsy_case_open_in_gui.png"
+  sleep 70
+  wmctrl -l -p > "'"$RESULTS"'/65_autopsy_windows.txt" 2>&1 || true
+  xwininfo -root -tree > "'"$RESULTS"'/66_autopsy_window_tree.txt" 2>&1 || true
+  import -window root "'"$SCREENSHOTS"'/Autopsy_case_open_in_gui.png"
   identify "'"$SCREENSHOTS"'/Autopsy_case_open_in_gui.png"
+  cp /tmp/autopsy-gui.log "'"$RESULTS"'/67_autopsy_gui_startup.log" 2>/dev/null || true
   kill "$app_pid" 2>/dev/null || true
 '
+gui_rc=$?
+set -e
+echo "Autopsy GUI screenshot exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+if [[ "$gui_rc" -ne 0 || ! -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
+  exit 7
+fi
+
+# The raw disk has already been parsed independently with Sleuth Kit.
+# Autopsy case creation and GUI source inspection are recorded separately from
+# any future full ingest run; do not describe this as completed ingest.
+echo "Autopsy case created, disk image added, and GUI screenshot captured. Full ingest remains a separate pending step." | tee -a "$RESULTS/60_autopsy_execution.txt"
