@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: cps6004-forensics-${{ github.ref }}
+  group: cps6004-forensics-retry-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -145,7 +145,7 @@ jobs:
           CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
 
       - name: Commit generated logs and genuine screenshots
-        if: success() && steps.dataset.outputs.available == 'true'
+        if: always() && steps.dataset.outputs.available == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
