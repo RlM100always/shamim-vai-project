@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'CPS6004-Forensic-Portfolio/READY'
+      - 'CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh'
       - 'CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip'
       - '.github/workflows/cps6004-forensics.yml'
   workflow_dispatch:
