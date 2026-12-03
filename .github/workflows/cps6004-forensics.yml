@@ -49,19 +49,39 @@ jobs:
             https://github.com/sleuthkit/sleuthkit/releases/download/sleuthkit-4.14.0/sleuthkit-java_4.14.0-1_amd64.deb
           sudo apt-get install -y /tmp/sleuthkit-java_4.14.0-1_amd64.deb
 
+      - name: Cache Autopsy distribution and installation
+        uses: actions/cache@v4
+        with:
+          path: |
+            /opt/autopsy
+            /tmp/autopsy-4.23.1.zip
+            /tmp/sleuthkit-java_4.14.0-1_amd64.deb
+          key: autopsy-4.23.1-sleuthkit-4.14.0-ubuntu-24.04
+
       - name: Install Autopsy 4.23.1 for Linux
         env:
           JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
         run: |
-          curl --fail --location --retry 3 \
-            -o /tmp/autopsy-4.23.1.zip \
-            https://github.com/sleuthkit/autopsy/releases/download/autopsy-4.23.1/autopsy-4.23.1.zip
-          echo "b58cd4c04f42f49823488f05f6a5b43ada470ff7343c2d71dd2e154114d09eae  /tmp/autopsy-4.23.1.zip" | sha256sum --check
-          curl --fail --location --retry 3 \
-            -o /tmp/install_application.sh \
-            https://raw.githubusercontent.com/sleuthkit/autopsy/develop/linux_macos_install_scripts/install_application.sh
-          chmod +x /tmp/install_application.sh
-          sudo /tmp/install_application.sh -z /tmp/autopsy-4.23.1.zip -i /opt/autopsy -j "$JAVA_HOME"
+          if ! find /opt/autopsy -type f -path '*/bin/autopsy' -print -quit | grep -q .; then
+            if [[ ! -f /tmp/autopsy-4.23.1.zip ]]; then
+              curl --fail --location --retry 3 \
+                -o /tmp/autopsy-4.23.1.zip \
+                https://github.com/sleuthkit/autopsy/releases/download/autopsy-4.23.1/autopsy-4.23.1.zip
+            fi
+            echo "b58cd4c04f42f49823488f05f6a5b43ada470ff7343c2d71dd2e154114d09eae  /tmp/autopsy-4.23.1.zip" | sha256sum --check
+            curl --fail --location --retry 3 \
+              -o /tmp/install_application.sh \
+              https://raw.githubusercontent.com/sleuthkit/autopsy/develop/linux_macos_install_scripts/install_application.sh
+            chmod +x /tmp/install_application.sh
+            sudo /tmp/install_application.sh -z /tmp/autopsy-4.23.1.zip -i /opt/autopsy -j "$JAVA_HOME"
+          else
+            echo "Autopsy 4.23.1 restored from the Actions cache."
+          fi
+
+      - name: Refresh repository checkout before evidence restoration
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Restore the uploaded St Mary's dataset
         run: |
