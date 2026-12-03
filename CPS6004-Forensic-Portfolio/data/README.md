@@ -1,7 +1,16 @@
-# Dataset
+# Original St Mary's evidence archive
 
-Upload the supplied file `CPS6004_Assessment1_St Marys_Dataset.zip` into this folder using GitHub's **Add file → Upload files** action.
+The original archive used for this assessment is named:
 
-The workflow will copy and extract the archive without modifying the source bytes, then verify the supplied SHA-256 manifest before analysis. Do not upload a modified or recompressed replacement.
+`CPS6004_Assessment1_St Marys_Dataset.zip`
 
-If the archive is already stored as the numbered Base64/xz parts, the restoration script can also rebuild it from those parts.
+Upload that exact archive into this folder. The workflow expects this exact path and will:
+1. preserve the uploaded ZIP unchanged;
+2. extract it into a temporary analysis directory;
+3. verify the supplementary SHA-256 manifest;
+4. run TShark, Sleuth Kit and Autopsy against the supplied PCAPNG and reduced raw disk image;
+5. retain logs, generated reports and actual GUI screenshots.
+
+The compact archive does **not** include the full 8 GB memory image. It contains the examiner's Volatility 3 triage export and memory notes. The report must state this limitation rather than claim a new Volatility run against a raw dump.
+
+The repository workflow runs automatically when this archive is committed to this folder, or can be started manually from GitHub Actions.
