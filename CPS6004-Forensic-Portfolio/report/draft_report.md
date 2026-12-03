@@ -5,9 +5,9 @@
 **Incident date:** 17 September 2026  
 **Prepared by:** [Student name / ID]  
 **Submission date:** [Date]  
-**Status:** Working draft — Wireshark/TShark and Sleuth Kit analysis completed; Autopsy ingest is being retried.
+**Status:** Working draft — Wireshark/TShark and Sleuth Kit analysis completed; Autopsy installation succeeded but the case/ingest attempt failed before creating a native case.
 
-> **Scope note:** The original student dataset and support pack are stored in the GitHub repository. The Ubuntu runner completed TShark analysis and captured genuine screenshots from the Wireshark 4.2.2 GUI. Sleuth Kit CLI 4.12.1 examined the reduced disk image. Autopsy 4.23.1 and its matching 4.15.0 Java/JNI library installed successfully, but the earlier command-line ingest timed out (exit code 124). A revised run uses the ingest options and virtual display. Do not claim successful Autopsy ingest or an Autopsy screenshot until that run completes. The raw 8 GB memory image is absent; memory findings rely on the supplied Volatility 3 triage export and notes.
+> **Scope note:** The original student dataset and support pack are stored in the GitHub repository. The Ubuntu runner completed TShark analysis and captured genuine screenshots from the Wireshark 4.2.2 GUI. Sleuth Kit CLI 4.12.1 examined the reduced disk image. Autopsy 4.23.1 and its matching 4.15.0 Java/JNI library installed successfully, but the earlier command-line ingest timed out (exit code 124). The revised run also timed out (exit code 124) before a native .aut case was created. No Autopsy ingest result or GUI screenshot is claimed. The raw 8 GB memory image is absent; memory findings rely on the supplied Volatility 3 triage export and notes.
 
 ## Executive Summary
 
@@ -62,13 +62,13 @@ The evidence is synthetic and was supplied as an assessment dataset. No real-wor
 
 ## 3. Methodology and Tools
 
-Analysis ran on an Ubuntu 24.04 GitHub Actions runner against extracted working copies. Wireshark/TShark 4.2.2 examined the PCAPNG; TShark generated protocol hierarchy, TCP conversations, DNS, endpoint and payload-flow outputs. Two screenshots were captured from the actual Wireshark GUI using the filters ip.addr == 203.0.113.44 and ip.addr == 192.0.2.145. Sleuth Kit CLI 4.12.1 ran mmls, fsstat, fls and tsk_recover against the 32 MiB image. Autopsy 4.23.1 was installed, but the first ingest attempt timed out; the current retry is in progress. Do not attribute Sleuth Kit results to Autopsy.
+Analysis ran on an Ubuntu 24.04 GitHub Actions runner against extracted working copies. Wireshark/TShark 4.2.2 examined the PCAPNG; TShark generated protocol hierarchy, TCP conversations, DNS, endpoint and payload-flow outputs. Two screenshots were captured from the actual Wireshark GUI using the filters ip.addr == 203.0.113.44 and ip.addr == 192.0.2.145. Sleuth Kit CLI 4.12.1 ran mmls, fsstat, fls and tsk_recover against the 32 MiB image. Autopsy 4.23.1 installed, but the CLI case/ingest attempt timed out before a native .aut case was created. No Autopsy result or screenshot is claimed; disk findings are from Sleuth Kit CLI.
 
 GNU coreutils 9.7 calculated MD5/SHA-256 values. Python's standard email and hashlib libraries parsed the EML and attachment. The supplied Volatility 3 triage export and memory notes were reviewed; the raw 8 GB memory image is not included, so Volatility 3 was not rerun against a dump.
 
 The full 8 GB memory image is not included in the student archive. The supplied Task3_Volatility3_Triage_Output.txt and Task3_MemoryDump_Notes.txt are treated as examiner-provided outputs. Volatility 3 was not rerun against a raw memory image.
 
-**Remaining verification:** complete the Autopsy ingest retry, verify that a native case was created and the disk image was added, and capture a genuine Autopsy application screenshot if the application opens successfully. Record the actual outcome and do not label Sleuth Kit output as Autopsy output.
+**Autopsy limitation:** the latest attempt timed out before a native case was created. The attempt and platform logs are retained in results/60–64. Do not label Sleuth Kit output as Autopsy output.
 
 ## 4. Forensic Analysis and Correlation
 
