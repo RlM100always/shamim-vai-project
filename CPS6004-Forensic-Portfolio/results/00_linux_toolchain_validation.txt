@@ -1,10 +1,15 @@
-2026-12-03T11:18:18+00:00
-Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
-TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
-The Sleuth Kit ver 4.15.0
-The Sleuth Kit ver 4.15.0
-The Sleuth Kit ver 4.15.0
-/opt/autopsy/autopsy-4.23.1/bin/autopsy
-NATIVELIBS/amd64/linux/libtsk_jni.so
+CPS6004 Linux forensic toolchain validation
+GitHub Actions run: 47133373730
+Run URL: https://github.com/RlM100always/shamim-vai-project/actions/runs/47133373730
+Validated at: 2026-12-03T15:00:44Z
+Runner: Ubuntu 24.04
 
-Status: Ubuntu GitHub Actions toolchain validation passed. The dataset was not yet uploaded to the repository, so evidence analysis and GUI screenshots were intentionally skipped.
+Wireshark 4.2.2
+TShark 4.2.2
+The Sleuth Kit 4.15.0
+Autopsy 4.23.1
+Sleuth Kit 4.15.0 Java/JNI binding: verified
+Autopsy executable: /opt/autopsy/autopsy-4.23.1/bin/autopsy
+
+Workflow result: success.
+Evidence-analysis, Wireshark GUI screenshot, and Autopsy ingest/screenshot steps were skipped because the original ZIP is not yet present in the repository's data folder. The ZIP is available as a conversation upload and has been preliminarily analysed separately; GitHub Actions cannot read that conversation attachment directly.
