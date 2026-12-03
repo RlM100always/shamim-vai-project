@@ -5,9 +5,9 @@
 **Incident date:** 17 September 2026  
 **Prepared by:** [Student name / ID]  
 **Submission date:** [Date]  
-**Status:** Working draft — Wireshark and Autopsy application examination still required
+**Status:** Working draft — Wireshark/TShark and Sleuth Kit examination completed; Autopsy case creation and ingest verification remain incomplete.
 
-> **Scope note:** This draft uses the supplied synthetic student dataset, the supplementary Evidence Support Pack and independent read-only parsing checks. The raw 8 GB memory image is not included in the student archive. The GitHub Actions runner installed and validated Wireshark/TShark, Sleuth Kit and Autopsy, but the evidence-analysis and GUI-capture steps were skipped because the original dataset archive is not yet in the repository. The supplied support-pack PNGs are not Wireshark or Autopsy application screenshots. Do not submit this as a final tool-based report until the pending application checks and genuine screenshots have been completed.
+> **Scope note:** The original synthetic student dataset and supplementary Evidence Support Pack are now stored in the GitHub repository. The Ubuntu runner completed TShark analysis and captured two screenshots from the actual Wireshark GUI. Sleuth Kit examined the reduced disk image and recovered the listed file entries. The first Autopsy command-line ingest attempt exceeded its 35-minute timeout (exit code 124), so no successful Autopsy ingest or Autopsy GUI screenshot is claimed. A revised run is separating case creation/data-source addition from full ingest. The raw 8 GB memory image is not included in the student archive; memory findings are based on the supplied Volatility 3 triage export and notes. The supplied support-pack PNGs are not Wireshark or Autopsy application screenshots. This remains a working draft and must not be submitted as final until Autopsy checks, genuine screenshots, template formatting and word-count review are complete.
 
 ## Executive Summary
 
