@@ -3,7 +3,7 @@ name: CPS6004 Linux forensic analysis
 on:
   push:
     paths:
-      - 'CPS6004-Forensic-Portfolio/**'
+      - 'CPS6004-Forensic-Portfolio/READY'
       - '.github/workflows/cps6004-forensics.yml'
   workflow_dispatch:
 
