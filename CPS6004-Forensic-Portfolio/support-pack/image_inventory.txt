@@ -1,0 +1,6 @@
+PNG inventory from the uploaded Evidence Support Pack (these are supplied support-pack images, not confirmed Wireshark or Autopsy application captures):
+- pcap_analysis_console.png — 96,864 bytes, 1536 × 688
+- hash_verification_console.png — 56,446 bytes, 1106 × 448
+- email_attachment_verification.png — 64,607 bytes, 2336 × 472
+- disk_image_analysis_console.png — 104,903 bytes, 1396 × 616
+- forensic_process_model.png — 49,667 bytes, 1601 × 447
