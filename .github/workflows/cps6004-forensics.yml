@@ -99,25 +99,50 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
+      - name: Record installed Linux forensic tool versions
+        run: |
+          mkdir -p CPS6004-Forensic-Portfolio/results
+          {
+            date -u --iso-8601=seconds
+            wireshark --version | head -n 2
+            tshark --version | head -n 2
+            mmls -V
+            fls -V
+            fsstat -V
+            find /opt/autopsy -type f -path '*/bin/autopsy' -print
+            test -f /usr/share/java/sleuthkit-4.15.0.jar
+            jar tf /usr/share/java/sleuthkit-4.15.0.jar | grep -F 'NATIVELIBS/amd64/linux/libtsk_jni.so'
+          } | tee CPS6004-Forensic-Portfolio/results/00_linux_toolchain_validation.txt
+
       - name: Restore the uploaded St Mary's dataset
+        id: dataset
         run: |
           chmod +x CPS6004-Forensic-Portfolio/scripts/*.sh
-          CPS6004-Forensic-Portfolio/scripts/restore_dataset.sh
+          if [[ -f "CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip" ]]; then
+            CPS6004-Forensic-Portfolio/scripts/restore_dataset.sh
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Dataset archive not uploaded yet; toolchain validation completed and evidence analysis was skipped."
+          fi
 
       - name: Run TShark, Sleuth Kit, email and integrity analysis
+        if: steps.dataset.outputs.available == 'true'
         run: |
           CPS6004-Forensic-Portfolio/scripts/run_forensics.sh
 
       - name: Capture genuine Wireshark GUI screenshots
+        if: steps.dataset.outputs.available == 'true'
         run: |
           CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh
 
       - name: Run Autopsy ingest and capture its GUI
+        if: steps.dataset.outputs.available == 'true'
         run: |
           CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
 
       - name: Commit generated logs and genuine screenshots
-        if: success()
+        if: success() && steps.dataset.outputs.available == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
