@@ -1,0 +1,14 @@
+$ md5sum 'Task1_Evidence_Sample.txt'
+1a7782c4976c7eb47509d26ad332cf06  Task1_Evidence_Sample.txt
+
+$ sha256sum 'Task1_Evidence_Sample.txt'
+32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5  Task1_Evidence_Sample.txt
+
+$ md5sum 'analysis_copy/Task1_Evidence_Sample.txt'
+1a7782c4976c7eb47509d26ad332cf06  analysis_copy/Task1_Evidence_Sample.txt
+
+$ sha256sum 'analysis_copy/Task1_Evidence_Sample.txt'
+32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5  analysis_copy/Task1_Evidence_Sample.txt
+
+Result: source and working-copy MD5/SHA256 values match.
+Tool: GNU coreutils 9.7
