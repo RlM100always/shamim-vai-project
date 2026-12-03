@@ -7,7 +7,9 @@ This folder contains the St Mary's Renewables incident investigation for CPS6004
 - The original St Mary's ZIP has been located and inspected in the ChatGPT conversation workspace.
 - Preliminary independent analysis of the original PCAPNG and reduced FAT16 disk image has been recorded in `results/01_preliminary_evidence_analysis.md`.
 - The Ubuntu GitHub Actions runner has passed toolchain validation with Wireshark/TShark 4.2.2, The Sleuth Kit 4.15.0, and Autopsy 4.23.1.
-- The original ZIP is **not yet stored in this repository**. GitHub Actions runs in an isolated Ubuntu environment and cannot read conversation attachments directly. Add the original ZIP to `data/CPS6004_Assessment1_St Marys_Dataset.zip` to enable the full tool run.
+- The original ZIP is now committed at `data/CPS6004_Assessment1_St Marys_Dataset.zip`.
+- The supplementary `CPS6004_Evidence_Support_Pack.zip` is committed in the same folder. It contains analyst-generated summaries, console captures and a local validation guide; these are not substitutes for Wireshark/Autopsy application screenshots.
+- GitHub Actions run 47142116276 was triggered by the dataset commit and is processing the evidence.
 
 ## Linux forensic workflow
 
