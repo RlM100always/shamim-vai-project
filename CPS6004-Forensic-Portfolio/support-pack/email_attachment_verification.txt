@@ -1,0 +1,15 @@
+EMAIL ATTACHMENT VERIFICATION
+Message-ID: <RNL-4821-170926@greengrid-docs.example>
+Attachment: Tender_Clarification_17Sep.html
+Attachment size: 512 bytes
+SHA256 calculated from decoded MIME attachment:
+ac4d5f2498cbf96f1f140873b8cedc8446a75047bcfed8c05ad19cc344300bf9
+SHA256 declared in X-Attachment-SHA256:
+ac4d5f2498cbf96f1f140873b8cedc8446a75047bcfed8c05ad19cc344300bf9
+Result: MATCH
+
+Header indicators:
+From: Aaron Mills - GreenGrid Procurement <aaron.mills@greengrid-energy.co.uk>
+Return-Path: <notifications@greengrid-docs.example>
+Reply-To: tenderdesk@greengrid-docs.example
+Authentication-Results: MAIL-GW1.stmarysrenewables.internal;    spf=pass smtp.mailfrom=greengrid-docs.example;    dkim=pass header.d=greengrid-docs.example header.s=s1;    dmarc=fail (p=reject) header.from=greengrid-energy.co.uk
