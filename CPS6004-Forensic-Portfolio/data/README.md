@@ -1,7 +1,7 @@
-# Dataset storage
+# Dataset
 
-The original uploaded archive is compressed with xz and Base64-split into numbered text parts so it can be stored through the GitHub Contents API without changing the original archive bytes.
+Upload the supplied file `CPS6004_Assessment1_St Marys_Dataset.zip` into this folder using GitHub's **Add file → Upload files** action.
 
-The workflow concatenates `CPS6004_dataset.zip.xz.b64.part*`, Base64-decodes the stream, decompresses the xz layer, then extracts the original ZIP. After extraction it verifies the supplied supplementary SHA-256 manifest.
+The workflow will copy and extract the archive without modifying the source bytes, then verify the supplied SHA-256 manifest before analysis. Do not upload a modified or recompressed replacement.
 
-Do not edit the part files. If any part is missing or changed, restoration will fail before analysis begins.
+If the archive is already stored as the numbered Base64/xz parts, the restoration script can also rebuild it from those parts.
