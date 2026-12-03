@@ -2,33 +2,36 @@
 
 This folder contains the St Mary's Renewables incident investigation for CPS6004.
 
-## Evidence and scope
+## Current status
 
-The supplied teaching dataset is synthetic. The archive includes a PCAPNG network capture, a reduced 32 MiB raw workstation image, email evidence, incident logs, a Volatility 3 examiner triage export, the report template, and Appendices D and E.
-
-Important scope limits:
-- The workstation image is a reduced teaching image, not the full NVMe acquisition.
-- The original 8 GB memory image is not included. Memory findings must be attributed to the supplied Volatility 3 triage export and memory notes; do not claim to have rerun Volatility 3 on a raw dump.
-- The PCAPNG snap length is 128 bytes. TLS payloads are encrypted and larger frames are truncated.
-- Packet timestamps are UTC; FAT timestamps in the reduced image are BST on the incident date.
+- The original St Mary's ZIP has been located and inspected in the ChatGPT conversation workspace.
+- Preliminary independent analysis of the original PCAPNG and reduced FAT16 disk image has been recorded in `results/01_preliminary_evidence_analysis.md`.
+- The Ubuntu GitHub Actions runner has passed toolchain validation with Wireshark/TShark 4.2.2, The Sleuth Kit 4.15.0, and Autopsy 4.23.1.
+- The original ZIP is **not yet stored in this repository**. GitHub Actions runs in an isolated Ubuntu environment and cannot read conversation attachments directly. Add the original ZIP to `data/CPS6004_Assessment1_St Marys_Dataset.zip` to enable the full tool run.
 
 ## Linux forensic workflow
 
-The GitHub Actions workflow provisions Ubuntu with Wireshark/TShark, The Sleuth Kit, Java 17 and Autopsy 4.23.1. It restores and verifies the dataset, calculates hashes, analyses the PCAPNG, examines the raw disk image, runs Autopsy ingest, and captures screenshots from the actual Wireshark and Autopsy application windows.
+The workflow installs Wireshark/TShark, The Sleuth Kit, Java 17 and Autopsy 4.23.1. Once the original ZIP is present, it will:
+1. restore and verify the supplied dataset;
+2. calculate evidence hashes;
+3. analyse the PCAPNG with TShark and capture screenshots from the actual Wireshark GUI;
+4. examine the raw disk image with Sleuth Kit and Autopsy;
+5. run Autopsy ingest and capture a screenshot from the actual Autopsy GUI;
+6. retain logs, reports and screenshots as workflow artifacts and commit generated outputs under this folder.
 
-The screenshots are retained only when captured from the actual application windows. A command-line summary or custom parser image is never labelled as a Wireshark/Autopsy screenshot.
+The full 8 GB memory image is not included in the compact student archive. Memory analysis must be attributed to the supplied Volatility 3 triage export and memory notes; do not claim that Volatility 3 was rerun against a raw memory dump.
 
 ## Run
 
-Open **Actions → CPS6004 Linux forensic analysis → Run workflow**. A push affecting this folder also triggers the workflow.
+Open **Actions → CPS6004 Linux forensic analysis → Run workflow**. The workflow also starts automatically when the original ZIP is committed to the data folder.
 
 ## Output locations
 
-- `results/`: tool transcripts, hashes, CSV extracts and Autopsy report exports.
+- `results/`: hashes, tool transcripts, CSV extracts, Autopsy report exports and preliminary findings.
 - `screenshots/`: genuine Wireshark and Autopsy application screenshots.
-- `report/`: completed report and appendices.
+- `report/`: final report and appendices.
 - `cases/`: temporary Autopsy case data (not committed because it contains bulky working databases).
 
-## Academic integrity
+## Evidence integrity
 
-The portfolio must distinguish observed artefacts, interpretations and limitations. Check all generated results against the source files and personalise the final cover page with the correct student ID before submission.
+Keep the supplied original archive unchanged. All analysis should use extracted working copies. Clearly separate observed facts, interpretations and limitations in the final report.
