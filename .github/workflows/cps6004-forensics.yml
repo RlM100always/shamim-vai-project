@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: cps6004-forensics-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   analyse:
@@ -37,7 +37,7 @@ jobs:
             build-essential autoconf libtool automake git zip unzip wget curl ant jq xz-utils \
             libde265-dev libheif-dev libpq-dev libsqlite3-dev zlib1g-dev libssl-dev libcurl4-openssl-dev \
             testdisk libafflib-dev libewf-dev \
-            libvhdi-dev libvmdk-dev libvslvm-dev \
+            libvhdi-dev libvmdk-dev \
             libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
             gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav \
             gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl \
@@ -51,7 +51,7 @@ jobs:
             /opt/autopsy
             /tmp/autopsy-4.23.1.zip
             /tmp/sleuthkit-4.15.0.tar.gz
-          key: cps6004-autopsy-4.23.1-tsk-4.15.0-ubuntu-24.04
+          key: cps6004-autopsy-4.23.1-tsk-4.15.0-nolvm-ubuntu-24.04
 
       - name: Build matching Sleuth Kit 4.15.0 Java/JNI bindings
         env:
