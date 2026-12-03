@@ -35,28 +35,44 @@ jobs:
             xvfb xdotool x11-utils wmctrl imagemagick \
             openjdk-17-jdk openjdk-17-jre \
             build-essential autoconf libtool automake git zip unzip wget curl ant jq xz-utils \
-            libde265-dev libheif-dev libpq-dev testdisk libafflib-dev libewf-dev \
+            libde265-dev libheif-dev libpq-dev libsqlite3-dev zlib1g-dev libssl-dev libcurl4-openssl-dev \
+            testdisk libafflib-dev libewf-dev \
             libvhdi-dev libvmdk-dev libvslvm-dev \
             libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
             gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav \
             gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl \
             gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio fonts-dejavu-core
 
-      - name: Install Sleuth Kit Java bindings for Autopsy
-        run: |
-          curl --fail --location --retry 3 \
-            -o /tmp/sleuthkit-java_4.14.0-1_amd64.deb \
-            https://github.com/sleuthkit/sleuthkit/releases/download/sleuthkit-4.14.0/sleuthkit-java_4.14.0-1_amd64.deb
-          sudo apt-get install -y /tmp/sleuthkit-java_4.14.0-1_amd64.deb
-
-      - name: Cache Autopsy distribution and installation
+      - name: Cache Autopsy and Sleuth Kit Java build
         uses: actions/cache@v4
         with:
           path: |
+            /usr/share/java/sleuthkit-4.15.0.jar
             /opt/autopsy
             /tmp/autopsy-4.23.1.zip
-            /tmp/sleuthkit-java_4.14.0-1_amd64.deb
-          key: autopsy-4.23.1-sleuthkit-4.14.0-ubuntu-24.04
+            /tmp/sleuthkit-4.15.0.tar.gz
+          key: cps6004-autopsy-4.23.1-tsk-4.15.0-ubuntu-24.04
+
+      - name: Build matching Sleuth Kit 4.15.0 Java/JNI bindings
+        env:
+          JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+        run: |
+          if [[ ! -f /usr/share/java/sleuthkit-4.15.0.jar ]]; then
+            curl --fail --location --retry 3 \
+              -o /tmp/sleuthkit-4.15.0.tar.gz \
+              https://github.com/sleuthkit/sleuthkit/releases/download/sleuthkit-4.15.0/sleuthkit-4.15.0.tar.gz
+            echo "3a8c1e7d18a9b81f3e5e8aa78313974aceaafc6e051d636bc92cd7168286eca9  /tmp/sleuthkit-4.15.0.tar.gz" | sha256sum --check
+            tar -xzf /tmp/sleuthkit-4.15.0.tar.gz -C /tmp
+            cd /tmp/sleuthkit-4.15.0
+            ./configure --prefix=/usr --enable-java
+            make -j2
+            sudo make install
+            sudo ldconfig
+          else
+            echo "Sleuth Kit 4.15.0 Java bindings restored from cache."
+          fi
+          test -f /usr/share/java/sleuthkit-4.15.0.jar
+          jar tf /usr/share/java/sleuthkit-4.15.0.jar | grep -F 'NATIVELIBS/amd64/linux/libtsk_jni.so'
 
       - name: Install Autopsy 4.23.1 for Linux
         env:
