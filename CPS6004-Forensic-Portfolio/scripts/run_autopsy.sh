@@ -26,7 +26,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 # on the runner before a case was created. The case and source attachment are
 # the first verifiable Autopsy milestone.
 set +e
-timeout 25m xvfb-run -a -s "-screen 0 1600x1000x24" "$AUTOPSY_BIN" \
+timeout --signal=TERM --kill-after=30s 8m xvfb-run -a -s "-screen 0 1600x1000x24" "$AUTOPSY_BIN" \
   --createCase --caseName="StMarys_INC_2026_441" --caseBaseDir="$CASES" \
   --addDataSource --dataSourcePath="$IMAGE" --runIngest \
   > "$RESULTS/61_autopsy_add_datasource_console.txt" 2>&1
@@ -34,15 +34,19 @@ rc=$?
 set -e
 echo "Autopsy case creation and data-source add exit code: $rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
 
+CASE_FILE="$(find "$CASES" -type f -name '*.aut' -print -quit)"
 if [[ "$rc" -ne 0 ]]; then
+  echo "Autopsy ingest did not finish (exit $rc); checking whether the native case and source were created before timeout." | tee -a "$RESULTS/60_autopsy_execution.txt"
   find "$HOME/.autopsy" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/62_autopsy_log_inventory.txt" || true
   while IFS= read -r log; do
     [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 300 "$log"; }
   done < "$RESULTS/62_autopsy_log_inventory.txt" > "$RESULTS/63_autopsy_platform_logs.txt" 2>&1 || true
-  exit "$rc"
+  if [[ -z "$CASE_FILE" ]]; then
+    find "$CASES" -maxdepth 5 -type f -printf '%P\t%s bytes\n' > "$RESULTS/64_autopsy_case_inventory.txt"
+    echo "No native .aut case was created; Autopsy GUI evidence cannot be captured." >&2
+    exit "$rc"
+  fi
 fi
-
-CASE_FILE="$(find "$CASES" -type f -name '*.aut' -print -quit)"
 if [[ -z "$CASE_FILE" ]]; then
   find "$CASES" -maxdepth 5 -type f -printf '%P\t%s bytes\n' > "$RESULTS/64_autopsy_case_inventory.txt"
   echo "Autopsy did not create a .aut case file." >&2
@@ -74,4 +78,4 @@ fi
 # The raw disk has already been parsed independently with Sleuth Kit.
 # Autopsy case creation and GUI source inspection are recorded separately from
 # any future full ingest run; do not describe this as completed ingest.
-echo "Autopsy command-line case creation, disk image addition and default ingest completed; GUI screenshot captured." | tee -a "$RESULTS/60_autopsy_execution.txt"
+echo "Autopsy case and disk image were added. Ingest result is recorded above; the GUI screenshot documents the native case and source state." | tee -a "$RESULTS/60_autopsy_execution.txt"
