@@ -1,0 +1,30 @@
+CPS6004 – LOCAL TOOL VALIDATION BEFORE FINAL SUBMISSION
+
+This draft is based on the supplied synthetic dataset. The analysis workspace did not have Wireshark/tshark or Autopsy/Sleuth Kit installed, and it could not download them. Do not describe the parser outputs as screenshots from those applications.
+
+1. WIRESHARK
+- Open Task3_Network_Capture.pcapng.
+- Use display filter: ip.addr == 203.0.113.44
+  Capture a genuine screenshot showing the repeated TLS sessions to telemetry-sync.example.
+- Use display filter: ip.addr == 192.0.2.145
+  Capture the two wired upload sessions and the later Wi-Fi attempt.
+- Optional filters: dns.qry.name contains "greengrid"; ip.addr == 10.24.16.57 || ip.addr == 10.24.17.57.
+- In Statistics > Conversations, review the TCP flows and compare with the byte counts in the report.
+- Remember the PCAP snap length is 128 bytes; encrypted application content is not available.
+
+2. AUTOPSY / SLEUTH KIT
+- Create a new case and add Task3_Workstation_Image.dd as a raw disk image.
+- Set the relevant display timezone to BST/UTC+1 when interpreting filesystem times.
+- Examine the FAT16 partition, file tree, deleted entries and the named artefacts: Tender_Clarification_17Sep.html, Tender_Clarification_Viewer.zip, sync.ps1, TelemetrySync and SMR_Tender_2026-09-17.zip.
+- Capture genuine screenshots of the file listing, deleted entries and relevant file metadata.
+- The supplied image is a reduced 32 MiB teaching image, not the full NVMe acquisition.
+
+3. VOLATILITY3
+- The dataset does not include the original 8 GB memory image. It includes Task3_Volatility3_Triage_Output.txt and Task3_MemoryDump_Notes.txt.
+- Use these supplied examiner outputs and do not claim to have rerun Volatility3 on a raw memory image.
+- If your lecturer requires raw Volatility3 plugin screenshots, ask for the missing memory image or confirmation that the supplied export is the intended evidence.
+
+4. BEFORE SUBMISSION
+- Replace [Insert full name] and [Insert student ID] on the cover.
+- Add genuine Wireshark and Autopsy screenshots to Appendix C and update the methodology statement to reflect the tools you actually ran.
+- Review the report, ensure it reflects your own understanding, and check the final word count against the module brief.
