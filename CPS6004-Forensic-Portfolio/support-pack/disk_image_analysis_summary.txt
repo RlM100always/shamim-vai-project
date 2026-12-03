@@ -1,0 +1,21 @@
+READ-ONLY RAW DISK IMAGE EXAMINATION
+File: Task3_Workstation_Image.dd
+Size: 33,554,432 bytes (32 MiB)
+SHA256: 86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3
+MBR signature: 55 AA
+Partition 1: type 0x0E (FAT16 LBA), start LBA 2048, length 63,488 sectors
+Filesystem label: SMR_EVID26
+
+Selected directory entries (FAT timestamps interpreted as BST):
+08:47:52  ACTIVE   /USERS/LPATEL/APPDATA/LOCAL/Microsoft/WINDOWS/INetCache/Content.Outlook/Tender_Clarification_17Sep.html (282 bytes)
+08:49:10  ACTIVE   /USERS/LPATEL/Downloads/Tender_Clarification_Viewer.zip (417 bytes)
+08:50:18  DELETED  /USERS/LPATEL/APPDATA/ROAMING/sync.ps1 (352 bytes; inert synthetic marker)
+08:51:02  DELETED  /WINDOWS/SYSTEM32/TASKS/Microsoft/WINDOWS/UPDATE/TelemetrySync (427 bytes; PowerShell action)
+09:11:32  ACTIVE   /USERS/LPATEL/APPDATA/LOCAL/TEMP/SMR_Tender_2026-09-17.zip (1,259 bytes; reduced synthetic archive)
+
+Important limitations:
+- The image is a reduced 32 MiB teaching image, not the full NVMe acquisition.
+- The recovered sync.ps1 is inert and its SHA256 differs from the EDR quarantine hash.
+- The reduced archive contains synthetic placeholder entries and is not the full 48,371,944-byte archive reported by EDR.
+- ZIP internal timestamps show 22 October 2026 and are not used as incident chronology.
+- This output is from a custom read-only FAT16 parser, not Autopsy/Sleuth Kit.
