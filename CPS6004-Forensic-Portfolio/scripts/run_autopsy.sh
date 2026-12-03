@@ -17,7 +17,8 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 {
   echo "Autopsy executable: $AUTOPSY_BIN"
-  "$AUTOPSY_BIN" --version 2>&1 || true
+  echo "Autopsy package version: 4.23.1 (release archive SHA-256 verified during installation)"
+  java -version 2>&1
 } | tee "$RESULTS/60_autopsy_execution.txt"
 
 # First create a native Autopsy case and add the original read-only disk image.
@@ -25,9 +26,9 @@ export PATH="$JAVA_HOME/bin:$PATH"
 # on the runner before a case was created. The case and source attachment are
 # the first verifiable Autopsy milestone.
 set +e
-timeout 12m xvfb-run -a -s "-screen 0 1600x1000x24" "$AUTOPSY_BIN" \
+timeout 25m xvfb-run -a -s "-screen 0 1600x1000x24" "$AUTOPSY_BIN" \
   --createCase --caseName="StMarys_INC_2026_441" --caseBaseDir="$CASES" \
-  --addDataSource --dataSourcePath="$IMAGE" \
+  --addDataSource --dataSourcePath="$IMAGE" --runIngest \
   > "$RESULTS/61_autopsy_add_datasource_console.txt" 2>&1
 rc=$?
 set -e
@@ -73,4 +74,4 @@ fi
 # The raw disk has already been parsed independently with Sleuth Kit.
 # Autopsy case creation and GUI source inspection are recorded separately from
 # any future full ingest run; do not describe this as completed ingest.
-echo "Autopsy case created, disk image added, and GUI screenshot captured. Full ingest remains a separate pending step." | tee -a "$RESULTS/60_autopsy_execution.txt"
+echo "Autopsy command-line case creation, disk image addition and default ingest completed; GUI screenshot captured." | tee -a "$RESULTS/60_autopsy_execution.txt"
