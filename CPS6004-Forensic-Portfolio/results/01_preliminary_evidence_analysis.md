@@ -29,6 +29,7 @@ Capture metadata:
 - Interface link type: Ethernet
 - Snap length: 128 bytes
 - Packets parsed: 34,857
+- Packets with original length greater than captured length: 34,794 (128-byte snap length)
 - TCP packets: 34,843
 - UDP packets: 14
 - Distinct TCP conversations: 20
@@ -49,7 +50,7 @@ The capture contains these three large TCP conversations to `192.0.2.145:443`:
 | `10.24.16.57:53722` | 08:17:18–08:19:07 | 16,143,832 |
 | `10.24.17.57:54111` | 08:34:11–08:34:44 | 2,097,152 |
 
-The first two sessions total **48,649,688 bytes**, exactly matching the network/DLP log's `observed_upload_bytes=48649688`. The second session ends with a FIN and the proxy log records HTTP status 200 for session VS-7782 at 08:19:09 UTC. This is strong evidence that the initial upload probably completed at the network/proxy level.
+The first two sessions total **48,649,688 bytes**, exactly matching the network/DLP log's `observed_upload_bytes=48649688`. The first session (VS-7781) ended with an upstream reset. The second (VS-7782) is marked with a resume header, ends with FIN, and the proxy log records HTTP status 200 at 08:19:09 UTC. This supports probable completion at the network/proxy level, but does not prove remote retention of a complete file or verify its hash.
 
 The memory triage export records a staged archive size of 48,371,944 bytes. The observed upload total is 277,744 bytes larger, which is plausible for protocol/TLS overhead. The capture does not decrypt TLS, so it cannot independently prove the exact content accepted or retained by the remote service. The defensible conclusion is **high confidence that the archive was probably uploaded successfully; remote possession of a verified complete file is not directly proven**.
 
@@ -81,7 +82,7 @@ Relevant entries:
 
 The reduced disk image's 1,259-byte archive entry is not the same size as the 48,371,944-byte archive reported in memory triage. The supplied README expressly describes the disk image as a reduced teaching image. Do not claim that this small image file is a complete copy of the staged archive or infer that files absent from the image were absent from the original workstation.
 
-The deleted `sync.ps1` recovered from the image has SHA-256 `f17618f352aea9d7c255f3198b50ba102559fd882a1abf320a499a66dd1e60c7`. The incident log's EDR quarantine record gives a different preserved SHA-256 (`5d4f6e48a2db35321b3c20e89f50e2070f8036237cf8c0be2de14d784d7ff27a`). Treat this as a version/source discrepancy requiring validation, not as a matching hash.
+The deleted FAT directory entry has lost its first filename character; the remaining name is `YNC.PS1`, consistent with (but not by itself proving) the path `sync.ps1` in the EDR records. Its recovered contents identify it as an inert synthetic training marker with no functional network or persistence code. Its SHA-256 is `f17618f352aea9d7c255f3198b50ba102559fd882a1abf320a499a66dd1e60c7`; the EDR quarantine record gives a different hash (`5d4f6e48a2db35321b3c20e89f50e2070f8036237cf8c0be2de14d784d7ff27a`). These are different artefacts; do not describe the disk marker as the EDR-quarantined script.
 
 The disk task file's FAT timestamp is 08:51:02 BST, while the memory triage notes say the scheduled task was created at 08:54:11 BST. Report both values and explain the source/timestamp distinction rather than silently selecting one.
 
@@ -125,7 +126,11 @@ Supplied Volatility 3 / EDR triage notes (not a raw memory image):
 - 11:47:50 — evidence-register hostname typo corrected by signed/timestamped amendment, retaining the original entry.
 - 12:08:15 — broad newly-registered file-sharing category block caused a supplier-portal impact; rule narrowed at 12:18:33.
 
-## 6. Work still required before the final portfolio
+## 6. Source cross-check update
+
+The supplementary Evidence Support Pack was received and its text records were imported into `CPS6004-Forensic-Portfolio/support-pack/`. A fuller cross-check, including the PID/start-time discrepancies, the inert deleted-script marker, the exact upload-session interpretation and the 34,794 truncated packets, is recorded in `results/02_source_crosscheck_and_confidence.md`. This file supersedes any broader preliminary wording above.
+
+## 7. Work still required before the final portfolio
 
 1. Put the original ZIP in this repository's `CPS6004-Forensic-Portfolio/data/` folder so the isolated GitHub Actions runner can access it.
 2. Run the configured TShark/Wireshark and Autopsy/Sleuth Kit workflow on that repository copy.
