@@ -70,6 +70,7 @@ def add_bottom_rule(paragraph, color=NAVY, size=10):
 def shade(cell, fill):
     tc_pr = cell._tc.get_or_add_tcPr()
     shd = OxmlElement("w:shd")
+    shd.set(qn("w:val"), "clear")
     shd.set(qn("w:fill"), fill)
     tc_pr.append(shd)
 
@@ -175,8 +176,8 @@ for paragraph in doc.paragraphs:
     for run in paragraph.runs:
         set_run(run, 11, color=TEXT)
 
-# Format every native table to the usable A4 text width. Fixed column widths
-# prevent long hashes and URLs from forcing LibreOffice to collapse columns.
+# Rebuild Pandoc's table XML as native Word tables. This avoids LibreOffice
+# placing the source table cell text outside the visible table grid.
 TABLE_WIDTH = 9360  # 6.5 inches in twips
 TABLE_COLUMN_WIDTHS = {
     0: [1450, 2450, 5460],  # filename, MD5, SHA-256
@@ -188,16 +189,24 @@ TABLE_COLUMN_WIDTHS = {
     6: [1200, 5000, 3160],  # consolidated timeline
 }
 
-for table_index, table in enumerate(doc.tables):
+original_tables = list(doc.tables)
+for table_index, old_table in enumerate(original_tables):
+    rows = [[cell.text for cell in row.cells] for row in old_table.rows]
+    if not rows:
+        continue
+    column_count = len(rows[0])
     widths = TABLE_COLUMN_WIDTHS.get(
         table_index,
-        [TABLE_WIDTH // len(table.columns)] * len(table.columns),
+        [TABLE_WIDTH // column_count] * column_count,
     )
-    # Correct rounding on the final column so the sum is exactly the page width.
     widths[-1] += TABLE_WIDTH - sum(widths)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    table.autofit = False
-    tbl_pr = table._tbl.tblPr
+
+    new_table = doc.add_table(rows=len(rows), cols=column_count)
+    new_table.style = "Table Grid"
+    new_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    new_table.autofit = False
+
+    tbl_pr = new_table._tbl.tblPr
     tbl_w = tbl_pr.find(qn("w:tblW"))
     if tbl_w is None:
         tbl_w = OxmlElement("w:tblW")
@@ -209,16 +218,23 @@ for table_index, table in enumerate(doc.tables):
         layout = OxmlElement("w:tblLayout")
         tbl_pr.append(layout)
     layout.set(qn("w:type"), "fixed")
-    for grid_col, width in zip(table._tbl.tblGrid, widths):
+
+    for grid_col, width in zip(new_table._tbl.tblGrid, widths):
         grid_col.set(qn("w:w"), str(width))
-    set_table_borders(table, color=MID, size=4)
-    for row_index, row in enumerate(table.rows):
+
+    set_table_borders(new_table, color=MID, size=4)
+    for row_index, row_values in enumerate(rows):
+        row = new_table.rows[row_index]
         set_row_no_split(row)
         if row_index == 0:
             tr_pr = row._tr.get_or_add_trPr()
             if tr_pr.find(qn("w:tblHeader")) is None:
                 tr_pr.append(OxmlElement("w:tblHeader"))
-        for cell, width in zip(row.cells, widths):
+
+        for col_index, value in enumerate(row_values):
+            cell = row.cells[col_index]
+            cell.text = value
+            width = widths[col_index]
             cell.width = Twips(width)
             tc_pr = cell._tc.get_or_add_tcPr()
             tc_w = tc_pr.find(qn("w:tcW"))
@@ -229,10 +245,12 @@ for table_index, table in enumerate(doc.tables):
             tc_w.set(qn("w:type"), "dxa")
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             set_cell_margins(cell, top=70, start=90, bottom=70, end=90)
+
             if row_index == 0:
                 shade(cell, NAVY)
             elif row_index % 2 == 0:
                 shade(cell, "F4F7FA")
+
             for paragraph in cell.paragraphs:
                 paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
                 paragraph.paragraph_format.line_spacing = 1.0
@@ -246,6 +264,10 @@ for table_index, table in enumerate(doc.tables):
                         bold=(row_index == 0),
                         color=(WHITE if row_index == 0 else TEXT),
                     )
+
+    # Put the rebuilt table exactly where the Pandoc table appeared.
+    old_table._tbl.addprevious(new_table._tbl)
+    old_table._tbl.getparent().remove(old_table._tbl)
 
 # Start the cover before the first content paragraph, retaining the supplied
 # report template's styles and section properties.
