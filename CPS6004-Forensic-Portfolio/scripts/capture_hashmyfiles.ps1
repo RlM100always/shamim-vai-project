@@ -16,9 +16,11 @@ $screenshot = Join-Path $screenshots "HashMyFiles_Task1_hash_verification.png"
 New-Item -ItemType Directory -Force -Path $results, $screenshots, $work, $toolDir | Out-Null
 if (-not (Test-Path $archive)) { throw "Assessment dataset archive missing: $archive" }
 
-$dataset = Join-Path $work "CPS6004_Assessment1_St Marys_Dataset"
-if (Test-Path $dataset) { Remove-Item -Recurse -Force $dataset }
-Expand-Archive -LiteralPath $archive -DestinationPath $dataset -Force
+$datasetRoot = Join-Path $work "dataset"
+if (Test-Path $datasetRoot) { Remove-Item -Recurse -Force $datasetRoot }
+New-Item -ItemType Directory -Force -Path $datasetRoot | Out-Null
+Expand-Archive -LiteralPath $archive -DestinationPath $datasetRoot -Force
+$dataset = Join-Path $datasetRoot "CPS6004_Assessment1_St Marys_Dataset"
 $sample = Join-Path $dataset "Task1_Evidence_Sample.txt"
 $copy = Join-Path $work "Task1_Evidence_Sample_working_copy.txt"
 if (-not (Test-Path $sample)) { throw "Task1 evidence sample missing after extraction." }
