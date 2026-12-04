@@ -1,0 +1,213 @@
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     16 children:
+     0x4000b2 "Open Recent Case": ("java-lang-Thread" "java-lang-Thread")  502x278+0+0  +0+0
+        2 children:
+        0x4000b8 "FocusProxy": ("Focus-Proxy-Window" "FocusProxy")  1x1+-1+-1  +-1+-1
+        0x4000b5 "Content window": ("java-lang-Thread" "java-lang-Thread")  502x278+-5+-25  +-5+-25
+     0x600001 "java": ("java" "Java")  10x10+10+10  +10+10
+     0x400008 "java-lang-Thread": ("java-lang-Thread" "java-lang-Thread")  1x1+1+1  +1+1
+     0x20011f "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+     0x200173 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x200174 (has no name): ()  1x1+0+0  +1+1
+     0x200171 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x200172 (has no name): ()  1x1+0+0  +1+1
+     0x20016e (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x20016f (has no name): ()  1x1+0+0  +1+1
+     0x20016a (has no name): ("OPENBOX_FOCUS_CYCLE_POPUP" "OPENBOX_FOCUS_CYCLE_POPUP")  1x1+0+0  +0+0
+        3 children:
+        0x20016d (has no name): ()  1x1+0+0  +1+1
+        0x20016c (has no name): ()  1x1+0+0  +1+1
+        0x20016b (has no name): ()  1x1+0+0  +1+1
+     0x200167 (has no name): ()  1x1+0+0  +0+0
+        2 children:
+        0x200169 (has no name): ()  1x1+0+0  +1+1
+        0x200168 (has no name): ()  1x1+0+0  +1+1
+     0x200166 (has no name): ()  1x1+0+0  +0+0
+     0x200165 (has no name): ()  1x1+0+0  +0+0
+     0x200164 (has no name): ()  1x1+0+0  +0+0
+     0x200163 (has no name): ()  1x1+0+0  +0+0
+     0x200170 (has no name): ()  1x1+0+0  +0+0
+     0x2003e3 (has no name): ()  475x305+558+343  +558+343
+        56 children:
+        0x4000bd "Welcome": ("java-lang-Thread" "java-lang-Thread")  473x284+1+20  +559+363
+           2 children:
+           0x4000c3 "FocusProxy": ("Focus-Proxy-Window" "FocusProxy")  1x1+-1+-1  +558+362
+           0x4000c0 "Content window": ("java-lang-Thread" "java-lang-Thread")  475x305+-1+-20  +558+343
+        0x20042f (has no name): ()  1x1+0+0  +558+343
+        0x20042e (has no name): ()  1x1+0+0  +558+343
+        0x20042d (has no name): ()  1x1+0+0  +558+343
+        0x20042c (has no name): ()  1x1+0+0  +558+343
+        0x20042b (has no name): ()  1x1+0+0  +558+343
+        0x20042a (has no name): ()  1x1+0+0  +558+343
+        0x200429 (has no name): ()  1x1+0+0  +558+343
+        0x200428 (has no name): ()  1x1+0+0  +558+343
+        0x200427 (has no name): ()  1x1+0+0  +558+343
+        0x200426 (has no name): ()  1x1+0+0  +558+343
+        0x200425 (has no name): ()  1x1+0+0  +558+343
+        0x200424 (has no name): ()  1x1+0+0  +558+343
+        0x200423 (has no name): ()  1x1+0+0  +558+343
+        0x200422 (has no name): ()  1x1+0+0  +558+343
+        0x200421 (has no name): ()  1x1+0+0  +558+343
+        0x200420 (has no name): ()  1x1+0+0  +558+343
+        0x20041f (has no name): ()  1x1+0+0  +558+343
+        0x20041e (has no name): ()  1x1+0+0  +558+343
+        0x20041d (has no name): ()  1x1+0+0  +558+343
+        0x20041c (has no name): ()  1x1+0+0  +558+343
+        0x20041b (has no name): ()  1x1+0+0  +558+343
+        0x20041a (has no name): ()  1x1+0+0  +558+343
+        0x200419 (has no name): ()  1x1+0+0  +558+343
+        0x200418 (has no name): ()  1x1+0+0  +558+343
+        0x200417 (has no name): ()  1x1+0+0  +558+343
+        0x200416 (has no name): ()  1x1+0+0  +558+343
+        0x200415 (has no name): ()  1x1+0+0  +558+343
+        0x200414 (has no name): ()  1x1+0+0  +558+343
+        0x200413 (has no name): ()  1x1+0+0  +558+343
+        0x200412 (has no name): ()  1x1+0+0  +558+343
+        0x200411 (has no name): ()  1x1+0+0  +558+343
+        0x200410 (has no name): ()  1x1+0+0  +558+343
+        0x20040f (has no name): ()  26x1+448+304  +1006+647
+        0x20040e (has no name): ()  1x1+0+0  +558+343
+        0x20040d (has no name): ()  1x25+474+280  +1032+623
+        0x20040c (has no name): ()  26x1+1+304  +559+647
+        0x20040b (has no name): ()  1x1+0+0  +558+343
+        0x20040a (has no name): ()  1x25+0+280  +558+623
+        0x200409 (has no name): ()  421x1+27+304  +585+647
+        0x200408 (has no name): ()  1x1+0+0  +558+343
+        0x200403 (has no name): ()  1x1+0+0  +558+343
+           4 children:
+           0x200407 (has no name): ()  1x1+0+0  +558+343
+           0x200406 (has no name): ()  1x1+0+0  +558+343
+           0x200405 (has no name): ()  1x1+0+0  +558+343
+           0x200404 (has no name): ()  1x1+0+0  +558+343
+        0x2003fb (has no name): ()  1x255+474+26  +1032+369
+        0x2003fa (has no name): ()  1x255+0+26  +558+369
+        0x2003f4 (has no name): ()  473x1+1+19  +559+362
+        0x2003f3 (has no name): ()  1x25+474+1  +1032+344
+        0x2003f2 (has no name): ()  26x1+449+0  +1007+343
+        0x2003f1 (has no name): ()  26x1+0+0  +558+343
+        0x2003f0 (has no name): ()  423x1+26+0  +584+343
+        0x2003ef (has no name): ()  1x25+0+1  +558+344
+        0x2003ee (has no name): ()  473x18+1+1  +559+344
+           12 children:
+           0x200402 (has no name): ()  12x12+425+3  +984+347
+           0x200401 (has no name): ()  14x14+4+2  +563+346
+           0x200400 (has no name): ()  12x12+0+0  +559+344
+           0x2003ff (has no name): ()  12x12+0+0  +559+344
+           0x2003fe (has no name): ()  12x12+457+3  +1016+347
+           0x2003fd (has no name): ()  12x12+441+3  +1000+347
+           0x2003fc (has no name): ()  369x14+52+2  +611+346
+           0x2003f9 (has no name): ()  4x18+0+0  +559+344
+           0x2003f8 (has no name): ()  25x3+0+0  +559+344
+           0x2003f7 (has no name): ()  4x18+0+0  +559+344
+           0x2003f6 (has no name): ()  25x3+0+0  +559+344
+           0x2003f5 (has no name): ()  1x1+0+0  +559+344
+        0x2003e9 (has no name): ()  1x1+0+0  +558+343
+           2 children:
+           0x2003eb (has no name): ()  1x1+0+0  +558+343
+           0x2003ea (has no name): ()  1x1+0+0  +558+343
+        0x2003e8 (has no name): ()  1x1+0+0  +558+343
+           1 child:
+           0x2003ed (has no name): ()  1x1+0+0  +558+343
+        0x2003e7 (has no name): ()  1x1+0+0  +558+343
+        0x2003e6 (has no name): ()  1x1+0+0  +558+343
+           1 child:
+           0x2003ec (has no name): ()  1x1+0+0  +558+343
+        0x2003e4 (has no name): ()  473x284+1+20  +559+363
+           1 child:
+           0x2003e5 (has no name): ()  473x284+0+0  +559+363
+     0x20020f (has no name): ()  1600x1000+0+0  +0+0
+        56 children:
+        0x400054 "Autopsy 4.23.1": ("java-lang-Thread" "java-lang-Thread")  1600x981+0+19  +0+19
+           2 children:
+           0x40005a "FocusProxy": ("Focus-Proxy-Window" "FocusProxy")  1x1+-1+-1  +-1+18
+           0x400057 "Content window": ("java-lang-Thread" "java-lang-Thread")  1602x1006+-1+-20  +-1+-1
+        0x20025b (has no name): ()  1x1+0+0  +0+0
+        0x20025a (has no name): ()  1x1+0+0  +0+0
+        0x200259 (has no name): ()  1x1+0+0  +0+0
+        0x200258 (has no name): ()  1x1+0+0  +0+0
+        0x200257 (has no name): ()  1x1+0+0  +0+0
+        0x200256 (has no name): ()  1x1+0+0  +0+0
+        0x200255 (has no name): ()  1x1+0+0  +0+0
+        0x200254 (has no name): ()  1x1+0+0  +0+0
+        0x200253 (has no name): ()  1x1+0+0  +0+0
+        0x200252 (has no name): ()  1x1+0+0  +0+0
+        0x200251 (has no name): ()  1x1+0+0  +0+0
+        0x200250 (has no name): ()  1x1+0+0  +0+0
+        0x20024f (has no name): ()  1x1+0+0  +0+0
+        0x20024e (has no name): ()  1x1+0+0  +0+0
+        0x20024d (has no name): ()  1x1+0+0  +0+0
+        0x20024c (has no name): ()  1x1+0+0  +0+0
+        0x20024b (has no name): ()  1x1+0+0  +0+0
+        0x20024a (has no name): ()  1x1+0+0  +0+0
+        0x200249 (has no name): ()  1x1+0+0  +0+0
+        0x200248 (has no name): ()  1x1+0+0  +0+0
+        0x200247 (has no name): ()  1x1+0+0  +0+0
+        0x200246 (has no name): ()  1x1+0+0  +0+0
+        0x200245 (has no name): ()  1x1+0+0  +0+0
+        0x200244 (has no name): ()  1x1+0+0  +0+0
+        0x200243 (has no name): ()  1x1+0+0  +0+0
+        0x200242 (has no name): ()  1x1+0+0  +0+0
+        0x200241 (has no name): ()  1x1+0+0  +0+0
+        0x200240 (has no name): ()  1x1+0+0  +0+0
+        0x20023f (has no name): ()  1x1+0+0  +0+0
+        0x20023e (has no name): ()  1x1+0+0  +0+0
+        0x20023d (has no name): ()  1x1+0+0  +0+0
+        0x20023c (has no name): ()  1x1+0+0  +0+0
+        0x20023b (has no name): ()  26x1+1413+899  +1413+899
+        0x20023a (has no name): ()  26x1+1413+895  +1413+895
+        0x200239 (has no name): ()  1x25+1439+875  +1439+875
+        0x200238 (has no name): ()  26x1+1+899  +1+899
+        0x200237 (has no name): ()  26x1+1+895  +1+895
+        0x200236 (has no name): ()  1x25+0+875  +0+875
+        0x200235 (has no name): ()  1386x1+27+899  +27+899
+        0x200234 (has no name): ()  1386x1+27+895  +27+895
+        0x20022f (has no name): ()  1438x3+1+896  +1+896
+           4 children:
+           0x200233 (has no name): ()  1x3+1412+0  +1413+896
+           0x200232 (has no name): ()  1x3+25+0  +26+896
+           0x200231 (has no name): ()  25x3+1413+0  +1414+896
+           0x200230 (has no name): ()  25x3+0+0  +1+896
+        0x200227 (has no name): ()  1x850+1439+26  +1439+26
+        0x200226 (has no name): ()  1x850+0+26  +0+26
+        0x200220 (has no name): ()  1600x1+0+19  +0+19
+        0x20021f (has no name): ()  1x25+1439+1  +1439+1
+        0x20021e (has no name): ()  26x1+1574+0  +1574+0
+        0x20021d (has no name): ()  26x1+0+0  +0+0
+        0x20021c (has no name): ()  1550x1+26+0  +26+0
+        0x20021b (has no name): ()  1x25+0+1  +0+1
+        0x20021a (has no name): ()  1600x18+0+1  +0+1
+           12 children:
+           0x20022e (has no name): ()  12x12+1552+3  +1552+4
+           0x20022d (has no name): ()  14x14+4+2  +4+3
+           0x20022c (has no name): ()  12x12+0+0  +0+1
+           0x20022b (has no name): ()  12x12+0+0  +0+1
+           0x20022a (has no name): ()  12x12+1584+3  +1584+4
+           0x200229 (has no name): ()  12x12+1568+3  +1568+4
+           0x200228 (has no name): ()  1496x14+52+2  +52+3
+           0x200225 (has no name): ()  4x18+1434+0  +1434+1
+           0x200224 (has no name): ()  25x3+1413+0  +1413+1
+           0x200223 (has no name): ()  4x18+0+0  +0+1
+           0x200222 (has no name): ()  25x3+0+0  +0+1
+           0x200221 (has no name): ()  1388x3+25+0  +25+1
+        0x200215 (has no name): ()  1x1+0+0  +0+0
+           2 children:
+           0x200217 (has no name): ()  1x1+0+0  +0+0
+           0x200216 (has no name): ()  1x1+0+0  +0+0
+        0x200214 (has no name): ()  1x1+0+0  +0+0
+           1 child:
+           0x200219 (has no name): ()  1x1+0+0  +0+0
+        0x200213 (has no name): ()  1x1+0+0  +0+0
+        0x200212 (has no name): ()  1x1+0+0  +0+0
+           1 child:
+           0x200218 (has no name): ()  1x1+0+0  +0+0
+        0x200210 (has no name): ()  1600x981+0+19  +0+19
+           1 child:
+           0x200211 (has no name): ()  1600x981+0+0  +0+19
+
