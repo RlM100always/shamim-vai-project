@@ -13,7 +13,7 @@ The original St Mary’s assessment archive was retained unchanged and extracted
 
 ### Evidence Collected
 
-For Task 1, GNU coreutils 9.7 calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. HashMyFiles v2.52 was also run as a GUI application through a 64-bit Wine compatibility layer on the Ubuntu analysis runner. It displayed the source and working-copy rows and exported the two hash values. The sample is 3,328 bytes. GNU coreutils and HashMyFiles returned matching MD5 and SHA-256 values for both files; the command output, CSV and genuine application screenshot are retained in Appendices A and C.
+For Task 1, GNU coreutils 9.7 calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. HashMyFiles v2.52 [6] was also run as a GUI application through a 64-bit Wine compatibility layer on the Ubuntu analysis runner. It displayed the source and working-copy rows and exported the two hash values. The sample is 3,328 bytes. GNU coreutils and HashMyFiles returned matching MD5 and SHA-256 values for both files; the command output, CSV and genuine application screenshot are retained in Appendices A and C.
 
 | Item | MD5 | SHA-256 |
 |---|---|---|
@@ -59,7 +59,7 @@ The plan preserves originals, hashes verified copies, correlates sources and tes
 
 Network, proxy, DNS and DLP logs use UTC; memory notes and incident-response logs use BST (UTC+1). The email Date header is BST and Received headers are UTC. The chronology is shown in BST, with source conflicts retained.
 
-The examination used GNU coreutils 9.7 and HashMyFiles 2.52 for hashes, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1. Thunderbird was used for offline EML review; Python cross-checked MIME headers and the decoded attachment. No mailbox was connected. The supplied Volatility 3 export and memory notes were reviewed, but the raw 8 GiB image was not supplied for a new run. The method follows NIST SP 800-86 [1].
+The examination used GNU coreutils 9.7 and HashMyFiles 2.52 for hashes, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1. Thunderbird [7] was used for offline EML review; Python cross-checked MIME headers and the decoded attachment. No mailbox was connected. The supplied Volatility 3 export and memory notes were reviewed, but the raw 8 GiB image was not supplied for a new run. The method follows NIST SP 800-86 [1].
 
 
 ## Task 3 – Forensic Analysis and Correlation
@@ -201,8 +201,8 @@ Facts remain separate from interpretation. The deleted disk-image script is an i
 
 [5] Data Protection Act 2018. https://www.legislation.gov.uk/ukpga/2018/12/contents
 
-[6] NirSoft. *HashMyFiles v2.52*. https://www.nirsoft.net/utils/hash_my_files.html
+[6] NirSoft. (2026). *HashMyFiles v2.52*. Retrieved 4 December 2026, from https://www.nirsoft.net/utils/hash_my_files.html
 
-[7] Mozilla. *Install Thunderbird on Linux*. https://support.mozilla.org/en-US/kb/installing-thunderbird-linux
+[7] Mozilla. (2026). *Install Thunderbird on Linux*. Retrieved 4 December 2026, from https://support.mozilla.org/en-US/kb/installing-thunderbird-linux
 
 <!-- CPS6004 final portfolio source; generated Word/PDF files are built from this file. -->
