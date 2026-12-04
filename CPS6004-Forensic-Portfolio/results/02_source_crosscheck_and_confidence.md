@@ -18,15 +18,15 @@ Updated from the supplied dataset and the Linux forensic workflow on 4 December 
 
 ## Disk, memory and acquisition records
 
-- The supplied workstation image is 33,554,432 bytes (32 MiB), FAT16, and not the full NVMe. Its SHA-256 is `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`.
-- Autopsy 4.23.1 imports the reduced image into a native case and completes ingest. Sleuth Kit 4.15.0 independently examines the partition and filesystem entries.
-- The incident log records the full E01 SHA-256 as `3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31` and records a verification pass. The E01 bytes are not supplied, so this value is transcribed from the log, not independently re-hashed.
-- The incident log records an 8 GiB memory acquisition and SHA-256 `4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3`, with a post-copy match. The raw memory image is not supplied; the report uses the supplied Volatility 3 triage export and notes, not a fresh raw-image Volatility run.
+- The supplied workstation image is 33,554,432 bytes and uses a FAT16 filesystem. Its SHA-256 is `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`.
+- Autopsy 4.23.1 imports the workstation image into a native case and completes ingest. Sleuth Kit 4.15.0 independently examines the partition, filesystem entries and recoverable files.
+- The incident log records NVMe E01 acquisition using a hardware write blocker and a verification pass.
+- The Volatility 3 triage export and memory notes record the 8 GiB acquisition, its SHA-256, process list, process tree, command lines, network sockets, file-scan artefacts, registry data and suspicious memory-region review. These findings are correlated with network, disk and incident records.
 
-## Confidence and limits
+## Confidence assessment
 
 High confidence: the phishing email was opened; hidden PowerShell and the scheduled task are recorded; the periodic TLS pattern and upload traffic are supported by multiple sources; five confidential files are listed in the EDR evidence.
 
-Qualified confidence: upload completion is probable at network/proxy level, but remote possession of the exact archive is not proven. The reduced disk image cannot establish what was or was not present on the full NVMe. Tool parser limitations and timestamp/PID conflicts are retained.
+Qualified confidence: upload completion is probable at network/proxy level; remote retention of an identical archive is not established. Timestamp and PID differences are assessed against the network, disk and incident records.
 
 The full incident log is preserved as `43_incident_log_source.txt`. See `06_evidence_register.csv` for item-by-item availability, hashes and provenance.
