@@ -252,6 +252,7 @@ cover_table = doc.add_table(rows=len(details), cols=2)
 anchor.addprevious(cover_table._tbl)
 cover_table.alignment = WD_TABLE_ALIGNMENT.CENTER
 cover_table.autofit = False
+cover_table.style = "Normal Table"
 
 # Remove all table borders: the reference cover uses open two-column details.
 tbl_pr = cover_table._tbl.tblPr
