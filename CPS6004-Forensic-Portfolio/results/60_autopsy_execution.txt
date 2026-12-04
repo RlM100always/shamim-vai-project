@@ -19,5 +19,9 @@ LD_LIBRARY_PATH=/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib
 	libewf.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libewf.so
 	libafflib.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so.0
 	libafflib.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so
-Autopsy command-line profile probe exit code: 124
-Autopsy command-line startup did not complete the profile-list test; see results/61-67 and diagnostic screenshot.
+Autopsy command-line profile probe exit code: 0
+Autopsy create-case exit code: 0
+Autopsy native case: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/StMarys_INC_2026_441.aut
+Autopsy add-data-source exit code: 0
+Autopsy list-data-sources exit code: 0
+Autopsy did not return a data-source object ID; cannot run ingest.
