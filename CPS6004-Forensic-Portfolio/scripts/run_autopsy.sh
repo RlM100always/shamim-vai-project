@@ -245,16 +245,10 @@ disabled = {
 }
 disabled.update(x.strip() for x in props.get("Disabled_Ingest_Modules", "").split(",") if x.strip())
 
-# If an enabled list already exists, remove the platform-incompatible modules
-# from it. Otherwise Autopsy will generate its normal Linux default list.
-if "Enabled_Ingest_Modules" in props:
-    enabled = [
-        x.strip()
-        for x in props["Enabled_Ingest_Modules"].split(",")
-        if x.strip() and x.strip() not in disabled
-    ]
-    props["Enabled_Ingest_Modules"] = ", ".join(sorted(set(enabled)))
-
+# An empty enabled list tells Autopsy to populate every loaded module
+# except the explicit disabled list below. This avoids leaving a Windows-only
+# module in the default-enabled set on Linux.
+props["Enabled_Ingest_Modules"] = ""
 props["Disabled_Ingest_Modules"] = ", ".join(sorted(disabled))
 path.write_text(
     "\n".join(f"{key}={value}" for key, value in sorted(props.items())) + "\n",
