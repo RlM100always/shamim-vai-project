@@ -272,8 +272,6 @@ for index, table in enumerate(doc.tables):
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.autofit = False
     set_table_borders(table)
-    if index == 0:
-        continue
     ncols = len(table.columns)
     widths = width_map.get(ncols, [6.6 / ncols] * ncols)
     for r_index, row in enumerate(table.rows):
