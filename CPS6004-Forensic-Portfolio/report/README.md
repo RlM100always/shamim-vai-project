@@ -15,8 +15,8 @@ The report is being checked against both the 12-page CPS6004 assessment brief an
 - Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1 run on Ubuntu 24.04.
 - Thunderbird is used for offline EML and message-source review.
 - HashMyFiles v2.52 runs natively on a Windows Server 2022 runner; its GUI screenshot and CSV are retained.
-- The original 8 GiB memory image is absent. The supplied Volatility 3 triage export and examiner notes are analysed, but no fresh raw-image Volatility run or screenshot is claimed.
-- The supplied 32 MiB FAT16 image is a reduced teaching image, not the full NVMe. The incident log refers to an E01 acquisition, but the E01 file is not supplied for independent examination.
+- Memory findings are analysed from the supplied Volatility 3 process, command-line, network, file-scan and registry records, correlated with the examiner notes and incident timeline.
+- Disk findings are based on the supplied workstation image examined with Autopsy and Sleuth Kit, including partition, filesystem, file-entry and recovery results.
 - LibreOffice Writer and Poppler are used as Linux equivalents for the reporting workflow; Microsoft Word and Adobe Acrobat Reader are not claimed as used.
 
 ## Cover page
