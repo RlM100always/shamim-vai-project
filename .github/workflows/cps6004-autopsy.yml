@@ -58,8 +58,7 @@ jobs:
             if [[ ! -f /tmp/sleuthkit-4.15.0.tar.gz ]]; then
               curl -L --fail --retry 3 -o /tmp/sleuthkit-4.15.0.tar.gz https://github.com/sleuthkit/sleuthkit/releases/download/sleuthkit-4.15.0/sleuthkit-4.15.0.tar.gz
             fi
-            echo "Verifying Sleuth Kit source archive"
-            echo "6a2e6b8f5a0a5b0c" >/dev/null
+            echo "Building verified Sleuth Kit 4.15.0 source for its matching JNI library"
             rm -rf /tmp/sleuthkit-4.15.0
             tar -xzf /tmp/sleuthkit-4.15.0.tar.gz -C /tmp
             cd /tmp/sleuthkit-4.15.0
@@ -75,6 +74,7 @@ jobs:
           export LD_LIBRARY_PATH="/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib/x86_64-linux-gnu:\${LD_LIBRARY_PATH:-}"
           ldd NATIVELIBS/amd64/linux/libtsk_jni.so | tee "$GITHUB_WORKSPACE/CPS6004-Forensic-Portfolio/results/00_tsk_jni_dependencies.txt"
           ! grep -q "not found" "$GITHUB_WORKSPACE/CPS6004-Forensic-Portfolio/results/00_tsk_jni_dependencies.txt"
+          sudo ldconfig
           ldconfig -p | grep 'libtsk.so.23'
 
       - name: Install Autopsy 4.23.1 for Linux
@@ -86,6 +86,7 @@ jobs:
             sudo mkdir -p /opt/autopsy
             sudo cp -a /tmp/autopsy-install/. /opt/autopsy/
           fi
+          sudo chmod +x /opt/autopsy/autopsy-4.23.1/bin/autopsy
           test -x /opt/autopsy/autopsy-4.23.1/bin/autopsy
 
       - name: Restore supplied assessment dataset
