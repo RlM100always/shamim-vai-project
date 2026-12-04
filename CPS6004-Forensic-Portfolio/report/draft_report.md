@@ -27,7 +27,7 @@ The investigation concerns WS-LPATEL and the North Sea Array Expansion tender. O
 
 Sources include MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1, DLP01, EDR-SRV1, IDP01 and FIREWALL-EDGE1. The workstation used wired address 10.24.16.57 and Wi-Fi address 10.24.17.57; both interfaces matter to containment.
 
-The method preserves originals, records hashes and custody, analyses verified working copies, correlates independent sources and states limitations and confidence. This follows the multi-source approach in NIST SP 800-86 [1].
+The method preserves originals, hashes verified copies, correlates sources and states limitations. This follows NIST SP 800-86 [1].
 
 | Evidence source | Question and method | Limitation |
 |---|---|---|
