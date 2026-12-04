@@ -146,20 +146,10 @@ run_autopsy_gui() {
     xdotool windowactivate --sync "$window" || true
     sleep 5
 
-    # Open the existing native case through Autopsy's GUI.
-    xdotool key --clearmodifiers ctrl+o
-    sleep 3
-    xdotool key --clearmodifiers ctrl+l || true
-    sleep 1
-    xdotool type --clearmodifiers --delay 2 "$case_file"
-    xdotool key Return
+    # The Autopsy launcher accepts the native .aut file to open the case.
+    # This avoids fragile keyboard navigation through the Open Case dialog.
     case_open=0
     for i in $(seq 1 90); do
-      dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
-      if [[ -n "$dialog" ]]; then
-        xdotool windowactivate --sync "$dialog" || true
-        xdotool key --clearmodifiers Return || true
-      fi
       if wmctrl -l 2>/dev/null | grep -Fqi "$case_name"; then
         case_open=1
         break
@@ -167,7 +157,7 @@ run_autopsy_gui() {
       for case_log in "$case_log_dir"/autopsy.log.*; do
         [[ -f "$case_log" ]] || continue
         log_mtime=$(stat -c %Y "$case_log" 2>/dev/null || echo 0)
-        if [[ "$log_mtime" -ge "$gui_start_epoch" ]] && grep -qi "$case_name" "$case_log" 2>/dev/null; then
+        if [[ "$log_mtime" -ge "$gui_start_epoch" ]] && grep -Fqi "Opened $case_name" "$case_log" 2>/dev/null; then
           case_open=1
           break
         fi
@@ -179,7 +169,7 @@ run_autopsy_gui() {
     wmctrl -l -p > "$gui_log.windows.txt" 2>&1 || true
     xwininfo -root -tree > "$gui_log.tree.txt" 2>&1 || true
     if [[ "$case_open" -ne 1 ]]; then
-      echo "Autopsy GUI started, but opening the native case could not be confirmed." >> "$gui_log"
+      echo "Autopsy desktop started, but opening the native case could not be confirmed." >> "$gui_log"
       ps -ef | grep -Ei "[a]utopsy|[j]ava|[s]olr" >> "$gui_log" || true
       exit 18
     fi
@@ -207,7 +197,7 @@ timeout --signal=TERM --kill-after=30s 7m dbus-run-session -- xvfb-run -a -s "-s
   openbox --sm-disable >/tmp/cps6004-openbox-probe.log 2>&1 &
   wm_pid=$!
   sleep 2
-  "$AUTOPSY_BIN" --userdir "$USERDIR" --listAllIngestProfiles > "$RESULTS/61_autopsy_cli_probe.txt" 2>&1 &
+  "$AUTOPSY_BIN" --userdir "$USERDIR" "$CASE_FILE" --listAllIngestProfiles > "$RESULTS/61_autopsy_cli_probe.txt" 2>&1 &
   pid=$!
   for i in $(seq 1 90); do
     dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
