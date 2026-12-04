@@ -1,0 +1,145 @@
+                                                       CPS6004 - Cybercrime and Digital Forensics | Synthetic Assessment Dataset
+
+St Mary’s Renewables Ltd.
+Case Description
+                             Case ID: SMR-FOR26-0917 | Incident date: 17 Sep 2026
+
+                                Student investigation artefact - synthetic training case
+
+
+
+1. Executive Summary
+On 17 Sep 2026, St Mary’s Renewables Ltd. detected a suspected targeted intrusion affecting project manager
+workstation WS-LPATEL. A supplier-themed email was delivered shortly before an HTML attachment was opened
+and the workstation contacted a newly observed external domain. Endpoint and network telemetry subsequently
+recorded hidden PowerShell execution, creation of a persistence mechanism, repeated encrypted outbound
+connections, access to confidential North Sea tender material, creation of a compressed archive, and a large
+transfer to an unauthorised file-sharing service.
+
+The response team attempted rapid containment using network quarantine, endpoint controls, identity actions and
+perimeter blocking. However, some response actions occurred before forensic acquisition and the workstation
+retained a second network path after the first isolation step. The organisation therefore requires a forensic
+reconstruction that distinguishes observed facts from inference, assesses whether exfiltration probably completed,
+and evaluates whether containment preserved evidence consistently.
+
+
+
+2. Primary Subject and Systems
+    Item                                                     Details
+    Organisation                                             St Mary’s Renewables Ltd.
+    Primary user                                             L. Patel (lpatel@stmarysrenewables.co.uk)
+    Focus workstation                                        WS-LPATEL
+    Wired IP                                                 10.24.16.57
+    Wi-Fi IP                                                 10.24.17.57
+    Key internal services                                    MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1,
+                                                             DLP01, EDR-SRV1, IDP01, FIREWALL-EDGE1
+    Case system                                              INC-2026-441 / forensic case SMR-FOR26-0917
+
+
+
+3. Known Background
+     L. Patel was working on the North Sea Array Expansion tender and had authorised access to project pricing,
+      engineering, risk and bid-strategy material.
+     The supplier-themed message appeared to relate to an expected tender clarification, but the organisation had
+      not approved the domain used by the email attachment/portal.
+     The endpoint used both wired Ethernet and corporate Wi-Fi. This becomes relevant when evaluating
+      containment.
+     The DLP policy initially generated alerts for encrypted archive uploads but did not automatically block them.
+     Some EDR remediation controls remained enabled after the forensic preservation request and acted on
+      suspicious artefacts before memory/disk acquisition.
+
+
+
+4. Evidence Supplied to Students
+    Artefact                             Purpose                                    Important characteristic
+    Task1_Evidence_Sample.txt            Integrity/hash exercise                    Confidential tender sample;
+                                                        Page 1
+                                                       CPS6004 - Cybercrime and Digital Forensics | Synthetic Assessment Dataset
+    Artefact                             Purpose                                    Important characteristic
+                                                                                    students generate their own
+                                                                                    MD5/SHA256
+    Task3_Phish_Alert.eml                Email forensics                            Mixed sender domains,
+                                                                                    authentication results, MIME
+                                                                                    attachment and supplier-themed
+                                                                                    lure
+    Task3_Network_Log.txt                Network/DNS/proxy/DLP                      UTC timestamps; malicious and
+                                         correlation                                benign traffic; two host interfaces;
+                                                                                    multi-session upload
+    Task3_MemoryDump_Notes.txt           Memory/process/persistence                 BST timestamps; terminated
+                                         analysis                                   process evidence; encoded
+                                                                                    PowerShell; legitimate lookalikes
+    Task4_Incident_Log_St Marys.txt      Containment/evidence-preservation          BST timestamps; incomplete first
+                                         evaluation                                 isolation; pre-acquisition
+                                                                                    remediation; acquisition records
+    Appendix_D_Forensic_Timeline_M       Chronology support                         High-confidence anchors only, not
+    aster_Reference.txt                                                             a complete answer timeline
+    Appendix_E_Analyst_Summary_Sh        IOC/triage support                         Starting points include known-good
+    eet.txt                                                                         and uncertain candidates to
+                                                                                    encourage validation
+    Task5_Forensic_Report_Template.      Final report structure                     Prompts and evidence tables
+    docx                                                                            aligned to Tasks 1-5
+
+
+
+5. Investigation Scope
+     Determine the most plausible initial-access path and identify the email/browser indicators that support it.
+     Reconstruct suspicious execution and persistence on WS-LPATEL, distinguishing malicious artefacts from
+      normal startup/process activity.
+     Correlate file-access, staging, C2-like traffic and cloud-upload evidence into a defensible timeline.
+     Assess whether the evidence supports attempted exfiltration, likely successful exfiltration, or confirmed remote
+      possession, and explain any limitation in that conclusion.
+     Evaluate the effectiveness and forensic impact of containment, identity protection, endpoint remediation,
+      blocking and acquisition sequencing.
+     Produce a professional report that preserves chain-of-custody reasoning and separates fact, interpretation and
+      confidence.
+
+
+
+6. Time and Correlation Guidance
+Different evidence sources do not use the same displayed timezone. The network/proxy/DNS/DLP log uses UTC.
+Endpoint-memory and incident-response records use BST (UTC+1). The email contains both a +0100 Date header
+and +0000 Received stamps. Students are expected to normalise timestamps before making cross-source claims.
+Appendix D provides selected anchor events to support, but not replace, this work.
+
+Not every alert or external destination belongs to the intrusion. At least one unrelated security alert and several
+normal business destinations are included. Likewise, a heuristic memory finding should not be treated as proof
+without corroboration.
+
+
+
+7. Questions Requiring Critical Judgement
+     Does the repeated short TLS pattern to 203.0.113.44 meet a reasonable evidential threshold for command-
+      and-control activity? What corroborates it?
+     How should the two upload sessions, archive size, DLP observations and encrypted application layer be
+      interpreted when judging whether the archive left the environment?
+                                                        Page 2
+                                                      CPS6004 - Cybercrime and Digital Forensics | Synthetic Assessment Dataset
+   Was the first isolation action effective? What evidence demonstrates its limitation?
+   Which containment/remediation actions were operationally reasonable but reduced forensic completeness?
+   Which artefacts should be given higher evidential weight, and where should confidence be qualified?
+
+
+
+8. Constraints, Ethics and Reporting
+   The dataset is entirely synthetic and intended only for assessment/training.
+   Treat all artefacts as if they were live evidence: preserve originals, analyse verified copies and record
+    hashes/handling decisions.
+   Avoid reproducing unnecessary session/token strings or unrelated employee content in the report.
+   Use proportionate language. For example, distinguish 'observed outbound bytes' from 'confirmed receipt of a
+    complete file by an external party'.
+   Where evidence has been changed by response actions, document the change and the limitation rather than
+    assuming the artefact was never present.
+
+
+
+9. Expected Investigation Outcome
+The investigation should result in a coherent evidence-led account of the incident from phishing delivery through
+execution, persistence, collection/staging, outbound transfer and containment. High-quality submissions will
+explain alternative interpretations, reconcile clock differences, identify response weaknesses, and clearly state the
+confidence and limitations associated with the exfiltration conclusion.
+
+
+
+
+                                                       Page 3
+
