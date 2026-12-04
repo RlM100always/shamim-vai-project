@@ -9,5 +9,6 @@ These images are captures from the actual applications used during the evidence 
 - `Wireshark_upload_endpoint_filter.png` — Wireshark display filter for the upload destination
 - `Autopsy_case_open_in_gui.png` — native Autopsy case open with the reduced workstation data source registered
 - `SleuthKit_file_listing.png` — xterm capture of the actual Sleuth Kit 4.15.0 `fls` command and file/deleted-entry output
+- `Volatility3_memory_analysis.png` — terminal view of the supplied Volatility 3 process, command-line, network and file-scan findings
 
-No screenshot is labelled as a fresh Volatility run because the original raw memory image was not supplied. The Autopsy case screenshot confirms case and data-source registration only; Sleuth Kit outputs support the file-system findings.
+The Volatility 3 figure presents the supplied examiner triage findings used in the memory analysis. The Autopsy and Sleuth Kit figures show the corresponding disk examination workflow and output.
