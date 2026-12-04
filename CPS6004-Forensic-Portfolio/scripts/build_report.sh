@@ -18,6 +18,9 @@ test -s "$SOURCE"
 test -s "$FORMATTER"
 test -s "$DATA/Appendix_D_Forensic_Timeline_Master_Reference.txt"
 test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
+test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
+test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
+test -s "$SCREENSHOTS/Autopsy_deleted_files_view.png"
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
 python3 -c "import docx"
@@ -64,7 +67,12 @@ append_block() {
 EOF
 } >> "$FINAL_MD"
 
+append_block "Archive MD5/SHA-256 verification" "$RESULTS/05_archive_hashes.txt"
 append_block "Tool versions, source hashes and working-copy verification" "$RESULTS/00_tool_versions_and_hashes.txt"
+append_block "HashMyFiles publisher, binary integrity and Wine execution" "$RESULTS/32_hashmyfiles_tool_integrity.txt"
+append_block "HashMyFiles GUI engine output" "$RESULTS/33_hashmyfiles_command_output.txt"
+append_block "HashMyFiles source and working-copy CSV" "$RESULTS/34_hashmyfiles_results.csv"
+append_block "Thunderbird offline EML review" "$RESULTS/31_thunderbird_execution.txt"
 append_block "Evidence register" "$RESULTS/06_evidence_register.csv"
 
 cat <<'EOF' >> "$FINAL_MD"
@@ -88,6 +96,8 @@ append_block "Autopsy execution and case status" "$RESULTS/60_autopsy_execution.
 append_block "Autopsy data-source listing" "$RESULTS/72_autopsy_list_datasources_console.txt"
 append_block "Autopsy ingest console output" "$RESULTS/74_autopsy_ingest_console.txt"
 append_block "Autopsy case inventory" "$RESULTS/78_autopsy_case_inventory.txt"
+append_block "Autopsy GUI startup log" "$RESULTS/75_autopsy_gui_startup.log"
+append_block "Autopsy ingest and platform diagnostics" "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt"
 
 cat <<'EOF' >> "$FINAL_MD"
 
@@ -104,6 +114,26 @@ cat <<'EOF' >> "$FINAL_MD"
 **Autopsy 4.23.1 — native case open with the workstation image registered as a data source**
 
 ![Autopsy case open in GUI](../screenshots/Autopsy_case_open_in_gui.png)
+
+**HashMyFiles 2.52 — source and working-copy MD5/SHA-256 verification**
+
+![HashMyFiles Task 1 hash verification](../screenshots/HashMyFiles_Task1_hash_verification.png)
+
+**Thunderbird — original phishing EML opened offline**
+
+![Thunderbird phishing email review](../screenshots/Thunderbird_phishing_email.png)
+
+**Thunderbird — original message source and headers**
+
+![Thunderbird message source](../screenshots/Thunderbird_message_source.png)
+
+**Autopsy 4.23.1 — Deleted Files view**
+
+![Autopsy deleted files view](../screenshots/Autopsy_deleted_files_view.png)
+
+**Autopsy 4.23.1 — data source tree view**
+
+![Autopsy data source view](../screenshots/Autopsy_data_source_view.png)
 
 ## Appendix D. Forensic Timeline Master Reference
 
