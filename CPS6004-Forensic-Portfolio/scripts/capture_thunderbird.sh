@@ -50,7 +50,7 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
     sleep 2
   done
   if [[ -z "$window" ]]; then
-    wmctrl -l -p || true
+    wmctrl -l -p | tee "$RESULTS/31_thunderbird_windows.txt" || true
     cat /tmp/cps6004-thunderbird.log || true
     ps -ef | grep -i "[t]hunderbird" || true
     exit 21
@@ -58,8 +58,8 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
   xdotool windowactivate --sync "$window" || true
   sleep 8
-  import -window "$window" "$MAIL_SHOT"
-  identify "$MAIL_SHOT"
+  import -window "$window" "$SCREENSHOTS/Thunderbird_phishing_email_full.png"
+  identify "$SCREENSHOTS/Thunderbird_phishing_email_full.png"
 
   # Thunderbird Message Source exposes the full original headers for review.
   xdotool key --clearmodifiers ctrl+u || true
@@ -82,8 +82,8 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
 
 # Retain the complete native captures, then crop unused blank desktop space
 # from the report copies so the email headers/body remain legible on A4.
-cp "$MAIL_SHOT" "$SCREENSHOTS/Thunderbird_phishing_email_full.png"
-convert "$MAIL_SHOT" -crop 1600x430+0+0 +repage "$MAIL_SHOT"
+cp "$SCREENSHOTS/Thunderbird_phishing_email_full.png" "$MAIL_SHOT"
+convert "$MAIL_SHOT" -crop 1600x650+0+0 +repage "$MAIL_SHOT"
 if [[ -s "$SOURCE_SHOT" ]]; then
   cp "$SOURCE_SHOT" "$SCREENSHOTS/Thunderbird_message_source_full.png"
   convert "$SOURCE_SHOT" -crop 1600x780+0+0 +repage "$SOURCE_SHOT"
