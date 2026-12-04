@@ -1,18 +1,14 @@
 CPS6004 evidence archive integrity check
-Analysis date: 2026-12-04 (UTC)
-Method: GNU md5sum and sha256sum against the supplied archive files before extraction.
+Verification time: 2026-12-04T14:14:43+00:00
+Method: GNU md5sum and sha256sum before/after extraction.
 
-Original assessment dataset archive
 File: CPS6004_Assessment1_St Marys_Dataset.zip
 Size: 438732 bytes
 MD5: 68107101bb02ff23fc0cc8dd0adeef92
-SHA-256: 341f3c90b3edb9e07926466d00e1dd7ed07c78ac78628619847e8e457ff05ac2
+SHA-256: 341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f
 
-Supplementary evidence support pack (reference material)
 File: CPS6004_Evidence_Support_Pack.zip
 Size: 328550 bytes
-MD5: b99343d8aaf934db5b45d94d5e0e9d90
-SHA-256: b833d8567b4a39e3d81269a247fcf1b5d4c3b3a7d5c6b0f9
+MD5: b993209cda346a5bd1fc44b3444f8c5f
+SHA-256: b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e
 
-Handling note
-The original dataset archive was retained under data/ and extracted to a working directory for analysis. The supplied support pack README identifies its parser-summary images as supporting illustrations, not screenshots from Autopsy or Wireshark. They are not presented as software screenshots in this portfolio. Genuine Wireshark and Autopsy application captures are stored separately under screenshots/.

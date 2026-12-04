@@ -1,5 +1,5 @@
 CPS6004 Linux forensic execution
-2026-12-04T11:59:21+00:00
+2026-12-04T14:14:29+00:00
 
 Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
@@ -8,6 +8,14 @@ TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 The Sleuth Kit ver 4.15.0
 The Sleuth Kit ver 4.15.0
 The Sleuth Kit ver 4.15.0
+
+Original archive hashes:
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip 438732 bytes
+68107101bb02ff23fc0cc8dd0adeef92  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip
+341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Evidence_Support_Pack.zip 328550 bytes
+b993209cda346a5bd1fc44b3444f8c5f  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Evidence_Support_Pack.zip
+b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Evidence_Support_Pack.zip
 
 Dataset source hashes:
 Task3_Network_Capture.pcapng: OK

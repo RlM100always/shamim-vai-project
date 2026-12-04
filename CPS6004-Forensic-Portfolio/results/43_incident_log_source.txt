@@ -1,0 +1,78 @@
+St Mary’s Renewables Ltd. - SOC / Incident Response Log
+Case ID: SMR-FOR26-0917 | Incident: Suspected targeted intrusion and data exfiltration | Date: 17 Sep 2026
+TIMEZONE: Entries in this incident log are BST (UTC+1) unless explicitly marked.
+Log includes analyst notes, automated actions, decision points and evidence-handling records. Some actions were revised as the incident developed.
+
+09:20:05 BST | DLP01 | ALERT | High-severity encrypted archive upload alert for WS-LPATEL -> vaultshare-files.example; alert-only policy did not block transfer.
+09:20:49 BST | IDS01 | ALERT | Encrypted archive upload to newly observed file-sharing service; correlated to WS-LPATEL.
+09:21:10 BST | IDS01 | ALERT | Separate rare-destination alert for LAB-ENG07; initially attached to same SIEM queue.
+09:22:03 BST | SOC-T1 | ACTION | Opened incident INC-2026-441; priority set P2 pending validation.
+09:22:41 BST | SOC-T1 | NOTE | Confirmed WS-LPATEL assigned to project manager L. Patel; host has wired and corporate Wi-Fi adapters.
+09:23:17 BST | EDR-SRV1 | ALERT | Encoded/hidden PowerShell activity detected on WS-LPATEL, PID 6124; severity high.
+09:24:02 BST | SOC-T1 | ACTION | Escalated incident to Tier 2; priority changed to P1.
+09:24:55 BST | SOC-T2 | NOTE | Requested proxy, DNS, DLP and EDR telemetry for previous 90 minutes.
+09:25:33 BST | SOC-T2 | NOTE | Supplier-themed email identified in mailbox; preservation request sent to messaging administrator.
+09:26:12 BST | SIEM01 | CASE | Incident INC-2026-441 created in central case system; evidence workstream assigned to IR analyst K. Morgan.
+09:27:20 BST | SOC-T2 | DECISION | Proposed immediate host isolation. IR lead asked to preserve volatile data if containment could be achieved without shutdown.
+09:28:11 BST | IR-LEAD | ACTION | Approved network isolation and identity containment; instructed team not to reboot WS-LPATEL.
+09:29:04 BST | MAIL-ADMIN | ACTION | Exported original message MSGID RNL-4821-170926 from mail gateway to evidence share EV-02; gateway export hash recorded.
+09:29:58 BST | NETOPS | NOTE | Located switch port Gi1/0/18 for WS-LPATEL wired MAC 00-16-3E-71-4A-2C.
+09:31:02 BST | NETOPS | ACTION | Moved Gi1/0/18 to quarantine VLAN. Command returned success. No check made for secondary wireless connectivity at this time.
+09:31:40 BST | SOC-T2 | NOTE | Assumed host isolated based on switch result; incident channel updated 'network isolated'.
+09:32:25 BST | WLC01 | INFO | Wi-Fi lease renewed for WS-LPATEL MAC 8C-85-90-11-62-A7 at 10.24.17.57.
+09:33:36 BST | SOC-T2 | NOTE | Proxy telemetry still showing traffic from 10.24.17.57; analyst queried whether source belongs to same asset.
+09:34:44 BST | DLP01 | BLOCK | Emergency rule reset a 2,097,152-byte attempt to vaultshare-files.example from 10.24.17.57.
+09:35:01 BST | PROXY-SVR1 | ACTION | Applied emergency block for vaultshare-files.example. Existing sessions may not be retroactively terminated.
+09:35:22 BST | SOC-T2 | NOTE | DHCP/WLC mapping confirmed 10.24.17.57 is WS-LPATEL Wi-Fi interface. Earlier isolation incomplete.
+09:36:07 BST | IR-LEAD | DECISION | Requested EDR full containment but instructed team to capture process details first if available.
+09:36:41 BST | EDR-ANALYST | ACTION | Collected live process list and network connection snapshot through EDR console.
+09:37:12 BST | EDR-ANALYST | NOTE | Suspicious PowerShell PID 6124 still active; 7z.exe no longer active. Command line visible in EDR cache.
+09:38:17 BST | EDR-ANALYST | ACTION | Terminated powershell.exe PID 6124 to stop further outbound activity before memory capture was started.
+09:38:36 BST | IR-LEAD | NOTE | Termination acknowledged as containment action; potential volatile-evidence loss recorded for later review.
+09:39:02 BST | EDR-SRV1 | AUTO | Quarantined C:\Users\lpatel\AppData\Roaming\sync.ps1 under high-confidence script policy; original hash retained in EDR record.
+09:39:18 BST | EDR-ANALYST | NOTE | Automated quarantine was not disabled when forensic preservation request was issued.
+09:40:09 BST | EDR-SRV1 | AUTO | Deleted scheduled task \Microsoft\Windows\Update\TelemetrySync under persistence-remediation policy.
+09:40:21 BST | IR-LEAD | NOTE | Ordered automatic remediation disabled for WS-LPATEL to prevent further evidence alteration.
+09:41:12 BST | FIREWALL-EDGE1 | INFO | Small TLS session to 203.0.113.44 observed after PowerShell termination; may reflect connection teardown/cached telemetry.
+09:42:08 BST | IDENTITY | DECISION | Chose session revocation before password reset to invalidate active tokens quickly.
+09:43:21 BST | IDP01 | ACTION | Revoked active sessions for lpatel@stmarysrenewables.co.uk; result success.
+09:44:06 BST | IDP01 | ACTION | Forced password reset and temporary sign-in block for L. Patel; result success.
+09:45:15 BST | FIREWALL-EDGE1 | ACTION | Enterprise block applied for 192.0.2.145 (vaultshare-files.example endpoint).
+09:46:07 BST | FIREWALL-EDGE1 | INFO | One further short TLS session from Wi-Fi address to 203.0.113.44 observed.
+09:47:30 BST | EDR-SRV1 | ACTION | Full network containment applied to WS-LPATEL, all adapters; management channel only allowed.
+09:48:01 BST | WLC01 | ACTION | Deauthenticated WS-LPATEL wireless client; result success.
+09:48:34 BST | SOC-T2 | VERIFY | No further business-network egress seen from wired or Wi-Fi addresses after 09:48 BST.
+09:49:10 BST | FIREWALL-EDGE1 | ACTION | Enterprise block applied for 203.0.113.44 (telemetry-sync.example endpoint).
+09:50:44 BST | SOC-T2 | NOTE | secure-greengrid.example, telemetry-sync.example and vaultshare-files.example added to incident IOC list. portal.greengrid-energy.example remains under review.
+09:52:13 BST | MAIL-ADMIN | ACTION | Searched mailboxes for same Message-ID/domain combination; three additional messages quarantined before user interaction.
+09:54:20 BST | SOC-T2 | NOTE | LAB-ENG07 rare-destination alert reviewed and separated from INC-2026-441; destination linked to approved engineering test service.
+09:55:32 BST | IR-ANALYST | PREP | Prepared memory collection to EV-02. Evidence ID allocated EV-2026-441-MEM01.
+09:57:06 BST | IR-ANALYST | NOTE | Host kept powered on and EDR-contained. No reboot performed.
+10:00:11 BST | IR-ANALYST | ACTION | Recorded visible system clock, logged-in user, hostname, IP/MAC mappings and EDR containment status in acquisition notes.
+10:02:14 BST | IR-COLLECT | ACTION | Began memory acquisition to WS-LPATEL_20260917.mem over restricted management channel.
+10:05:51 BST | IR-COLLECT | ACTION | Memory acquisition completed; size 8,589,934,592 bytes; SHA256 4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3.
+10:06:22 BST | IR-ANALYST | VERIFY | Recomputed memory SHA256 after copy to EV-02; match confirmed.
+10:08:05 BST | IR-ANALYST | NOTE | Memory capture occurred after PowerShell termination and automated persistence remediation; limitations entered in case notes.
+10:11:40 BST | IR-ANALYST | NOTE | Scheduled task no longer present in live scheduler. EDR history retains task name/action and deletion timestamp.
+10:12:33 BST | IR-ANALYST | ACTION | Exported EDR quarantine metadata for sync.ps1, including original path and SHA256 5d4f6e48a2db35321b3c20e89f50e2070f8036237cf8c0be2de14d784d7ff27a.
+10:15:07 BST | SOC-MGR | DECISION | Approved shutdown for offline acquisition after volatile capture completed.
+10:18:09 BST | IR-COLLECT | ACTION | Initiated controlled shutdown; photographed cable state and asset label before power removal.
+10:23:40 BST | IR-COLLECT | ACTION | Removed NVMe device, labelled EV-2026-441-SSD01, and connected through hardware write blocker Tableau-T356789.
+10:25:13 BST | IR-COLLECT | VERIFY | Write blocker read-only status checked and recorded.
+10:28:11 BST | IR-COLLECT | ACTION | Began E01 image: WS-LPATEL_NVMe.E01.
+11:41:22 BST | IR-COLLECT | ACTION | Imaging completed; SHA256 3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31; verification pass.
+11:44:03 BST | EVIDENCE-CUSTODIAN | ACTION | Sealed original NVMe in bag EVB-2026-441-07; signed by K. Morgan and J. Blake.
+11:47:50 BST | EVIDENCE-CUSTODIAN | NOTE | Initial evidence register entry listed host as WS-LPTAEL (typo). Corrected to WS-LPATEL without deleting original entry; amendment signed and timestamped.
+11:55:10 BST | IR-ANALYST | ACTION | Created verified working copies of memory image, E01 image, EML export and EDR export; originals set read-only.
+12:02:03 BST | SIEM01 | ACTION | High-confidence IOC package distributed: secure-greengrid.example, 198.51.100.77, telemetry-sync.example, 203.0.113.44, vaultshare-files.example, 192.0.2.145.
+12:02:49 BST | SIEM01 | NOTE | 198.51.100.201 (portal.greengrid-energy.example) withheld from block list pending validation because it is an established supplier portal.
+12:08:15 BST | SOC-MGR | ACTION | Temporary category block applied to newly registered file-sharing sites; change approved for 4 hours and logged under CHG-2026-883.
+12:11:49 BST | SERVICE-DESK | IMPACT | Supplier portal access issue reported by separate user after broad category block; incident team reviewing scope.
+12:18:33 BST | SOC-MGR | ACTION | Narrowed emergency web-control rule to validated IOC domains/IPs plus DLP enforcement; supplier portal restored.
+12:30:07 BST | IR-LEAD | NOTE | Preliminary assessment: likely targeted phishing-led intrusion; archive upload strongly indicated, but completion/remote possession to be stated with confidence and limitations.
+12:42:56 BST | LEGAL | NOTE | Requested preservation of relevant mailbox, proxy, identity and file-access records; advised minimisation of unrelated employee content in reporting.
+13:05:20 BST | MANAGEMENT | INFO | Business impact review started for North Sea tender. Client notification decision deferred pending evidence review.
+13:30:00 BST | IR-LEAD | HANDOVER | Day-one containment complete. Outstanding: confirm upload completeness, identify any secondary persistence, assess credential/session exposure, and review response actions for evidential impact.
+
+End of incident log.
+Training notice: All data is synthetic. The log intentionally records both effective actions and actions that may have reduced evidential completeness.

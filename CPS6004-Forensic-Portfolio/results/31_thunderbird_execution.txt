@@ -1,0 +1,11 @@
+Thunderbird offline email examination
+Official Linux download endpoint: https://download.mozilla.org/?product=thunderbird-latest&os=linux64&lang=en-US
+Mozilla Thunderbird 161.0
+Downloaded archive SHA-256:
+dabba4ad768d14d3d840947ed966377a0978e3c16546fe429ac371ca2ae5c055  /home/runner/work/_temp/thunderbird-linux.tar.xz
+Source EML SHA-256:
+b6f3bacc118d948b8270f50db8ac357087feb0ed75534b136279164bf72bbc47  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml
+Network accounts configured: none
+Review method: open the supplied EML locally; no message was sent and no external mailbox was connected.
+Thunderbird email screenshot verified: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Thunderbird_phishing_email.png
+Thunderbird raw-header screenshot verified: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Thunderbird_message_source.png
