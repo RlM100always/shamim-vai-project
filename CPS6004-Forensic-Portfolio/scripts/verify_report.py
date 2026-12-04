@@ -46,7 +46,7 @@ required_screenshots = [
     "Wireshark_upload_endpoint_filter.png",
     "Autopsy_case_open_in_gui.png",
     "Autopsy_case_open_in_gui.png",
-    "Autopsy_file_types_view.png",
+    "Autopsy_data_source_view.png",
     "HashMyFiles_Task1_hash_verification.png",
     "Thunderbird_phishing_email.png",
     "Thunderbird_message_source.png",
