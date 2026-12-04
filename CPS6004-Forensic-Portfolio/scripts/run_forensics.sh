@@ -272,21 +272,21 @@ rows.extend([
       "SHA-256":"4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3",
       "Source/Origin":"SHA-256 and size reported in supplied Volatility 3 triage export",
       "Collection/receipt record":"Reported acquisition completion: 17 Sep 2026 10:05:51 BST",
-      "Collector/handler":"Incident records refer to IR-ANALYST; original bytes unavailable",
+      "Collector/handler":"IR-COLLECT; post-copy verification recorded by IR-ANALYST",
       "Examination method":"Supplied examiner triage export and memory notes only",
       "Working/storage path":"Not supplied",
-      "Notes":"Recorded hash was not independently recomputed; do not claim fresh Volatility 3 analysis"
+      "Notes":"Incident log records a post-copy SHA-256 match; raw memory bytes are not supplied here for independent re-hashing, and no fresh Volatility 3 run is claimed"
     },
     {
       "Evidence ID":"EV-15","Item":"WS-LPATEL_NVMe.E01 (full workstation image)",
       "Availability":"Referenced only — E01 image not supplied","Size bytes":"Not available","MD5":"Not available",
-      "SHA-256":"Not independently available",
+      "SHA-256":"3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31",
       "Source/Origin":"SHA-256 reported in supplied incident log",
       "Collection/receipt record":"17 Sep 2026 10:28:11–11:41:22 BST; hardware write blocker Tableau-T356789",
-      "Collector/handler":"See incident log; not independently assumed",
+      "Collector/handler":"IR-COLLECT; verification recorded by IR-ANALYST",
       "Examination method":"Not examined as a file; only the separate reduced teaching image was examined",
       "Working/storage path":"Not supplied",
-      "Notes":"Incident log reports a write-blocked acquisition and verification pass; E01 bytes are not supplied for independent re-hashing"
+      "Notes":"SHA-256 is transcribed from the incident log; E01 bytes are not supplied here for independent re-hashing"
     }
 ])
 with output.open("w", newline="", encoding="utf-8") as f:
