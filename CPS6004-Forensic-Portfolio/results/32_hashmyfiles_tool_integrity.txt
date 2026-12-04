@@ -1,0 +1,8 @@
+HashMyFiles provenance and native Windows execution
+Official product page: https://www.nirsoft.net/utils/hash_my_files.html
+Official 64-bit download: https://www.nirsoft.net/utils/hashmyfiles-x64.zip
+Publisher version: 2.52
+Executable file version: 2.52
+Runner: Windows Server 2022 GitHub-hosted runner
+Downloaded archive SHA-256: 892B7CE8D40E50BCFA2619110828EB76B2733145F5F3DD392D6E1FC97563261B
+Executable SHA-256: E1CD8B61969A5E8FE31A9E07A2E034A3497089765BDAB9218651AD8B44DC33C1
