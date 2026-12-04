@@ -6,76 +6,170 @@ IMAGE="$DATA/Task3_Workstation_Image.dd"
 RESULTS="$ROOT/results"
 SCREENSHOTS="$ROOT/screenshots"
 CASES="$ROOT/cases"
-mkdir -p "$RESULTS" "$SCREENSHOTS" "$CASES"
+CASE_NAME="StMarys_INC_2026_441"
+USERDIR="$HOME/.autopsy/cps6004"
+mkdir -p "$RESULTS" "$SCREENSHOTS" "$CASES" "$USERDIR"
 AUTOPSY_BIN="$(find /opt/autopsy -type f -path '*/bin/autopsy' -print -quit)"
 if [[ -z "$AUTOPSY_BIN" ]]; then
   echo "Autopsy executable was not found under /opt/autopsy" >&2
   exit 5
 fi
+if [[ ! -s "$IMAGE" ]]; then
+  echo "Disk image is missing or empty: $IMAGE" >&2
+  exit 6
+fi
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 export PATH="$JAVA_HOME/bin:$PATH"
+export AUTOPSY_BIN USERDIR RESULTS SCREENSHOTS CASES CASE_NAME IMAGE
 
 {
   echo "Autopsy executable: $AUTOPSY_BIN"
   echo "Autopsy package version: 4.23.1 (release archive SHA-256 verified during installation)"
+  echo "Disk image: $IMAGE"
+  echo "Disk image size: $(stat -c '%s bytes' "$IMAGE")"
   java -version 2>&1
 } | tee "$RESULTS/60_autopsy_execution.txt"
 
-# First create a native Autopsy case and add the original read-only disk image.
-# Keep ingest separate: the previous default-profile ingest exceeded 35 minutes
-# on the runner before a case was created. The case and source attachment are
-# the first verifiable Autopsy milestone.
+# Verify that Autopsy's own command-line option processor is alive before
+# creating a case. This lightweight operation does not touch the evidence.
 set +e
-timeout --signal=TERM --kill-after=30s 8m xvfb-run -a -s "-screen 0 1600x1000x24" "$AUTOPSY_BIN" \
-  --createCase --caseName="StMarys_INC_2026_441" --caseBaseDir="$CASES" \
-  --addDataSource --dataSourcePath="$IMAGE" --runIngest \
-  > "$RESULTS/61_autopsy_add_datasource_console.txt" 2>&1
-rc=$?
+timeout --signal=TERM --kill-after=30s 7m xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  "$AUTOPSY_BIN" --userdir "$USERDIR" --listAllIngestProfiles > "$RESULTS/61_autopsy_cli_probe.txt" 2>&1 &
+  pid=$!
+  for i in $(seq 1 90); do
+    if ! kill -0 "$pid" 2>/dev/null; then
+      wait "$pid"
+      exit $?
+    fi
+    sleep 2
+  done
+  echo "Autopsy CLI probe still running after 180 seconds; capturing diagnostic state."
+  ps -ef > "$RESULTS/62_autopsy_processes.txt"
+  jcmd "$pid" Thread.print > "$RESULTS/63_autopsy_cli_thread_dump.txt" 2>&1 || true
+  wmctrl -l -p > "$RESULTS/64_autopsy_windows.txt" 2>&1 || true
+  xwininfo -root -tree > "$RESULTS/65_autopsy_window_tree.txt" 2>&1 || true
+  import -window root "$SCREENSHOTS/Autopsy_cli_startup_diagnostic.png"
+  identify "$SCREENSHOTS/Autopsy_cli_startup_diagnostic.png"
+  wait "$pid"
+'
+probe_rc=$?
 set -e
-echo "Autopsy case creation and data-source add exit code: $rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-
-CASE_FILE="$(find "$CASES" -type f -name '*.aut' -print -quit)"
-if [[ "$rc" -ne 0 ]]; then
-  echo "Autopsy ingest did not finish (exit $rc); checking whether the native case and source were created before timeout." | tee -a "$RESULTS/60_autopsy_execution.txt"
-  find "$HOME/.autopsy" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/62_autopsy_log_inventory.txt" || true
+echo "Autopsy command-line profile probe exit code: $probe_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+if [[ "$probe_rc" -ne 0 ]] || ! grep -q "Ingest profile list complete" "$RESULTS/61_autopsy_cli_probe.txt"; then
+  echo "Autopsy command-line startup did not complete the profile-list test; see results/61-65 and screenshot diagnostic." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  find "$USERDIR" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/66_autopsy_log_inventory.txt" || true
   while IFS= read -r log; do
-    [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 300 "$log"; }
-  done < "$RESULTS/62_autopsy_log_inventory.txt" > "$RESULTS/63_autopsy_platform_logs.txt" 2>&1 || true
-  if [[ -z "$CASE_FILE" ]]; then
-    find "$CASES" -maxdepth 5 -type f -printf '%P\t%s bytes\n' > "$RESULTS/64_autopsy_case_inventory.txt"
-    echo "No native .aut case was created; Autopsy GUI evidence cannot be captured." >&2
-    exit "$rc"
-  fi
+    [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 500 "$log"; }
+  done < "$RESULTS/66_autopsy_log_inventory.txt" > "$RESULTS/67_autopsy_platform_logs.txt" 2>&1 || true
+  exit 10
 fi
-if [[ -z "$CASE_FILE" ]]; then
-  find "$CASES" -maxdepth 5 -type f -printf '%P\t%s bytes\n' > "$RESULTS/64_autopsy_case_inventory.txt"
-  echo "Autopsy did not create a .aut case file." >&2
-  exit 6
-fi
-echo "Autopsy case file: $CASE_FILE" | tee -a "$RESULTS/60_autopsy_execution.txt"
 
-# Open the case in the actual Autopsy GUI and capture the application window.
-export CASE_FILE AUTOPSY_BIN
+# Create a native Autopsy case in its own short command. A successful return
+# and the .aut file are both required before the disk image is added.
 set +e
-timeout 4m xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
-  "$AUTOPSY_BIN" "$CASE_FILE" >/tmp/autopsy-gui.log 2>&1 &
-  app_pid=$!
-  sleep 70
-  wmctrl -l -p > "'"$RESULTS"'/65_autopsy_windows.txt" 2>&1 || true
-  xwininfo -root -tree > "'"$RESULTS"'/66_autopsy_window_tree.txt" 2>&1 || true
-  import -window root "'"$SCREENSHOTS"'/Autopsy_case_open_in_gui.png"
-  identify "'"$SCREENSHOTS"'/Autopsy_case_open_in_gui.png"
-  cp /tmp/autopsy-gui.log "'"$RESULTS"'/67_autopsy_gui_startup.log" 2>/dev/null || true
-  kill "$app_pid" 2>/dev/null || true
+timeout --signal=TERM --kill-after=30s 10m xvfb-run -a -s "-screen 0 1600x1000x24" \
+  "$AUTOPSY_BIN" --userdir "$USERDIR" --createCase --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+  > "$RESULTS/68_autopsy_create_case_console.txt" 2>&1
+create_rc=$?
+set -e
+echo "Autopsy create-case exit code: $create_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+CASE_FILE="$(find "$CASES" -type f -name '*.aut' -print -quit)"
+if [[ "$create_rc" -ne 0 || -z "$CASE_FILE" ]]; then
+  echo "Native Autopsy case was not created; stopping before data-source processing." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  find "$USERDIR" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/69_autopsy_log_inventory.txt" || true
+  while IFS= read -r log; do
+    [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 500 "$log"; }
+  done < "$RESULTS/69_autopsy_log_inventory.txt" > "$RESULTS/70_autopsy_platform_logs.txt" 2>&1 || true
+  exit 11
+fi
+CASE_DIR="$(dirname "$CASE_FILE")"
+echo "Autopsy native case: $CASE_FILE" | tee -a "$RESULTS/60_autopsy_execution.txt"
+
+# Add the disk image to the native case. Autopsy's ADD_DATA_SOURCE command
+# registers the image and prepares its data-source content; ingest is a
+# separate operation below.
+set +e
+timeout --signal=TERM --kill-after=30s 20m xvfb-run -a -s "-screen 0 1600x1000x24" \
+  "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+  --addDataSource --dataSourcePath="$IMAGE" \
+  > "$RESULTS/71_autopsy_add_datasource_console.txt" 2>&1
+add_rc=$?
+set -e
+echo "Autopsy add-data-source exit code: $add_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+if [[ "$add_rc" -ne 0 ]]; then
+  echo "Autopsy failed while adding the disk image; see results/71 and platform logs." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  exit 12
+fi
+
+# Ask Autopsy for its own data-source object ID, then run the default ingest
+# profile against that object ID.
+set +e
+timeout --signal=TERM --kill-after=30s 5m xvfb-run -a -s "-screen 0 1600x1000x24" \
+  "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+  --listAllDataSources > "$RESULTS/72_autopsy_list_datasources_console.txt" 2>&1
+list_rc=$?
+set -e
+echo "Autopsy list-data-sources exit code: $list_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+if [[ "$list_rc" -ne 0 ]]; then
+  exit 13
+fi
+find "$CASE_DIR" -type f -path '*/Command Output/*' -print > "$RESULTS/73_autopsy_command_output_inventory.txt" || true
+DS_ID="$(grep -Rho '"@dataSourceObjectId"[[:space:]]*:[[:space:]]*"[0-9]+"' "$CASE_DIR/Command Output" 2>/dev/null | head -n1 | grep -o '[0-9]\+' || true)"
+if [[ -z "$DS_ID" ]]; then
+  echo "Autopsy did not return a data-source object ID; cannot run ingest." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  exit 14
+fi
+echo "Autopsy data-source object ID: $DS_ID" | tee -a "$RESULTS/60_autopsy_execution.txt"
+
+set +e
+timeout --signal=TERM --kill-after=60s 45m xvfb-run -a -s "-screen 0 1600x1000x24" \
+  "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+  --runIngest --dataSourceObjectId="$DS_ID" \
+  > "$RESULTS/74_autopsy_ingest_console.txt" 2>&1
+ingest_rc=$?
+set -e
+echo "Autopsy ingest exit code: $ingest_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+if [[ "$ingest_rc" -eq 0 ]]; then
+  echo "Autopsy command-line ingest completed." | tee -a "$RESULTS/60_autopsy_execution.txt"
+else
+  echo "Autopsy ingest did not complete; native case and data-source evidence are retained." | tee -a "$RESULTS/60_autopsy_execution.txt"
+fi
+
+# Open the native case in the actual Autopsy desktop UI and capture the
+# application window. The screenshot is retained even when ingest fails.
+set +e
+timeout --signal=TERM --kill-after=30s 6m xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  "$AUTOPSY_BIN" --userdir "$USERDIR" "$CASE_FILE" > "$RESULTS/75_autopsy_gui_startup.log" 2>&1 &
+  pid=$!
+  window=""
+  for i in $(seq 1 120); do
+    window=$(wmctrl -l 2>/dev/null | grep -i autopsy | head -n1 | awk "{print \$1}" || true)
+    if [[ -n "$window" ]]; then break; fi
+    if ! kill -0 "$pid" 2>/dev/null; then break; fi
+    sleep 2
+  done
+  wmctrl -l -p > "$RESULTS/76_autopsy_gui_windows.txt" 2>&1 || true
+  xwininfo -root -tree > "$RESULTS/77_autopsy_gui_window_tree.txt" 2>&1 || true
+  if [[ -n "$window" ]]; then
+    wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
+    sleep 20
+    import -window "$window" "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
+  else
+    import -window root "$SCREENSHOTS/Autopsy_gui_startup_diagnostic.png"
+  fi
+  identify "$SCREENSHOTS"/*.png
+  kill "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
 '
 gui_rc=$?
 set -e
-echo "Autopsy GUI screenshot exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-if [[ "$gui_rc" -ne 0 || ! -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
-  exit 7
+echo "Autopsy GUI capture exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+if [[ "$gui_rc" -ne 0 ]]; then
+  exit 15
 fi
 
-# The raw disk has already been parsed independently with Sleuth Kit.
-# Autopsy case creation and GUI source inspection are recorded separately from
-# any future full ingest run; do not describe this as completed ingest.
-echo "Autopsy case and disk image were added. Ingest result is recorded above; the GUI screenshot documents the native case and source state." | tee -a "$RESULTS/60_autopsy_execution.txt"
+# Save a fresh inventory and ingest status for the report.
+find "$CASE_DIR" -maxdepth 5 -type f -printf '%P\t%s bytes\n' | sort > "$RESULTS/78_autopsy_case_inventory.txt"
+if [[ "$ingest_rc" -ne 0 ]]; then
+  exit 16
+fi
