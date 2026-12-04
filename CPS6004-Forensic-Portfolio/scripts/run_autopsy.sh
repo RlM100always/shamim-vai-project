@@ -182,6 +182,30 @@ run_autopsy_gui() {
     import -window "$window" "$screenshot"
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
+
+    # Capture the native Deleted Files view from the same open Autopsy case.
+    xdotool mousemove 78 181 click 1 || true
+    sleep 6
+    deleted_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \$1}" || true)
+    if [[ -n "$deleted_window" ]]; then
+      wmctrl -ir "$deleted_window" -b add,maximized_vert,maximized_horz || true
+      import -window "$deleted_window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
+      identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
+      echo "Captured visible Autopsy Deleted Files view: $deleted_window" >> "$gui_log"
+    fi
+
+    # Return to Data Sources and capture the registered raw-image entry again
+    # after navigating the application's left-hand evidence tree.
+    xdotool mousemove 82 126 click 1 || true
+    xdotool key --clearmodifiers Right || true
+    sleep 5
+    source_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \$1}" || true)
+    if [[ -n "$source_window" ]]; then
+      import -window "$source_window" "$SCREENSHOTS/Autopsy_data_source_view.png"
+      identify "$SCREENSHOTS/Autopsy_data_source_view.png"
+      echo "Captured visible Autopsy data-source tree view: $source_window" >> "$gui_log"
+    fi
+
     xdotool key --clearmodifiers alt+F4 || true
     sleep 3
     kill "$launcher_pid" 2>/dev/null || true
