@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - 'CPS6004-Forensic-Portfolio/report/draft_report.md'
+      - 'CPS6004-Forensic-Portfolio/report/format_report.py'
+      - 'CPS6004-Forensic-Portfolio/report/stmarys_logo.jpg'
       - 'CPS6004-Forensic-Portfolio/scripts/build_report.sh'
       - 'CPS6004-Forensic-Portfolio/results/60_autopsy_execution.txt'
       - 'CPS6004-Forensic-Portfolio/results/79_autopsy_solr_and_ingest_diagnostics.txt'
@@ -30,7 +32,7 @@ jobs:
       - name: Install report tools
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pandoc libreoffice-writer unzip fonts-liberation
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pandoc libreoffice-writer unzip fonts-liberation python3-docx
 
       - name: Restore supplied template and appendices
         run: |
