@@ -21,7 +21,7 @@ test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
 test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
 test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
 test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
-test -s "$SCREENSHOTS/Autopsy_file_types_view.png"
+test -s "$SCREENSHOTS/Autopsy_data_source_view.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
@@ -131,7 +131,7 @@ cat <<'EOF' >> "$FINAL_MD"
 
 **Autopsy 4.23.1 — File Types view**
 
-![Autopsy File Types view](../screenshots/Autopsy_file_types_view.png)
+![Autopsy File Types view](../screenshots/Autopsy_data_source_view.png)
 
 ## Appendix D. Forensic Timeline Master Reference
 
