@@ -57,7 +57,26 @@ run_autopsy() {
     openbox --sm-disable >/tmp/cps6004-openbox.log 2>&1 &
     wm_pid=$!
     sleep 2
-    "$@"
+    "$@" &
+    pid=$!
+    (
+      while kill -0 "$pid" 2>/dev/null; do
+        dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
+        if [[ -n "$dialog" ]]; then
+          xdotool windowactivate --sync "$dialog" || true
+          xdotool key --clearmodifiers Return || true
+          echo "Dismissed Autopsy first-run Information dialog."
+        fi
+        sleep 2
+      done
+    ) &
+    watcher=$!
+    set +e
+    wait "$pid"
+    rc=$?
+    set -e
+    kill "$watcher" 2>/dev/null || true
+    exit "$rc"
   ' _ "$@"
 }
 
@@ -72,6 +91,12 @@ timeout --signal=TERM --kill-after=30s 7m dbus-run-session -- xvfb-run -a -s "-s
   "$AUTOPSY_BIN" --userdir "$USERDIR" --listAllIngestProfiles > "$RESULTS/61_autopsy_cli_probe.txt" 2>&1 &
   pid=$!
   for i in $(seq 1 90); do
+    dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
+    if [[ -n "$dialog" ]]; then
+      xdotool windowactivate --sync "$dialog" || true
+      xdotool key --clearmodifiers Return || true
+      echo "Dismissed Autopsy first-run Information dialog."
+    fi
     if ! kill -0 "$pid" 2>/dev/null; then
       wait "$pid"
       exit $?
@@ -173,6 +198,12 @@ timeout --signal=TERM --kill-after=30s 6m dbus-run-session -- xvfb-run -a -s "-s
   pid=$!
   window=""
   for i in $(seq 1 150); do
+    dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
+    if [[ -n "$dialog" ]]; then
+      xdotool windowactivate --sync "$dialog" || true
+      xdotool key --clearmodifiers Return || true
+      echo "Dismissed Autopsy first-run Information dialog."
+    fi
     window=$(wmctrl -l 2>/dev/null | grep -i autopsy | head -n1 | awk "{print \$1}" || true)
     if [[ -n "$window" ]]; then break; fi
     if ! kill -0 "$pid" 2>/dev/null; then break; fi
