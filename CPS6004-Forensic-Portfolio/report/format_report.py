@@ -202,7 +202,7 @@ if not logo_svg.is_file():
     raise FileNotFoundError(f"University of Hull logo asset not found: {logo_svg}")
 
 svg_text = logo_svg.read_text(encoding="utf-8")
-svg_text = re.sub(r"<svg\\b", '<svg fill="#102B57"', svg_text, count=1)
+svg_text = re.sub(r"<svg\b", '<svg fill="#102B57"', svg_text, count=1)
 temporary_svg = logo_png.with_suffix(".navy.svg")
 temporary_svg.write_text(svg_text, encoding="utf-8")
 subprocess.run(
@@ -224,7 +224,7 @@ insert_paragraph(
     align=WD_ALIGN_PARAGRAPH.CENTER, size=10, color=BLUE, after=35
 )
 insert_paragraph(
-    "Digital Forensics and Cybercrime\\nInvestigation Portfolio",
+    "Digital Forensics and Cybercrime\nInvestigation Portfolio",
     align=WD_ALIGN_PARAGRAPH.CENTER, size=22, bold=True, color=NAVY, after=12
 )
 insert_paragraph(
