@@ -248,41 +248,16 @@ details = [
     ("Lecturer", "Harshil Joshi"),
     ("Student name", "Wahid Tausif Islam"),
 ]
-cover_table = doc.add_table(rows=len(details), cols=2)
-anchor.addprevious(cover_table._tbl)
-cover_table.alignment = WD_TABLE_ALIGNMENT.CENTER
-cover_table.autofit = False
-cover_table.style = "Normal Table"
-
-# Remove all table borders: the reference cover uses open two-column details.
-tbl_pr = cover_table._tbl.tblPr
-borders = tbl_pr.first_child_found_in("w:tblBorders")
-if borders is None:
-    borders = OxmlElement("w:tblBorders")
-    tbl_pr.append(borders)
-for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
-    node = borders.find(qn("w:" + edge))
-    if node is None:
-        node = OxmlElement("w:" + edge)
-        borders.append(node)
-    node.set(qn("w:val"), "nil")
-
-for i, (label, value) in enumerate(details):
-    row = cover_table.rows[i]
-    row.cells[0].width = Inches(1.65)
-    row.cells[1].width = Inches(4.95)
-    for j, cell in enumerate(row.cells):
-        cell.width = Inches(1.65 if j == 0 else 4.95)
-        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-        set_cell_margins(cell, top=105, start=0, bottom=105, end=0)
-        cell.text = label if j == 0 else value
-        for paragraph in cell.paragraphs:
-            paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            paragraph.paragraph_format.space_before = Pt(1)
-            paragraph.paragraph_format.space_after = Pt(1)
-            paragraph.paragraph_format.line_spacing = 1.0
-            for run in paragraph.runs:
-                set_run(run, 10, bold=False, color=BLUE if j == 0 else TEXT)
+# Use tab-aligned paragraphs instead of a bordered table, matching the reference layout.
+for label, value in details:
+    detail = insert_paragraph(align=WD_ALIGN_PARAGRAPH.LEFT, after=0)
+    detail.paragraph_format.space_before = Pt(8)
+    detail.paragraph_format.space_after = Pt(8)
+    detail.paragraph_format.tab_stops.add_tab_stop(Inches(1.75))
+    label_run = detail.add_run(label)
+    set_run(label_run, 10, color=BLUE)
+    value_run = detail.add_run("\\t" + value)
+    set_run(value_run, 10, color=TEXT)
 
 page_break = insert_paragraph(after=0)
 page_break.add_run().add_break(WD_BREAK.PAGE)
