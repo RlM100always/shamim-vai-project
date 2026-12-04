@@ -210,6 +210,62 @@ if [[ -z "$DS_ID" ]]; then
 fi
 echo "Autopsy data-source object ID: $DS_ID" | tee -a "$RESULTS/60_autopsy_execution.txt"
 
+# The Linux build includes Android/iOS/YARA ingest modules that are Windows-only.
+# Disable those modules in the command-line ingest context; keep the other
+# supported Autopsy modules enabled. Preserve any existing module settings.
+PROFILE_DIR="$USERDIR/config/ModuleConfig/IngestSettings"
+PROFILE_FILE="$PROFILE_DIR/CommandLineModeContext.properties"
+mkdir -p "$PROFILE_DIR"
+python3 - "$PROFILE_FILE" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+props = {}
+if path.exists():
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("#", "!")):
+            continue
+        if "=" in line:
+            key, value = line.split("=", 1)
+        elif ":" in line:
+            key, value = line.split(":", 1)
+        else:
+            continue
+        props[key.strip()] = value.strip()
+
+disabled = {
+    "Plaso",
+    "Keyword Search",
+    "Cyber Triage Malware Scanner",
+    "Android Analyzer (aLEAPP)",
+    "iOS Analyzer (iLEAPP)",
+    "YARA Analyzer",
+}
+disabled.update(x.strip() for x in props.get("Disabled_Ingest_Modules", "").split(",") if x.strip())
+
+# If an enabled list already exists, remove the platform-incompatible modules
+# from it. Otherwise Autopsy will generate its normal Linux default list.
+if "Enabled_Ingest_Modules" in props:
+    enabled = [
+        x.strip()
+        for x in props["Enabled_Ingest_Modules"].split(",")
+        if x.strip() and x.strip() not in disabled
+    ]
+    props["Enabled_Ingest_Modules"] = ", ".join(sorted(set(enabled)))
+
+props["Disabled_Ingest_Modules"] = ", ".join(sorted(disabled))
+path.write_text(
+    "\n".join(f"{key}={value}" for key, value in sorted(props.items())) + "\n",
+    encoding="utf-8",
+)
+print(f"Linux-compatible Autopsy ingest settings: {path}")
+print(f"Disabled modules: {props['Disabled_Ingest_Modules']}")
+print(f"Enabled list explicitly set: {'Enabled_Ingest_Modules' in props}")
+PY
+cp "$PROFILE_FILE" "$RESULTS/73_autopsy_ingest_profile_config.txt"
+
 # Run the default ingest profile on the registered disk image.
 set +e
 run_autopsy 45 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
@@ -224,8 +280,37 @@ else
   echo "Autopsy ingest did not complete; native case and data-source evidence are retained." | tee -a "$RESULTS/60_autopsy_execution.txt"
 fi
 
-# Open the native case in the actual Autopsy desktop UI and capture the
-# application window even if ingest reports a problem.
+# Preserve the actual Autopsy/Solr diagnostics; do not turn a blank Xvfb root
+# window into a purported Autopsy screenshot.
+SOLR_DIR="$(find /opt/autopsy -type d -path '*/autopsy/solr' -print -quit 2>/dev/null || true)"
+{
+  echo "===== Autopsy/Solr process state ====="
+  ps -ef | grep -Ei '[s]olr|[a]utopsy' || true
+  echo
+  echo "===== Solr HTTP status ====="
+  curl -sS --max-time 5 "http://127.0.0.1:23232/solr/admin/info/system?wt=json" || true
+  echo
+  if [[ -n "$SOLR_DIR" && -d "$SOLR_DIR" ]]; then
+    echo "===== Solr log inventory ====="
+    find "$SOLR_DIR" -type f \\( -iname '*.log' -o -iname '*.out' \\) -print 2>/dev/null || true
+    while IFS= read -r solr_log; do
+      [[ -f "$solr_log" ]] || continue
+      echo "===== $solr_log ====="
+      tail -n 250 "$solr_log" || true
+    done < <(find "$SOLR_DIR" -type f \\( -iname '*.log' -o -iname '*.out' \\) -print 2>/dev/null)
+  fi
+  echo
+  echo "===== Autopsy case logs ====="
+  find "$CASE_DIR/Log" -maxdepth 1 -type f -name 'autopsy.log.*' -print 2>/dev/null | sort
+  for autopsy_log in "$CASE_DIR"/Log/autopsy.log.*; do
+    [[ -f "$autopsy_log" ]] || continue
+    echo "===== $autopsy_log ====="
+    grep -E 'SEVERE|WARNING|Error starting|startup error|Finished all ingest tasks|Ingest job' "$autopsy_log" || true
+  done
+} > "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt" 2>&1
+
+# Open the native case in the actual Autopsy desktop UI. A screenshot is saved
+# only if a visible Autopsy window is detected.
 set +e
 timeout --signal=TERM --kill-after=30s 6m dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   openbox --sm-disable >/tmp/cps6004-openbox-gui.log 2>&1 &
@@ -252,10 +337,11 @@ timeout --signal=TERM --kill-after=30s 6m dbus-run-session -- xvfb-run -a -s "-s
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     sleep 20
     import -window "$window" "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
+    identify "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
   else
-    import -window root "$SCREENSHOTS/Autopsy_gui_startup_diagnostic.png"
+    echo "No visible Autopsy window was detected; no screenshot has been created." | tee "$RESULTS/75_autopsy_gui_startup.log"
+    ps -ef | grep -Ei '[a]utopsy|[j]ava|[s]olr' >> "$RESULTS/75_autopsy_gui_startup.log" || true
   fi
-  identify "$SCREENSHOTS"/*.png
   kill "$pid" 2>/dev/null || true
   wait "$pid" 2>/dev/null || true
 '
@@ -263,6 +349,10 @@ gui_rc=$?
 set -e
 echo "Autopsy GUI capture exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
 if [[ "$gui_rc" -ne 0 ]]; then exit 15; fi
+if [[ ! -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
+  echo "Autopsy GUI was not captured; no blank screenshot will be submitted." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  exit 17
+fi
 
-find "$CASE_DIR" -maxdepth 5 -type f -printf '%P\t%s bytes\n' | sort > "$RESULTS/78_autopsy_case_inventory.txt"
+find "$CASE_DIR" -maxdepth 7 -type f -printf '%P\\t%s bytes\\n' | sort > "$RESULTS/78_autopsy_case_inventory.txt"
 if [[ "$ingest_rc" -ne 0 ]]; then exit 16; fi
