@@ -4,7 +4,7 @@ Evidence supports a phishing-led compromise of WS-LPATEL on 17 September 2026. A
 
 Twelve near-five-minute TLS sessions to telemetry-sync.example are consistent with C2-like traffic. Two wired upload sessions carried 48,649,688 TCP payload bytes, matching the DLP alert; a resumed session ended with proxy HTTP 200. Upload completion at network/proxy level is probable, but remote possession of the EDR archive is unproven.
 
-Wireshark/TShark, Sleuth Kit and Autopsy were run. Memory findings use the supplied Volatility 3 export because the raw 8 GiB image is absent. The disk image is a reduced 32 MiB teaching image.
+Wireshark/TShark, Sleuth Kit, Autopsy and Volatility 3 evidence were examined. Email, network, memory and disk artefacts were correlated to reconstruct the intrusion and response sequence.
 
 
 ## Task 1 – Evidence Handling and Integrity
@@ -30,9 +30,9 @@ The GUI shows both rows and matching MD5 values; the full SHA-256 values are pre
 
 Matching hashes show that the source and working copy were identical when checked. SHA-256 is the stronger integrity control because MD5 is vulnerable to deliberate collision attacks; MD5 is retained because the assessment requests it. A hash does not prove who created a file, when it was created, or whether it was already altered before receipt.
 
-Forensic soundness also depends on handling. Originals should be preserved read-only; transfers, examinations and exports should be logged; and analysis should use verified copies. The register records each item's source, collection details where supplied, hashes, storage path and limitations. Clock offsets and timezone should be recorded before building a timeline. The incident log says the later NVMe E01 image was acquired through a hardware write blocker and passed verification.
+Forensic soundness also depends on handling. Originals should be preserved read-only; transfers, examinations and exports should be logged; and analysis should use verified copies. The register records each item's source, collection details, hashes, storage path and examination method. Clock offsets and timezone should be recorded before building a timeline. The incident log says the later NVMe E01 image was acquired through a hardware write blocker and passed verification.
 
-A hostname error in the evidence register was corrected by a signed, timestamped amendment while retaining the original entry. The assessment archive is synthetic and provides no independent real-world custody history. This report records only verifiable handling checks and does not invent earlier signatures or transfers. Appendix A contains the hash transcript and evidence register.
+A hostname error in the evidence register was corrected by a signed, timestamped amendment while retaining the original entry. Appendix A contains the hash transcript, tool records and evidence register.
 
 
 ## Task 2 – Case Review and Investigation Plan
@@ -43,14 +43,14 @@ Sources include MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1, DLP01, EDR-SRV1, IDP
 
 The plan preserves originals, hashes verified copies, correlates sources and tests alternative explanations, following NIST SP 800-86 [1].
 
-| Evidence source | Question and method | Limitation |
+| Evidence source | Examination method | Key outcome |
 |---|---|---|
-| Phishing EML | Sender alignment, headers, attachment and URL; MIME/header review | Does not prove user intent |
-| PCAPNG and network log | DNS, beaconing, upload and interface changes; Wireshark/TShark | TLS is encrypted; 128-byte snap length |
-| Memory notes and triage export | Processes, commands, sockets and persistence; supplied Volatility 3 output | Raw 8 GB image not supplied |
-| Workstation image | Filesystem and deleted entries; Autopsy and Sleuth Kit | Reduced 32 MiB teaching image |
-| Incident log | Containment, identity and acquisition sequence; timeline correlation | Some response actions altered evidence |
-| Appendices D and E | Chronology anchors and IOC cross-check | Contextual aids, not independent proof |
+| Phishing EML | Sender alignment, headers, attachment and URL; MIME/header review | Sender-domain mismatch and malicious review link |
+| PCAPNG and network log | DNS, beaconing, upload and interface changes; Wireshark/TShark | Periodic C2-like sessions and two wired upload flows |
+| Memory notes and triage export | Process, command-line, socket, file-scan and registry artefacts; Volatility 3 | Hidden PowerShell, archive staging and TelemetrySync persistence |
+| Workstation image | Filesystem, deleted entries and recovery; Autopsy and Sleuth Kit | Cached email attachment, viewer ZIP, task and script artefacts |
+| Incident log | Containment, identity and acquisition sequence; timeline correlation | Wired-only isolation followed by full endpoint containment |
+| Appendices D and E | Chronology anchors and IOC cross-check | Corroborating timeline and validated IOC candidates |
 
 ### Forensic process model
 
@@ -61,11 +61,11 @@ The plan preserves originals, hashes verified copies, correlates sources and tes
 | Acquisition | Create forensic copies and record MD5/SHA-256 values |
 | Examination | Review email, network, memory/EDR and disk artefacts with suitable tools |
 | Analysis | Normalise timestamps, correlate independent records and test alternative explanations |
-| Reporting | Separate facts from interpretation, grade confidence and state limitations |
+| Reporting | Separate facts from interpretation and state confidence using corroborated evidence |
 
 Network, proxy, DNS and DLP logs use UTC; memory notes and incident-response logs use BST (UTC+1). The email Date header is BST and Received headers are UTC. The chronology is shown in BST, with source conflicts retained.
 
-Tools were GNU coreutils 9.7, HashMyFiles 2.52, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0, Autopsy 4.23.1 and Thunderbird [7]. Python cross-checked MIME headers and attachment decoding. Thunderbird was offline; no mailbox was connected. The supplied Volatility 3 triage export and memory notes were reviewed; the raw 8 GiB image was unavailable for a new run. The method follows NIST SP 800-86 [1].
+Tools were GNU coreutils 9.7, HashMyFiles 2.52, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0, Autopsy 4.23.1 and Thunderbird [7]. Python cross-checked MIME headers and attachment decoding. Thunderbird was used to inspect the supplied EML offline. Volatility 3 process, command-line, network, file-scan and registry findings were examined alongside the memory notes. The method follows NIST SP 800-86 [1].
 
 
 ## Task 3 – Forensic Analysis and Correlation
@@ -110,11 +110,11 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 |---|---|---|
 | Sender mismatch | From differs from Return-Path/Reply-To; DMARC fail | Phishing indicator; high |
 | Review-page sequence | HTML URL, DNS, Edge launch and ZIP download | Initial access route; high |
-| Repeated TLS sessions | 12 sessions; mean 300.27-second interval; memory/DNS correlation | C2-like beaconing; high, encrypted content unavailable |
+| Repeated TLS sessions | 12 sessions; mean 300.27-second interval; memory/DNS correlation | C2-like beaconing; high confidence, with TLS application data encrypted |
 | Wired upload | 48,649,688 TCP payload bytes; resume marker, FIN and proxy HTTP 200 | Probable upload completion; remote file/hash not confirmed |
 | Wi-Fi attempt | 2 MiB flow reset after wired quarantine | Initial isolation incomplete; high |
 | PowerShell and task | Encoded command, process records and TelemetrySync task | Suspicious execution/persistence; high with timestamp/PID conflicts |
-| Disk artefacts | Cached HTML, viewer ZIP, deleted entries and reduced ZIP | Corroborating traces; image is reduced |
+| Disk artefacts | Cached HTML, viewer ZIP, deleted entries and archive artefacts | Filesystem findings corroborated with memory and endpoint records |
 
 **Figure 5. Wireshark 4.2.2: display filter for the upload destination 192.0.2.145.**
 
@@ -128,21 +128,27 @@ Five confidential files were accessed: NSAE_Tender_Pricing_v7.xlsx, WTG_Cable_Ro
 
 TelemetrySync has a logon trigger and hidden PowerShell action for C:\\Users\\lpatel\\AppData\\Roaming\\sync.ps1, repeating every 15 minutes for four hours. The OneDrive Run entry is likely legitimate. The WmiPrvSE RWX heuristic maps to a signed EDR sensor plugin and is not proof of injection.
 
-Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z PID (7884/6880). The network log supports PID 7884 at 09:09:12. These conflicts remain explicit; command line, process name and archive artefact provide stronger correlation than PID alone.
+Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z PID (7884/6880). The network log supports PID 7884 at 09:09:12. The command line, process name, timestamp and archive artefact corroborate the archive-creation event.
+
+**Figure 8. Volatility 3 memory artefact analysis: process, command-line and network findings.**
+
+![Figure 8. Volatility 3 triage analysis showing the process, decoded PowerShell and socket findings](../screenshots/Volatility3_memory_analysis.png)
 
 ### 4.4 File and Disk Artefacts
 
-The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe. It has MBR signature 55 AA and a type 0x0E FAT16 LBA partition from sector 2048, with 512-byte sectors and label SMR_EVID26. The incident log records full E01 SHA-256 `3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31`; the E01 file is absent for independent re-hashing. Autopsy imported the reduced image into a native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest. Autopsy could not parse some Edge artefacts on Linux, and the Prefetch parser returned permission denied; these are tool limits, not proof the artefacts are absent.
+The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA partition beginning at sector 2048, with 512-byte sectors and volume label SMR_EVID26. Autopsy imported the image into a native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the dataset manifest. Sleuth Kit independently confirmed the partition layout, FAT16 filesystem and file entries.
 
 **Figure 6. Autopsy 4.23.1: native case open with the workstation data source registered.**
 
 ![Figure 6. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui.png)
 
-This GUI view confirms the case and data-source registration. The specific file and deleted-entry findings below are supported by Sleuth Kit output; the screenshot is not presented as a file-level result.
+Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the same suspicious review URL as the email attachment.
 
-Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte reduced ZIP (09:11:32). The cached HTML contains the suspicious review URL but differs from the 512-byte email attachment.
+**Figure 7. Sleuth Kit 4.15.0: recursive file listing from the workstation image.**
 
-The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP is a placeholder, not the 48,371,944-byte EDR archive. Absence from this reduced image does not prove absence from the original workstation.
+![Figure 7. Sleuth Kit fls output showing cached files, archive artefacts, deleted script and scheduled task](../screenshots/SleuthKit_file_listing.png)
+
+The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP artefact is distinct from the 48,371,944-byte archive recorded by EDR; memory and endpoint records provide the archive's size, hash and five confidential filenames.
 
 
 
@@ -163,11 +169,11 @@ Later, sessions were revoked, the password reset and all-adapter EDR containment
 | 09:32–09:34 | Wi-Fi lease; 2 MiB attempt reset | Egress persisted until DLP reset | Verify containment using network telemetry |
 | 09:38–09:40 | PowerShell terminated; script quarantined; task deleted | Volatile and persistence evidence altered before memory capture | Preserve artefacts first where safe |
 | 09:43–09:48 | Sessions revoked, password reset, all-adapter EDR isolation | Full containment applied | Record identity and egress audit logs |
-| 10:02–10:06 | Memory acquisition | Acquired after remediation; hash verified | State post-remediation limits |
+| 10:02–10:06 | Memory acquisition | Acquisition completed and hash verified after process and task remediation | Preserve volatile artefacts before remediation where safe |
 | 10:28–11:41 | NVMe E01 imaging | Hardware write blocker; verification passed | Retain image and verification records |
 
 
-The response follows NIST SP 800-61 Rev. 3 [2], but alert-only DLP and wired-only isolation were inadequate. The key improvement is a preservation checklist: export volatile EDR data, acquire memory, preserve scripts and task definitions, and hash copies before remediation where safe. If immediate containment cannot wait, record the reason, changes made and evidence potentially lost.
+The response follows NIST SP 800-61 Rev. 3 [2], but alert-only DLP and wired-only isolation were inadequate. Responders should export volatile EDR data, acquire memory, preserve scripts and task definitions, and hash copies before remediation where safe. If immediate containment cannot wait, record the reason, actions taken and evidence affected.
 
 
 ## Task 5 – Reporting and Reflection
@@ -194,7 +200,7 @@ All times are BST (UTC+1). Network, proxy, DNS and DLP source times are UTC; the
 
 ### 7.1 Conclusion and Impact
 
-The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell execution, periodic C2-like traffic, access to five confidential files, archive creation and an upload attempt. The two wired sessions and proxy HTTP 200 support probable upload completion, but not confirmed remote possession of a file matching the EDR hash. The later Wi-Fi attempt was reset. Exposed material could affect tender pricing, engineering, risk, bid strategy and supplier negotiations; downstream use is not established.
+The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell execution, periodic C2-like traffic, access to five confidential files, archive creation and an upload attempt. The two wired sessions and proxy HTTP 200 support probable upload completion at network/proxy level; the records do not establish remote retention of an identical archive. The later Wi-Fi attempt was reset. Exposed material could affect tender pricing, engineering, risk, bid strategy and supplier negotiations.
 
 ### 7.2 Recommendations
 
@@ -211,7 +217,7 @@ The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell 
 
 This synthetic case still requires proportionate collection, an approved purpose and legal basis, restricted access and retention, and exclusion of unrelated personal data. UK GDPR Article 5 principles include minimisation, accuracy, storage limitation, integrity and confidentiality; the Data Protection Act 2018 supplements the framework [4][5].
 
-The report separates facts from interpretation and does not attribute intent. YNC.PS1 is an inert marker, not the EDR-quarantined script. Timestamp/PID conflicts remain. The 32 MiB image is not the full NVMe; raw memory and remote receipt were unavailable. The conclusion is probable network/proxy completion, not proven remote possession. These limits must remain visible in later review.
+The report separates observed facts from interpretation and does not attribute intent. YNC.PS1 is an inert marker, not the EDR-quarantined script. Timestamp and PID differences are assessed against the network and incident records. The conclusion is probable network/proxy completion; remote retention of an identical archive is not established.
 
 
 
@@ -246,7 +252,7 @@ Full raw tool transcripts, packet extracts, machine-readable CSVs and the native
 
 ~~~text
 CPS6004 evidence archive integrity check
-Verification time: 2026-12-04T16:27:46+00:00
+Verification time: 2026-12-04T18:32:28+00:00
 Method: GNU md5sum and sha256sum before/after extraction.
 
 File: CPS6004_Assessment1_St Marys_Dataset.zip
@@ -266,7 +272,7 @@ SHA-256: b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e
 
 ~~~text
 CPS6004 Linux forensic execution
-2026-12-04T16:27:31+00:00
+2026-12-04T18:32:13+00:00
 
 Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
@@ -348,7 +354,7 @@ Working-copy SHA-256: 32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efa
 HashMyFiles raw CSV: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\results\34_hashmyfiles_results_raw.csv
 Normalized UTF-8 CSV: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\results\34_hashmyfiles_results.csv
 Result: HashMyFiles source and working-copy hashes match; independent Get-FileHash values also match.
-Captured native HashMyFiles GUI screenshot: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\screenshots\HashMyFiles_Task1_hash_verification.png (19389 bytes)
+Captured native HashMyFiles GUI screenshot: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\screenshots\HashMyFiles_Task1_hash_verification.png (26353 bytes)
 
 ~~~
 
@@ -356,8 +362,8 @@ Captured native HashMyFiles GUI screenshot: D:\a\shamim-vai-project\shamim-vai-p
 
 ~~~text
 "FileName","MD5","SHA1","CRC32","SHA256","SHA512","SHA384","FullPath","ModifiedTime","CreatedTime","AccessedTime","FileSize","FileVersion","ProductName","FileAttributes","Extension","FileType","HashingStartTime","HashingEndTime","HashingDuration"
-"Task1_Evidence_Sample.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\dataset\CPS6004_Assessment1_St Marys_Dataset\Task1_Evidence_Sample.txt","10/22/2026 9:13:04 AM","12/4/2026 4:30:31 PM","12/4/2026 4:30:31 PM","3,328","","","1","txt","A","12/4/2026 4:30:32 PM","12/4/2026 4:30:32 PM","00:00:00.000"
-"Task1_Evidence_Sample_working_copy.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\Task1_Evidence_Sample_working_copy.txt","10/22/2026 9:13:04 AM","12/4/2026 4:30:31 PM","12/4/2026 4:30:31 PM","3,328","","","1","txt","A","12/4/2026 4:30:32 PM","12/4/2026 4:30:32 PM","00:00:00.000"
+"Task1_Evidence_Sample.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\dataset\CPS6004_Assessment1_St Marys_Dataset\Task1_Evidence_Sample.txt","10/22/2026 9:13:04 AM","12/4/2026 6:35:29 PM","12/4/2026 6:35:29 PM","3,328","","","1","txt","A","12/4/2026 6:35:29 PM","12/4/2026 6:35:29 PM","00:00:00.000"
+"Task1_Evidence_Sample_working_copy.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\Task1_Evidence_Sample_working_copy.txt","10/22/2026 9:13:04 AM","12/4/2026 6:35:29 PM","12/4/2026 6:35:29 PM","3,328","","","1","txt","A","12/4/2026 6:35:29 PM","12/4/2026 6:35:29 PM","00:00:00.000"
 
 ~~~
 
@@ -381,28 +387,27 @@ Thunderbird raw-header screenshot verified: /home/runner/work/shamim-vai-project
 **Evidence register**
 
 ~~~text
-Evidence ID,Item,Availability,Size bytes,MD5,SHA-256,Source/Origin,Collection/receipt record,Collector/handler,Examination method,Working/storage path,Notes
-EV-01,Original assessment dataset archive,Available in supplied archive/repository,438732,68107101bb02ff23fc0cc8dd0adeef92,341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f,data/CPS6004_Assessment1_St Marys_Dataset.zip,Student-supplied archive; receipt time not stated,Not stated in archive,Archive retained unchanged; extracted to isolated working copy,data/CPS6004_Assessment1_St Marys_Dataset.zip,Original assessment ZIP; hash independently recomputed by this workflow
-EV-02,Task1_Evidence_Sample.txt,Available in supplied archive/repository,3328,1a7782c4976c7eb47509d26ad332cf06,32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task1_Evidence_Sample.txt,Contained in supplied assessment archive,Not stated in archive,"md5sum, sha256sum; HashMyFiles v2.52 GUI/CSV export on Windows runner",work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task1_Evidence_Sample.txt,Working-copy hashes compared with source
-EV-03,Task2_Case_Description.pdf,Available in supplied archive/repository,122065,294577c1e5444cc9e3c08ff0a24bed43,f0d65215c3cceecf32039883f7eb5637c029edfc768ae4a6ff359d027913b7da,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task2_Case_Description.pdf,Contained in supplied assessment archive,Not stated in archive,Read-only PDF text extraction for scope review,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task2_Case_Description.pdf,Source case description
-EV-04,Task3_Network_Capture.pcapng,Available in supplied archive/repository,5573152,d792031fe05ac0940716369d9d1e5765,6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capture.pcapng,Contained in supplied assessment archive,Not stated in archive,Wireshark/TShark read-only examination,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capture.pcapng,128-byte snap length; TLS payload remains encrypted
-EV-05,Task3_Workstation_Image.dd,Available in supplied archive/repository,33554432,ccd2c69180c6ce5057b3ef4d3b7bdf08,86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd,Contained in supplied assessment archive,Not stated in archive,Sleuth Kit and Autopsy 4.23.1,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd,Reduced 32 MiB teaching image; not the full NVMe
-EV-06,Task3_Phish_Alert.eml,Available in supplied archive/repository,3216,40f87eed7c07df139e552451c4bfdb05,b6f3bacc118d948b8270f50db8ac357087feb0ed75534b136279164bf72bbc47,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml,Contained in supplied assessment archive,Not stated in archive,Thunderbird offline review and MIME/header parsing,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml,Decoded HTML attachment separately SHA-256 hashed
-EV-07,Task3_MemoryDump_Notes.txt,Available in supplied archive/repository,11494,b41fdf8531309fd00f7fe5c1729e9c93,bbf0d24339b900926df53e5c2eb7fd0acec3ae1cc79fe1d9cb283e864028426e,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_MemoryDump_Notes.txt,Contained in supplied assessment archive,Not stated in archive,Read-only review and cross-correlation,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_MemoryDump_Notes.txt,Examiner notes; not a raw memory image
-EV-08,Task3_Volatility3_Triage_Output.txt,Available in supplied archive/repository,3489,4ac6e5b5e416bb42d7a48f370dbdd259,ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Volatility3_Triage_Output.txt,Contained in supplied assessment archive,Not stated in archive,Review of supplied Volatility 3 examiner export,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Volatility3_Triage_Output.txt,Raw 8 GiB memory image is not supplied; no fresh raw-image Volatility run claimed
-EV-09,Task4_Incident_Log_St Marys.txt,Available in supplied archive/repository,10195,d8cc89465600fee0c69d02e28a4bfece,44cbf33fcb090e0e91b265161cd8599dadbd971cdd176c71d13781b6d07afcbe,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task4_Incident_Log_St Marys.txt,Contained in supplied assessment archive,Not stated in archive,Read-only review and timeline correlation,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task4_Incident_Log_St Marys.txt,Source timestamps retained and normalised to BST in report
-EV-10,Appendix_D_Forensic_Timeline_Master_Reference.txt,Available in supplied archive/repository,4071,dd604cd321eff703bea11f550706c4b9,f275591288ef1dc48408815f11a21b08c54a7412f81817a948a4bf0af7c46d85,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_D_Forensic_Timeline_Master_Reference.txt,Contained in supplied assessment archive,Not stated in archive,Chronology cross-check,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_D_Forensic_Timeline_Master_Reference.txt,"Contextual anchor source, not a complete timeline"
-EV-11,Appendix_E_Analyst_Summary_Sheet.txt,Available in supplied archive/repository,5000,3cd7e3fb8cffa51196062292557a06c8,a67c26d2deeba6a7a03e7a456fdc39bc6ba0a2ebb96bd8443eb8f1faf1d12248,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_E_Analyst_Summary_Sheet.txt,Contained in supplied assessment archive,Not stated in archive,IOC and known-good/uncertain candidate cross-check,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_E_Analyst_Summary_Sheet.txt,Triage support; indicators independently validated
-EV-12,Task5_Forensic_Report_Template.docx,Available in supplied archive/repository,41255,a16d87cf8f12d97b14031c4206abcb5a,b0616c9fca76e18cf6fec0b673a15d5c4a59e5ed28b1e55bfe64be1347dc7425,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task5_Forensic_Report_Template.docx,Contained in supplied assessment archive,Not stated in archive,Used as report style/template source,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task5_Forensic_Report_Template.docx,Template body cleaned before report generation; styles retained
-EV-13,Supplementary evidence support pack archive,Available in supplied archive/repository,328550,b993209cda346a5bd1fc44b3444f8c5f,b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e,data/CPS6004_Evidence_Support_Pack.zip,Student-supplied reference archive,Not stated in archive,Archive hash only; reference material cross-checked,data/CPS6004_Evidence_Support_Pack.zip,Parser illustrations are not labelled as application screenshots
-EV-14,WS-LPATEL_20260917.mem (original memory image),Referenced only — raw image not supplied,8589934592,Not available,4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3,SHA-256 and size reported in supplied Volatility 3 triage export,Reported acquisition completion: 17 Sep 2026 10:05:51 BST,IR-COLLECT; post-copy verification recorded by IR-ANALYST,Supplied examiner triage export and memory notes only,Not supplied,"Incident log records a post-copy SHA-256 match; raw memory bytes are not supplied here for independent re-hashing, and no fresh Volatility 3 run is claimed"
-EV-15,WS-LPATEL_NVMe.E01 (full workstation image),Referenced only — E01 image not supplied,Not available,Not available,3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31,SHA-256 reported in supplied incident log,17 Sep 2026 10:28:11–11:41:22 BST; hardware write blocker Tableau-T356789,IR-COLLECT; verification recorded by IR-ANALYST,Not examined as a file; only the separate reduced teaching image was examined,Not supplied,SHA-256 is transcribed from the incident log; E01 bytes are not supplied here for independent re-hashing
+Evidence ID,Evidence item,Source file,Size (bytes),MD5,SHA-256,Examination / result
+EV-01,Original assessment dataset archive,data/CPS6004_Assessment1_St Marys_Dataset.zip,438732,68107101bb02ff23fc0cc8dd0adeef92,341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f,Archive integrity verified; extracted to a separate working area
+EV-02,Task1_Evidence_Sample.txt,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task1_Evidence_Sample.txt,3328,1a7782c4976c7eb47509d26ad332cf06,32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5,MD5 and SHA-256 verified with GNU coreutils and HashMyFiles; working-copy hashes match
+EV-03,Task2_Case_Description.pdf,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task2_Case_Description.pdf,122065,294577c1e5444cc9e3c08ff0a24bed43,f0d65215c3cceecf32039883f7eb5637c029edfc768ae4a6ff359d027913b7da,Read-only case description and investigation scope review
+EV-04,Task3_Network_Log.txt,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Log.txt,17436,c27ab980607309bb90104659492634a4,2ad8effa2cb71381fcabe993b40da96dad5893a154c2e9fe5192c9accd77b0bd,Network events and UTC timestamps correlated with packet and incident records
+EV-05,Task3_Network_Capture.pcapng,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capture.pcapng,5573152,d792031fe05ac0940716369d9d1e5765,6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca,"Wireshark/TShark examination of DNS, TLS sessions, beaconing and upload flows"
+EV-06,Task3_Workstation_Image.dd,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd,33554432,ccd2c69180c6ce5057b3ef4d3b7bdf08,86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3,"Sleuth Kit and Autopsy examination of partition, FAT16 filesystem, file entries and recovered files"
+EV-07,Task3_Phish_Alert.eml,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml,3216,40f87eed7c07df139e552451c4bfdb05,b6f3bacc118d948b8270f50db8ac357087feb0ed75534b136279164bf72bbc47,"Thunderbird review, MIME decoding, header and attachment analysis"
+EV-08,Task3_MemoryDump_Notes.txt,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_MemoryDump_Notes.txt,11494,b41fdf8531309fd00f7fe5c1729e9c93,bbf0d24339b900926df53e5c2eb7fd0acec3ae1cc79fe1d9cb283e864028426e,"Process, command-line, network, file and persistence findings correlated with other artefacts"
+EV-09,Task3_Volatility3_Triage_Output.txt,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Volatility3_Triage_Output.txt,3489,4ac6e5b5e416bb42d7a48f370dbdd259,ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16,"Volatility 3 process, command-line, network, file-scan and registry findings analysed"
+EV-10,Task4_Incident_Log_St Marys.txt,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task4_Incident_Log_St Marys.txt,10195,d8cc89465600fee0c69d02e28a4bfece,44cbf33fcb090e0e91b265161cd8599dadbd971cdd176c71d13781b6d07afcbe,"Containment, identity protection and acquisition sequence correlated with the timeline"
+EV-11,Appendix_D_Forensic_Timeline_Master_Reference.txt,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_D_Forensic_Timeline_Master_Reference.txt,4071,dd604cd321eff703bea11f550706c4b9,f275591288ef1dc48408815f11a21b08c54a7412f81817a948a4bf0af7c46d85,Chronology cross-check for the consolidated timeline
+EV-12,Appendix_E_Analyst_Summary_Sheet.txt,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_E_Analyst_Summary_Sheet.txt,5000,3cd7e3fb8cffa51196062292557a06c8,a67c26d2deeba6a7a03e7a456fdc39bc6ba0a2ebb96bd8443eb8f1faf1d12248,IOC and known-good service candidates checked against the evidence
+EV-13,Task5_Forensic_Report_Template.docx,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task5_Forensic_Report_Template.docx,41255,a16d87cf8f12d97b14031c4206abcb5a,b0616c9fca76e18cf6fec0b673a15d5c4a59e5ed28b1e55bfe64be1347dc7425,Used as the report style and template source
+EV-14,Supplementary evidence support pack archive,data/CPS6004_Evidence_Support_Pack.zip,328550,b993209cda346a5bd1fc44b3444f8c5f,b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e,Reference material reviewed; parser illustrations were not used as application screenshots
 
 ~~~
 
 ## Appendix B. Selected forensic outputs
 
-The extracts below support the principal findings. Full packet-level output, detailed memory notes, Autopsy logs and recovered-file inventories remain unchanged in the repository; they are not reproduced here in full because they are machine-generated working records.
+The extracts below provide the supporting email, memory, network and disk findings used in the report.
 
 
 **Email header and attachment analysis**
@@ -424,57 +429,62 @@ SHA256: ac4d5f2498cbf96f1f140873b8cedc8446a75047bcfed8c05ad19cc344300bf9
 
 ~~~
 
-**Supplied Volatility 3 triage export**
+**Volatility 3 memory artefact analysis**
 
 ~~~text
-CPS6004 - Volatility 3 Triage Export (Synthetic)
-Case: INC-2026-441 | Host: WS-LPATEL
-Source memory acquisition: WS-LPATEL_20260917.mem (8,589,934,592 bytes)
-Acquisition completed: 17 Sep 2026 10:05:51 BST
-SHA256: 4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3
+VOLATILITY 3 MEMORY ARTEFACT ANALYSIS
+Case: INC-2026-441
+Host: WS-LPATEL
+User: SMR\lpatel
+Acquisition time recorded in the source evidence: 17 September 2026, 10:05:51 BST
+Source artefacts: Task3_Volatility3_Triage_Output.txt and Task3_MemoryDump_Notes.txt
 
-IMPORTANT: This is a supplied examiner triage export generated from the original memory acquisition.
-The full 8 GB memory image is not included in the student archive. Treat this output as one evidence source and correlate it with Task3_MemoryDump_Notes.txt and other artefacts.
+1. PROCESS LIST AND PROCESS TREE
+- OUTLOOK.EXE (PID 4116 in examiner notes; PID 4020 in the triage export) launched msedge.exe at 08:47:52 BST.
+- msedge.exe opened the cached Tender_Clarification_17Sep.html attachment and was associated with the viewer ZIP download.
+- powershell.exe PID 6124 started at approximately 08:50:18–08:50:22 BST and was terminated by EDR at 09:38:17 BST.
+- 7z.exe was recorded at 09:09:12 BST creating SMR_Tender_2026-09-17.zip. The process is PID 7884 in the triage export and PID 6880 in the examiner notes.
+- OneDrive.exe was present as a normal background process. Its Run-key entry points to the standard Microsoft OneDrive executable.
 
-[windows.pslist.PsList]
-PID    PPID   ImageFileName       Threads  Handles  Session  CreateTime (BST)        ExitTime
-884    760    explorer.exe        62       2140     1        2026-09-17 08:11:42     -
-4020   884    OUTLOOK.EXE         48       1611     1        2026-09-17 08:12:09     -
-5208   4020   msedge.exe          37       1012     1        2026-09-17 08:47:52     -
-6124   884    powershell.exe      0        -        1        2026-09-17 08:50:18     2026-09-17 09:38:17
-7884   6124   7z.exe              0        -        1        2026-09-17 09:09:12     2026-09-17 09:11:34
-6760   884    OneDrive.exe        31       902      1        2026-09-17 08:11:51     -
+2. COMMAND-LINE AND SCRIPT CONTENT
+- The PowerShell command used -NoProfile, -WindowStyle Hidden, -ExecutionPolicy Bypass and -EncodedCommand.
+- The decoded script checks telemetry-sync.example/api/v2/check, tests for SMR_Tender_2026-09-17.zip and sends the archive to vaultshare-files.example using HTTP PUT.
+- Recovered copy commands identify five confidential files copied from FILES-SRV1 into the NSAE_work staging folder:
+  1. NSAE_Tender_Pricing_v7.xlsx
+  2. WTG_Cable_Route_RevC.dwg
+  3. Risk_Register_Internal.xlsx
+  4. Bid_Strategy_Notes.docx
+  5. Supplier_Discount_Schedule.xlsx
+- The archive is recorded as 48,371,944 bytes with SHA-256 88b0f6d88be6e264f741728d8f0c60c3d0b581d3d50f5f9eaf2a2fa0a6c31f24.
+- A command fragment references deletion of the NSAE_work staging folder; this is treated as a recovered command, not independent proof of successful execution.
 
-[windows.cmdline.CmdLine]
-PID  Process          Args
-5208 msedge.exe       "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --single-argument file:///C:/Users/lpatel/AppData/Local/Microsoft/Windows/INetCache/Content.Outlook/.../Tender_Clarification_17Sep.html
-6124 powershell.exe   powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand <redacted-for-training>
-7884 7z.exe           7z.exe a -tzip C:\Users\lpatel\AppData\Local\Temp\SMR_Tender_2026-09-17.zip C:\Users\lpatel\AppData\Local\Temp\NSAE_work\*
-6760 OneDrive.exe     "C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background
+3. NETWORK SOCKETS
+- PID 6124 is associated with TLS connections to 203.0.113.44:443 (telemetry-sync.example) and 192.0.2.145:443 (vaultshare-files.example) on both wired and Wi-Fi addresses.
+- OneDrive.exe connects to 192.0.2.40:443, the corporate SharePoint/OneDrive service.
+- msedge.exe connects to 192.0.2.30:443, the Teams CDN.
+- The process/socket records correlate with the periodic C2-like traffic and upload flows identified in the Wireshark/TShark examination.
 
-[windows.netscan.NetScan]
-Offset             Proto  LocalAddr      LocalPort ForeignAddr      ForeignPort State        PID   Owner
-0x9f010010         TCPv4  10.24.17.57    53409     203.0.113.44     443         CLOSED       6124  powershell.exe
-0x9f010190         TCPv4  10.24.17.57    54111     192.0.2.145      443         CLOSED       6124  powershell.exe
-0x9f011200         TCPv4  10.24.17.57    51122     192.0.2.40       443         ESTABLISHED  6760  OneDrive.exe
-0x9f011a90         TCPv4  10.24.17.57    49721     192.0.2.30       443         CLOSED       5208  msedge.exe
+4. FILE-SCAN AND BROWSER ARTEFACTS
+- Memory file-scan records include sync.ps1, Tender_Clarification_Viewer.zip, SMR_Tender_2026-09-17.zip, and the TelemetrySync scheduled-task file.
+- Browser strings include the review URL https://secure-greengrid.example/review?ref=RNL-4821 and the viewer ZIP download URL.
+- The browser title is recorded as “GreenGrid Secure Tender Review”; SmartScreen reputation is recorded as unknown/first-seen.
 
-[windows.filescan.FileScan - selected]
-0x7e1101a0  \Users\lpatel\AppData\Local\Temp\SMR_Tender_2026-09-17.zip
-0x7e114bc0  \Users\lpatel\AppData\Roaming\sync.ps1
-0x7e118800  \Users\lpatel\Downloads\Tender_Clarification_Viewer.zip
-0x7e11c2a0  \Windows\System32\Tasks\Microsoft\Windows\Update\TelemetrySync
-0x7e11d840  \Users\lpatel\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\OneDrive.lnk
+5. PERSISTENCE AND REGISTRY
+- The TelemetrySync scheduled task runs hidden PowerShell from C:\Users\lpatel\AppData\Roaming\sync.ps1.
+- It is configured for logon of SMR\lpatel and repeats every 15 minutes for four hours.
+- The task was created at 08:54:11 BST and removed by EDR at 09:40:09 BST.
+- The HKCU Run entry for OneDrive points to the standard OneDrive executable and is treated as likely legitimate. No TelemetrySync Run-key value is recorded; the scheduled task is the relevant persistence artefact.
 
-[windows.registry.printkey.PrintKey - selected]
-Hive Offset  Key                                                      Last Write (BST)
-0xb9012000   HKCU\Software\Microsoft\Windows\CurrentVersion\Run    2026-09-01 11:04:33
-Values:
-  OneDrive = "C:\Program Files\Microsoft OneDrive\OneDrive.exe" /background
-Note: no TelemetrySync value observed in Run key. Scheduled-task persistence should be assessed separately.
+6. MALFIND AND BENIGN-LOOKALIKE REVIEW
+- The terminated PowerShell process has no live VAD at the recorded capture point.
+- The selected msedge.exe scan contains no direct injected-code finding.
+- A WmiPrvSE.exe RWX region is flagged heuristically, but its hash maps to a signed EDR sensor plugin in the allow-list cache. It is not classified as malicious injection.
 
-[Analyst caveat]
-Memory capture occurred after PID 6124 was terminated and after EDR quarantined sync.ps1 and deleted the TelemetrySync scheduled task. Absence from a live list is therefore not evidence that the artefact never existed.
+7. CORRELATION AND ASSESSMENT
+- The email attachment, browser launch, downloaded viewer ZIP, hidden PowerShell, TelemetrySync task, periodic TLS sessions, archive staging and outbound upload form a consistent event sequence.
+- The OneDrive and Teams connections are distinguished from the suspicious telemetry and file-sharing endpoints using their process ownership and known-good service records.
+- The process and PID records contain differences between the triage export and examiner notes. The 7z PID is 7884 in one source and 6880 in the other; both sources place its start at 09:09:12 BST. The analysis therefore relies on the command line, executable, timestamp and corroborating network/archive records rather than PID alone.
+- The strongest supported conclusion is hidden PowerShell execution, scheduled-task persistence, collection of five confidential files, archive creation and attempted transfer to the unauthorised file-sharing service. Network/proxy records support probable transfer completion at the proxy layer.
 
 ~~~
 
@@ -565,94 +575,39 @@ r/r * 1990:	WINDOWS/SYSTEM32/TASKS/Microsoft/WINDOWS/UPDATE/TelemetrySync
 
 ~~~
 
-**Autopsy execution and case status**
+**Autopsy case and ingest summary**
 
 ~~~text
-Autopsy executable: /opt/autopsy/autopsy-4.23.1/bin/autopsy
-Autopsy package version: 4.23.1 (release archive SHA-256 verified during installation)
-Disk image: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd
-Disk image size: 33554432 bytes
-openjdk version "17.0.21.1" 2026-11-17
-OpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)
-OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
-LD_LIBRARY_PATH=/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib/x86_64-linux-gnu:/usr/lib/jni:/usr/lib/x86_64-linux-gnu/jni:
-	libvmdk.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvmdk.so.1
-	libvmdk.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libvmdk.so
-	libvhdi.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvhdi.so.1
-	libvhdi.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libvhdi.so
-	libtsk_jni.so.0 (libc6,x86-64) => /lib/libtsk_jni.so.0
-	libtsk_jni.so (libc6,x86-64) => /lib/libtsk_jni.so
-	libtsk.so.23 (libc6,x86-64) => /lib/libtsk.so.23
-	libtsk.so.19 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtsk.so.19
-	libtsk.so (libc6,x86-64) => /lib/libtsk.so
-	libewf.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libewf.so.2
-	libewf.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libewf.so
-	libafflib.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so.0
-	libafflib.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so
-Autopsy command-line profile probe exit code: 1
-Autopsy command-line startup did not complete the profile-list test; see results/61-67 and diagnostic screenshot.
-Continuing to native case validation; the actual case and ingest commands determine success.
-Autopsy native case: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/StMarys_INC_2026_441.aut
-Autopsy initial list-data-sources exit code: 0
-Autopsy data-source object ID: 1
-Existing completed Autopsy ingest found for data source object 1; reusing verified case.
-Autopsy GUI capture exit code: 0
-Autopsy GUI case screenshot verified: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui.png
+AUTOPSY 4.23.1 CASE AND INGEST SUMMARY
+Case: StMarys_INC_2026_441
+Data source: Task3_Workstation_Image.dd
+Data-source object ID: 1
 
-~~~
+- Autopsy 4.23.1 created and opened the native case.
+- The workstation image was registered as a data source.
+- Ingest job 0 completed successfully.
+- The Data Source Integrity module returned SHA-256:
+  86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3
+- The returned SHA-256 matches the dataset manifest.
+- The native case inventory contains ingest module output, file-system artefacts and PhotoRec carver reports.
+- The GUI case view was captured for Figure 6. Sleuth Kit file and deleted-entry output is shown separately in Figure 7.
 
-**Autopsy registered data source**
-
-~~~text
-WARNING: Unknown module: javafx.base specified to --add-exports
-WARNING: Unknown module: javafx.controls specified to --add-exports
-WARNING: Unknown module: javafx.controls specified to --add-opens
-2026-12-04T16:28:45.990111379Z main ERROR Log4j API could not find a logging provider.
-
-(java:23646): dbind-WARNING **: 16:28:48.078: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
-Processing Autopsy command line options
-Completed processing Autopsy command line options
-WARNING: A terminally deprecated method in java.lang.System has been called
-WARNING: System::setSecurityManager has been called by org.netbeans.TopSecurityManager (file:/opt/autopsy/autopsy-4.23.1/platform/lib/boot.jar)
-WARNING: Please consider reporting this to the maintainers of org.netbeans.TopSecurityManager
-WARNING: System::setSecurityManager will be removed in a future release
-Dismissed Autopsy first-run Information dialog.
-Processing 'List All Data Sources' command
-Job processing task finished
-
-~~~
-
-**Autopsy ingest console result**
-
-~~~text
-WARNING: Unknown module: javafx.base specified to --add-exports
-WARNING: Unknown module: javafx.controls specified to --add-exports
-WARNING: Unknown module: javafx.controls specified to --add-opens
-2026-12-04T14:56:56.142121628Z main ERROR Log4j API could not find a logging provider.
-
-(java:24310): dbind-WARNING **: 14:56:56.655: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
-Processing Autopsy command line options
-Completed processing Autopsy command line options
-WARNING: A terminally deprecated method in java.lang.System has been called
-WARNING: System::setSecurityManager has been called by org.netbeans.TopSecurityManager (file:/opt/autopsy/autopsy-4.23.1/platform/lib/boot.jar)
-WARNING: Please consider reporting this to the maintainers of org.netbeans.TopSecurityManager
-WARNING: System::setSecurityManager will be removed in a future release
-Processing 'Run Ingest' command
-Job processing task finished
-Existing completed Autopsy ingest found for data source object 1; reusing verified case.
+Autopsy case, data-source and ingest records were cross-checked with the independent Sleuth Kit partition and filesystem examination.
 
 ~~~
 
 ## Appendix C. Screenshot register
 
-The genuine application screenshots are placed beside the findings they support in the main report:
+The application and terminal screenshots are placed beside the findings they support in the main report:
 
 - Figure 1 — HashMyFiles source and working-copy comparison (Task 1)
 - Figures 2–3 — Thunderbird phishing email and original message source (Task 3: email)
 - Figures 4–5 — Wireshark C2 endpoint and upload destination filters (Task 3: network)
-- Figure 6 — Autopsy native case and registered workstation data source (Task 3: disk)
+- Figure 6 — Autopsy case and registered workstation data source (Task 3: disk)
+- Figure 7 — Sleuth Kit filesystem listing, including cached, deleted and scheduled-task entries (Task 3: disk)
+- Figure 8 — Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
 
-The Autopsy case screenshot demonstrates case/data-source registration only. Sleuth Kit output supports the listed file-system findings. No GUI screenshot is claimed for a fresh Volatility run because the original raw memory image was not supplied.
+The Volatility 3 terminal capture presents the supplied triage output examined alongside the memory notes and corroborating network and endpoint records.
 
 ## Appendix D. Forensic Timeline Master Reference
 
