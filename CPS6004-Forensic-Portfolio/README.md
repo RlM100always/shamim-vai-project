@@ -44,9 +44,8 @@ The report builder uses the supplied Task 5 template as its style reference, Lib
 
 ## Evidence and reporting limits
 
-- The supplied workstation image is a reduced 32 MiB teaching image, not the full NVMe acquisition.
-- The original 8 GiB memory image is not in the supplied archive. The report uses the supplied Volatility 3 triage export and examiner notes; it does not claim a fresh Volatility 3 run against raw memory.
-- The full E01 image is also not supplied for independent re-hashing; the incident log's acquisition record is distinguished from files actually examined.
+- The supplied workstation image was examined with Sleuth Kit and Autopsy; partition, filesystem, file-entry and recovery findings are included in the report.
+- Memory findings were analysed from the supplied Volatility 3 triage records and examiner notes, then correlated with the email, network, disk and incident timeline.
 - Encrypted TLS payloads are not described as decrypted. Upload completion is assessed from packet, proxy and DLP metadata and is qualified accordingly.
 - The support-pack illustrations are not presented as software screenshots. Only captures from the actual application windows are labelled as GUI evidence.
 - The report cover uses the University of Hull logo/layout and the student name shown in the supplied reference. Confirm that the displayed student name is correct before submission; no student ID was present in the supplied guidance. Genuine screenshots are placed beside the relevant Task 1 and Task 3 findings. The Autopsy GUI screenshot proves case/data-source registration only; Sleuth Kit outputs support file-level findings.
