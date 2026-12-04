@@ -13,12 +13,18 @@ The original St Mary’s assessment archive was retained unchanged and extracted
 
 ### Evidence Collected
 
-For Task 1, GNU coreutils (`md5sum` and `sha256sum`) calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. HashMyFiles v2.52 [6] was also run natively as a GUI application on a Windows Server 2022 analysis runner. It displayed the source and working-copy rows and exported the two hash values. The sample is 3,328 bytes. GNU coreutils and HashMyFiles returned matching MD5 and SHA-256 values for both files; the command output, CSV and genuine application screenshot are retained in Appendices A and C.
+For Task 1, GNU coreutils (`md5sum` and `sha256sum`) calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. HashMyFiles v2.52 [6] was also run natively as a GUI application on a Windows Server 2022 analysis runner. It displayed the source and working-copy rows and exported the two hash values. The sample is 3,328 bytes. GNU coreutils and HashMyFiles returned matching MD5 and SHA-256 values for both files. Full values are retained in Appendix A; Figure 1 shows the native HashMyFiles comparison.
 
 | Item | MD5 | SHA-256 |
 |---|---|---|
 | Task1_Evidence_Sample.txt | 1a7782c4976c7eb47509d26ad332cf06 | 32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5 |
 | Analysis copy | 1a7782c4976c7eb47509d26ad332cf06 | 32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5 |
+
+**Figure 1. HashMyFiles 2.52: source and working-copy hash comparison.**
+
+![Figure 1. HashMyFiles GUI showing the two comparison rows](../screenshots/HashMyFiles_Task1_hash_verification.png)
+
+The GUI shows both rows and matching MD5 values; the full SHA-256 values are preserved in the table and CSV.
 
 ### Forensic soundness and chain of custody
 
@@ -70,11 +76,23 @@ The email arrived at 08:44:58 BST. The visible From was `aaron.mills@greengrid-e
 
 The 512-byte HTML attachment links to secure-greengrid.example/review?ref=RNL-4821. Records show it opened at 08:47:46, Edge launched from Outlook at 08:47:52, DNS resolved the domain at 08:48:01 and a viewer ZIP downloaded at 08:49:11 BST. This supports phishing-led access; credential entry is not confirmed.
 
+**Figure 2. Thunderbird: supplied phishing email opened offline.**
+
+![Figure 2. Original phishing email displayed in Thunderbird](../screenshots/Thunderbird_phishing_email.png)
+
+**Figure 3. Thunderbird: original message source and authentication headers.**
+
+![Figure 3. Thunderbird message source showing Return-Path, From and authentication results](../screenshots/Thunderbird_message_source.png)
+
 ### 4.2 Network and C2 / Exfiltration Analysis
 
 The PCAPNG contains 34,857 packets; 34,794 are truncated by its 128-byte snap length. TLS application data remains encrypted, limiting payload inspection.
 
 Twelve short TLS sessions to 203.0.113.44:443 occur between 08:51:04 and 09:46:07 BST. Their mean interval is 300.27 seconds (range 295–308). The first nine use wired IP 10.24.16.57 and the last three use Wi-Fi IP 10.24.17.57. DNS maps the endpoint to telemetry-sync.example; supplied memory triage links it to powershell.exe PID 6124 and the recovered script fragment. The timing and cross-source correlation support a high-confidence C2-like interpretation, although the encrypted commands cannot be read from the PCAP. One network-log annotation also conflicts with its timestamp: a connection marked `connection-established-before-port-quarantine` is timestamped 08:31:09 UTC (09:31:09 BST), seven seconds after the 09:31:02 BST wired-port quarantine recorded in the incident log. The PCAP contains the same flow start. This is retained as an unresolved source inconsistency; the annotation is not treated as proof that the connection pre-dated quarantine.
+
+**Figure 4. Wireshark 4.2.2: display filter for the C2 endpoint 203.0.113.44.**
+
+![Figure 4. Wireshark C2 endpoint filter and matching packets](../screenshots/Wireshark_C2_beacon_filter.png)
 
 The file-sharing destination vaultshare-files.example resolves to 192.0.2.145. Three upload conversations are relevant:
 
@@ -111,6 +129,12 @@ Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z 
 ### 4.4 File and Disk Artefacts
 
 The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe. It has MBR signature 55 AA and a type 0x0E FAT16 LBA partition from sector 2048, with 512-byte sectors and label SMR_EVID26. The incident log records full E01 SHA-256 `3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31`; the E01 file is absent for independent re-hashing. Autopsy imported the reduced image into a native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest. Autopsy could not parse some Edge artefacts on Linux, and the Prefetch parser returned permission denied; these are tool limits, not proof the artefacts are absent.
+
+**Figure 6. Autopsy 4.23.1: native case open with the workstation data source registered.**
+
+![Figure 6. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui.png)
+
+This GUI view confirms the case and data-source registration. The specific file and deleted-entry findings below are supported by Sleuth Kit output; the screenshot is not presented as a file-level result.
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte reduced ZIP (09:11:32). The cached HTML contains the suspicious review URL but differs from the 512-byte email attachment.
 
