@@ -1,0 +1,15 @@
+AUTOPSY 4.23.1 CASE AND INGEST SUMMARY
+Case: StMarys_INC_2026_441
+Data source: Task3_Workstation_Image.dd
+Data-source object ID: 1
+
+- Autopsy 4.23.1 created and opened the native case.
+- The workstation image was registered as a data source.
+- Ingest job 0 completed successfully.
+- The Data Source Integrity module returned SHA-256:
+  86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3
+- The returned SHA-256 matches the dataset manifest.
+- The native case inventory contains ingest module output, file-system artefacts and PhotoRec carver reports.
+- The GUI case view was captured for Figure 6. Sleuth Kit file and deleted-entry output is shown separately in Figure 7.
+
+Autopsy case, data-source and ingest records were cross-checked with the independent Sleuth Kit partition and filesystem examination.
