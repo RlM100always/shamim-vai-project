@@ -36,7 +36,9 @@ skip == 1 { next }
 
 # Set the Autopsy statement from the actual execution record.
 if grep -q "Autopsy command-line ingest completed." "$RESULTS/60_autopsy_execution.txt" 2>/dev/null && test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"; then
-  sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy case creation, data-source import, ingest and GUI capture verified.|' "$FINAL_MD"
+  sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy native case, image import, ingest and GUI capture verified.|' "$FINAL_MD"
+elif grep -q "Autopsy command-line ingest completed." "$RESULTS/60_autopsy_execution.txt" 2>/dev/null; then
+  sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy native case, image import and ingest completed; GUI screenshot unavailable and not claimed.|' "$FINAL_MD"
 elif grep -q "Autopsy native case:" "$RESULTS/60_autopsy_execution.txt" 2>/dev/null; then
   sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy case and data source were created; ingest or GUI limitations are recorded in the execution log.|' "$FINAL_MD"
 else
@@ -65,6 +67,7 @@ append_file() {
 ~~~text
 EOF
   append_file "$RESULTS/00_tool_versions_and_hashes.txt"
+  append_file "$RESULTS/06_evidence_register.csv"
   cat <<'EOF'
 ~~~
 
@@ -91,6 +94,7 @@ EOF
 ~~~text
 EOF
   append_file "$RESULTS/17_upload_flow_summary.csv"
+  append_file "$RESULTS/18_beacon_intervals.txt"
   cat <<'EOF'
 ~~~
 
@@ -118,6 +122,11 @@ EOF
 EOF
   append_file "$RESULTS/59_autopsy_jni_dependencies.txt"
   append_file "$RESULTS/60_autopsy_execution.txt"
+  append_file "$RESULTS/72_autopsy_list_datasources_console.txt"
+  append_file "$RESULTS/73_autopsy_ingest_profile_config.txt"
+  append_file "$RESULTS/74_autopsy_ingest_console.txt"
+  append_file "$RESULTS/78_autopsy_case_inventory.txt"
+  append_file "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt"
   cat <<'EOF'
 ~~~
 
