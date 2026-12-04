@@ -23,6 +23,7 @@ command -v libreoffice >/dev/null
 awk '
 BEGIN { skip=0; appendices=0 }
 /^## Appendices to complete$/ { appendices=1 }
+/^## Evidence Appendices$/ { appendices=1 }
 appendices == 1 { next }
 /^~~~mermaid$/ {
   print "Identify evidence → preserve originals → verify hashes → examine working copies → correlate sources → assess confidence → report findings."
@@ -35,9 +36,9 @@ skip == 1 { next }
 ' "$SOURCE" > "$FINAL_MD"
 
 # Set the Autopsy statement from the actual execution record.
-if grep -q "Autopsy command-line ingest completed." "$RESULTS/60_autopsy_execution.txt" 2>/dev/null && test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"; then
+if grep -q "Ingest job 0 completed" "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt" 2>/dev/null && test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"; then
   sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy native case, image import, ingest and GUI capture verified.|' "$FINAL_MD"
-elif grep -q "Autopsy command-line ingest completed." "$RESULTS/60_autopsy_execution.txt" 2>/dev/null; then
+elif grep -q "Ingest job 0 completed" "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt" 2>/dev/null; then
   sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy native case, image import and ingest completed; GUI screenshot unavailable and not claimed.|' "$FINAL_MD"
 elif grep -q "Autopsy native case:" "$RESULTS/60_autopsy_execution.txt" 2>/dev/null; then
   sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy case and data source were created; ingest or GUI limitations are recorded in the execution log.|' "$FINAL_MD"
