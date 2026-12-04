@@ -199,3 +199,5 @@ Facts must remain separate from interpretation. The deleted disk-image script is
 [4] UK General Data Protection Regulation, Article 5, Principles relating to processing of personal data. https://www.legislation.gov.uk/eur/2016/679/article/5
 
 [5] Data Protection Act 2018. https://www.legislation.gov.uk/ukpga/2018/12/contents
+
+<!-- CPS6004 final portfolio source; generated Word/PDF files are built from this file. -->
