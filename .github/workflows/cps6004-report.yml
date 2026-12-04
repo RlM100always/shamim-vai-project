@@ -6,7 +6,6 @@ on:
     paths:
       - 'CPS6004-Forensic-Portfolio/report/draft_report.md'
       - 'CPS6004-Forensic-Portfolio/report/format_report.py'
-      - 'CPS6004-Forensic-Portfolio/report/stmarys_logo.jpg'
       - 'CPS6004-Forensic-Portfolio/scripts/build_report.sh'
       - 'CPS6004-Forensic-Portfolio/results/60_autopsy_execution.txt'
       - 'CPS6004-Forensic-Portfolio/results/79_autopsy_solr_and_ingest_diagnostics.txt'
@@ -32,7 +31,7 @@ jobs:
       - name: Install report tools
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pandoc libreoffice-writer unzip fonts-liberation python3-docx
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pandoc libreoffice-writer unzip fonts-liberation python3-docx poppler-utils
 
       - name: Restore supplied template and appendices
         run: |
@@ -50,7 +49,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.md" \
             "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.docx" \
-            "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.pdf"
+            "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.pdf" \
+            "CPS6004-Forensic-Portfolio/results/02_case_description_extracted.txt"
           git commit -m "[bot] build final CPS6004 Word and PDF portfolio" || echo "No report changes to commit"
           git pull --rebase origin main
           git push origin HEAD:main
