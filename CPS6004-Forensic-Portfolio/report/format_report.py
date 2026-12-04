@@ -256,7 +256,7 @@ for label, value in details:
     detail.paragraph_format.tab_stops.add_tab_stop(Inches(1.75))
     label_run = detail.add_run(label)
     set_run(label_run, 10, color=BLUE)
-    value_run = detail.add_run("\\t" + value)
+    value_run = detail.add_run("\t" + value)
     set_run(value_run, 10, color=TEXT)
 
 page_break = insert_paragraph(after=0)
