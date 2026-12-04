@@ -8,6 +8,7 @@ $archive = Join-Path $root "data\CPS6004_Assessment1_St Marys_Dataset.zip"
 $toolZip = Join-Path $env:TEMP "HashMyFiles-x64.zip"
 $toolDir = Join-Path $env:TEMP "HashMyFiles-x64"
 $toolExe = Join-Path $toolDir "HashMyFiles.exe"
+$csvRaw = Join-Path $results "34_hashmyfiles_results_raw.csv"
 $csv = Join-Path $results "34_hashmyfiles_results.csv"
 $toolLog = Join-Path $results "32_hashmyfiles_tool_integrity.txt"
 $outputLog = Join-Path $results "33_hashmyfiles_command_output.txt"
@@ -47,13 +48,13 @@ $exeVersion = (Get-Item -LiteralPath $toolExe).VersionInfo.ProductVersion
 ) | Set-Content -LiteralPath $toolLog -Encoding UTF8
 
 $q = [char]34
-$exportArgs = "/files $q$sample$q $q$copy$q /MD5 1 /SHA1 0 /CRC32 0 /SHA256 1 /SHA512 0 /SHA384 0 /scomma $q$csv$q"
+$exportArgs = "/files $q$sample$q $q$copy$q /MD5 1 /SHA1 0 /CRC32 0 /SHA256 1 /SHA512 0 /SHA384 0 /scomma $q$csvRaw$q"
 $exportProcess = Start-Process -FilePath $toolExe -ArgumentList $exportArgs -Wait -PassThru
-if (-not (Test-Path $csv)) { throw "HashMyFiles did not create the requested CSV export." }
+if (-not (Test-Path $csvRaw)) { throw "HashMyFiles did not create the requested raw CSV export." }
 
-$bytes = [System.IO.File]::ReadAllBytes($csv)
+$bytes = [System.IO.File]::ReadAllBytes($csvRaw)
 $encoding = if ($bytes.Length -ge 2 -and $bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) { "Unicode" } else { "UTF8" }
-$rows = @(Import-Csv -LiteralPath $csv -Encoding $encoding)
+$rows = @(Import-Csv -LiteralPath $csvRaw -Encoding $encoding)
 if ($rows.Count -lt 2) { throw "HashMyFiles CSV contains fewer than two file rows." }
 $properties = @($rows[0].PSObject.Properties.Name)
 $md5Key = $properties | Where-Object { $_.Trim().ToLowerInvariant() -eq "md5" } | Select-Object -First 1
@@ -69,6 +70,7 @@ foreach ($row in ($rows | Select-Object -First 2)) {
     if ($actualSHA -ne $expectedSHA) { throw "HashMyFiles SHA-256 does not match independent PowerShell hash." }
 }
 
+$rows | Export-Csv -LiteralPath $csv -NoTypeInformation -Encoding utf8
 @(
     "HashMyFiles command-line export completed on Windows."
     "Source file: $sample"
@@ -77,7 +79,8 @@ foreach ($row in ($rows | Select-Object -First 2)) {
     "Working-copy MD5: $expectedMD5"
     "Source SHA-256: $expectedSHA"
     "Working-copy SHA-256: $expectedSHA"
-    "HashMyFiles CSV: $csv"
+    "HashMyFiles raw CSV: $csvRaw"
+    "Normalized UTF-8 CSV: $csv"
     "Result: HashMyFiles source and working-copy hashes match; independent Get-FileHash values also match."
 ) | Set-Content -LiteralPath $outputLog -Encoding UTF8
 
