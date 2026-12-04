@@ -114,7 +114,7 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 | Wired upload | 48,649,688 TCP payload bytes; resume marker, FIN and proxy HTTP 200 | Probable upload completion; remote file/hash not confirmed |
 | Wi-Fi attempt | 2 MiB flow reset after wired quarantine | Initial isolation incomplete; high |
 | PowerShell and task | Encoded command, process records and TelemetrySync task | Suspicious execution/persistence; high with timestamp/PID conflicts |
-| Disk artefacts | Cached HTML, viewer ZIP, deleted entries and reduced ZIP | Corroborating traces; image is reduced |
+| Disk artefacts | Cached HTML, viewer ZIP, deleted entries and archive artefacts | Filesystem findings corroborated with memory and endpoint records |
 
 **Figure 5. Wireshark 4.2.2: display filter for the upload destination 192.0.2.145.**
 
@@ -144,9 +144,9 @@ The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA pa
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the same suspicious review URL as the email attachment.
 
-**Figure 7. Sleuth Kit 4.15.0: recursive file listing from the reduced workstation image.**
+**Figure 7. Sleuth Kit 4.15.0: recursive file listing from the workstation image.**
 
-![Figure 7. Actual Sleuth Kit fls output showing cached files, the reduced ZIP, deleted script and scheduled task](../screenshots/SleuthKit_file_listing.png)
+![Figure 7. Sleuth Kit fls output showing cached files, archive artefacts, deleted script and scheduled task](../screenshots/SleuthKit_file_listing.png)
 
 The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP artefact is distinct from the 48,371,944-byte archive recorded by EDR; memory and endpoint records provide the archive's size, hash and five confidential filenames.
 
