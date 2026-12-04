@@ -21,7 +21,7 @@ The workflow is `.github/workflows/cps6004-forensics.yml`.
 - HashMyFiles v2.52 runs natively, not as a mock-up or terminal substitute
 - It hashes the source evidence sample and a working copy, exports a CSV and captures the visible application window
 
-The report builder uses the supplied Task 5 template as its style reference, LibreOffice Writer for DOCX/PDF production, and Poppler utilities for PDF validation. These are Linux equivalents; Microsoft Word and Adobe Acrobat Reader are not claimed as used.
+The report builder uses the supplied Task 5 template as its style reference, LibreOffice Writer for DOCX/PDF production, and Poppler utilities for PDF validation.
 
 ## Project layout
 
