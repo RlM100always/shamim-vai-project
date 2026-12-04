@@ -1,9 +1,9 @@
 WARNING: Unknown module: javafx.base specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-opens
-2026-12-04T04:41:07.868534596Z main ERROR Log4j API could not find a logging provider.
+2026-12-04T04:51:45.390821026Z main ERROR Log4j API could not find a logging provider.
 
-(java:25258): dbind-WARNING **: 04:41:08.433: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+(java:23913): dbind-WARNING **: 04:51:45.864: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
 Processing Autopsy command line options
 Completed processing Autopsy command line options
 WARNING: A terminally deprecated method in java.lang.System has been called
