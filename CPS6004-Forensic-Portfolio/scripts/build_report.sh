@@ -189,7 +189,7 @@ if count > 3000:
 PY
 
 cd "$REPORT"
-pandoc "$(basename "$FINAL_MD")" --from=gfm --to=docx --reference-doc="$TEMPLATE" --resource-path=.:.. --toc --toc-depth=3 --metadata title="CPS6004 Forensic Investigation Portfolio" --metadata author="St Mary's Renewables Ltd. case study" -o "$(basename "$FINAL_DOCX")"
+pandoc "$(basename "$FINAL_MD")" --from=gfm --to=docx --reference-doc="$TEMPLATE" --resource-path=.:.. --metadata title="CPS6004 Forensic Investigation Portfolio" --metadata author="St Mary's Renewables Ltd. case study" -o "$(basename "$FINAL_DOCX")"
 rm -f "$FINAL_PDF"
 libreoffice --headless --convert-to pdf --outdir "$REPORT" "$FINAL_DOCX" >/tmp/cps6004-libreoffice.log 2>&1
 test -s "$FINAL_DOCX"
