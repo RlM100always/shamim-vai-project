@@ -229,7 +229,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f "CPS6004-Forensic-Portfolio/results/32_hashmyfiles_tool_integrity.txt" "CPS6004-Forensic-Portfolio/results/33_hashmyfiles_command_output.txt" "CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results.csv" "CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png"
+          git add -f "CPS6004-Forensic-Portfolio/results/32_hashmyfiles_tool_integrity.txt" "CPS6004-Forensic-Portfolio/results/33_hashmyfiles_command_output.txt" "CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results_raw.csv" "CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results.csv" "CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png"
           git commit -m "[bot] add native HashMyFiles verification and screenshot" || Write-Host "No HashMyFiles changes to commit"
           git push origin main
 
@@ -242,6 +242,7 @@ jobs:
             CPS6004-Forensic-Portfolio/results/32_hashmyfiles_tool_integrity.txt
             CPS6004-Forensic-Portfolio/results/33_hashmyfiles_command_output.txt
             CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results.csv
+            CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results_raw.csv
             CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png
           if-no-files-found: warn
 
