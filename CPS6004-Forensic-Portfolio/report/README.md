@@ -1,28 +1,39 @@
-# CPS6004 forensic portfolio — report status
+# CPS6004 forensic portfolio — final report
 
-The report is being checked against both the 12-page CPS6004 assessment brief and the uploaded Lecture 9 portfolio guidance. It covers all five tasks and keeps the main text within the 3,000-word limit. The current report source is 2,914 words before references and appendices. Genuine application screenshots are embedded beside the relevant Task 1 and Task 3 findings rather than grouped only at the end.
+**Status: completed and committed to the repository.**
 
-## Task coverage
+The final main report contains **2,902 words**, within the 3,000-word limit. The report builder completed successfully and its automated QA passed. The final Word and PDF files, Markdown source, figures, appendices and supporting evidence are committed in this folder and the wider portfolio directory.
 
-- **Task 1 — Evidence Handling and Integrity:** MD5 and SHA-256 for the supplied evidence sample; independent command-line hashing; HashMyFiles v2.52 source/working-copy comparison; evidence register and chain-of-custody discussion.
-- **Task 2 — Case Review and Planning:** case synopsis, objectives, evidence mapping and forensic process-model table, using the case description and Appendix D chronology.
-- **Task 3 — Forensic Analysis and Correlation:** email, network, disk, memory triage and cross-source timeline. Wireshark/TShark, Sleuth Kit, Autopsy and Thunderbird are used for the supplied artefacts.
-- **Task 4 — Incident Response Evaluation:** containment-action table, evidence-preservation assessment and ACPO/NIST-aligned recommendations.
-- **Task 5 — Reporting and Reflection:** executive summary, detailed findings, timeline, conclusion, recommendations, privacy/proportionality/evidential-integrity reflection, and Appendices D and E.
+## Final deliverables
+
+- [Final PDF portfolio](CPS6004_Forensic_Portfolio_Final.pdf)
+- [Editable Word portfolio](CPS6004_Forensic_Portfolio_Final.docx)
+- [Markdown report](CPS6004_Forensic_Portfolio_Final.md)
+- [Report source draft](draft_report.md)
+
+## Assessment coverage
+
+- **Task 1 — Evidence Handling and Integrity:** MD5 and SHA-256 checks, independent command-line hashing, native HashMyFiles v2.52 source/working-copy comparison, evidence register and chain-of-custody discussion.
+- **Task 2 — Case Review and Planning:** case synopsis, objectives, evidence mapping and forensic process-model table.
+- **Task 3 — Forensic Analysis and Correlation:** email, network, disk and memory-triage findings, with a cross-source timeline. Wireshark/TShark, Sleuth Kit, Autopsy and Thunderbird outputs are retained.
+- **Task 4 — Incident Response Evaluation:** containment actions, evidence-preservation assessment and recommendations.
+- **Task 5 — Reporting and Reflection:** executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection and references.
+- **Appendices D and E:** included in the final report.
 
 ## Tools and evidence examined
 
-- Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1 run on Ubuntu 24.04.
-- Thunderbird is used for offline EML and message-source review.
-- HashMyFiles v2.52 runs natively on a Windows Server 2022 runner; its GUI screenshot and CSV are retained.
-- Memory findings are analysed from the supplied Volatility 3 process, command-line, network, file-scan and registry records, correlated with the examiner notes and incident timeline.
-- Disk findings are based on the supplied workstation image examined with Autopsy and Sleuth Kit, including partition, filesystem, file-entry and recovery results.
-- LibreOffice Writer produces the editable DOCX and PDF; Poppler validates the rendered PDF.
+- Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1 on Ubuntu 24.04.
+- Thunderbird for offline EML and message-source review.
+- HashMyFiles v2.52 on a native Windows Server 2022 runner.
+- Volatility 3 findings from the supplied triage export and examiner notes, correlated with network, disk and incident records. The raw memory image was not included in the supplied student archive, so the report does not claim a fresh raw-memory analysis.
+- LibreOffice Writer for DOCX/PDF production and Poppler for PDF validation.
 
-## Cover page
+## Cover-page check before submission
 
-The cover uses the University of Hull logo/layout from the supplied reference image. The name shown there, **Wahid Tausif Islam**, has been retained. Add the student ID to the cover page before submission.
+The cover retains the student name shown in the supplied reference, **Wahid Tausif Islam**. Add or verify the student ID on the cover page before submitting if required by the assessment.
 
 ## Build and validation
 
-`scripts/build_report.sh` creates the final Markdown, editable DOCX and PDF using the supplied Task 5 template as its style reference. `scripts/verify_report.py` checks the word limit, required sections, populated tables, each in-context screenshot caption, embedded images before the appendices, blank/orphan main-report pages and expected PDF text.
+- `scripts/build_report.sh` builds the final Markdown, editable DOCX and PDF using the supplied Task 5 template as its style reference.
+- `scripts/verify_report.py` checks the word limit, required sections, populated tables, screenshot captions and placement, PDF images, page flow and expected PDF text.
+- Latest report build: [GitHub Actions run 76](https://github.com/RlM100always/shamim-vai-project/actions/runs/47406185603) — successful.
