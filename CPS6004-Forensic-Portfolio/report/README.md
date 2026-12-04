@@ -19,12 +19,13 @@ Autopsy's logs record platform limitations: Edge artefacts could not be parsed o
 
 The main report follows the five assessment tasks and is kept within the 3,000-word limit, excluding references and appendices. It includes evidence handling and hash verification, case review and planning, forensic analysis and correlation, incident-response evaluation, a consolidated timeline, conclusions, recommendations and ethical/legal reflection.
 
-The cover page follows the layout reference supplied in the conversation, using the St Mary's University identity from the assessment brief. The student name and ID remain editable fields because they were not provided.
+The cover page follows the layout reference supplied in the conversation, using a St Mary's University wordmark and the submission-details layout. The student name and ID remain editable fields because they were not provided.
 
 Appendices contain the evidence register, hash/tool output, selected TShark and Sleuth Kit results, Autopsy case/ingest records, genuine application screenshots, the supplied timeline master reference and analyst summary sheet. The supplied support-pack illustrations are not labelled as software screenshots.
 
 ## Key evidence outputs
 
+- [Task 2 case description text extraction](../results/02_case_description_extracted.txt)
 - [Tool versions and evidence hashes](../results/00_tool_versions_and_hashes.txt)
 - [PCAP capture metadata](../results/10_pcap_capinfos.txt)
 - [TCP conversations](../results/12_pcap_tcp_conversations.txt)
