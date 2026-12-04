@@ -12,12 +12,10 @@ FINAL_MD="$REPORT/CPS6004_Forensic_Portfolio_Final.md"
 FINAL_DOCX="$REPORT/CPS6004_Forensic_Portfolio_Final.docx"
 FINAL_PDF="$REPORT/CPS6004_Forensic_Portfolio_Final.pdf"
 FORMATTER="$REPORT/format_report.py"
-LOGO="$REPORT/stmarys_logo.jpg"
 
 test -s "$TEMPLATE"
 test -s "$SOURCE"
 test -s "$FORMATTER"
-test -s "$LOGO"
 test -s "$DATA/Appendix_D_Forensic_Timeline_Master_Reference.txt"
 test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
 command -v pandoc >/dev/null
@@ -25,6 +23,9 @@ command -v libreoffice >/dev/null
 python3 -c "import docx"
 
 cp "$SOURCE" "$FINAL_MD"
+
+# Extract the supplied case-description PDF as a searchable source record.
+pdftotext -layout "$DATA/Task2_Case_Description.pdf" "$RESULTS/02_case_description_extracted.txt"
 
 # The assessment limit applies to the main report. References and appendices
 # are excluded. Tables are counted; fenced evidence extracts are excluded.
@@ -122,16 +123,31 @@ cat <<'EOF' >> "$FINAL_MD"
 EOF
 
 cd "$REPORT"
+# Use the supplied Task 5 template as the style source, but remove its
+# placeholder body tables and text before Pandoc uses it as a reference.
+CLEAN_TEMPLATE="$REPORT/Task5_Forensic_Report_Template_Clean.docx"
+python3 - "$TEMPLATE" "$CLEAN_TEMPLATE" <<'PY'
+import sys
+from docx import Document
+from docx.oxml.ns import qn
+doc = Document(sys.argv[1])
+body = doc._element.body
+for child in list(body):
+    if child.tag != qn("w:sectPr"):
+        body.remove(child)
+doc.save(sys.argv[2])
+PY
+
 pandoc "$(basename "$FINAL_MD")" \
   --from=gfm \
   --to=docx \
-  --reference-doc="$TEMPLATE" \
+  --reference-doc="$CLEAN_TEMPLATE" \
   --resource-path=.:.. \
   --metadata title="Digital Forensics and Cybercrime Investigation Portfolio" \
   --metadata author="Student submission" \
   -o "$(basename "$FINAL_DOCX")"
 
-python3 "$FORMATTER" "$FINAL_DOCX" "$LOGO" "$FINAL_MD"
+python3 "$FORMATTER" "$FINAL_DOCX" "$FINAL_MD"
 
 rm -f "$FINAL_PDF"
 libreoffice --headless --convert-to pdf --outdir "$REPORT" "$FINAL_DOCX" >/tmp/cps6004-libreoffice.log 2>&1
