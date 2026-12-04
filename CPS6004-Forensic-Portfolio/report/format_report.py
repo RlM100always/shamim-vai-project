@@ -267,7 +267,7 @@ page_break.add_run().add_break(WD_BREAK.PAGE)
 # Keep appendix and reference sections on clean new pages.
 for paragraph in doc.paragraphs:
     label = paragraph.text.strip().lower()
-    if label in ("appendices", "references") or label.startswith("appendix a."):
+    if label in ("appendices", "references"):
         paragraph.paragraph_format.page_break_before = True
 
 # Keep screenshots within the text block; the cover logo remains at its set size.
