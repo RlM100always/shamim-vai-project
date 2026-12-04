@@ -7,7 +7,7 @@ on:
       - 'CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh'
       - 'CPS6004-Forensic-Portfolio/scripts/run_forensics.sh'
       - 'CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh'
-      - 'CPS6004-Forensic-Portfolio/scripts/capture_hashmyfiles.sh'
+      - 'CPS6004-Forensic-Portfolio/scripts/capture_hashmyfiles.ps1'
       - 'CPS6004-Forensic-Portfolio/scripts/capture_thunderbird.sh'
       - 'CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip'
       - '.github/workflows/cps6004-forensics.yml'
@@ -42,7 +42,7 @@ jobs:
             openjdk-17-jdk openjdk-17-jre \
             build-essential autoconf libtool automake git zip unzip wget curl ant jq xz-utils \
             libde265-dev libheif-dev libpq-dev libsqlite3-dev zlib1g-dev libssl-dev libcurl4-openssl-dev \
-            testdisk libafflib-dev libewf-dev wine64 \
+            testdisk libafflib-dev libewf-dev \
             libvhdi-dev libvmdk-dev \
             libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
             gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav \
@@ -162,12 +162,6 @@ jobs:
         run: |
           CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh
 
-      - name: Capture HashMyFiles GUI hash verification
-        if: steps.dataset.outputs.available == 'true'
-        continue-on-error: true
-        run: |
-          CPS6004-Forensic-Portfolio/scripts/capture_hashmyfiles.sh
-
       - name: Review phishing email in Thunderbird
         if: always() && steps.dataset.outputs.available == 'true'
         continue-on-error: true
@@ -207,3 +201,42 @@ jobs:
             CPS6004-Forensic-Portfolio/results/
             CPS6004-Forensic-Portfolio/screenshots/
             CPS6004-Forensic-Portfolio/cases/
+  hashmyfiles:
+    name: HashMyFiles native Windows GUI evidence
+    needs: analyse
+    if: ${{ needs.analyse.result == 'success' }}
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository after Linux evidence run
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run HashMyFiles natively and capture the real GUI
+        shell: pwsh
+        run: |
+          & "CPS6004-Forensic-Portfolio/scripts/capture_hashmyfiles.ps1"
+
+      - name: Commit HashMyFiles screenshot and verification outputs
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "CPS6004-Forensic-Portfolio/results/32_hashmyfiles_tool_integrity.txt" "CPS6004-Forensic-Portfolio/results/33_hashmyfiles_command_output.txt" "CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results.csv" "CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png"
+          git commit -m "[bot] add native HashMyFiles verification and screenshot" || Write-Host "No HashMyFiles changes to commit"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Upload HashMyFiles evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cps6004-hashmyfiles-run-${{ github.run_number }}
+          path: |
+            CPS6004-Forensic-Portfolio/results/32_hashmyfiles_tool_integrity.txt
+            CPS6004-Forensic-Portfolio/results/33_hashmyfiles_command_output.txt
+            CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results.csv
+            CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png
+          if-no-files-found: warn
+
