@@ -111,6 +111,9 @@ jobs:
           else
             echo "Autopsy 4.23.1 restored from the Actions cache."
           fi
+          # The embedded Solr service and Autopsy modules create runtime files
+          # under the installation tree. The runner must own that directory.
+          sudo chown -R "$(id -un):$(id -gn)" /opt/autopsy
 
       - name: Refresh repository checkout before evidence restoration
         uses: actions/checkout@v4
