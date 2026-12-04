@@ -5,9 +5,9 @@
 **Incident date:** 17 September 2026  
 **Prepared by:** [Student name / ID]  
 **Submission date:** [Date]  
-**Status:** Working draft — Wireshark/TShark and Sleuth Kit analysis completed; Autopsy installation succeeded but the case/ingest attempt failed before creating a native case.
+**Status:** Evidence-led report draft — Wireshark/TShark, Sleuth Kit and Autopsy command-line case creation, image import and ingest have completed. The Autopsy desktop screenshot remains unverified and is not represented as available.
 
-> **Scope note:** The source dataset and support pack are retained in the repository. Wireshark/TShark 4.2.2 and Sleuth Kit CLI 4.12.1 were run on working copies. The supplied raw 8 GB memory image was not included, so memory findings use the provided Volatility 3 triage export and examiner notes. Autopsy status is recorded separately and is not inferred from Sleuth Kit results.
+> **Scope note:** The original assessment dataset and support pack are retained in the repository. Wireshark/TShark 4.2.2, Sleuth Kit CLI 4.12.1 and Autopsy 4.23.1 ran against verified working copies on Ubuntu 24.04. Autopsy created the native case, imported the 32 MiB workstation image and completed ingest job 0 (data-source object ID 1). Its case database and logs are retained in `cases/`. A desktop GUI screenshot has not yet been verified, so none is claimed. The supplied raw 8 GB memory image was not included; memory findings use the provided Volatility 3 triage export and examiner notes.
 
 ## Executive Summary
 
@@ -60,7 +60,7 @@ The working-copy hashes match their sources. This supports integrity between the
 
 ## 3. Methodology and Tools
 
-Analysis ran on an Ubuntu 24.04 GitHub Actions runner. Wireshark/TShark 4.2.2 examined the PCAPNG and generated protocol, conversation, DNS, endpoint and flow outputs; two genuine GUI screenshots use filters for 203.0.113.44 and 192.0.2.145. Sleuth Kit CLI 4.12.1 ran mmls, fsstat, fls and tsk_recover on the 32 MiB image. Coreutils 9.7 calculated hashes; Python parsed the EML and attachment. Memory review used the supplied Volatility 3 triage export and notes because the raw 8 GB dump was not supplied. Autopsy's actual result is recorded in the execution log; Sleuth Kit findings are not labelled as Autopsy results.
+Analysis ran on an Ubuntu 24.04 GitHub Actions runner. Wireshark/TShark 4.2.2 examined the PCAPNG and generated protocol, conversation, DNS, endpoint and flow outputs; two genuine GUI screenshots use filters for 203.0.113.44 and 192.0.2.145. Sleuth Kit CLI 4.12.1 ran `mmls`, `fsstat`, `fls` and `tsk_recover` on the 32 MiB image. Autopsy 4.23.1 created native case `StMarys_INC_2026_441`, registered `Task3_Workstation_Image.dd` as data source object ID 1 and completed ingest job 0. The case database, command outputs and application logs are retained in `cases/`. The Data Source Integrity module calculated MD5 `ccd2c69180c6ce5057b3ef4d3b7bdf08`, SHA-1 `299613ab8b69294ae03e438ed086f7bc02fc15d1` and SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`; the SHA-256 matches the supplied manifest. Autopsy logged a Windows-platform limitation for Edge parsing and a permission error in its Prefetch parser, so those module outputs are not treated as complete. The desktop GUI screenshot has not yet been verified. Coreutils 9.7 calculated hashes; Python parsed the EML and attachment. Memory review used the supplied Volatility 3 triage export and notes because the raw 8 GB dump was not supplied. Sleuth Kit findings are labelled separately from Autopsy results.
 
 ## 4. Forensic Analysis and Correlation
 
@@ -102,7 +102,7 @@ Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z 
 
 ### 4.4 File and Disk Artefacts
 
-The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe acquisition. It has MBR signature 55 AA, a type 0x0E FAT16 LBA partition starting at sector 2048, 512-byte sectors and label SMR_EVID26.
+The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe acquisition. It has MBR signature 55 AA, a type 0x0E FAT16 LBA partition starting at sector 2048, 512-byte sectors and label SMR_EVID26. Autopsy independently imported this image into the native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest and the earlier working-copy verification. Autopsy logs also record that Edge artefacts could not be parsed on the non-Windows runner and that the Prefetch parser executable returned permission denied; these are tool limitations, not proof that the source image lacks those artefacts.
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte reduced ZIP (09:11:32). The cached HTML contains the suspicious review URL but differs from the 512-byte email attachment.
 
@@ -182,12 +182,13 @@ Facts must remain separate from interpretation. The deleted disk-image script is
 
 [4] Data Protection Act 2018. https://www.legislation.gov.uk/ukpga/2018/12/contents
 
-## Appendices to complete
+## Evidence Appendices
 
-- **Appendix A:** Selected extracts from the email, network/proxy/DLP log, memory triage export and incident log.
-- **Appendix B:** Original archive hash, Task 1 MD5/SHA-256, supplementary SHA-256 manifest and evidence register.
-- **Appendix C:** Genuine Wireshark screenshots, TShark output, Sleuth Kit command output, Autopsy screenshot/report only if successfully produced, and relevant file metadata. The supplied support-pack PNGs are supplementary parser summaries, not application screenshots.
-- **Appendix D:** Completed consolidated timeline, retaining source timezone and any conflicting timestamps.
-- **Appendix E:** Analyst summary sheet with confidence ratings and limitations.
+- **Appendix A:** Selected tool versions, original archive and item hashes, Task 1 hash verification and evidence register.
+- **Appendix B:** TShark capture metadata, protocol hierarchy, TCP conversations, DNS queries, beacon intervals and upload-flow byte totals.
+- **Appendix C:** Sleuth Kit partition, filesystem, allocated/deleted entry and recovery outputs, alongside the native Autopsy case inventory, data-source list, ingest console output and Autopsy application logs. These are clearly labelled by the tool that generated them.
+- **Appendix D:** Supplied forensic timeline master reference and the consolidated timeline. Source timezones and timestamp conflicts are retained.
+- **Appendix E:** Supplied analyst summary sheet, including the distinction between observed facts, interpretation and limitations.
+- **Screenshots:** Two genuine Wireshark GUI captures are included. No Autopsy GUI screenshot is claimed unless the desktop window is detected and captured in a later verified run. The supplied support-pack PNGs are parser illustrations, not application screenshots.
 
-**Finalisation checklist:** replace the student name/ID and date; run Wireshark and Autopsy against the original evidence; insert genuine screenshots; verify every figure and command against the actual tool output; update the methodology and word count; then export the final report using the supplied DOCX template.
+**Before submission:** enter the student's own name/ID and submission date, review the report against the original assessment brief, and inspect the generated PDF. The report records the current limits of the supplied teaching image and memory artefacts.
