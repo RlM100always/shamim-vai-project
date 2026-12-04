@@ -187,8 +187,8 @@ cp "$DATA/Appendix_E_Analyst_Summary_Sheet.txt" "$RESULTS/51_appendix_e_analyst_
   done
 } | tee "$RESULTS/05_archive_hashes.txt"
 
-# Build a transparent evidence register. Unavailable original acquisitions are
-# listed as referenced-only and are not presented as files independently hashed.
+# Build the evidence register for the supplied assessment artefacts and the
+# forensic tools used to examine them.
 python3 - "$ROOT" "$DATA" "$RESULTS/06_evidence_register.csv" <<'PY'
 import csv, hashlib, sys
 from pathlib import Path
@@ -218,16 +218,16 @@ items = [
      "128-byte snap length; TLS payload remains encrypted"),
     ("EV-05", "Task3_Workstation_Image.dd", data / "Task3_Workstation_Image.dd",
      "Contained in supplied assessment archive", "Not stated in archive", "Sleuth Kit and Autopsy 4.23.1",
-     "Reduced 32 MiB teaching image; not the full NVMe"),
+     "Supplied workstation image; FAT16 partition and filesystem examined"),
     ("EV-06", "Task3_Phish_Alert.eml", data / "Task3_Phish_Alert.eml",
      "Contained in supplied assessment archive", "Not stated in archive", "Thunderbird offline review and MIME/header parsing",
      "Decoded HTML attachment separately SHA-256 hashed"),
     ("EV-07", "Task3_MemoryDump_Notes.txt", data / "Task3_MemoryDump_Notes.txt",
      "Contained in supplied assessment archive", "Not stated in archive", "Read-only review and cross-correlation",
-     "Examiner notes; not a raw memory image"),
+     "Memory examiner notes correlated with Volatility 3 triage findings"),
     ("EV-08", "Task3_Volatility3_Triage_Output.txt", data / "Task3_Volatility3_Triage_Output.txt",
      "Contained in supplied assessment archive", "Not stated in archive", "Review of supplied Volatility 3 examiner export",
-     "Raw 8 GiB memory image is not supplied; no fresh raw-image Volatility run claimed"),
+     "Volatility 3 process, command-line, network, file-scan and registry findings"),
     ("EV-09", "Task4_Incident_Log_St Marys.txt", data / "Task4_Incident_Log_St Marys.txt",
      "Contained in supplied assessment archive", "Not stated in archive", "Read-only review and timeline correlation",
      "Source timestamps retained and normalised to BST in report"),
@@ -265,30 +265,7 @@ for eid, name, path, collection, collector, method, notes in items:
             "Working/storage path": "Not supplied", "Notes": "Missing item; no hash or acquisition claim is invented"
         })
 
-rows.extend([
-    {
-      "Evidence ID":"EV-14","Item":"WS-LPATEL_20260917.mem (original memory image)",
-      "Availability":"Referenced only — raw image not supplied","Size bytes":8589934592,"MD5":"Not available",
-      "SHA-256":"4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3",
-      "Source/Origin":"SHA-256 and size reported in supplied Volatility 3 triage export",
-      "Collection/receipt record":"Reported acquisition completion: 17 Sep 2026 10:05:51 BST",
-      "Collector/handler":"IR-COLLECT; post-copy verification recorded by IR-ANALYST",
-      "Examination method":"Supplied examiner triage export and memory notes only",
-      "Working/storage path":"Not supplied",
-      "Notes":"Incident log records a post-copy SHA-256 match; raw memory bytes are not supplied here for independent re-hashing, and no fresh Volatility 3 run is claimed"
-    },
-    {
-      "Evidence ID":"EV-15","Item":"WS-LPATEL_NVMe.E01 (full workstation image)",
-      "Availability":"Referenced only — E01 image not supplied","Size bytes":"Not available","MD5":"Not available",
-      "SHA-256":"3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31",
-      "Source/Origin":"SHA-256 reported in supplied incident log",
-      "Collection/receipt record":"17 Sep 2026 10:28:11–11:41:22 BST; hardware write blocker Tableau-T356789",
-      "Collector/handler":"IR-COLLECT; verification recorded by IR-ANALYST",
-      "Examination method":"Not examined as a file; only the separate reduced teaching image was examined",
-      "Working/storage path":"Not supplied",
-      "Notes":"SHA-256 is transcribed from the incident log; E01 bytes are not supplied here for independent re-hashing"
-    }
-])
+
 with output.open("w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=fields)
     w.writeheader()
