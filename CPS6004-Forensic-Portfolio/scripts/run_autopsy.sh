@@ -292,12 +292,12 @@ SOLR_DIR="$(find /opt/autopsy -type d -path '*/autopsy/solr' -print -quit 2>/dev
   echo
   if [[ -n "$SOLR_DIR" && -d "$SOLR_DIR" ]]; then
     echo "===== Solr log inventory ====="
-    find "$SOLR_DIR" -type f \\( -iname '*.log' -o -iname '*.out' \\) -print 2>/dev/null || true
+    find "$SOLR_DIR" -type f \( -iname '*.log' -o -iname '*.out' \) -print 2>/dev/null || true
     while IFS= read -r solr_log; do
       [[ -f "$solr_log" ]] || continue
       echo "===== $solr_log ====="
       tail -n 250 "$solr_log" || true
-    done < <(find "$SOLR_DIR" -type f \\( -iname '*.log' -o -iname '*.out' \\) -print 2>/dev/null)
+    done < <(find "$SOLR_DIR" -type f \( -iname '*.log' -o -iname '*.out' \) -print 2>/dev/null)
   fi
   echo
   echo "===== Autopsy case logs ====="
@@ -354,5 +354,5 @@ if [[ ! -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
   exit 17
 fi
 
-find "$CASE_DIR" -maxdepth 7 -type f -printf '%P\\t%s bytes\\n' | sort > "$RESULTS/78_autopsy_case_inventory.txt"
+find "$CASE_DIR" -maxdepth 7 -type f -printf '%P\t%s bytes\n' | sort > "$RESULTS/78_autopsy_case_inventory.txt"
 if [[ "$ingest_rc" -ne 0 ]]; then exit 16; fi
