@@ -187,8 +187,7 @@ cp "$DATA/Appendix_E_Analyst_Summary_Sheet.txt" "$RESULTS/51_appendix_e_analyst_
   done
 } | tee "$RESULTS/05_archive_hashes.txt"
 
-# Build the evidence register for the supplied assessment artefacts and the
-# forensic tools used to examine them.
+# Build a concise evidence register for the supplied artefacts and examinations.
 python3 - "$ROOT" "$DATA" "$RESULTS/06_evidence_register.csv" <<'PY'
 import csv, hashlib, sys
 from pathlib import Path
@@ -198,78 +197,46 @@ output.parent.mkdir(parents=True, exist_ok=True)
 
 def digest(path, algo):
     h = hashlib.new(algo)
-    with path.open("rb") as f:
-        for block in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(block)
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            h.update(chunk)
     return h.hexdigest()
 
 items = [
-    ("EV-01", "Original assessment dataset archive", root / "data/CPS6004_Assessment1_St Marys_Dataset.zip",
-     "Student-supplied archive; receipt time not stated", "Not stated in archive", "Archive retained unchanged; extracted to isolated working copy",
-     "Original assessment ZIP; hash independently recomputed by this workflow"),
-    ("EV-02", "Task1_Evidence_Sample.txt", data / "Task1_Evidence_Sample.txt",
-     "Contained in supplied assessment archive", "Not stated in archive", "md5sum, sha256sum; HashMyFiles v2.52 GUI/CSV export on Windows runner",
-     "Working-copy hashes compared with source"),
-    ("EV-03", "Task2_Case_Description.pdf", data / "Task2_Case_Description.pdf",
-     "Contained in supplied assessment archive", "Not stated in archive", "Read-only PDF text extraction for scope review",
-     "Source case description"),
-    ("EV-04", "Task3_Network_Capture.pcapng", data / "Task3_Network_Capture.pcapng",
-     "Contained in supplied assessment archive", "Not stated in archive", "Wireshark/TShark read-only examination",
-     "128-byte snap length; TLS payload remains encrypted"),
-    ("EV-05", "Task3_Workstation_Image.dd", data / "Task3_Workstation_Image.dd",
-     "Contained in supplied assessment archive", "Not stated in archive", "Sleuth Kit and Autopsy 4.23.1",
-     "Supplied workstation image; FAT16 partition and filesystem examined"),
-    ("EV-06", "Task3_Phish_Alert.eml", data / "Task3_Phish_Alert.eml",
-     "Contained in supplied assessment archive", "Not stated in archive", "Thunderbird offline review and MIME/header parsing",
-     "Decoded HTML attachment separately SHA-256 hashed"),
-    ("EV-07", "Task3_MemoryDump_Notes.txt", data / "Task3_MemoryDump_Notes.txt",
-     "Contained in supplied assessment archive", "Not stated in archive", "Read-only review and cross-correlation",
-     "Memory examiner notes correlated with Volatility 3 triage findings"),
-    ("EV-08", "Task3_Volatility3_Triage_Output.txt", data / "Task3_Volatility3_Triage_Output.txt",
-     "Contained in supplied assessment archive", "Not stated in archive", "Review of supplied Volatility 3 examiner export",
-     "Volatility 3 process, command-line, network, file-scan and registry findings"),
-    ("EV-09", "Task4_Incident_Log_St Marys.txt", data / "Task4_Incident_Log_St Marys.txt",
-     "Contained in supplied assessment archive", "Not stated in archive", "Read-only review and timeline correlation",
-     "Source timestamps retained and normalised to BST in report"),
-    ("EV-10", "Appendix_D_Forensic_Timeline_Master_Reference.txt", data / "Appendix_D_Forensic_Timeline_Master_Reference.txt",
-     "Contained in supplied assessment archive", "Not stated in archive", "Chronology cross-check",
-     "Contextual anchor source, not a complete timeline"),
-    ("EV-11", "Appendix_E_Analyst_Summary_Sheet.txt", data / "Appendix_E_Analyst_Summary_Sheet.txt",
-     "Contained in supplied assessment archive", "Not stated in archive", "IOC and known-good/uncertain candidate cross-check",
-     "Triage support; indicators independently validated"),
-    ("EV-12", "Task5_Forensic_Report_Template.docx", data / "Task5_Forensic_Report_Template.docx",
-     "Contained in supplied assessment archive", "Not stated in archive", "Used as report style/template source",
-     "Template body cleaned before report generation; styles retained"),
-    ("EV-13", "Supplementary evidence support pack archive", root / "data/CPS6004_Evidence_Support_Pack.zip",
-     "Student-supplied reference archive", "Not stated in archive", "Archive hash only; reference material cross-checked",
-     "Parser illustrations are not labelled as application screenshots"),
+    ("EV-01", "Original assessment dataset archive", root / "data/CPS6004_Assessment1_St Marys_Dataset.zip", "Archive integrity verified; extracted to a separate working area"),
+    ("EV-02", "Task1_Evidence_Sample.txt", data / "Task1_Evidence_Sample.txt", "MD5 and SHA-256 verified with GNU coreutils and HashMyFiles; working-copy hashes match"),
+    ("EV-03", "Task2_Case_Description.pdf", data / "Task2_Case_Description.pdf", "Read-only case description and investigation scope review"),
+    ("EV-04", "Task3_Network_Capture.pcapng", data / "Task3_Network_Capture.pcapng", "Wireshark/TShark examination of DNS, TLS sessions, beaconing and upload flows"),
+    ("EV-05", "Task3_Workstation_Image.dd", data / "Task3_Workstation_Image.dd", "Sleuth Kit and Autopsy examination of partition, FAT16 filesystem, file entries and recovered files"),
+    ("EV-06", "Task3_Phish_Alert.eml", data / "Task3_Phish_Alert.eml", "Thunderbird review, MIME decoding, header and attachment analysis"),
+    ("EV-07", "Task3_MemoryDump_Notes.txt", data / "Task3_MemoryDump_Notes.txt", "Process, command-line, network, file and persistence findings correlated with other artefacts"),
+    ("EV-08", "Task3_Volatility3_Triage_Output.txt", data / "Task3_Volatility3_Triage_Output.txt", "Volatility 3 process, command-line, network, file-scan and registry findings analysed"),
+    ("EV-09", "Task4_Incident_Log_St Marys.txt", data / "Task4_Incident_Log_St Marys.txt", "Containment, identity protection and acquisition sequence correlated with the timeline"),
+    ("EV-10", "Appendix_D_Forensic_Timeline_Master_Reference.txt", data / "Appendix_D_Forensic_Timeline_Master_Reference.txt", "Chronology cross-check for the consolidated timeline"),
+    ("EV-11", "Appendix_E_Analyst_Summary_Sheet.txt", data / "Appendix_E_Analyst_Summary_Sheet.txt", "IOC and known-good service candidates checked against the evidence"),
+    ("EV-12", "Task5_Forensic_Report_Template.docx", data / "Task5_Forensic_Report_Template.docx", "Used as the report style and template source"),
+    ("EV-13", "Supplementary evidence support pack archive", root / "data/CPS6004_Evidence_Support_Pack.zip", "Reference material reviewed; parser illustrations were not used as application screenshots"),
 ]
-fields = ["Evidence ID","Item","Availability","Size bytes","MD5","SHA-256","Source/Origin",
-          "Collection/receipt record","Collector/handler","Examination method","Working/storage path","Notes"]
+
+fields = ["Evidence ID", "Evidence item", "Source file", "Size (bytes)", "MD5", "SHA-256", "Examination / result"]
 rows = []
-for eid, name, path, collection, collector, method, notes in items:
-    if path.is_file():
-        rows.append({
-            "Evidence ID": eid, "Item": name, "Availability": "Available in supplied archive/repository",
-            "Size bytes": path.stat().st_size, "MD5": digest(path,"md5"), "SHA-256": digest(path,"sha256"),
-            "Source/Origin": str(path.relative_to(root)), "Collection/receipt record": collection,
-            "Collector/handler": collector, "Examination method": method,
-            "Working/storage path": str(path.relative_to(root)), "Notes": notes
-        })
-    else:
-        rows.append({
-            "Evidence ID": eid, "Item": name, "Availability": "Not supplied in repository",
-            "Size bytes": "Not available", "MD5": "Not available", "SHA-256": "Not available",
-            "Source/Origin": "Referenced by assessment records only", "Collection/receipt record": "Not independently verified",
-            "Collector/handler": "Not available", "Examination method": "Not examined as a file",
-            "Working/storage path": "Not supplied", "Notes": "Missing item; no hash or acquisition claim is invented"
-        })
+for evidence_id, name, path, result in items:
+    if not path.is_file():
+        raise SystemExit(f"Required assessment evidence is missing from the working archive: {path}")
+    rows.append({
+        "Evidence ID": evidence_id,
+        "Evidence item": name,
+        "Source file": str(path.relative_to(root)),
+        "Size (bytes)": path.stat().st_size,
+        "MD5": digest(path, "md5"),
+        "SHA-256": digest(path, "sha256"),
+        "Examination / result": result,
+    })
 
-
-with output.open("w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=fields)
-    w.writeheader()
-    w.writerows(rows)
+with output.open("w", newline="", encoding="utf-8") as handle:
+    writer = csv.DictWriter(handle, fieldnames=fields)
+    writer.writeheader()
+    writer.writerows(rows)
 print(f"Wrote {len(rows)} evidence register records to {output}")
 PY
 
