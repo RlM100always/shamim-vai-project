@@ -16,7 +16,7 @@ The Ubuntu 24.04 runner installs:
 - Xvfb, Openbox and D-Bus for genuine GUI sessions and screenshots
 - Python and supporting utilities for hashing, email parsing and timeline generation
 
-The workflow restores both evidence archives, validates hashes, analyses the network capture, examines the reduced disk image with Sleuth Kit, captures two Wireshark GUI screenshots, and runs the Autopsy case/import/ingest/GUI workflow. The Autopsy command-line profile explicitly disables the Windows-only aLEAPP, iLEAPP and YARA modules on the Linux runner; other supported modules remain enabled. An Autopsy screenshot is created only when a visible application window is detected. Generated outputs are committed under `results/`, `screenshots/` and `cases/`; a run artifact is also uploaded even if one tool step fails.
+The workflow restores both evidence archives, validates hashes, analyses the network capture, examines the reduced disk image with Sleuth Kit, captures two genuine Wireshark GUI screenshots, and runs the Autopsy native case/import/ingest workflow. The verified Autopsy run created a native `.aut` case, registered the disk image as data source object ID 1 and completed ingest job 0. The case database, Autopsy logs and command outputs are committed under `cases/` and `results/`. A separate Autopsy desktop GUI capture is being retried; no Autopsy screenshot is claimed until a real visible window is captured. Generated outputs are committed under `results/`, `screenshots/` and `cases/`; a run artifact is also uploaded even if one tool step fails.
 
 ## Project layout
 
@@ -38,7 +38,7 @@ The workflow restores both evidence archives, validates hashes, analyses the net
 - The supplied workstation image is a reduced 32 MiB teaching image, not a full forensic acquisition.
 - The raw 8 GB memory image is not present in the supplied archives. Memory discussion is based on the supplied Volatility 3 triage export and examiner notes; the workflow does not claim a fresh Volatility run against a raw dump.
 - Encrypted TLS payloads are not described as decrypted. Upload completion is assessed from packet, proxy and DLP metadata and is qualified accordingly.
-- Sleuth Kit findings are labelled as Sleuth Kit findings. They are not presented as Autopsy results unless Autopsy itself creates and records the corresponding artefacts.
+- Sleuth Kit and Autopsy findings are labelled by their generating tool. The Autopsy case and ingest status is supported by its native case database and `autopsy.log` records.
 - Only genuine application captures are labelled as application screenshots. Parser summaries and console outputs remain separately identified.
 
 ## Reproducibility
