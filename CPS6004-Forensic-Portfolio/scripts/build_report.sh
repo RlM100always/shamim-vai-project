@@ -26,6 +26,7 @@ test -s "$SCREENSHOTS/Volatility3_memory_analysis.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 test -s "$SCREENSHOTS/Wireshark_C2_beacon_filter.png"
 test -s "$SCREENSHOTS/Wireshark_upload_endpoint_filter.png"
+test "$(grep -c '^EV-' "$RESULTS/06_evidence_register.csv")" -eq 13
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
 python3 -c "import docx"
