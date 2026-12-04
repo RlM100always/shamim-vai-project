@@ -2,9 +2,12 @@
 
 **Status: completed and committed to the repository.**
 
-The final main report contains **2,902 words**, within the 3,000-word limit. The report builder completed successfully and its automated QA passed. The final Word and PDF files, Markdown source, figures, appendices and supporting evidence are committed in this folder and the wider portfolio directory.
+The final main report contains **2,902 words**, within the 3,000-word limit. The report builder completed successfully and its automated QA passed. The final Word and PDF files, Markdown source, PowerPoint presentation, speaker notes, figures, appendices and supporting evidence are committed in this folder and the wider portfolio directory.
 
 ## Final deliverables
+
+- [20-minute Assessment 2 PowerPoint](CPS6004_Forensic_Portfolio_Presentation.pptx) — 19 slides with speaker notes, six genuine screenshots and diagrams.
+- [Presentation timing and recording guide](PRESENTATION_GUIDE.md)
 
 - [Final PDF portfolio](CPS6004_Forensic_Portfolio_Final.pdf)
 - [Editable Word portfolio](CPS6004_Forensic_Portfolio_Final.docx)
@@ -37,3 +40,7 @@ The cover retains the student name shown in the supplied reference, **Wahid Taus
 - `scripts/build_report.sh` builds the final Markdown, editable DOCX and PDF using the supplied Task 5 template as its style reference.
 - `scripts/verify_report.py` checks the word limit, required sections, populated tables, screenshot captions and placement, PDF images, page flow and expected PDF text.
 - Latest report build: [GitHub Actions run 76](https://github.com/RlM100always/shamim-vai-project/actions/runs/47406185603) — successful.
+
+## Presentation build
+
+The 20-minute Assessment 2 presentation was built and committed by [the successful presentation workflow](https://github.com/RlM100always/shamim-vai-project/actions/runs/47410516443). The deck contains 19 slides, 19 timed speaker-note sections and six embedded screenshots. See [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md) for the section timing plan.
