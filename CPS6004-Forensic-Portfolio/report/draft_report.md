@@ -67,13 +67,6 @@ The Task 1 sample, Task1_Evidence_Sample.txt, has these values:
 
 The working-copy hashes match their sources. This supports integrity between the compared copies, but does not prove the source's origin, completeness or earlier custody. The evidence is a synthetic assessment dataset; no independent real-world acquisition record was supplied. The originals were retained unchanged in the repository; analysis was performed on extracted working copies. Each hash comparison is recorded in the evidence register. A full physical chain-of-custody history was not supplied, so this report does not invent collector identities or transfer times.
 
-| Item | Size | MD5 | SHA-256 |
-|---|---:|---|---|
-| Task1_Evidence_Sample.txt | 3,328 B | `1a7782c4976c7eb47509d26ad332cf06` | `32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5` |
-| Network capture | 5,573,152 B | `d792031fe05ac0940716369d9d1e5765` | `6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca` |
-| Workstation image | 33,554,432 B | `ccd2c69180c6ce5057b3ef4d3b7bdf08` | `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3` |
-| Volatility triage export | 3,489 B | `4ac6e5b5e416bb42d7a48f370dbdd259` | `ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16` |
-
 ## 3. Methodology and Tools
 
 Analysis ran on an Ubuntu 24.04 GitHub Actions runner. Wireshark/TShark 4.2.2 examined the PCAPNG and generated protocol, conversation, DNS, endpoint and flow outputs; two genuine GUI screenshots use filters for 203.0.113.44 and 192.0.2.145. Sleuth Kit CLI 4.12.1 ran `mmls`, `fsstat`, `fls` and `tsk_recover` on the 32 MiB image. Autopsy 4.23.1 created native case `StMarys_INC_2026_441`, registered `Task3_Workstation_Image.dd` as data source object ID 1 and completed ingest job 0. The case database, command outputs and application logs are retained in `cases/`. The Data Source Integrity module calculated MD5 `ccd2c69180c6ce5057b3ef4d3b7bdf08`, SHA-1 `299613ab8b69294ae03e438ed086f7bc02fc15d1` and SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`; the SHA-256 matches the supplied manifest. Autopsy logged a Windows-platform limitation for Edge parsing and a permission error in its Prefetch parser, so those module outputs are not treated as complete. The desktop GUI screenshot has not yet been verified. Coreutils 9.7 calculated hashes; Python parsed the EML and attachment. Memory review used the supplied Volatility 3 triage export and notes because the raw 8 GB dump was not supplied. Sleuth Kit findings are labelled separately from Autopsy results.
@@ -227,6 +220,15 @@ Facts must remain separate from interpretation. The deleted disk-image script is
 [4] Data Protection Act 2018. https://www.legislation.gov.uk/ukpga/2018/12/contents
 
 ## Evidence Appendices
+
+**Supplementary item hashes**
+
+| Item | Size | MD5 | SHA-256 |
+|---|---:|---|---|
+| Task1_Evidence_Sample.txt | 3,328 B | `1a7782c4976c7eb47509d26ad332cf06` | `32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5` |
+| Network capture | 5,573,152 B | `d792031fe05ac0940716369d9d1e5765` | `6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca` |
+| Workstation image | 33,554,432 B | `ccd2c69180c6ce5057b3ef4d3b7bdf08` | `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3` |
+| Volatility triage export | 3,489 B | `4ac6e5b5e416bb42d7a48f370dbdd259` | `ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16` |
 
 - **Appendix A:** Selected tool versions, original archive and item hashes, Task 1 hash verification and evidence register.
 - **Appendix B:** TShark capture metadata, protocol hierarchy, TCP conversations, DNS queries, beacon intervals and upload-flow byte totals.
