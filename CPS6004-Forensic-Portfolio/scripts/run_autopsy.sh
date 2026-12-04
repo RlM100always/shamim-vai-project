@@ -191,7 +191,7 @@ run_autopsy_gui() {
     # In the expanded tree, File Types is the first child row (y=162).
     xdotool mousemove 78 162 click 1 || true
     sleep 6
-    filetypes_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \\$1}" || true)
+    filetypes_window="$window"
     if [[ -n "$filetypes_window" ]]; then
       wmctrl -ir "$filetypes_window" -b add,maximized_vert,maximized_horz || true
       import -window "$filetypes_window" "$SCREENSHOTS/Autopsy_file_types_view.png"
@@ -203,7 +203,7 @@ run_autopsy_gui() {
     # selected Autopsy node rather than duplicating the File Types view.
     xdotool mousemove 78 181 click 1 || true
     sleep 6
-    deleted_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \\$1}" || true)
+    deleted_window="$window"
     if [[ -n "$deleted_window" ]]; then
       wmctrl -ir "$deleted_window" -b add,maximized_vert,maximized_horz || true
       import -window "$deleted_window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
