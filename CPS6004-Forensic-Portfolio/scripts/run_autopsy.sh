@@ -407,18 +407,24 @@ print(f"Disabled modules: {props['Disabled_Ingest_Modules']}")
 PY
 cp "$PROFILE_FILE" "$RESULTS/73_autopsy_ingest_profile_config.txt"
 
-# Run the default ingest profile on the registered disk image.
-set +e
-run_autopsy 45 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
-  --runIngest --dataSourceObjectId="$DS_ID" \
-  > "$RESULTS/74_autopsy_ingest_console.txt" 2>&1
-ingest_rc=$?
-set -e
-echo "Autopsy ingest exit code: $ingest_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-if [[ "$ingest_rc" -eq 0 ]]; then
-  echo "Autopsy command-line ingest completed." | tee -a "$RESULTS/60_autopsy_execution.txt"
+# Reuse a verified completed ingest from the native case rather than
+# running the same 32 MiB image through Autopsy repeatedly on every CI retry.
+if grep -hF "Finished all ingest tasks for ingest job (data source = $(basename "$IMAGE"), data source object ID = $DS_ID" "$CASE_DIR"/Log/autopsy.log.* >/dev/null 2>&1; then
+  echo "Existing completed Autopsy ingest found for data source object $DS_ID; reusing verified case." | tee "$RESULTS/74_autopsy_ingest_console.txt" -a "$RESULTS/60_autopsy_execution.txt"
+  ingest_rc=0
 else
-  echo "Autopsy ingest did not complete; native case and data-source evidence are retained." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  set +e
+  run_autopsy 45 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+    --runIngest --dataSourceObjectId="$DS_ID" \
+    > "$RESULTS/74_autopsy_ingest_console.txt" 2>&1
+  ingest_rc=$?
+  set -e
+  echo "Autopsy ingest exit code: $ingest_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+  if [[ "$ingest_rc" -eq 0 ]]; then
+    echo "Autopsy command-line ingest completed." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  else
+    echo "Autopsy ingest did not complete; native case and data-source evidence are retained." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  fi
 fi
 
 # Preserve the actual Autopsy/Solr diagnostics; do not turn a blank Xvfb root
