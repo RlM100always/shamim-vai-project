@@ -80,6 +80,15 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   sleep 2
 '
 
+# Retain the complete native captures, then crop unused blank desktop space
+# from the report copies so the email headers/body remain legible on A4.
+cp "$MAIL_SHOT" "$SCREENSHOTS/Thunderbird_phishing_email_full.png"
+convert "$MAIL_SHOT" -crop 1600x430+0+0 +repage "$MAIL_SHOT"
+if [[ -s "$SOURCE_SHOT" ]]; then
+  cp "$SOURCE_SHOT" "$SCREENSHOTS/Thunderbird_message_source_full.png"
+  convert "$SOURCE_SHOT" -crop 1600x780+0+0 +repage "$SOURCE_SHOT"
+fi
+
 test -s "$MAIL_SHOT"
 echo "Thunderbird email screenshot verified: $MAIL_SHOT" | tee -a "$RESULTS/31_thunderbird_execution.txt"
 if [[ -s "$SOURCE_SHOT" ]]; then
