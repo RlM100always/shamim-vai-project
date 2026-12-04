@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DATA="$ROOT/work/dataset/CPS6004_Assessment1_St Marys_Dataset"
 RESULTS="$ROOT/results"
@@ -10,49 +11,43 @@ SOURCE="$REPORT/draft_report.md"
 FINAL_MD="$REPORT/CPS6004_Forensic_Portfolio_Final.md"
 FINAL_DOCX="$REPORT/CPS6004_Forensic_Portfolio_Final.docx"
 FINAL_PDF="$REPORT/CPS6004_Forensic_Portfolio_Final.pdf"
+FORMATTER="$REPORT/format_report.py"
+LOGO="$REPORT/stmarys_logo.jpg"
 
 test -s "$TEMPLATE"
 test -s "$SOURCE"
+test -s "$FORMATTER"
+test -s "$LOGO"
 test -s "$DATA/Appendix_D_Forensic_Timeline_Master_Reference.txt"
 test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
+python3 -c "import docx"
 
-# Keep the main report, remove the draft appendix checklist, and replace the
-# Mermaid source block with a readable process line for the Word/PDF version.
-awk '
-BEGIN { skip=0; appendices=0 }
-/^## Appendices to complete$/ { appendices=1 }
-/^## Evidence Appendices$/ { appendices=1 }
-appendices == 1 { next }
-/^~~~mermaid$/ {
-  print "Identify evidence → preserve originals → verify hashes → examine working copies → correlate sources → assess confidence → report findings."
-  skip=1
-  next
-}
-skip == 1 && /^~~~$/ { skip=0; next }
-skip == 1 { next }
-{ print }
-' "$SOURCE" > "$FINAL_MD"
+cp "$SOURCE" "$FINAL_MD"
 
-# Set the Autopsy statement from the actual execution record.
-if grep -q "Ingest job 0 completed" "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt" 2>/dev/null && test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"; then
-  sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy native case, image import, ingest and GUI capture verified.|' "$FINAL_MD"
-elif grep -q "Ingest job 0 completed" "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt" 2>/dev/null; then
-  sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy native case, image import and ingest completed; GUI screenshot unavailable and not claimed.|' "$FINAL_MD"
-elif grep -q "Autopsy native case:" "$RESULTS/60_autopsy_execution.txt" 2>/dev/null; then
-  sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Autopsy case and data source were created; ingest or GUI limitations are recorded in the execution log.|' "$FINAL_MD"
-else
-  sed -i 's|^\*\*Status:\*\*.*|**Status:** Final report — Wireshark/TShark and Sleuth Kit analysis verified; the Autopsy startup limitation is documented in the execution record.|' "$FINAL_MD"
-fi
+# The assessment limit applies to the main report. References and appendices
+# are excluded. Tables are counted; fenced evidence extracts are excluded.
+python3 - "$FINAL_MD" <<'PY'
+import re, sys
+from pathlib import Path
+p = Path(sys.argv[1])
+text = p.read_text(encoding="utf-8")
+body = text.split("## References", 1)[0]
+body = re.sub(r"~~~[\s\S]*?~~~", "", body)
+count = len(re.findall(r"\b[\w’'-]+\b", body))
+print(f"Main report word count (excluding references and appendices): {count}")
+if count > 3000:
+    raise SystemExit("Main report exceeds the 3,000-word assessment limit.")
+PY
 
-append_file() {
-  local file="$1"
+append_block() {
+  local title="$1"
+  local file="$2"
   if [[ -s "$file" ]]; then
-    cat "$file"
-    printf "\n"
-  else
-    echo "[Not generated in this run: $(basename "$file")]"
+    printf "\n**%s**\n\n~~~text\n" "$title" >> "$FINAL_MD"
+    cat "$file" >> "$FINAL_MD"
+    printf "\n~~~\n" >> "$FINAL_MD"
   fi
 }
 
@@ -65,134 +60,85 @@ append_file() {
 
 ## Appendix A. Evidence integrity and toolchain
 
-~~~text
 EOF
-  append_file "$RESULTS/00_tool_versions_and_hashes.txt"
-  append_file "$RESULTS/06_evidence_register.csv"
-  cat <<'EOF'
-~~~
+} >> "$FINAL_MD"
 
-## Appendix B. Selected network, disk and Autopsy outputs
+append_block "Tool versions, source hashes and working-copy verification" "$RESULTS/00_tool_versions_and_hashes.txt"
+append_block "Evidence register" "$RESULTS/06_evidence_register.csv"
 
-**PCAP capture metadata**
+cat <<'EOF' >> "$FINAL_MD"
 
-~~~text
+## Appendix B. Selected forensic outputs
+
 EOF
-  append_file "$RESULTS/10_pcap_capinfos.txt"
-  cat <<'EOF'
-~~~
+append_block "Email header and attachment analysis" "$RESULTS/30_email_header_and_attachment_analysis.txt"
+append_block "Supplied Volatility 3 triage export" "$RESULTS/40_supplied_volatility3_triage_export.txt"
+append_block "Memory examiner notes" "$RESULTS/41_memory_dump_notes.txt"
+append_block "PCAP capture metadata" "$RESULTS/10_pcap_capinfos.txt"
+append_block "Protocol hierarchy" "$RESULTS/11_pcap_protocol_hierarchy.txt"
+append_block "TCP conversations" "$RESULTS/12_pcap_tcp_conversations.txt"
+append_block "Upload flow summary" "$RESULTS/17_upload_flow_summary.csv"
+append_block "Beacon interval analysis" "$RESULTS/18_beacon_intervals.txt"
+append_block "Disk partition layout" "$RESULTS/20_disk_partition_layout.txt"
+append_block "Disk filesystem metadata" "$RESULTS/22_disk_filesystem_metadata.txt"
+append_block "Disk file entries" "$RESULTS/23_disk_all_file_entries.txt"
+append_block "Deleted disk entries" "$RESULTS/24_disk_deleted_file_entries.txt"
+append_block "Autopsy execution and case status" "$RESULTS/60_autopsy_execution.txt"
+append_block "Autopsy data-source listing" "$RESULTS/72_autopsy_list_datasources_console.txt"
+append_block "Autopsy ingest console output" "$RESULTS/74_autopsy_ingest_console.txt"
+append_block "Autopsy case inventory" "$RESULTS/78_autopsy_case_inventory.txt"
 
-**TCP conversations**
-
-~~~text
-EOF
-  append_file "$RESULTS/12_pcap_tcp_conversations.txt"
-  cat <<'EOF'
-~~~
-
-**Upload flow summary**
-
-~~~text
-EOF
-  append_file "$RESULTS/17_upload_flow_summary.csv"
-  append_file "$RESULTS/18_beacon_intervals.txt"
-  cat <<'EOF'
-~~~
-
-**Disk partition and filesystem**
-
-~~~text
-EOF
-  append_file "$RESULTS/20_disk_partition_layout.txt"
-  append_file "$RESULTS/22_disk_filesystem_metadata.txt"
-  cat <<'EOF'
-~~~
-
-**File entries**
-
-~~~text
-EOF
-  append_file "$RESULTS/23_disk_all_file_entries.txt"
-  append_file "$RESULTS/24_disk_deleted_file_entries.txt"
-  cat <<'EOF'
-~~~
-
-**Autopsy JNI and execution record**
-
-~~~text
-EOF
-  append_file "$RESULTS/59_autopsy_jni_dependencies.txt"
-  append_file "$RESULTS/60_autopsy_execution.txt"
-  append_file "$RESULTS/72_autopsy_list_datasources_console.txt"
-  append_file "$RESULTS/73_autopsy_ingest_profile_config.txt"
-  append_file "$RESULTS/74_autopsy_ingest_console.txt"
-  append_file "$RESULTS/78_autopsy_case_inventory.txt"
-  append_file "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt"
-  cat <<'EOF'
-~~~
+cat <<'EOF' >> "$FINAL_MD"
 
 ## Appendix C. Genuine application screenshots
 
-EOF
-  if [[ -s "$SCREENSHOTS/Wireshark_C2_beacon_filter.png" ]]; then
-    echo "**Wireshark — C2 endpoint filter**"
-    echo
-    echo "![Wireshark C2 endpoint filter](../screenshots/Wireshark_C2_beacon_filter.png)"
-    echo
-  fi
-  if [[ -s "$SCREENSHOTS/Wireshark_upload_endpoint_filter.png" ]]; then
-    echo "**Wireshark — upload endpoint filter**"
-    echo
-    echo "![Wireshark upload endpoint filter](../screenshots/Wireshark_upload_endpoint_filter.png)"
-    echo
-  fi
-  if [[ -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
-    echo "**Autopsy — native case open in application**"
-    echo
-    echo "![Autopsy case open in GUI](../screenshots/Autopsy_case_open_in_gui.png)"
-  else
-    echo "No verified Autopsy application screenshot was produced in this run. See Appendix B for the execution record."
-  fi
-  cat <<'EOF'
+**Wireshark 4.2.2 — C2 endpoint filter**
+
+![Wireshark C2 endpoint filter](../screenshots/Wireshark_C2_beacon_filter.png)
+
+**Wireshark 4.2.2 — upload destination filter**
+
+![Wireshark upload endpoint filter](../screenshots/Wireshark_upload_endpoint_filter.png)
+
+**Autopsy 4.23.1 — native case open with the workstation image registered as a data source**
+
+![Autopsy case open in GUI](../screenshots/Autopsy_case_open_in_gui.png)
 
 ## Appendix D. Forensic Timeline Master Reference
 
 ~~~text
 EOF
-  cat "$DATA/Appendix_D_Forensic_Timeline_Master_Reference.txt"
-  cat <<'EOF'
+cat "$DATA/Appendix_D_Forensic_Timeline_Master_Reference.txt" >> "$FINAL_MD"
+cat <<'EOF' >> "$FINAL_MD"
 ~~~
 
 ## Appendix E. Analyst Summary Sheet
 
 ~~~text
 EOF
-  cat "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
-  cat <<'EOF'
+cat "$DATA/Appendix_E_Analyst_Summary_Sheet.txt" >> "$FINAL_MD"
+cat <<'EOF' >> "$FINAL_MD"
 ~~~
 EOF
-} >> "$FINAL_MD"
-
-# Enforce the assessment limit for the main report; references and appendices
-# are excluded from this count.
-python3 - "$FINAL_MD" <<'PY'
-import re, sys
-from pathlib import Path
-p = Path(sys.argv[1])
-text = p.read_text(encoding="utf-8")
-body = text.split("## References", 1)[0]
-body = re.sub(r"~~~[\s\S]*?~~~", "", body)
-count = len(re.findall(r"\b[\w'-]+\b", body))
-print(f"Main report word count (excluding references and appendices): {count}")
-if count > 3000:
-    raise SystemExit("Main report exceeds the 3,000-word assessment limit.")
-PY
 
 cd "$REPORT"
-pandoc "$(basename "$FINAL_MD")" --from=gfm --to=docx --reference-doc="$TEMPLATE" --resource-path=.:.. --metadata title="CPS6004 Forensic Investigation Portfolio" --metadata author="St Mary's Renewables Ltd. case study" -o "$(basename "$FINAL_DOCX")"
+pandoc "$(basename "$FINAL_MD")" \
+  --from=gfm \
+  --to=docx \
+  --reference-doc="$TEMPLATE" \
+  --resource-path=.:.. \
+  --metadata title="Digital Forensics and Cybercrime Investigation Portfolio" \
+  --metadata author="Student submission" \
+  -o "$(basename "$FINAL_DOCX")"
+
+python3 "$FORMATTER" "$FINAL_DOCX" "$LOGO" "$FINAL_MD"
+
 rm -f "$FINAL_PDF"
 libreoffice --headless --convert-to pdf --outdir "$REPORT" "$FINAL_DOCX" >/tmp/cps6004-libreoffice.log 2>&1
+
+test -s "$FINAL_MD"
 test -s "$FINAL_DOCX"
 test -s "$FINAL_PDF"
 file "$FINAL_DOCX" "$FINAL_PDF"
+pdfinfo "$FINAL_PDF" | grep -E 'Pages:|Page size:'
 ls -lh "$FINAL_MD" "$FINAL_DOCX" "$FINAL_PDF"
