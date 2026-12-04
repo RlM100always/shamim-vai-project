@@ -410,7 +410,7 @@ cp "$PROFILE_FILE" "$RESULTS/73_autopsy_ingest_profile_config.txt"
 # Reuse a verified completed ingest from the native case rather than
 # running the same 32 MiB image through Autopsy repeatedly on every CI retry.
 if grep -hF "Finished all ingest tasks for ingest job (data source = $(basename "$IMAGE"), data source object ID = $DS_ID" "$CASE_DIR"/Log/autopsy.log.* >/dev/null 2>&1; then
-  echo "Existing completed Autopsy ingest found for data source object $DS_ID; reusing verified case." | tee "$RESULTS/74_autopsy_ingest_console.txt" -a "$RESULTS/60_autopsy_execution.txt"
+  echo "Existing completed Autopsy ingest found for data source object $DS_ID; reusing verified case." | tee -a "$RESULTS/74_autopsy_ingest_console.txt" "$RESULTS/60_autopsy_execution.txt"
   ingest_rc=0
 else
   set +e
