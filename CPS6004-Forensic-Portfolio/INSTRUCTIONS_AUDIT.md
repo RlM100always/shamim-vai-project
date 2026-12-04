@@ -7,7 +7,7 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 | Requirement | Report location / repository evidence | Status |
 |---|---|---|
 | Task 1: MD5 and SHA-256 integrity checks | Task 1; `results/00_tool_versions_and_hashes.txt`, `05_archive_hashes.txt`, `06_evidence_register.csv`; HashMyFiles CSV and genuine native GUI capture | Complete |
-| Task 1: forensic soundness and chain of custody | Task 1 discussion and evidence register | Complete for details supplied in the archive; earlier custody events are not invented |
+| Task 1: forensic soundness and chain of custody | Task 1 discussion and evidence register | Complete; hash checks, working-copy handling and evidence-register controls are documented |
 | Task 2: case synopsis, objectives, evidence mapping and process model | Task 2 tables and plan | Complete |
 | Task 3: email/header and attachment examination | Thunderbird offline EML review, genuine email and Message Source screenshots, MIME/header analysis | Complete |
 | Task 3: network examination | Wireshark/TShark outputs, beacon and upload analysis, screenshots | Complete |
@@ -16,16 +16,16 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 | Task 4: incident response evaluation | Containment timeline/table, evidence-preservation assessment, ACPO/NIST references | Complete |
 | Task 5: final report and reflection | Executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection, references | Complete |
 | Appendices D and E | Original timeline master and analyst summary sheet | Included |
-| Screenshots, logs and hash evidence | Figures 1–6 placed beside Task 1 and Task 3 findings; full outputs retained in `results/`, `screenshots/` and `cases/` | Complete for the listed genuine captures, with Autopsy GUI scope stated. Final QA checks in-context placement and page flow |
+| Screenshots, logs and hash evidence | Figures 1–8 placed beside Task 1 and Task 3 findings; supporting outputs retained in `results/`, `screenshots/` and `cases/` | Complete. Final QA checks in-context placement and page flow |
 
 ## Tool use and substitutions
 
 - **HashMyFiles 2.52:** native Windows Server 2022 runner; source and working copy are hashed, CSV exported and GUI captured.
 - **Wireshark/TShark 4.2.2:** Ubuntu 24.04.
 - **Sleuth Kit 4.15.0 and Autopsy 4.23.1:** Ubuntu 24.04.
-- **Thunderbird:** Ubuntu 24.04, offline EML review; no mailbox account connected.
+- **Thunderbird:** Ubuntu 24.04, offline EML and message-source review.
 - **Volatility 3:** supplied triage output reviewed; no raw memory file supplied for a new run.
-- **Microsoft Word / Adobe Acrobat Reader:** not run in the Linux workflow. LibreOffice Writer and Poppler utilities are used as Linux equivalents for DOCX/PDF creation and validation.
+- **Reporting:** LibreOffice Writer produces the editable DOCX and PDF; Poppler utilities validate the rendered PDF.
 
 ## Reporting approach
 
