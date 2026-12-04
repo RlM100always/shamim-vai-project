@@ -21,8 +21,6 @@ test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
 test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
 test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
 test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
-test -s "$SCREENSHOTS/Autopsy_file_types_view.png"
-test -s "$SCREENSHOTS/Autopsy_deleted_files_view.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
@@ -129,14 +127,6 @@ cat <<'EOF' >> "$FINAL_MD"
 **Thunderbird — original message source and headers**
 
 ![Thunderbird message source](../screenshots/Thunderbird_message_source.png)
-
-**Autopsy 4.23.1 — File Types view**
-
-![Autopsy File Types view](../screenshots/Autopsy_file_types_view.png)
-
-**Autopsy 4.23.1 — Deleted Files view**
-
-![Autopsy Deleted Files view](../screenshots/Autopsy_deleted_files_view.png)
 
 ## Appendix D. Forensic Timeline Master Reference
 
