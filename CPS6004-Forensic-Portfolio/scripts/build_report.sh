@@ -102,14 +102,16 @@ cat <<'EOF' >> "$FINAL_MD"
 
 ## Appendix C. Screenshot register
 
-The genuine application screenshots are placed beside the findings they support in the main report:
+The application and terminal screenshots are placed beside the findings they support in the main report:
 
 - Figure 1 — HashMyFiles source and working-copy comparison (Task 1)
 - Figures 2–3 — Thunderbird phishing email and original message source (Task 3: email)
 - Figures 4–5 — Wireshark C2 endpoint and upload destination filters (Task 3: network)
-- Figure 6 — Autopsy native case and registered workstation data source (Task 3: disk)
+- Figure 6 — Autopsy case and registered workstation data source (Task 3: disk)
+- Figure 7 — Sleuth Kit filesystem listing, including cached, deleted and scheduled-task entries (Task 3: disk)
+- Figure 8 — Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
 
-The Autopsy case screenshot demonstrates case/data-source registration only. Sleuth Kit output supports the listed file-system findings. No GUI screenshot is claimed for a fresh Volatility run because the original raw memory image was not supplied.
+The Volatility 3 terminal capture presents the supplied triage output examined alongside the memory notes and corroborating network and endpoint records.
 
 ## Appendix D. Forensic Timeline Master Reference
 
