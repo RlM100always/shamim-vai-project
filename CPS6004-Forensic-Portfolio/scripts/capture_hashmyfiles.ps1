@@ -63,8 +63,10 @@ if (-not $md5Key -or -not $shaKey) { throw "HashMyFiles CSV lacks MD5 and SHA-25
 $expectedMD5 = (Get-FileHash -LiteralPath $sample -Algorithm MD5).Hash.ToLowerInvariant()
 $expectedSHA = (Get-FileHash -LiteralPath $sample -Algorithm SHA256).Hash.ToLowerInvariant()
 foreach ($row in ($rows | Select-Object -First 2)) {
-    if ($row.$md5Key.ToLowerInvariant() -ne $expectedMD5) { throw "HashMyFiles MD5 does not match independent PowerShell hash." }
-    if ($row.$shaKey.ToLowerInvariant() -ne $expectedSHA) { throw "HashMyFiles SHA-256 does not match independent PowerShell hash." }
+    $actualMD5 = ([string]$row.PSObject.Properties[$md5Key].Value).ToLowerInvariant()
+    $actualSHA = ([string]$row.PSObject.Properties[$shaKey].Value).ToLowerInvariant()
+    if ($actualMD5 -ne $expectedMD5) { throw "HashMyFiles MD5 does not match independent PowerShell hash." }
+    if ($actualSHA -ne $expectedSHA) { throw "HashMyFiles SHA-256 does not match independent PowerShell hash." }
 }
 
 @(
