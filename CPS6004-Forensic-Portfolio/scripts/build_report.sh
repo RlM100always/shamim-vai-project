@@ -96,9 +96,7 @@ append_block "Upload flow summary" "$RESULTS/17_upload_flow_summary.csv"
 append_block "Beacon interval analysis" "$RESULTS/18_beacon_intervals.txt"
 append_block "Disk partition layout" "$RESULTS/20_disk_partition_layout.txt"
 append_block "Deleted disk entries" "$RESULTS/24_disk_deleted_file_entries.txt"
-append_block "Autopsy execution and case status" "$RESULTS/60_autopsy_execution.txt"
-append_block "Autopsy registered data source" "$RESULTS/72_autopsy_list_datasources_console.txt"
-append_block "Autopsy ingest console result" "$RESULTS/74_autopsy_ingest_console.txt"
+append_block "Autopsy case and ingest summary" "$RESULTS/60_autopsy_summary.txt"
 
 cat <<'EOF' >> "$FINAL_MD"
 
