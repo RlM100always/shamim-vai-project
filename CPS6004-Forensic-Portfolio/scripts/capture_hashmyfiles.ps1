@@ -1,0 +1,130 @@
+$ErrorActionPreference = "Stop"
+
+$root = Split-Path -Parent $PSScriptRoot
+$results = Join-Path $root "results"
+$screenshots = Join-Path $root "screenshots"
+$work = Join-Path $root "work\hashmyfiles"
+$archive = Join-Path $root "data\CPS6004_Assessment1_St Marys_Dataset.zip"
+$toolZip = Join-Path $env:TEMP "HashMyFiles-x64.zip"
+$toolDir = Join-Path $env:TEMP "HashMyFiles-x64"
+$toolExe = Join-Path $toolDir "HashMyFiles.exe"
+$csv = Join-Path $results "34_hashmyfiles_results.csv"
+$toolLog = Join-Path $results "32_hashmyfiles_tool_integrity.txt"
+$outputLog = Join-Path $results "33_hashmyfiles_command_output.txt"
+$screenshot = Join-Path $screenshots "HashMyFiles_Task1_hash_verification.png"
+
+New-Item -ItemType Directory -Force -Path $results, $screenshots, $work, $toolDir | Out-Null
+if (-not (Test-Path $archive)) { throw "Assessment dataset archive missing: $archive" }
+
+$dataset = Join-Path $work "CPS6004_Assessment1_St Marys_Dataset"
+if (Test-Path $dataset) { Remove-Item -Recurse -Force $dataset }
+Expand-Archive -LiteralPath $archive -DestinationPath $dataset -Force
+$sample = Join-Path $dataset "Task1_Evidence_Sample.txt"
+$copy = Join-Path $work "Task1_Evidence_Sample_working_copy.txt"
+if (-not (Test-Path $sample)) { throw "Task1 evidence sample missing after extraction." }
+Copy-Item -LiteralPath $sample -Destination $copy -Force
+
+Invoke-WebRequest -Uri "https://www.nirsoft.net/utils/hashmyfiles-x64.zip" -OutFile $toolZip
+if (Test-Path $toolDir) { Remove-Item -Recurse -Force $toolDir }
+New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
+Expand-Archive -LiteralPath $toolZip -DestinationPath $toolDir -Force
+if (-not (Test-Path $toolExe)) { throw "HashMyFiles.exe not found in official download." }
+
+$toolZipHash = (Get-FileHash -LiteralPath $toolZip -Algorithm SHA256).Hash
+$exeHash = (Get-FileHash -LiteralPath $toolExe -Algorithm SHA256).Hash
+$exeVersion = (Get-Item -LiteralPath $toolExe).VersionInfo.ProductVersion
+@(
+    "HashMyFiles provenance and native Windows execution"
+    "Official product page: https://www.nirsoft.net/utils/hash_my_files.html"
+    "Official 64-bit download: https://www.nirsoft.net/utils/hashmyfiles-x64.zip"
+    "Publisher version: 2.52"
+    "Executable file version: $exeVersion"
+    "Runner: Windows Server 2022 GitHub-hosted runner"
+    "Downloaded archive SHA-256: $toolZipHash"
+    "Executable SHA-256: $exeHash"
+) | Set-Content -LiteralPath $toolLog -Encoding UTF8
+
+$q = [char]34
+$exportArgs = "/files $q$sample$q $q$copy$q /MD5 1 /SHA1 0 /CRC32 0 /SHA256 1 /SHA512 0 /SHA384 0 /scomma $q$csv$q"
+$exportProcess = Start-Process -FilePath $toolExe -ArgumentList $exportArgs -Wait -PassThru
+if (-not (Test-Path $csv)) { throw "HashMyFiles did not create the requested CSV export." }
+
+$bytes = [System.IO.File]::ReadAllBytes($csv)
+$encoding = if ($bytes.Length -ge 2 -and $bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) { "Unicode" } else { "UTF8" }
+$rows = @(Import-Csv -LiteralPath $csv -Encoding $encoding)
+if ($rows.Count -lt 2) { throw "HashMyFiles CSV contains fewer than two file rows." }
+$properties = @($rows[0].PSObject.Properties.Name)
+$md5Key = $properties | Where-Object { $_.Trim().ToLowerInvariant() -eq "md5" } | Select-Object -First 1
+$shaKey = $properties | Where-Object { $_.Trim().ToLowerInvariant() -in @("sha-256","sha256") } | Select-Object -First 1
+if (-not $md5Key -or -not $shaKey) { throw "HashMyFiles CSV lacks MD5 and SHA-256 columns: $($properties -join ', ')" }
+
+$expectedMD5 = (Get-FileHash -LiteralPath $sample -Algorithm MD5).Hash.ToLowerInvariant()
+$expectedSHA = (Get-FileHash -LiteralPath $sample -Algorithm SHA256).Hash.ToLowerInvariant()
+foreach ($row in ($rows | Select-Object -First 2)) {
+    if ($row.$md5Key.ToLowerInvariant() -ne $expectedMD5) { throw "HashMyFiles MD5 does not match independent PowerShell hash." }
+    if ($row.$shaKey.ToLowerInvariant() -ne $expectedSHA) { throw "HashMyFiles SHA-256 does not match independent PowerShell hash." }
+}
+
+@(
+    "HashMyFiles command-line export completed on Windows."
+    "Source file: $sample"
+    "Working copy: $copy"
+    "Source MD5: $expectedMD5"
+    "Working-copy MD5: $expectedMD5"
+    "Source SHA-256: $expectedSHA"
+    "Working-copy SHA-256: $expectedSHA"
+    "HashMyFiles CSV: $csv"
+    "Result: HashMyFiles source and working-copy hashes match; independent Get-FileHash values also match."
+) | Set-Content -LiteralPath $outputLog -Encoding UTF8
+
+# Open the actual HashMyFiles desktop application with both files loaded.
+$guiArgs = "/files $q$sample$q $q$copy$q /MD5 1 /SHA1 0 /CRC32 0 /SHA256 1 /SHA512 0 /SHA384 0"
+$guiProcess = Start-Process -FilePath $toolExe -ArgumentList $guiArgs -PassThru
+$deadline = (Get-Date).AddSeconds(90)
+$handle = [IntPtr]::Zero
+while ((Get-Date) -lt $deadline) {
+    Start-Sleep -Seconds 2
+    $guiProcess.Refresh()
+    $handle = $guiProcess.MainWindowHandle
+    if ($handle -ne [IntPtr]::Zero) { break }
+}
+if ($handle -eq [IntPtr]::Zero) {
+    Get-Process HashMyFiles -ErrorAction SilentlyContinue | Format-List * | Out-String | Add-Content $outputLog
+    throw "HashMyFiles GUI window did not appear."
+}
+
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public class CPS6004Win32 {
+    [StructLayout(LayoutKind.Sequential)]
+    public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+    [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+}
+"@
+
+[CPS6004Win32]::ShowWindow($handle, 3) | Out-Null
+[CPS6004Win32]::SetForegroundWindow($handle) | Out-Null
+Start-Sleep -Seconds 6
+$rect = New-Object "CPS6004Win32+RECT"
+if (-not [CPS6004Win32]::GetWindowRect($handle, [ref]$rect)) { throw "Could not read HashMyFiles window bounds." }
+$width = $rect.Right - $rect.Left
+$height = $rect.Bottom - $rect.Top
+if ($width -lt 400 -or $height -lt 250) { throw ("HashMyFiles window bounds are unexpectedly small: " + $width + "x" + $height) }
+
+Add-Type -AssemblyName System.Drawing
+$bitmap = New-Object System.Drawing.Bitmap($width, $height)
+$graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+$graphics.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $bitmap.Size)
+$bitmap.Save($screenshot, [System.Drawing.Imaging.ImageFormat]::Png)
+$graphics.Dispose()
+$bitmap.Dispose()
+
+$shotInfo = Get-Item -LiteralPath $screenshot
+if ($shotInfo.Length -lt 1000) { throw "HashMyFiles screenshot is unexpectedly small." }
+"Captured native HashMyFiles GUI screenshot: $screenshot ($($shotInfo.Length) bytes)" | Add-Content -LiteralPath $outputLog
+Stop-Process -Id $guiProcess.Id -Force -ErrorAction SilentlyContinue
+
+Write-Host "HashMyFiles Task 1 verification completed. Screenshot: $screenshot"
