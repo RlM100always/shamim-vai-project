@@ -11,7 +11,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
 
-doc_path, logo_path, markdown_path = sys.argv[1:4]
+doc_path, markdown_path = sys.argv[1:3]
 md = Path(markdown_path).read_text(encoding="utf-8")
 main = md.split("## References", 1)[0]
 main = re.sub(r"~~~[\s\S]*?~~~", "", main)
@@ -193,10 +193,16 @@ def insert_paragraph(text="", align=WD_ALIGN_PARAGRAPH.LEFT, size=11,
         set_run(run, size, bold=bold, color=color, italic=italic)
     return paragraph
 
-# University wordmark taken from the supplied CPS6004 assessment brief.
-logo_p = insert_paragraph(align=WD_ALIGN_PARAGRAPH.CENTER, before=18, after=24)
-if Path(logo_path).exists():
-    logo_p.add_run().add_picture(logo_path, width=Inches(2.0))
+# A restrained typographic wordmark keeps the cover in the style of the
+# supplied reference without copying another university's identity.
+insert_paragraph(
+    "ST MARY’S UNIVERSITY",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=18, bold=True, color=NAVY, before=18, after=3
+)
+insert_paragraph(
+    "TWICKENHAM  |  LONDON",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=9, color=BLUE, after=24
+)
 
 rule = insert_paragraph(after=24)
 add_bottom_rule(rule, NAVY, 10)
@@ -221,6 +227,8 @@ insert_paragraph("SUBMISSION DETAILS", size=10, bold=True, color=NAVY, after=8)
 
 details = [
     ("Assessment", "Digital Forensics and Cybercrime Investigation Portfolio"),
+    ("Assessment number", "1"),
+    ("Assessment weighting", "60%"),
     ("Module", "Cybercrime and Digital Forensics"),
     ("Module code", "CPS6004"),
     ("Module convenor", "Harshil Joshi"),
