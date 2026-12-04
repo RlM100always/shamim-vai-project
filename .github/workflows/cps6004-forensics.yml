@@ -76,6 +76,8 @@ jobs:
           fi
           test -f /usr/share/java/sleuthkit-4.15.0.jar
           jar tf /usr/share/java/sleuthkit-4.15.0.jar | grep -F 'NATIVELIBS/amd64/linux/libtsk_jni.so'
+          sudo ldconfig
+          ldd <(unzip -p /usr/share/java/sleuthkit-4.15.0.jar NATIVELIBS/amd64/linux/libtsk_jni.so) || true
 
       - name: Install Autopsy 4.23.1 for Linux
         env:
@@ -150,7 +152,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "CPS6004-Forensic-Portfolio/results" "CPS6004-Forensic-Portfolio/screenshots"
+          if [[ -d "CPS6004-Forensic-Portfolio/cases" ]]; then git add -f "CPS6004-Forensic-Portfolio/cases"; fi
           git commit -m "[bot] add CPS6004 forensic tool outputs and screenshots" || echo "No generated changes to commit"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Upload forensic outputs even if a tool step fails
