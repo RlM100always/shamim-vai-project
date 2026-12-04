@@ -21,7 +21,7 @@ jobs:
   analyse:
     if: ${{ !contains(github.event.head_commit.message, '[bot]') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -35,7 +35,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             tshark wireshark sleuthkit \
-            xvfb xdotool x11-utils wmctrl imagemagick \
+            xvfb xdotool x11-utils wmctrl imagemagick openbox dbus-x11 dbus-daemon \
             openjdk-17-jdk openjdk-17-jre \
             build-essential autoconf libtool automake git zip unzip wget curl ant jq xz-utils \
             libde265-dev libheif-dev libpq-dev libsqlite3-dev zlib1g-dev libssl-dev libcurl4-openssl-dev \
