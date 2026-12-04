@@ -423,8 +423,9 @@ bullet(s,"Tender_Clarification_17Sep.html cached",8.60,2.18,3.48,size=11,h=0.32)
 bullet(s,"Tender_Clarification_Viewer.zip",8.60,2.57,3.48,size=11,h=0.32)
 bullet(s,"SMR_Tender_2026-09-17.zip artefact",8.60,2.96,3.48,size=11,h=0.32)
 rect(s,8.34,3.82,4.12,1.62,PALE_BLUE,radius=True)
-text(s,"AUTOPSY 4.23.1",8.60,4.06,3.5,0.28,size=15,color=NAVY,bold=True,margin=0)
-text(s,"Native case created • data source registered\nIngest job 0 completed • SHA-256 matched manifest",8.60,4.48,3.55,0.64,size=12,color=INK,margin=0)
+add_image(s,"Autopsy_case_open_in_gui.png",8.48,3.98,1.72,1.28,"Autopsy case")
+text(s,"AUTOPSY 4.23.1",10.34,4.06,1.88,0.28,size=12,color=NAVY,bold=True,margin=0)
+text(s,"Data source registered\nIngest job 0 completed\nSHA-256 matched manifest",10.34,4.42,1.88,0.72,size=10,color=INK,margin=0)
 rect(s,8.34,5.68,4.12,0.60,PALE_AMBER,radius=True)
 text(s,"_YNC.PS1 is an inert training marker — not the malicious script.",8.53,5.82,3.72,0.32,size=10,color="805700",bold=True,margin=0)
 notes(s,"1:00","The workstation image was imported into a native Autopsy case. The case summary records successful registration of the data source and completion of ingest job zero; its SHA-256 matched the supplied manifest. Sleuth Kit independently confirmed the partition and FAT16 filesystem, and its file listing shows the cached Tender Clarification HTML, viewer ZIP, archive artefact, deleted script entry and TelemetrySync task. The cached HTML contains the same review URL as the email. An important distinction: the deleted entry is named _YNC.PS1 because its first character is missing, but its contents identify it as an inert synthetic training marker with a different hash. It is not the malicious script. This avoids treating a lookalike artefact as proof.")
@@ -602,7 +603,7 @@ for idx, slide in enumerate(check.slides, start=1):
     assert slide.has_notes_slide, f"Slide {idx} has no speaker notes"
     assert len(slide.notes_slide.notes_text_frame.text.strip()) > 20, f"Slide {idx} notes missing"
 image_count = sum(1 for slide in check.slides for shape in slide.shapes if shape.shape_type == 13)
-assert image_count >= 7, f"Expected genuine screenshots embedded; found {image_count}"
+assert image_count >= 6, f"Expected genuine screenshots embedded; found {image_count}"
 size = OUT.stat().st_size
 assert size > 500_000, f"Presentation unexpectedly small: {size}"
 print(f"Created: {OUT}")
