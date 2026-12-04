@@ -68,7 +68,7 @@ decoded = None
 for encoding in ("utf-8-sig", "utf-16", "utf-16-le", "cp1252"):
     try:
         candidate = raw.decode(encoding)
-        if "\\x00" not in candidate:
+        if "\x00" not in candidate:
             decoded = candidate
             break
     except UnicodeDecodeError:
