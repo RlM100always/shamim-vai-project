@@ -47,6 +47,7 @@ append_file() {
   local file="$1"
   if [[ -s "$file" ]]; then
     cat "$file"
+    printf "\n"
   else
     echo "[Not generated in this run: $(basename "$file")]"
   fi
@@ -177,7 +178,8 @@ if count > 3000:
     raise SystemExit("Main report exceeds the 3,000-word assessment limit.")
 PY
 
-pandoc "$FINAL_MD" --from=gfm --to=docx --reference-doc="$TEMPLATE" --toc --toc-depth=3 --metadata title="CPS6004 Forensic Investigation Portfolio" --metadata author="St Mary's Renewables Ltd. case study" -o "$FINAL_DOCX"
+cd "$REPORT"
+pandoc "$(basename "$FINAL_MD")" --from=gfm --to=docx --reference-doc="$TEMPLATE" --resource-path=.:.. --toc --toc-depth=3 --metadata title="CPS6004 Forensic Investigation Portfolio" --metadata author="St Mary's Renewables Ltd. case study" -o "$(basename "$FINAL_DOCX")"
 rm -f "$FINAL_PDF"
 libreoffice --headless --convert-to pdf --outdir "$REPORT" "$FINAL_DOCX" >/tmp/cps6004-libreoffice.log 2>&1
 test -s "$FINAL_DOCX"
