@@ -97,7 +97,7 @@ run_autopsy_gui() {
   shift
   local case_log_dir="$1"
   shift
-  timeout --signal=TERM --kill-after=30s "\${minutes}m" dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  timeout --signal=TERM --kill-after=30s "${minutes}m" dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
     screenshot="$1"; shift
     gui_log="$1"; shift
     case_file="$1"; shift
@@ -115,7 +115,7 @@ run_autopsy_gui() {
         xdotool windowactivate --sync "$dialog" || true
         xdotool key --clearmodifiers Return || true
       fi
-      window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|Welcome" | head -n1 | awk "{print \\$1}" || true)
+      window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|Welcome" | head -n1 | awk "{print \$1}" || true)
       if [[ -n "$window" ]]; then break; fi
       sleep 2
     done
@@ -149,7 +149,7 @@ run_autopsy_gui() {
         case_open=1
         break
       fi
-      if grep -R -q "Opened case .*stmarys_inc_2026_441" "$case_log_dir" 2>/dev/null; then
+      if grep -R -qi "$case_name" "$case_log_dir" 2>/dev/null; then
         case_open=1
         break
       fi
@@ -166,7 +166,7 @@ run_autopsy_gui() {
 
     sleep 20
     # Re-resolve the main application window after the case is opened.
-    case_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \\$1}" || true)
+    case_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \$1}" || true)
     [[ -n "$case_window" ]] && window="$case_window"
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$screenshot"
