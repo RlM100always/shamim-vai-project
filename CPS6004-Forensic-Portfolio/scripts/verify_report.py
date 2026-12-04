@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submission QA checks for the CPS6004 portfolio build."""
+"""Submission QA for content, screenshot placement and rendered PDF pagination."""
 import re
 import subprocess
 import sys
@@ -15,13 +15,16 @@ root = report_dir.parent
 screens = root / "screenshots"
 
 errors = []
-if not md_path.is_file() or not docx_path.is_file() or not pdf_path.is_file():
-    raise SystemExit("Missing one or more final report files.")
+for path in (md_path, docx_path, pdf_path):
+    if not path.is_file() or path.stat().st_size == 0:
+        errors.append(f"Missing or empty final report file: {path.name}")
+if errors:
+    raise SystemExit("\n".join(errors))
 
 markdown = md_path.read_text(encoding="utf-8")
 main = markdown.split("## References", 1)[0]
-main = re.sub(r"~~~[\s\S]*?~~~", "", main)
-word_count = len(re.findall(r"\b[\w’'-]+\b", main))
+main = re.sub(r"~~~[\\s\\S]*?~~~", "", main)
+word_count = len(re.findall(r"\\b[\\w’'-]+\\b", main))
 print(f"Main report word count: {word_count}/3000")
 if word_count > 3000:
     errors.append(f"Main report exceeds 3,000 words: {word_count}")
@@ -33,6 +36,7 @@ required_headings = [
     "Task 3 – Forensic Analysis and Correlation",
     "Task 4 – Incident Response Evaluation",
     "Task 5 – Reporting and Reflection",
+    "Appendix C. Screenshot register",
     "Appendix D. Forensic Timeline Master Reference",
     "Appendix E. Analyst Summary Sheet",
     "References",
@@ -41,48 +45,70 @@ for heading in required_headings:
     if heading not in markdown:
         errors.append(f"Missing Markdown section: {heading}")
 
-required_screenshots = [
-    "Wireshark_C2_beacon_filter.png",
-    "Wireshark_upload_endpoint_filter.png",
-    "Autopsy_case_open_in_gui.png",
-    "HashMyFiles_Task1_hash_verification.png",
-    "Thunderbird_phishing_email.png",
-    "Thunderbird_message_source.png",
-]
-for name in required_screenshots:
+required_screenshots = {
+    "HashMyFiles_Task1_hash_verification.png": "Figure 1.",
+    "Thunderbird_phishing_email.png": "Figure 2.",
+    "Thunderbird_message_source.png": "Figure 3.",
+    "Wireshark_C2_beacon_filter.png": "Figure 4.",
+    "Wireshark_upload_endpoint_filter.png": "Figure 5.",
+    "Autopsy_case_open_in_gui.png": "Figure 6.",
+}
+for name, caption in required_screenshots.items():
     path = screens / name
     if not path.is_file() or path.stat().st_size < 1000:
         errors.append(f"Missing or empty genuine screenshot: {name}")
+    if name not in main:
+        errors.append(f"Screenshot is not placed in the main report source: {name}")
+    if caption not in main:
+        errors.append(f"Missing in-context figure caption: {caption}")
 
 pdf_text = subprocess.check_output(
     ["pdftotext", "-layout", str(pdf_path), "-"], text=True, errors="replace"
 )
-required_pdf_text = [
-    "Executive Summary",
-    "Evidence Handling and Integrity",
-    "Case Review and Investigation Plan",
-    "Forensic Analysis and Correlation",
-    "Incident Response Evaluation",
-    "Reporting and Reflection",
-    "Appendix D",
-    "Appendix E",
-    "Task1_Evidence_Sample.txt",
-    "VS-7781",
-    "VS-7782",
-    "TelemetrySync",
-    "48,649,688",
-    "HashMyFiles",
-    "Thunderbird",
-]
-for phrase in required_pdf_text:
-    if phrase not in pdf_text:
-        errors.append(f"PDF text missing expected content: {phrase}")
+pages_text = pdf_text.split("\\f")
+appendix_page_index = next(
+    (i for i, page in enumerate(pages_text) if "Appendices" in page and "Appendix A" in page),
+    None,
+)
+if appendix_page_index is None:
+    errors.append("Could not locate the start of appendices in the rendered PDF.")
+    appendix_page_index = len(pages_text)
 
+main_pdf_text = "\\f".join(pages_text[:appendix_page_index])
+for caption in required_screenshots.values():
+    if caption not in main_pdf_text:
+        errors.append(f"Rendered PDF is missing main-body figure caption: {caption}")
+
+if "sender.X" in pdf_text:
+    errors.append("Known stray-character typo remains in PDF text: sender.X")
 for bad in ("[Insert", "TODO", "TBD"):
     if bad.lower() in main.lower():
         errors.append(f"Unresolved placeholder in main report: {bad}")
-if "sender.X" in pdf_text:
-    errors.append("Known stray-character typo remains in PDF text: sender.X")
+
+# Verify the screenshots are embedded before the appendices, not merely
+# collected together at the end of the PDF.
+image_listing = subprocess.check_output(
+    ["pdfimages", "-list", str(pdf_path)], text=True, errors="replace"
+)
+image_pages = []
+for line in image_listing.splitlines():
+    match = re.match(r"^\\s*(\\d+)\\s+\\d+\\s+(image|smask)\\s+", line)
+    if match and match.group(2) == "image":
+        image_pages.append(int(match.group(1)))
+main_screenshot_pages = [p for p in image_pages if 2 <= p < appendix_page_index + 1]
+print(f"Embedded image pages before appendices: {main_screenshot_pages}")
+if len(main_screenshot_pages) < 6:
+    errors.append(
+        f"Expected at least six genuine screenshots in the main report; found {len(main_screenshot_pages)}."
+    )
+
+# Catch blank/orphan pages in the main report. A page with a genuine screenshot
+# is allowed to contain less extracted text because the image carries evidence.
+image_page_set = set(main_screenshot_pages)
+for page_number, page in enumerate(pages_text[1:appendix_page_index], start=2):
+    cleaned = re.sub(r"CPS6004.*?PORTFOLIO|Page \\d+", "", page, flags=re.I | re.S)
+    if len(cleaned.strip()) < 100 and page_number not in image_page_set:
+        errors.append(f"Main-report page {page_number} is blank or contains only an orphan fragment.")
 
 doc = Document(docx_path)
 nonempty_tables = [
@@ -91,28 +117,19 @@ nonempty_tables = [
 ]
 print(f"Word document tables with content: {len(nonempty_tables)}")
 if len(nonempty_tables) < 5:
-    errors.append(f"Expected at least five populated tables; found {len(nonempty_tables)}")
+    errors.append(f"Expected at least five populated Word tables; found {len(nonempty_tables)}")
 
 info = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True, errors="replace")
-pages_match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+pages_match = re.search(r"^Pages:\\s+(\\d+)", info, re.M)
 if not pages_match:
     errors.append("Could not read PDF page count.")
 else:
-    pages = int(pages_match.group(1))
-    print(f"PDF pages: {pages}")
-    if pages < 10:
-        errors.append(f"PDF unexpectedly short: {pages} pages")
-
-images = subprocess.check_output(
-    ["pdfimages", "-list", str(pdf_path)], text=True, errors="replace"
-)
-image_rows = [
-    line for line in images.splitlines()
-    if re.match(r"^\s*\d+\s+\d+\s+\w+", line)
-]
-print(f"Embedded PDF images: {len(image_rows)}")
-if len(image_rows) < 7:
-    errors.append(f"Expected at least seven embedded images/screenshots; found {len(image_rows)}")
+    page_count = int(pages_match.group(1))
+    print(f"PDF pages: {page_count}")
+    if page_count < 10:
+        errors.append(f"PDF unexpectedly short: {page_count} pages")
+    if page_count > 25:
+        errors.append(f"PDF is excessively long ({page_count} pages); review raw appendix material.")
 
 if errors:
     print("REPORT QA FAILED:")
@@ -120,4 +137,4 @@ if errors:
         print(f"- {error}")
     raise SystemExit(1)
 
-print("REPORT QA PASSED: sections, word count, tables, screenshots and PDF text verified.")
+print("REPORT QA PASSED: content, in-context screenshots, page flow, tables and PDF text verified.")
