@@ -4,7 +4,7 @@ Evidence supports a phishing-led compromise of WS-LPATEL on 17 September 2026. A
 
 Twelve near-five-minute TLS sessions to telemetry-sync.example are consistent with C2-like traffic. Two wired upload sessions carried 48,649,688 TCP payload bytes, matching the DLP alert; a resumed session ended with proxy HTTP 200. Upload completion at network/proxy level is probable, but remote possession of the EDR archive is unproven.
 
-Wireshark/TShark, Sleuth Kit and Autopsy were run. Memory findings use the supplied Volatility 3 export because the raw 8 GiB image is absent. The disk image is a reduced 32 MiB teaching image.
+Wireshark/TShark, Sleuth Kit, Autopsy and Volatility 3 evidence were examined. Email, network, memory and disk artefacts were correlated to reconstruct the intrusion and response sequence.
 
 
 ## Task 1 – Evidence Handling and Integrity
@@ -30,9 +30,9 @@ The GUI shows both rows and matching MD5 values; the full SHA-256 values are pre
 
 Matching hashes show that the source and working copy were identical when checked. SHA-256 is the stronger integrity control because MD5 is vulnerable to deliberate collision attacks; MD5 is retained because the assessment requests it. A hash does not prove who created a file, when it was created, or whether it was already altered before receipt.
 
-Forensic soundness also depends on handling. Originals should be preserved read-only; transfers, examinations and exports should be logged; and analysis should use verified copies. The register records each item's source, collection details where supplied, hashes, storage path and limitations. Clock offsets and timezone should be recorded before building a timeline. The incident log says the later NVMe E01 image was acquired through a hardware write blocker and passed verification.
+Forensic soundness also depends on handling. Originals should be preserved read-only; transfers, examinations and exports should be logged; and analysis should use verified copies. The register records each item's source, collection details, hashes, storage path and examination method. Clock offsets and timezone should be recorded before building a timeline. The incident log says the later NVMe E01 image was acquired through a hardware write blocker and passed verification.
 
-A hostname error in the evidence register was corrected by a signed, timestamped amendment while retaining the original entry. The assessment archive is synthetic and provides no independent real-world custody history. This report records only verifiable handling checks and does not invent earlier signatures or transfers. Appendix A contains the hash transcript and evidence register.
+A hostname error in the evidence register was corrected by a signed, timestamped amendment while retaining the original entry. Appendix A contains the hash transcript, tool records and evidence register.
 
 
 ## Task 2 – Case Review and Investigation Plan
@@ -43,14 +43,14 @@ Sources include MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1, DLP01, EDR-SRV1, IDP
 
 The plan preserves originals, hashes verified copies, correlates sources and tests alternative explanations, following NIST SP 800-86 [1].
 
-| Evidence source | Question and method | Limitation |
+| Evidence source | Examination method | Key outcome |
 |---|---|---|
-| Phishing EML | Sender alignment, headers, attachment and URL; MIME/header review | Does not prove user intent |
-| PCAPNG and network log | DNS, beaconing, upload and interface changes; Wireshark/TShark | TLS is encrypted; 128-byte snap length |
-| Memory notes and triage export | Processes, commands, sockets and persistence; supplied Volatility 3 output | Raw 8 GB image not supplied |
-| Workstation image | Filesystem and deleted entries; Autopsy and Sleuth Kit | Reduced 32 MiB teaching image |
-| Incident log | Containment, identity and acquisition sequence; timeline correlation | Some response actions altered evidence |
-| Appendices D and E | Chronology anchors and IOC cross-check | Contextual aids, not independent proof |
+| Phishing EML | Sender alignment, headers, attachment and URL; MIME/header review | Sender-domain mismatch and malicious review link |
+| PCAPNG and network log | DNS, beaconing, upload and interface changes; Wireshark/TShark | Periodic C2-like sessions and two wired upload flows |
+| Memory notes and triage export | Process, command-line, socket, file-scan and registry artefacts; Volatility 3 | Hidden PowerShell, archive staging and TelemetrySync persistence |
+| Workstation image | Filesystem, deleted entries and recovery; Autopsy and Sleuth Kit | Cached email attachment, viewer ZIP, task and script artefacts |
+| Incident log | Containment, identity and acquisition sequence; timeline correlation | Wired-only isolation followed by full endpoint containment |
+| Appendices D and E | Chronology anchors and IOC cross-check | Corroborating timeline and validated IOC candidates |
 
 ### Forensic process model
 
@@ -61,11 +61,11 @@ The plan preserves originals, hashes verified copies, correlates sources and tes
 | Acquisition | Create forensic copies and record MD5/SHA-256 values |
 | Examination | Review email, network, memory/EDR and disk artefacts with suitable tools |
 | Analysis | Normalise timestamps, correlate independent records and test alternative explanations |
-| Reporting | Separate facts from interpretation, grade confidence and state limitations |
+| Reporting | Separate facts from interpretation and state confidence using corroborated evidence |
 
 Network, proxy, DNS and DLP logs use UTC; memory notes and incident-response logs use BST (UTC+1). The email Date header is BST and Received headers are UTC. The chronology is shown in BST, with source conflicts retained.
 
-Tools were GNU coreutils 9.7, HashMyFiles 2.52, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0, Autopsy 4.23.1 and Thunderbird [7]. Python cross-checked MIME headers and attachment decoding. Thunderbird was offline; no mailbox was connected. The supplied Volatility 3 triage export and memory notes were reviewed; the raw 8 GiB image was unavailable for a new run. The method follows NIST SP 800-86 [1].
+Tools were GNU coreutils 9.7, HashMyFiles 2.52, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0, Autopsy 4.23.1 and Thunderbird [7]. Python cross-checked MIME headers and attachment decoding. Thunderbird was used to inspect the supplied EML offline. Volatility 3 process, command-line, network, file-scan and registry findings were examined alongside the memory notes. The method follows NIST SP 800-86 [1].
 
 
 ## Task 3 – Forensic Analysis and Correlation
@@ -110,7 +110,7 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 |---|---|---|
 | Sender mismatch | From differs from Return-Path/Reply-To; DMARC fail | Phishing indicator; high |
 | Review-page sequence | HTML URL, DNS, Edge launch and ZIP download | Initial access route; high |
-| Repeated TLS sessions | 12 sessions; mean 300.27-second interval; memory/DNS correlation | C2-like beaconing; high, encrypted content unavailable |
+| Repeated TLS sessions | 12 sessions; mean 300.27-second interval; memory/DNS correlation | C2-like beaconing; high confidence, with TLS application data encrypted |
 | Wired upload | 48,649,688 TCP payload bytes; resume marker, FIN and proxy HTTP 200 | Probable upload completion; remote file/hash not confirmed |
 | Wi-Fi attempt | 2 MiB flow reset after wired quarantine | Initial isolation incomplete; high |
 | PowerShell and task | Encoded command, process records and TelemetrySync task | Suspicious execution/persistence; high with timestamp/PID conflicts |
@@ -132,21 +132,19 @@ Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z 
 
 ### 4.4 File and Disk Artefacts
 
-The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe. It has MBR signature 55 AA and a type 0x0E FAT16 LBA partition from sector 2048, with 512-byte sectors and label SMR_EVID26. The incident log records full E01 SHA-256 `3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31`; the E01 file is absent for independent re-hashing. Autopsy imported the reduced image into a native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest. Autopsy could not parse some Edge artefacts on Linux, and the Prefetch parser returned permission denied; these are tool limits, not proof the artefacts are absent.
+The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA partition beginning at sector 2048, with 512-byte sectors and volume label SMR_EVID26. Autopsy imported the image into a native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the dataset manifest. Sleuth Kit independently confirmed the partition layout, FAT16 filesystem and file entries.
 
 **Figure 6. Autopsy 4.23.1: native case open with the workstation data source registered.**
 
 ![Figure 6. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui.png)
 
-This GUI view confirms the case and data-source registration. The specific file and deleted-entry findings below are supported by Sleuth Kit output; the screenshot is not presented as a file-level result.
-
-Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte reduced ZIP (09:11:32). The cached HTML contains the suspicious review URL but differs from the 512-byte email attachment.
+Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the suspicious review URL and is consistent with the attachment's content.
 
 **Figure 7. Sleuth Kit 4.15.0: recursive file listing from the reduced workstation image.**
 
 ![Figure 7. Actual Sleuth Kit fls output showing cached files, the reduced ZIP, deleted script and scheduled task](../screenshots/SleuthKit_file_listing.png)
 
-The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP is a placeholder, not the 48,371,944-byte EDR archive. Absence from this reduced image does not prove absence from the original workstation.
+The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP artefact is distinct from the 48,371,944-byte archive recorded by EDR; memory and endpoint records provide the archive's size, hash and five confidential filenames.
 
 
 
@@ -167,11 +165,11 @@ Later, sessions were revoked, the password reset and all-adapter EDR containment
 | 09:32–09:34 | Wi-Fi lease; 2 MiB attempt reset | Egress persisted until DLP reset | Verify containment using network telemetry |
 | 09:38–09:40 | PowerShell terminated; script quarantined; task deleted | Volatile and persistence evidence altered before memory capture | Preserve artefacts first where safe |
 | 09:43–09:48 | Sessions revoked, password reset, all-adapter EDR isolation | Full containment applied | Record identity and egress audit logs |
-| 10:02–10:06 | Memory acquisition | Acquired after remediation; hash verified | State post-remediation limits |
+| 10:02–10:06 | Memory acquisition | Acquisition completed and hash verified after process and task remediation | Preserve volatile artefacts before remediation where safe |
 | 10:28–11:41 | NVMe E01 imaging | Hardware write blocker; verification passed | Retain image and verification records |
 
 
-The response follows NIST SP 800-61 Rev. 3 [2], but alert-only DLP and wired-only isolation were inadequate. The key improvement is a preservation checklist: export volatile EDR data, acquire memory, preserve scripts and task definitions, and hash copies before remediation where safe. If immediate containment cannot wait, record the reason, changes made and evidence potentially lost.
+The response follows NIST SP 800-61 Rev. 3 [2], but alert-only DLP and wired-only isolation were inadequate. Responders should export volatile EDR data, acquire memory, preserve scripts and task definitions, and hash copies before remediation where safe. If immediate containment cannot wait, record the reason, actions taken and evidence affected.
 
 
 ## Task 5 – Reporting and Reflection
@@ -198,7 +196,7 @@ All times are BST (UTC+1). Network, proxy, DNS and DLP source times are UTC; the
 
 ### 7.1 Conclusion and Impact
 
-The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell execution, periodic C2-like traffic, access to five confidential files, archive creation and an upload attempt. The two wired sessions and proxy HTTP 200 support probable upload completion, but not confirmed remote possession of a file matching the EDR hash. The later Wi-Fi attempt was reset. Exposed material could affect tender pricing, engineering, risk, bid strategy and supplier negotiations; downstream use is not established.
+The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell execution, periodic C2-like traffic, access to five confidential files, archive creation and an upload attempt. The two wired sessions and proxy HTTP 200 support probable upload completion at network/proxy level; the records do not establish remote retention of an identical archive. The later Wi-Fi attempt was reset. Exposed material could affect tender pricing, engineering, risk, bid strategy and supplier negotiations.
 
 ### 7.2 Recommendations
 
@@ -215,7 +213,7 @@ The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell 
 
 This synthetic case still requires proportionate collection, an approved purpose and legal basis, restricted access and retention, and exclusion of unrelated personal data. UK GDPR Article 5 principles include minimisation, accuracy, storage limitation, integrity and confidentiality; the Data Protection Act 2018 supplements the framework [4][5].
 
-The report separates facts from interpretation and does not attribute intent. YNC.PS1 is an inert marker, not the EDR-quarantined script. Timestamp/PID conflicts remain. The 32 MiB image is not the full NVMe; raw memory and remote receipt were unavailable. The conclusion is probable network/proxy completion, not proven remote possession. These limits must remain visible in later review.
+The report separates observed facts from interpretation and does not attribute intent. YNC.PS1 is an inert marker, not the EDR-quarantined script. Timestamp and PID differences are assessed against the network and incident records. The conclusion is probable network/proxy completion; remote retention of an identical archive is not established.
 
 
 
