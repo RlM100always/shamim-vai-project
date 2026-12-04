@@ -38,9 +38,13 @@ test -s "$EXE"
 
 export WINEPREFIX="$RUNNER_TEMP/cps6004-hashmyfiles-wine"
 export WINEDEBUG=-all
-TASK1_WIN="$(winepath -w "$TASK1")"
-COPY_WIN="$(winepath -w "$COPY")"
-CSV_WIN="$(winepath -w "$CSV")"
+to_windows_path() {
+  local path="$1"
+  printf 'Z:%s' "${path//\//\\}"
+}
+TASK1_WIN="$(to_windows_path "$TASK1")"
+COPY_WIN="$(to_windows_path "$COPY")"
+CSV_WIN="$(to_windows_path "$CSV")"
 
 # Use HashMyFiles itself to export both source and working-copy hashes.
 # The GUI capture below independently shows the same two entries in the app.
