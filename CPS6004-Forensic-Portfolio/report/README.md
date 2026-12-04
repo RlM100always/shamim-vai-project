@@ -1,43 +1,28 @@
 # CPS6004 forensic portfolio — report status
 
-The original St Mary's assessment archive and the supplementary Evidence Support Pack are retained in the repository. The current report is written against the CPS6004 assessment brief and uses the supplied St Mary's report template as its reference document.
+The report is being checked against both the 12-page CPS6004 assessment brief and the uploaded Lecture 9 portfolio guidance. It covers all five tasks and keeps the main text within the 3,000-word limit. The current report source is 2,968 words before references and appendices.
 
-## Verified forensic work
+## Task coverage
 
-- Ubuntu 24.04 runner installed Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 CLI and Autopsy 4.23.1.
-- TShark analysed the supplied PCAPNG and generated capture metadata, protocol hierarchy, TCP conversations, DNS, endpoint and upload-flow outputs.
-- Two genuine screenshots were captured from the Wireshark 4.2.2 application.
-- Sleuth Kit examined the reduced 32 MiB FAT16 workstation image using mmls, fsstat, fls and tsk_recover.
-- Autopsy created the native case StMarys_INC_2026_441, imported Task3_Workstation_Image.dd as data-source object ID 1 and completed ingest job 0.
-- The Autopsy Data Source Integrity module returned SHA-256 86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3, matching the supplied manifest.
-- A genuine Autopsy GUI capture shows the open case and the imported workstation data source.
-- Memory findings are based on the supplied Volatility 3 triage export and examiner notes. The raw 8 GB memory image is not included.
+- **Task 1 — Evidence Handling and Integrity:** MD5 and SHA-256 for the supplied evidence sample; independent command-line hashing; HashMyFiles v2.52 source/working-copy comparison; evidence register and chain-of-custody discussion.
+- **Task 2 — Case Review and Planning:** case synopsis, objectives, evidence mapping and forensic process-model table, using the case description and Appendix D chronology.
+- **Task 3 — Forensic Analysis and Correlation:** email, network, disk, memory triage and cross-source timeline. Wireshark/TShark, Sleuth Kit, Autopsy and Thunderbird are used for the supplied artefacts.
+- **Task 4 — Incident Response Evaluation:** containment-action table, evidence-preservation assessment and ACPO/NIST-aligned recommendations.
+- **Task 5 — Reporting and Reflection:** executive summary, detailed findings, timeline, conclusion, recommendations, privacy/proportionality/evidential-integrity reflection, and Appendices D and E.
 
-Autopsy's logs record platform limitations: Edge artefacts could not be parsed on the non-Windows runner and its Prefetch parser returned a permission error. These limitations are stated in the report and are not treated as proof that the image contains no relevant artefacts.
+## Tool and evidence qualifications
 
-## Report contents
+- Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1 run on Ubuntu 24.04.
+- Thunderbird is used for offline EML and message-source review.
+- HashMyFiles v2.52 runs natively on a Windows Server 2022 runner; its GUI screenshot and CSV are retained.
+- The original 8 GiB memory image is absent. The supplied Volatility 3 triage export and examiner notes are analysed, but no fresh raw-image Volatility run is claimed.
+- The supplied 32 MiB FAT16 image is a reduced teaching image, not the full NVMe. The incident log refers to an E01 acquisition, but the E01 file is not supplied for independent examination.
+- LibreOffice Writer and Poppler are used as Linux equivalents for the reporting workflow; Microsoft Word and Adobe Acrobat Reader are not claimed as used.
 
-The main report follows the five assessment tasks and is kept within the 3,000-word limit, excluding references and appendices. It includes evidence handling and hash verification, case review and planning, forensic analysis and correlation, incident-response evaluation, a consolidated timeline, conclusions, recommendations and ethical/legal reflection.
+## Cover page
 
-The cover page follows the layout reference supplied in the conversation, using a St Mary's University wordmark and the submission-details layout. The student name and ID remain editable fields because they were not provided.
+The cover uses the University of Hull logo/layout from the supplied reference image. The name shown there, **Wahid Tausif Islam**, has been retained. The student ID was not present in the supplied material and must be added before submission.
 
-Appendices contain the evidence register, hash/tool output, selected TShark and Sleuth Kit results, Autopsy case/ingest records, genuine application screenshots, the supplied timeline master reference and analyst summary sheet. The supplied support-pack illustrations are not labelled as software screenshots.
+## Build and validation
 
-## Key evidence outputs
-
-- [Task 2 case description text extraction](../results/02_case_description_extracted.txt)
-- [Tool versions and evidence hashes](../results/00_tool_versions_and_hashes.txt)
-- [PCAP capture metadata](../results/10_pcap_capinfos.txt)
-- [TCP conversations](../results/12_pcap_tcp_conversations.txt)
-- [Upload flow summary](../results/17_upload_flow_summary.csv)
-- [Disk partition layout](../results/20_disk_partition_layout.txt)
-- [Disk file entries](../results/23_disk_all_file_entries.txt)
-- [Deleted disk entries](../results/24_disk_deleted_file_entries.txt)
-- [Email header and attachment analysis](../results/30_email_header_and_attachment_analysis.txt)
-- [Supplied Volatility 3 triage export](../results/40_supplied_volatility3_triage_export.txt)
-- [Consolidated timeline](../results/52_consolidated_timeline.csv)
-- [Wireshark C2 screenshot](../screenshots/Wireshark_C2_beacon_filter.png)
-- [Wireshark upload-endpoint screenshot](../screenshots/Wireshark_upload_endpoint_filter.png)
-- [Autopsy case screenshot](../screenshots/Autopsy_case_open_in_gui.png)
-
-The report builder creates the final Markdown, editable Word document and PDF from the supplied Task 5 template. The final PDF is intended for Moodle submission.
+`scripts/build_report.sh` creates the final Markdown, editable DOCX and PDF using the supplied Task 5 template as its style reference. `scripts/verify_report.py` checks the word limit, required sections, populated tables, screenshots, embedded PDF images and expected report text.
