@@ -106,6 +106,7 @@ run_autopsy_gui() {
     openbox --sm-disable >/tmp/cps6004-openbox-gui.log 2>&1 &
     wm_pid=$!
     sleep 2
+    gui_start_epoch=$(date +%s)
     "$@" > "$gui_log" 2>&1 &
     launcher_pid=$!
     window=""
@@ -149,10 +150,15 @@ run_autopsy_gui() {
         case_open=1
         break
       fi
-      if grep -R -qi "$case_name" "$case_log_dir" 2>/dev/null; then
-        case_open=1
-        break
-      fi
+      for case_log in "$case_log_dir"/autopsy.log.*; do
+        [[ -f "$case_log" ]] || continue
+        log_mtime=$(stat -c %Y "$case_log" 2>/dev/null || echo 0)
+        if [[ "$log_mtime" -ge "$gui_start_epoch" ]] && grep -qi "$case_name" "$case_log" 2>/dev/null; then
+          case_open=1
+          break
+        fi
+      done
+      if [[ "$case_open" -eq 1 ]]; then break; fi
       sleep 2
     done
 
