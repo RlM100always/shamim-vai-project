@@ -6,17 +6,17 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 
 | Requirement | Report location / repository evidence | Status |
 |---|---|---|
-| Task 1: MD5 and SHA-256 integrity checks | Task 1; `results/00_tool_versions_and_hashes.txt`, `05_archive_hashes.txt`, `06_evidence_register.csv`; HashMyFiles CSV and GUI capture | Complete when native HashMyFiles job is successful |
+| Task 1: MD5 and SHA-256 integrity checks | Task 1; `results/00_tool_versions_and_hashes.txt`, `05_archive_hashes.txt`, `06_evidence_register.csv`; HashMyFiles CSV and genuine native GUI capture | Complete |
 | Task 1: forensic soundness and chain of custody | Task 1 discussion and evidence register | Complete for details supplied in the archive; earlier custody events are not invented |
 | Task 2: case synopsis, objectives, evidence mapping and process model | Task 2 tables and plan | Complete |
-| Task 3: email/header and attachment examination | Thunderbird offline EML review, Message Source screenshot, MIME/header analysis | Complete if both Thunderbird screenshots are present |
+| Task 3: email/header and attachment examination | Thunderbird offline EML review, genuine email and Message Source screenshots, MIME/header analysis | Complete |
 | Task 3: network examination | Wireshark/TShark outputs, beacon and upload analysis, screenshots | Complete |
-| Task 3: disk examination | Sleuth Kit outputs and native Autopsy case/ingest, File Types and Deleted Files GUI screenshots | Complete when latest Autopsy run succeeds |
+| Task 3: disk examination | Sleuth Kit outputs and native Autopsy case/ingest; genuine Autopsy case/data-source screenshot | Complete for the supplied reduced 32 MiB image; full NVMe/E01 is unavailable |
 | Task 3: memory examination | Supplied Volatility 3 triage export and memory notes | Partial: original 8 GiB memory image was not supplied, so a fresh Volatility 3 raw-image run is impossible |
 | Task 4: incident response evaluation | Containment timeline/table, evidence-preservation assessment, ACPO/NIST references | Complete |
 | Task 5: final report and reflection | Executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection, references | Complete |
 | Appendices D and E | Original timeline master and analyst summary sheet | Included |
-| Screenshots, logs and hash evidence | Appendices A–C and committed `results/` and `screenshots/` files | Final PDF QA verifies required files and embedded images |
+| Screenshots, logs and hash evidence | Appendices A–C and committed `results/` and `screenshots/` files: Wireshark, Thunderbird, HashMyFiles and Autopsy | Complete; final PDF QA checks required files and embedded images |
 
 ## Tool use and substitutions
 
