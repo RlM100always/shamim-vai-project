@@ -18,6 +18,7 @@ on:
       - 'CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_endpoint_filter.png'
       - 'CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui.png'
       - 'CPS6004-Forensic-Portfolio/screenshots/SleuthKit_file_listing.png'
+      - 'CPS6004-Forensic-Portfolio/screenshots/Volatility3_memory_analysis.png'
       - '.github/workflows/cps6004-report.yml'
 
 permissions:
