@@ -17,7 +17,7 @@ The report is being checked against both the 12-page CPS6004 assessment brief an
 - HashMyFiles v2.52 runs natively on a Windows Server 2022 runner; its GUI screenshot and CSV are retained.
 - Memory findings are analysed from the supplied Volatility 3 process, command-line, network, file-scan and registry records, correlated with the examiner notes and incident timeline.
 - Disk findings are based on the supplied workstation image examined with Autopsy and Sleuth Kit, including partition, filesystem, file-entry and recovery results.
-- LibreOffice Writer and Poppler are used as Linux equivalents for the reporting workflow; Microsoft Word and Adobe Acrobat Reader are not claimed as used.
+- LibreOffice Writer produces the editable DOCX and PDF; Poppler validates the rendered PDF.
 
 ## Cover page
 
