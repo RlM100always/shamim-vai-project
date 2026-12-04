@@ -6,6 +6,9 @@ on:
     paths:
       - 'CPS6004-Forensic-Portfolio/report/draft_report.md'
       - 'CPS6004-Forensic-Portfolio/scripts/build_report.sh'
+      - 'CPS6004-Forensic-Portfolio/results/60_autopsy_execution.txt'
+      - 'CPS6004-Forensic-Portfolio/results/79_autopsy_solr_and_ingest_diagnostics.txt'
+      - 'CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui.png'
 
 permissions:
   contents: write
