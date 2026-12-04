@@ -184,9 +184,9 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # Capture the File Types view; the case-open screenshot above already
-    # shows the registered data source in the Data Sources tree.
-    xdotool mousemove 78 181 click 1 || true
+    # Capture the File Types view. In the expanded File Views tree, File Types
+    # is the first child row (y=162); Deleted Files is the next row (y=181).
+    xdotool mousemove 78 162 click 1 || true
     sleep 6
     filetypes_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \\$1}" || true)
     if [[ -n "$filetypes_window" ]]; then
@@ -194,6 +194,18 @@ run_autopsy_gui() {
       import -window "$filetypes_window" "$SCREENSHOTS/Autopsy_file_types_view.png"
       identify "$SCREENSHOTS/Autopsy_file_types_view.png"
       echo "Captured visible Autopsy File Types view: $filetypes_window" >> "$gui_log"
+    fi
+
+    # Capture Deleted Files separately so the screenshot label matches the
+    # selected Autopsy node rather than duplicating the File Types view.
+    xdotool mousemove 78 181 click 1 || true
+    sleep 6
+    deleted_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \\$1}" || true)
+    if [[ -n "$deleted_window" ]]; then
+      wmctrl -ir "$deleted_window" -b add,maximized_vert,maximized_horz || true
+      import -window "$deleted_window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
+      identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
+      echo "Captured visible Autopsy Deleted Files view: $deleted_window" >> "$gui_log"
     fi
 
     xdotool key --clearmodifiers alt+F4 || true
