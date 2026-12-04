@@ -16,9 +16,65 @@ $screenshot = Join-Path $screenshots "HashMyFiles_Task1_hash_verification.png"
 
 New-Item -ItemType Directory -Force -Path $results, $screenshots, $work, $toolDir | Out-Null
 # Give the native GUI enough desktop width to show the full filename and SHA-256 columns.
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public class CPS6004Display {
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    public struct DEVMODE {
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmDeviceName;
+        public short dmSpecVersion;
+        public short dmDriverVersion;
+        public short dmSize;
+        public short dmDriverExtra;
+        public int dmFields;
+        public int dmPositionX;
+        public int dmPositionY;
+        public int dmDisplayOrientation;
+        public int dmDisplayFixedOutput;
+        public short dmColor;
+        public short dmDuplex;
+        public short dmYResolution;
+        public short dmTTOption;
+        public short dmCollate;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string dmFormName;
+        public short dmLogPixels;
+        public int dmBitsPerPel;
+        public int dmPelsWidth;
+        public int dmPelsHeight;
+        public int dmDisplayFlags;
+        public int dmDisplayFrequency;
+        public int dmICMMethod;
+        public int dmICMIntent;
+        public int dmMediaType;
+        public int dmDitherType;
+        public int dmReserved1;
+        public int dmReserved2;
+        public int dmPanningWidth;
+        public int dmPanningHeight;
+    }
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    public static extern int EnumDisplaySettings(string deviceName, int modeNum, ref DEVMODE devMode);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    public static extern int ChangeDisplaySettings(ref DEVMODE devMode, int flags);
+    [DllImport("user32.dll")]
+    public static extern int GetSystemMetrics(int index);
+    public static bool SetResolution(int width, int height) {
+        DEVMODE mode = new DEVMODE();
+        mode.dmSize = (short)Marshal.SizeOf(typeof(DEVMODE));
+        if (EnumDisplaySettings(null, -1, ref mode) == 0) return false;
+        mode.dmPelsWidth = width;
+        mode.dmPelsHeight = height;
+        mode.dmFields = 0x00080000 | 0x00100000;
+        int result = ChangeDisplaySettings(ref mode, 0);
+        return result == 0 || result == 1;
+    }
+}
+"@
 try {
-    Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop
+    $changed = [CPS6004Display]::SetResolution(1600, 900)
     Start-Sleep -Seconds 3
+    Write-Host ("HashMyFiles capture desktop: " + [CPS6004Display]::GetSystemMetrics(0) + "x" + [CPS6004Display]::GetSystemMetrics(1) + "; changed=" + $changed)
 } catch {
     Write-Warning "Could not change runner display resolution; retaining the native HashMyFiles capture at the available resolution."
 }
@@ -69,7 +125,7 @@ $headers = @(
     "FileVersion", "ProductName", "FileAttributes", "Extension", "FileType",
     "HashingStartTime", "HashingEndTime", "HashingDuration"
 )
-$rows = @(Import-Csv -LiteralPath $csvRaw -Encoding $encoding -Header $headers)
+$rows = @(Import-Csv -LiteralPath $csvRaw -Encoding $encoding -Header $headers | Where-Object { [string]$_.FullPath -ne $csvRaw })
 if ($rows.Count -ne 2) { throw "Expected exactly two HashMyFiles file rows, found $($rows.Count)." }
 $md5Key = "MD5"
 $shaKey = "SHA256"
@@ -122,12 +178,26 @@ public class CPS6004Win32 {
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+    [DllImport("user32.dll", CharSet=CharSet.Auto)] public static extern IntPtr FindWindowEx(IntPtr parent, IntPtr childAfter, string className, string windowName);
+    [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 }
 "@
 
 [CPS6004Win32]::ShowWindow($handle, 3) | Out-Null
 [CPS6004Win32]::SetForegroundWindow($handle) | Out-Null
-Start-Sleep -Seconds 6
+Start-Sleep -Seconds 3
+# Keep the evidence view focused on the filename, MD5 and full SHA-256 columns.
+$listView = [CPS6004Win32]::FindWindowEx($handle, [IntPtr]::Zero, "SysListView32", $null)
+if ($listView -ne [IntPtr]::Zero) {
+    [CPS6004Win32]::SendMessage($listView, 0x101E, [IntPtr]0, [IntPtr]350) | Out-Null
+    [CPS6004Win32]::SendMessage($listView, 0x101E, [IntPtr]1, [IntPtr]260) | Out-Null
+    [CPS6004Win32]::SendMessage($listView, 0x101E, [IntPtr]2, [IntPtr]0) | Out-Null
+    [CPS6004Win32]::SendMessage($listView, 0x101E, [IntPtr]3, [IntPtr]0) | Out-Null
+    [CPS6004Win32]::SendMessage($listView, 0x101E, [IntPtr]4, [IntPtr]560) | Out-Null
+    Start-Sleep -Seconds 2
+} else {
+    Write-Warning "HashMyFiles list-view control was not found; keeping the application default columns."
+}
 $rect = New-Object "CPS6004Win32+RECT"
 if (-not [CPS6004Win32]::GetWindowRect($handle, [ref]$rect)) { throw "Could not read HashMyFiles window bounds." }
 $width = $rect.Right - $rect.Left
