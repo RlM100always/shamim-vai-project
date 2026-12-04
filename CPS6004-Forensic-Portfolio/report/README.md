@@ -1,6 +1,6 @@
 # CPS6004 forensic portfolio — report status
 
-The report is being checked against both the 12-page CPS6004 assessment brief and the uploaded Lecture 9 portfolio guidance. It covers all five tasks and keeps the main text within the 3,000-word limit. The current report source is 2,968 words before references and appendices.
+The report is being checked against both the 12-page CPS6004 assessment brief and the uploaded Lecture 9 portfolio guidance. It covers all five tasks and keeps the main text within the 3,000-word limit. The current report source is 2,982 words before references and appendices.
 
 ## Task coverage
 
