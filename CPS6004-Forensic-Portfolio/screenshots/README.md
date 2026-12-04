@@ -8,6 +8,7 @@ Expected evidence captures:
 - `Wireshark_upload_endpoint_filter.png` — Wireshark 4.2.2 upload endpoint view
 - `Autopsy_case_open_in_gui.png` — native Autopsy case with workstation image registered
 - `Autopsy_file_types_view.png` — Autopsy File Types view
+- `Autopsy_deleted_files_view.png` — Autopsy Deleted Files view
 - `Thunderbird_phishing_email.png` — supplied EML opened offline in Thunderbird
 - `Thunderbird_message_source.png` — Thunderbird message-source/header view
 - `HashMyFiles_Task1_hash_verification.png` — native HashMyFiles window showing source and working-copy hashes
