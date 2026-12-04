@@ -11,12 +11,12 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 | Task 2: case synopsis, objectives, evidence mapping and process model | Task 2 tables and plan | Complete |
 | Task 3: email/header and attachment examination | Thunderbird offline EML review, genuine email and Message Source screenshots, MIME/header analysis | Complete |
 | Task 3: network examination | Wireshark/TShark outputs, beacon and upload analysis, screenshots | Complete |
-| Task 3: disk examination | Sleuth Kit outputs and native Autopsy case/ingest; genuine Autopsy case/data-source screenshot | Complete for the supplied reduced 32 MiB image; full NVMe/E01 is unavailable |
+| Task 3: disk examination | Sleuth Kit filesystem/deleted-entry outputs; Autopsy native case, data-source registration and ingest logs; genuine case/data-source GUI screenshot | Complete for the supplied reduced 32 MiB image. The GUI screenshot confirms case/data-source registration only; file-level findings are supported by Sleuth Kit. Full NVMe/E01 is unavailable |
 | Task 3: memory examination | Supplied Volatility 3 triage export and memory notes | Partial: original 8 GiB memory image was not supplied, so a fresh Volatility 3 raw-image run is impossible |
 | Task 4: incident response evaluation | Containment timeline/table, evidence-preservation assessment, ACPO/NIST references | Complete |
 | Task 5: final report and reflection | Executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection, references | Complete |
 | Appendices D and E | Original timeline master and analyst summary sheet | Included |
-| Screenshots, logs and hash evidence | Appendices A–C and committed `results/` and `screenshots/` files: Wireshark, Thunderbird, HashMyFiles and Autopsy | Complete; final PDF QA checks required files and embedded images |
+| Screenshots, logs and hash evidence | Figures 1–6 placed beside Task 1 and Task 3 findings; full outputs retained in `results/`, `screenshots/` and `cases/` | Complete for the listed genuine captures, with Autopsy GUI scope stated. Final QA checks in-context placement and page flow |
 
 ## Tool use and substitutions
 
@@ -37,4 +37,4 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 
 ## Automated final checks
 
-`scripts/verify_report.py` checks the 3,000-word cap, required sections, populated Word tables, required screenshot files, embedded PDF images, page count and key text in the rendered PDF. The report builder does not commit a final PDF if these checks fail.
+`scripts/verify_report.py` checks the 3,000-word cap, required sections, populated Word tables, required figure captions, screenshot placement before appendices, embedded PDF images, blank/orphan main-report pages and key text in the rendered PDF. The report builder does not commit a final PDF if these checks fail.
