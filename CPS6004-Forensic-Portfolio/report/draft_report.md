@@ -29,6 +29,15 @@ Sources include MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1, DLP01, EDR-SRV1, IDP
 
 The method preserves originals, records hashes and custody, analyses verified working copies, correlates independent sources and states limitations and confidence. This follows the multi-source approach in NIST SP 800-86 [1].
 
+| Evidence source | Question and method | Limitation |
+|---|---|---|
+| Phishing EML | Sender alignment, headers, attachment and URL; MIME/header review | Does not prove user intent |
+| PCAPNG and network log | DNS, beaconing, upload and interface changes; Wireshark/TShark | TLS is encrypted; 128-byte snap length |
+| Memory notes and triage export | Processes, commands, sockets and persistence; supplied Volatility 3 output | Raw 8 GB image not supplied |
+| Workstation image | Filesystem and deleted entries; Autopsy and Sleuth Kit | Reduced 32 MiB teaching image |
+| Incident log | Containment, identity and acquisition sequence; timeline correlation | Some response actions altered evidence |
+| Appendices D and E | Chronology anchors and IOC cross-check | Contextual aids, not independent proof |
+
 ### Figure 1. Evidence-led investigation process
 
 ~~~mermaid
@@ -56,11 +65,26 @@ The Task 1 sample, Task1_Evidence_Sample.txt, has these values:
 | MD5 | 1a7782c4976c7eb47509d26ad332cf06 |
 | SHA-256 | 32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5 |
 
-The working-copy hashes match their sources. This supports integrity between the compared copies, but does not prove the source's origin, completeness or earlier custody. The evidence is a synthetic assessment dataset; no independent real-world acquisition record was supplied.
+The working-copy hashes match their sources. This supports integrity between the compared copies, but does not prove the source's origin, completeness or earlier custody. The evidence is a synthetic assessment dataset; no independent real-world acquisition record was supplied. The originals were retained unchanged in the repository; analysis was performed on extracted working copies. Each hash comparison is recorded in the evidence register. A full physical chain-of-custody history was not supplied, so this report does not invent collector identities or transfer times.
+
+| Item | Size | MD5 | SHA-256 |
+|---|---:|---|---|
+| Task1_Evidence_Sample.txt | 3,328 B | `1a7782c4976c7eb47509d26ad332cf06` | `32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5` |
+| Network capture | 5,573,152 B | `d792031fe05ac0940716369d9d1e5765` | `6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca` |
+| Workstation image | 33,554,432 B | `ccd2c69180c6ce5057b3ef4d3b7bdf08` | `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3` |
+| Volatility triage export | 3,489 B | `4ac6e5b5e416bb42d7a48f370dbdd259` | `ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16` |
 
 ## 3. Methodology and Tools
 
 Analysis ran on an Ubuntu 24.04 GitHub Actions runner. Wireshark/TShark 4.2.2 examined the PCAPNG and generated protocol, conversation, DNS, endpoint and flow outputs; two genuine GUI screenshots use filters for 203.0.113.44 and 192.0.2.145. Sleuth Kit CLI 4.12.1 ran `mmls`, `fsstat`, `fls` and `tsk_recover` on the 32 MiB image. Autopsy 4.23.1 created native case `StMarys_INC_2026_441`, registered `Task3_Workstation_Image.dd` as data source object ID 1 and completed ingest job 0. The case database, command outputs and application logs are retained in `cases/`. The Data Source Integrity module calculated MD5 `ccd2c69180c6ce5057b3ef4d3b7bdf08`, SHA-1 `299613ab8b69294ae03e438ed086f7bc02fc15d1` and SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`; the SHA-256 matches the supplied manifest. Autopsy logged a Windows-platform limitation for Edge parsing and a permission error in its Prefetch parser, so those module outputs are not treated as complete. The desktop GUI screenshot has not yet been verified. Coreutils 9.7 calculated hashes; Python parsed the EML and attachment. Memory review used the supplied Volatility 3 triage export and notes because the raw 8 GB dump was not supplied. Sleuth Kit findings are labelled separately from Autopsy results.
+
+| Domain | Tool / version | Procedure | Limitation |
+|---|---|---|---|
+| Integrity | GNU coreutils 9.7 | `md5sum`; `sha256sum` | Hashes do not prove provenance |
+| Email | Python email / hashlib | MIME decode, header and attachment checks | No proof of user credential entry |
+| Network | Wireshark/TShark 4.2.2 | Display filters, conversations, DNS and TCP flow totals | TLS payload encrypted; snaplen truncation |
+| Memory | Supplied Volatility 3 triage export | Process, command-line, socket and file artefacts | No raw memory image to re-run |
+| Disk | Autopsy 4.23.1; Sleuth Kit 4.15.0 | Native case, ingest, `mmls`, `fsstat`, `fls`, `tsk_recover` | Linux-specific parser limitations |
 
 ## 4. Forensic Analysis and Correlation
 
@@ -89,6 +113,16 @@ The two wired sessions total 48,649,688 bytes, matching the 09:20:05 BST DLP ale
 The first session ended with an upstream reset. The second had a resume indicator, FIN and proxy HTTP 200. This supports probable completion at the network/proxy level, but not confirmed remote possession of an archive matching the EDR hash: TLS is encrypted and no remote receipt or hash is supplied. The first DLP alert was alert-only.
 
 A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing wired-only quarantine was insufficient. The rare-destination alert for LAB-ENG07 and 198.51.100.199 was later linked to an approved test service. The legitimate supplier portal at 198.51.100.201 is separate from the phishing infrastructure.
+
+| Finding | Supporting evidence | Interpretation and confidence |
+|---|---|---|
+| Sender mismatch | From differs from Return-Path/Reply-To; DMARC fail | Phishing indicator; high |
+| Review-page sequence | HTML URL, DNS, Edge launch and ZIP download | Initial access route; high |
+| Repeated TLS sessions | 12 sessions; mean 300.27-second interval; memory/DNS correlation | C2-like beaconing; high, encrypted content unavailable |
+| Wired upload | 48,649,688 TCP payload bytes; resume marker, FIN and proxy HTTP 200 | Probable upload completion; remote file/hash not confirmed |
+| Wi-Fi attempt | 2 MiB flow reset after wired quarantine | Initial isolation incomplete; high |
+| PowerShell and task | Encoded command, process records and TelemetrySync task | Suspicious execution/persistence; high with timestamp/PID conflicts |
+| Disk artefacts | Cached HTML, viewer ZIP, deleted entries and reduced ZIP | Corroborating traces; image is reduced |
 
 ### 4.3 Memory, Execution and Persistence
 
@@ -148,6 +182,16 @@ The first containment action quarantined only the wired port. Wi-Fi renewed its 
 PowerShell termination, script quarantine and task deletion preceded memory acquisition. These actions may have stopped activity, but reduced volatile evidence and changed the host. Where safe, responders should first preserve the script and task, record hashes and metadata, and capture volatile evidence, then remediate.
 
 Later actions were stronger: sessions were revoked, the password reset and all-adapter EDR containment applied. Memory was acquired before shutdown; NVMe imaging used a hardware write blocker and passed verification. A hostname error in the evidence register was corrected by a signed amendment while retaining the original. The broad file-sharing block also affected a supplier portal, so emergency rules need approval, time limits and rollback. This fits NIST SP 800-61 Rev. 3's wider risk-management approach [2].
+
+| Time (BST) | Action | Outcome and forensic impact | Evaluation |
+|---|---|---|---|
+| 09:20 | DLP high-severity alert | Alert-only; wired upload had already started | Block or hold unapproved archive uploads |
+| 09:31 | Wired port quarantine | Wi-Fi remained active | Check every adapter before declaring isolation |
+| 09:32–09:34 | Wi-Fi lease; 2 MiB attempt reset | Egress persisted until DLP reset | Verify containment using network telemetry |
+| 09:38–09:40 | PowerShell terminated; script quarantined; task deleted | Volatile and persistence evidence altered before memory capture | Preserve artefacts first where safe |
+| 09:43–09:48 | Sessions revoked, password reset, all-adapter EDR isolation | Full containment applied | Record identity and egress audit logs |
+| 10:02–10:06 | Memory acquisition | Acquired after remediation; hash verified | State post-remediation limits |
+| 10:28–11:41 | NVMe E01 imaging | Hardware write blocker; verification passed | Retain image and verification records |
 
 ## 7. Conclusion, Recommendations and Reflection
 
