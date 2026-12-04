@@ -162,7 +162,7 @@ The DLP policy detected encrypted archive uploads but initially ran in alert-onl
 
 Only the wired port was first quarantined. Wi-Fi renewed its lease and transferred 2 MiB before DLP reset it. Isolation should be confirmed across wired, Wi-Fi, VPN and other interfaces.
 
-PowerShell termination, script quarantine and task deletion preceded memory acquisition, changing the host and reducing volatile evidence. Where safe, preserve scripts/tasks, hashes and volatile data before remediation.
+PowerShell termination, script quarantine and task deletion preceded memory acquisition, reducing volatile evidence. Where safe, preserve scripts, hashes and volatile data first. This follows ACPO principles on avoiding alteration, competent access and audit trails [3].
 
 Later actions were stronger: sessions were revoked, the password reset and all-adapter EDR containment applied. Memory was acquired before shutdown; NVMe imaging used a hardware write blocker and passed verification. A hostname error in the evidence register was corrected by a signed amendment while retaining the original. The broad file-sharing block also affected a supplier portal, so emergency rules need approval, time limits and rollback. This fits NIST SP 800-61 Rev. 3's wider risk-management approach [2].
 
@@ -195,7 +195,7 @@ The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell 
 
 ### 7.3 Ethical and Legal Reflection
 
-The case contains employee activity and confidential records. Collection should be relevant, access restricted and retention defined. UK GDPR Article 5 requires data minimisation, integrity and confidentiality [3]; the Data Protection Act 2018 supplements the framework [4]. Unrelated personal data and bearer tokens are excluded.
+The case contains employee activity and confidential records. Collection should be relevant, access restricted and retention defined. UK GDPR Article 5 requires data minimisation, integrity and confidentiality [4]; the Data Protection Act 2018 supplements the framework [5]. Unrelated personal data and bearer tokens are excluded.
 
 Facts must remain separate from interpretation. The deleted disk-image script is an inert marker, not the EDR-quarantined script. Memory records disagree on process IDs and start times, and the task timestamps differ. Retaining these discrepancies lets another analyst assess the same evidence.
 
@@ -205,9 +205,11 @@ Facts must remain separate from interpretation. The deleted disk-image script is
 
 [2] Nelson, A., Rekhi, S., Souppaya, M. and Scarfone, K. (2025). *Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile*. NIST Special Publication 800-61 Revision 3. https://doi.org/10.6028/NIST.SP.800-61r3
 
-[3] UK General Data Protection Regulation, Article 5, Principles relating to processing of personal data. https://www.legislation.gov.uk/eur/2016/679/article/5
+[3] Association of Chief Police Officers (2012). *Good Practice Guide for Digital Evidence*, Version 5. College of Policing Library. https://library.college.police.uk/docs/acpo/digital-evidence-2012.pdf
 
-[4] Data Protection Act 2018. https://www.legislation.gov.uk/ukpga/2018/12/contents
+[4] UK General Data Protection Regulation, Article 5, Principles relating to processing of personal data. https://www.legislation.gov.uk/eur/2016/679/article/5
+
+[5] Data Protection Act 2018. https://www.legislation.gov.uk/ukpga/2018/12/contents
 
 
 ---
