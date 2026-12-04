@@ -32,7 +32,7 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
      0x200170 (has no name): ()  1x1+0+0  +0+0
      0x20020f (has no name): ()  1600x1000+0+0  +0+0
         56 children:
-        0x400054 "StMarys_INC_2026_441 - Autopsy 4.23.1": ("java-lang-Thread" "java-lang-Thread")  1600x981+0+19  +0+19
+        0x400054 "Autopsy 4.23.1": ("java-lang-Thread" "java-lang-Thread")  1600x981+0+19  +0+19
            2 children:
            0x40005a "FocusProxy": ("Focus-Proxy-Window" "FocusProxy")  1x1+-1+-1  +-1+18
            0x400057 "Content window": ("java-lang-Thread" "java-lang-Thread")  1602x1006+-1+-20  +-1+-1

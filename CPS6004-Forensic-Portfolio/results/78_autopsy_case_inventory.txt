@@ -8,18 +8,19 @@ Command Output/listAllDataSources_2026_12_04_08_53_51.json	85 bytes
 Command Output/listAllDataSources_2026_12_04_09_02_37.json	85 bytes
 Command Output/listAllDataSources_2026_12_04_10_56_06.json	85 bytes
 Command Output/listAllDataSources_2026_12_04_12_00_25.json	85 bytes
+Command Output/listAllDataSources_2026_12_04_14_56_37.json	85 bytes
 Config/CasePreferences.properties	56 bytes
-Log/autopsy.log.0	4795 bytes
+Log/autopsy.log.0	4790 bytes
 Log/autopsy.log.0.lck	0 bytes
-Log/autopsy.log.1	26083 bytes
-Log/autopsy.log.2	7161 bytes
-Log/autopsy.log.3	26088 bytes
-Log/autopsy.log.4	7167 bytes
-Log/autopsy.log.5	26081 bytes
-Log/autopsy.log.6	7162 bytes
-Log/autopsy.log.7	26086 bytes
-Log/autopsy.log.8	7163 bytes
-Log/autopsy.log.9	23761 bytes
+Log/autopsy.log.1	26081 bytes
+Log/autopsy.log.2	7162 bytes
+Log/autopsy.log.3	4795 bytes
+Log/autopsy.log.4	26083 bytes
+Log/autopsy.log.5	7161 bytes
+Log/autopsy.log.6	26088 bytes
+Log/autopsy.log.7	7167 bytes
+Log/autopsy.log.8	26081 bytes
+Log/autopsy.log.9	7162 bytes
 ModuleOutput/EFE/19_0_0	133 bytes
 ModuleOutput/EFE/19_0_1	132 bytes
 ModuleOutput/EFE/30_0_0	117 bytes
@@ -46,6 +47,10 @@ ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_3_0_1048576/repo
 ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_3_0_1048576/run_log.txt	1247 bytes
 ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_7_1157632_33554432/report.xml	1724 bytes
 ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_7_1157632_33554432/run_log.txt	1239 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_3_0_1048576/report.xml	1532 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_3_0_1048576/run_log.txt	1247 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_7_1157632_33554432/report.xml	1724 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_7_1157632_33554432/run_log.txt	1239 bytes
 ModuleOutput/RecentActivity/reg_0/regripper-info.txt	0 bytes
 ModuleOutput/keywordsearch/data/solr8_schema2.3/index/segments_1	69 bytes
 ModuleOutput/keywordsearch/data/solr8_schema2.3/index/write.lock	0 bytes
@@ -53,4 +58,4 @@ ModuleOutput/prefetch/Error.txt	0 bytes
 ModuleOutput/prefetch/Output.txt	0 bytes
 SolrCore.properties	338 bytes
 StMarys_INC_2026_441.aut	753 bytes
-autopsy.db	532480 bytes
+autopsy.db	536576 bytes
