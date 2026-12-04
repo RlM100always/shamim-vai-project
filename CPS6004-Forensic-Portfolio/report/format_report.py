@@ -262,40 +262,8 @@ for label, value in details:
 page_break = insert_paragraph(after=0)
 page_break.add_run().add_break(WD_BREAK.PAGE)
 
-# Format the report's evidence tables so columns use the available A4 width.
-width_map = {
-    2: [1.55, 5.05],
-    3: [1.25, 3.15, 2.20],
-    4: [1.05, 1.40, 2.25, 1.90],
-}
-for index, table in enumerate(doc.tables):
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    table.autofit = False
-    set_table_borders(table)
-    ncols = len(table.columns)
-    widths = width_map.get(ncols, [6.6 / ncols] * ncols)
-    for r_index, row in enumerate(table.rows):
-        set_row_no_split(row)
-        for c_index, cell in enumerate(row.cells):
-            cell.width = Inches(widths[c_index])
-            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-            set_cell_margins(cell, top=65, start=75, bottom=65, end=75)
-            if r_index == 0:
-                shade(cell, NAVY)
-            elif r_index % 2 == 0:
-                shade(cell, "F4F7FA")
-            for paragraph in cell.paragraphs:
-                paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                paragraph.paragraph_format.space_after = Pt(1)
-                paragraph.paragraph_format.line_spacing = 1.0
-                for run in paragraph.runs:
-                    set_run(run, 8.5, bold=(r_index == 0), color=WHITE if r_index == 0 else TEXT)
-    if table.rows:
-        tr_pr = table.rows[0]._tr.get_or_add_trPr()
-        header = OxmlElement("w:tblHeader")
-        header.set(qn("w:val"), "true")
-        tr_pr.append(header)
-
+# Pandoc's native tables are retained without rewriting cell runs. This keeps
+# table text visible in both Word and LibreOffice PDF output.
 # Keep appendix and reference sections on clean new pages.
 for paragraph in doc.paragraphs:
     label = paragraph.text.strip().lower()
