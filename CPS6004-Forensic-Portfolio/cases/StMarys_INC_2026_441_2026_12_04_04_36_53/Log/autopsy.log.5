@@ -1,150 +1,106 @@
-2026-12-04 04:51:47.8 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:25.544 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Clearing case temp directory...
-2026-12-04 04:51:47.803 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:25.546 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening case database...
-2026-12-04 04:51:48.514 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.642 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening case-level services...
-2026-12-04 04:51:48.556 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.697 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening application service case resources...
-2026-12-04 04:51:48.557 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:26.697 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:51:48.558 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.709 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Checking for schema updates...
-2026-12-04 04:51:48.559 org.sleuthkit.autopsy.centralrepository.datamodel.RdbmsCentralRepo upgradeSchema
+2026-12-04 08:46:26.716 org.sleuthkit.autopsy.centralrepository.datamodel.RdbmsCentralRepo upgradeSchema
 INFO: Central Repository is up to date
-2026-12-04 04:51:48.562 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.72 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Starting events listener...
-2026-12-04 04:51:48.564 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:26.724 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:51:48.564 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:26.724 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:51:48.568 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:26.732 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:51:48.568 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:26.732 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:51:48.569 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.739 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Looking for text index metadata file, 7 of 0 total work units completed
-2026-12-04 04:51:48.57 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.74 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Looking for existing text index directories, 1 of 0 total work units completed
-2026-12-04 04:51:48.572 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.745 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Looking for text index with latest Solr and schema version, 2 of 0 total work units completed
-2026-12-04 04:51:48.607 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:26.824 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening text index. For large cases this may take several minutes., 6 of 0 total work units completed
-2026-12-04 04:52:46.829 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-WARNING: Local Solr server failed to respond to status requests.
-2026-12-04 04:52:46.83 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
+2026-12-04 08:46:29.254 org.sleuthkit.autopsy.keywordsearch.Server isLocalSolrRunning
+INFO: Solr server is running
+2026-12-04 08:46:29.269 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
+INFO: New Solr process PID: [23978]
+2026-12-04 08:46:29.27 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
 INFO: Starting local Solr SOLR8 server
-2026-12-04 04:52:46.831 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-INFO: Port [23,232] available, starting Solr
-2026-12-04 04:52:46.831 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-INFO: Starting Solr 8 server
-2026-12-04 04:52:46.831 org.sleuthkit.autopsy.keywordsearch.Server runLocalSolr8ControlCommand
-INFO: Setting Solr 8 directory: /opt/autopsy/autopsy-4.23.1/autopsy/solr
-2026-12-04 04:52:46.831 org.sleuthkit.autopsy.keywordsearch.Server runLocalSolr8ControlCommand
-INFO: Running Solr 8 command: [/opt/autopsy/autopsy-4.23.1/autopsy/solr/bin/autopsy-solr, start, -p, 23232] from /opt/autopsy/autopsy-4.23.1/autopsy/solr
-2026-12-04 04:52:46.832 org.sleuthkit.autopsy.keywordsearch.Server runLocalSolr8ControlCommand
-INFO: Finished running Solr 8 command
-2026-12-04 04:53:46.837 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-WARNING: Local Solr server failed to respond to status requests.
-2026-12-04 04:53:46.838 org.sleuthkit.autopsy.keywordsearch.Server configureSolrConnection
-SEVERE: Local Solr server is not running
-2026-12-04 04:53:46.839 org.sleuthkit.autopsy.casemodule.Case openAppServiceCaseResources
-SEVERE: Solr Keyword Search Service failed to open case resources for StMarys_INC_2026_441
-java.util.concurrent.ExecutionException: org.sleuthkit.autopsy.appservices.AutopsyService$AutopsyServiceException: Failed to open or create core for /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-org.sleuthkit.autopsy.appservices.AutopsyService$AutopsyServiceException: Failed to open or create core for /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-org.sleuthkit.autopsy.keywordsearch.KeywordSearchModuleException: Unable to connect to Solr server Local keyword search service not yet running
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-org.sleuthkit.autopsy.keywordsearch.KeywordSearchModuleException: Local keyword search service not yet running
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:53:46.839 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:29.273 org.sleuthkit.autopsy.keywordsearch.Server isLocalSolrRunning
+INFO: Solr server is running
+2026-12-04 08:46:29.274 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
+INFO: Local Solr SOLR8 server is already running
+2026-12-04 08:46:29.278 org.sleuthkit.autopsy.keywordsearch.Server isLocalSolrRunning
+INFO: Solr server is running
+2026-12-04 08:46:30.311 org.sleuthkit.autopsy.keywordsearch.Server$Collection <init>
+INFO: Using Solr document queue size = 30
+2026-12-04 08:46:30.344 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+INFO: Text index successfully opened, 7 of 0 total work units completed
+2026-12-04 08:46:30.344 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:46.839 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:30.344 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:46.841 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:30.346 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening Image Gallery databases...
-2026-12-04 04:53:46.974 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB setPragmas
+2026-12-04 08:46:30.565 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB setPragmas
 INFO: sqlite-jdbc version 3.49.1.0 loaded in native mode
-2026-12-04 04:53:47.04 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:30.635 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opened Image Gallery databases.
-2026-12-04 04:53:47.041 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:30.636 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:47.048 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:30.639 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:47.049 org.sleuthkit.autopsy.casemodule.Case openAsCurrentCase
+2026-12-04 08:46:30.64 org.sleuthkit.autopsy.casemodule.Case openAsCurrentCase
 INFO: Opened StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653) in /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53 as the current case
-2026-12-04 04:53:47.05 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:30.641 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Retrieving images for case: autopsy.db...
-2026-12-04 04:53:47.05 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:30.645 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening all filesystems for image: Task3_Workstation_Image.dd...
-2026-12-04 04:53:47.652 org.sleuthkit.autopsy.commandlineingest.CommandLineManager openExistingCase
+2026-12-04 08:46:31.479 org.sleuthkit.autopsy.commandlineingest.CommandLineManager openExistingCase
 INFO: Opened case stmarys_inc_2026_441_20261204_043653
-2026-12-04 04:53:47.677 org.sleuthkit.autopsy.casemodule.Case closeCurrentCase
+2026-12-04 08:46:31.561 org.sleuthkit.autopsy.casemodule.Case closeCurrentCase
 INFO: Closing current case StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653) in /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53
-2026-12-04 04:53:47.677 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:31.562 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:47.677 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:31.562 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Closing case-specific application service resources...
-2026-12-04 04:53:47.678 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:31.562 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:47.678 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:31.563 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Finishing adding data to central repository database....
-2026-12-04 04:53:47.679 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:31.563 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:47.679 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:31.564 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:47.679 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:31.564 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:47.679 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:31.564 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:49.682 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:33.631 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:49.682 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:46:33.634 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:49.682 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
+2026-12-04 08:46:33.635 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
 INFO: Shutting down image gallery controller for case StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653)
-2026-12-04 04:53:49.684 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB close
+2026-12-04 08:46:33.648 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB close
 INFO: Closing the drawable.db
-2026-12-04 04:53:49.684 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
+2026-12-04 08:46:33.648 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
 INFO: Completed shut down of image gallery controller for case StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653)
-2026-12-04 04:53:49.684 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:46:33.648 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:49.685 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:33.649 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Closing case database...
-2026-12-04 04:53:49.688 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:33.661 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Clearing case temp directory...
-2026-12-04 04:53:49.689 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:46:33.661 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Switching log directory...

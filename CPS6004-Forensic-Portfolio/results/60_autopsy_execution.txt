@@ -25,4 +25,5 @@ Autopsy initial list-data-sources exit code: 0
 Autopsy data-source object ID: 1
 Autopsy ingest exit code: 0
 Autopsy command-line ingest completed.
-Autopsy GUI capture exit code: 127
+Autopsy GUI capture exit code: 0
+Autopsy GUI was not captured; no blank screenshot will be submitted.

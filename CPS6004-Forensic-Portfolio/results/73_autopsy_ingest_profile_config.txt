@@ -1,2 +1,2 @@
 Disabled_Ingest_Modules=Android Analyzer (aLEAPP), Cyber Triage Malware Scanner, Keyword Search, Plaso, YARA Analyzer, iOS Analyzer (iLEAPP)
-Enabled_Ingest_Modules=
+Enabled_Ingest_Modules=Android Analyzer, Central Repository, DJI Drone Analyzer, Data Source Integrity, Email Parser, Embedded File Extractor, Encryption Detection, Extension Mismatch Detector, File Type Identification, GPX Parser, Hash Lookup, Interesting Files Identifier, PhotoRec Carver, Picture Analyzer, Recent Activity, Virtual Machine Extractor
