@@ -183,7 +183,7 @@ def insert_paragraph(text="", align=WD_ALIGN_PARAGRAPH.LEFT, size=11,
                      bold=False, color=TEXT, before=0, after=6, italic=False):
     element = OxmlElement("w:p")
     anchor.addprevious(element)
-    paragraph = Paragraph(element, body)
+    paragraph = Paragraph(element, doc._body)
     paragraph.alignment = align
     paragraph.paragraph_format.space_before = Pt(before)
     paragraph.paragraph_format.space_after = Pt(after)
