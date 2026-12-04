@@ -433,7 +433,7 @@ run_autopsy_gui 6 \
   "$SCREENSHOTS/Autopsy_case_open_in_gui.png" \
   "$RESULTS/75_autopsy_gui_startup.log" \
   "$CASE_FILE" "$CASE_NAME" "$CASE_DIR/Log" \
-  "$AUTOPSY_BIN" --userdir "$USERDIR"
+  "$AUTOPSY_BIN" --userdir "$USERDIR" "$CASE_FILE"
 gui_rc=$?
 set -e
 echo "Autopsy GUI capture exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
