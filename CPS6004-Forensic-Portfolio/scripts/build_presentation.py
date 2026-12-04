@@ -259,12 +259,12 @@ objectives=[
 for i,(t,b,c) in enumerate(objectives):
     x=0.60+(i%2)*3.55
     y=1.55+(i//2)*1.48
-    card(s,x,y,3.28,1.18,t,b,accent=c,title_size=13,body_size=12)
+    card(s,x,y,3.28,1.18,t,b,accent=c,title_size=14,body_size=14)
 rect(s,7.95,1.55,4.72,3.02,WHITE,radius=True,line=LINE)
 text(s,"EVIDENCE SOURCES",8.20,1.78,3.7,0.28,size=16,color=NAVY,bold=True,margin=0)
 source_items=["Phishing EML + mail headers","PCAPNG + network / proxy / DNS logs","Volatility 3 triage export + memory notes","Workstation image + Autopsy / Sleuth Kit","Incident log + Appendices D and E"]
 for i,v in enumerate(source_items):
-    bullet(s,v,8.22,2.22+i*0.43,4.15,size=12,h=0.34)
+    bullet(s,v,8.22,2.22+i*0.43,4.15,size=14,h=0.36)
 rect(s,0.62,4.88,12.02,1.15,PALE_BLUE,radius=True)
 text(s,"SYSTEMS CORRELATED",0.86,5.07,2.0,0.25,size=11,color=NAVY,bold=True,margin=0)
 text(s,"MAIL-GW1  •  DNS-SRV1  •  PROXY-SVR1  •  FILES-SRV1  •  DLP01  •  EDR-SRV1  •  IDP01  •  FIREWALL-EDGE1",2.82,5.02,9.45,0.40,size=13,color=NAVY,bold=True,margin=0)
@@ -310,7 +310,7 @@ for i,(tag,name,desc,c) in enumerate(tools):
     rect(s,x,y,w,1.38,WHITE,radius=True,line=LINE)
     pill(s,tag,x+0.16,y+0.16,1.08,fill=PALE_BLUE,color=NAVY,size=9)
     text(s,name,x+0.16,y+0.55,w-0.32,0.34,size=15,color=NAVY,bold=True,margin=0)
-    text(s,desc,x+0.16,y+0.96,w-0.32,0.28,size=11,color=MUTED,margin=0)
+    text(s,desc,x+0.16,y+0.96,w-0.32,0.28,size=13,color=MUTED,margin=0)
 rect(s,0.58,5.08,8.15,0.82,NAVY,radius=True)
 text(s,"FRAMEWORKS",0.82,5.31,1.35,0.22,size=11,color="7DE0D0",bold=True,margin=0)
 text(s,"NIST SP 800-86  •  ACPO Good Practice Guide v5  •  NIST SP 800-61 Rev. 3",2.23,5.27,6.18,0.30,size=13,color=WHITE,bold=True,margin=0)
@@ -330,7 +330,7 @@ pill(s,"SOURCE HASH = WORKING-COPY HASH",0.92,4.64,3.65,fill=MINT,color=GREEN,si
 rect(s,8.22,3.02,4.38,2.20,PALE_BLUE,radius=True)
 text(s,"CHAIN-OF-CUSTODY CONTROLS",8.48,3.28,3.7,0.25,size=13,color=NAVY,bold=True,margin=0)
 for i,v in enumerate(["Original archive retained unchanged","Separate analysis copy + hash verification","Register records source, method and hashes","Hostname correction retained by signed amendment"]):
-    bullet(s,v,8.50,3.70+i*0.34,3.75,size=11,h=0.30)
+    bullet(s,v,8.50,3.70+i*0.34,3.75,size=12,h=0.30)
 text(s,"A hash proves equality at check time — it does not prove who created a file or whether it was altered before receipt.",0.82,5.75,11.7,0.35,size=15,color=RED,bold=True,align=PP_ALIGN.CENTER,margin=0)
 notes(s,"0:55","The original assessment archive was retained unchanged and extracted into a separate working area. The sample file and its analysis copy had identical MD5 and SHA-256 values using both GNU coreutils and HashMyFiles. The full SHA-256 is shown here; the detailed values are also retained in the evidence register and appendix. The register contains thirteen core evidence items and records source, size, hashes and examination. A hostname error was corrected by a signed, timestamped amendment while retaining the original entry. Time values from network sources were UTC, while endpoint and incident logs used BST, so the timeline was normalised. A hash confirms equality at the time of checking, but does not prove origin or pre-receipt integrity.")
 
@@ -359,7 +359,7 @@ for row in range(2):
         dot=s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x+0.76), Inches(y+0.27), Inches(0.25), Inches(0.25))
         dot.fill.solid(); dot.fill.fore_color.rgb=rgb(c); dot.line.fill.background()
         text(s,tm,x,y-0.02,1.80,0.24,size=14,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-        text(s,label,x-0.08,y+0.70,1.98,0.42,size=12,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
+        text(s,label,x-0.08,y+0.70,1.98,0.42,size=13,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
         pill(s,tag,x+0.35,y+1.23,1.10,fill=PALE_BLUE,color=NAVY,size=8)
 rect(s,0.80,6.28,11.75,0.48,NAVY,radius=True)
 text(s,"Key transition: wired-only isolation did not stop the Wi-Fi path.",1.00,6.38,11.3,0.22,size=14,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
@@ -370,10 +370,10 @@ s=base_slide("03  Key findings & evidence correlation","Initial access: the supp
 add_image(s,"Thunderbird_phishing_email.png",0.62,1.48,7.35,3.82,"Genuine Thunderbird view of the supplied EML")
 rect(s,8.25,1.48,4.38,3.82,WHITE,radius=True,line=LINE)
 text(s,"IDENTITY DOES NOT ALIGN",8.52,1.74,3.85,0.28,size=15,color=NAVY,bold=True,margin=0)
-bullet(s,"Visible From: greengrid-energy.co.uk",8.52,2.20,3.75,size=12,h=0.36)
-bullet(s,"Return-Path / Reply-To: greengrid-docs.example",8.52,2.68,3.75,size=12,h=0.48)
-bullet(s,"SPF + DKIM pass for the docs domain",8.52,3.24,3.75,size=12,h=0.36)
-bullet(s,"DMARC fails for the visible From domain",8.52,3.72,3.75,size=12,dot=RED,h=0.42)
+bullet(s,"Visible From: greengrid-energy.co.uk",8.52,2.20,3.75,size=14,h=0.36)
+bullet(s,"Return-Path / Reply-To: greengrid-docs.example",8.52,2.68,3.75,size=14,h=0.48)
+bullet(s,"SPF + DKIM pass for the docs domain",8.52,3.24,3.75,size=14,h=0.36)
+bullet(s,"DMARC fails for the visible From domain",8.52,3.72,3.75,size=14,dot=RED,h=0.42)
 pill(s,"512-BYTE HTML ATTACHMENT",8.52,4.44,2.75,fill=PALE_AMBER,color="8C5B00",size=9)
 rect(s,0.66,5.60,11.98,0.78,NAVY,radius=True)
 text(s,"08:47:46",0.92,5.79,1.25,0.25,size=17,color="7DE0D0",bold=True,margin=0)
@@ -411,7 +411,7 @@ text(s,"Observed interval range",8.73,3.70,3.2,0.20,size=11,color=MUTED,align=PP
 rect(s,8.48,4.43,3.78,1.18,PALE_BLUE,radius=True)
 text(s,"203.0.113.44",8.73,4.63,3.2,0.30,size=19,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
 text(s,"telemetry-sync.example  •  PID 6124",8.73,5.06,3.2,0.22,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Interpretation: high-confidence C2-like pattern. TLS application data is encrypted; commands are not visible.",0.82,6.50,11.9,0.30,size=13,color=RED,bold=True,margin=0)
+text(s,"Interpretation: high-confidence C2-like pattern. TLS application data is encrypted; commands are not visible.",0.82,6.50,11.9,0.30,size=14,color=RED,bold=True,margin=0)
 notes(s,"1:00","Wireshark and TShark identified twelve initial TLS sessions to 203.0.113.44, mapped by DNS to telemetry-sync.example. The mean interval is 300.27 seconds, with a narrow range from 295 to 308 seconds. The first nine sessions used the wired address and the final three used Wi-Fi. Supplied process and socket records associate the endpoint with PowerShell PID 6124. The regularity and cross-source process association support high-confidence C2-like activity. However, the traffic is TLS encrypted, and the capture snap length was 128 bytes, so the application commands cannot be read. This is an evidence-based interpretation of the pattern, not proof of the exact content exchanged.")
 
 # 12. Disk and file artefacts
@@ -419,15 +419,15 @@ s=base_slide("03  Key findings & evidence correlation","Disk: browser, archive a
 add_image(s,"SleuthKit_file_listing.png",0.58,1.48,7.50,4.95,"Sleuth Kit fls output: cached HTML, viewer ZIP, archive and deleted entries")
 rect(s,8.34,1.52,4.12,2.06,WHITE,radius=True,line=LINE)
 text(s,"FILESYSTEM FINDINGS",8.60,1.76,3.5,0.26,size=14,color=NAVY,bold=True,margin=0)
-bullet(s,"Tender_Clarification_17Sep.html cached",8.60,2.18,3.48,size=11,h=0.32)
-bullet(s,"Tender_Clarification_Viewer.zip",8.60,2.57,3.48,size=11,h=0.32)
-bullet(s,"SMR_Tender_2026-09-17.zip artefact",8.60,2.96,3.48,size=11,h=0.32)
+bullet(s,"Tender_Clarification_17Sep.html cached",8.60,2.18,3.48,size=13,h=0.32)
+bullet(s,"Tender_Clarification_Viewer.zip",8.60,2.57,3.48,size=13,h=0.32)
+bullet(s,"SMR_Tender_2026-09-17.zip artefact",8.60,2.96,3.48,size=13,h=0.32)
 rect(s,8.34,3.82,4.12,1.62,PALE_BLUE,radius=True)
 add_image(s,"Autopsy_case_open_in_gui.png",8.48,3.98,1.72,1.28,"Autopsy case")
 text(s,"AUTOPSY 4.23.1",10.34,4.06,1.88,0.28,size=12,color=NAVY,bold=True,margin=0)
 text(s,"Data source registered\nIngest job 0 completed\nSHA-256 matched manifest",10.34,4.42,1.88,0.72,size=10,color=INK,margin=0)
 rect(s,8.34,5.68,4.12,0.60,PALE_AMBER,radius=True)
-text(s,"_YNC.PS1 is an inert training marker — not the malicious script.",8.53,5.82,3.72,0.32,size=10,color="805700",bold=True,margin=0)
+text(s,"_YNC.PS1 is an inert training marker — not the malicious script.",8.53,5.82,3.72,0.32,size=11,color="805700",bold=True,margin=0)
 notes(s,"1:00","The workstation image was imported into a native Autopsy case. The case summary records successful registration of the data source and completion of ingest job zero; its SHA-256 matched the supplied manifest. Sleuth Kit independently confirmed the partition and FAT16 filesystem, and its file listing shows the cached Tender Clarification HTML, viewer ZIP, archive artefact, deleted script entry and TelemetrySync task. The cached HTML contains the same review URL as the email. An important distinction: the deleted entry is named _YNC.PS1 because its first character is missing, but its contents identify it as an inert synthetic training marker with a different hash. It is not the malicious script. This avoids treating a lookalike artefact as proof.")
 
 # 13. Exfiltration
@@ -441,10 +441,10 @@ bars=[
 ]
 for i,(lab,val,c) in enumerate(bars):
     y=2.05+i*0.92
-    text(s,lab,0.78,y,3.20,0.26,size=12,color=INK,bold=True,margin=0)
+    text(s,lab,0.78,y,3.20,0.26,size=13,color=INK,bold=True,margin=0)
     rect(s,4.02,y+0.02,5.45,0.26,GREY,radius=True)
     rect(s,4.02,y+0.02,5.45*(val/35),0.26,c,radius=True)
-    text(s,f"{val:.2f} MB",9.70,y-0.01,1.45,0.30,size=15,color=c,bold=True,margin=0)
+    text(s,f"{val:.2f} MB",9.70,y-0.01,1.45,0.30,size=16,color=c,bold=True,margin=0)
 metric(s,11.12,1.88,1.42,1.20,"48.65","MB wired",AMBER,value_size=24)
 rect(s,0.78,4.95,5.70,1.10,PALE_BLUE,radius=True)
 text(s,"WHY COMPLETION IS PROBABLE",1.02,5.17,5.15,0.25,size=13,color=NAVY,bold=True,margin=0)
@@ -469,7 +469,7 @@ for i,(lab,detail,c) in enumerate(rows):
     rect(s,0.72,y,2.10,0.55,c,radius=True)
     text(s,lab,0.86,y+0.12,1.82,0.25,size=12,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
     rect(s,3.05,y,9.40,0.55,WHITE,radius=True,line=LINE)
-    text(s,detail,3.30,y+0.12,8.85,0.26,size=14,color=NAVY,bold=True,margin=0)
+    text(s,detail,3.30,y+0.12,8.85,0.26,size=15,color=NAVY,bold=True,margin=0)
 rect(s,0.80,5.55,5.70,0.80,MINT,radius=True)
 text(s,"OBSERVED FACTS",1.05,5.73,1.85,0.23,size=12,color=GREEN,bold=True,margin=0)
 text(s,"Headers • timestamps • byte counts • file entries",2.75,5.72,3.50,0.25,size=12,color=INK,margin=0)
@@ -495,18 +495,18 @@ response=[
 for i,(tm,desc,c) in enumerate(response):
     y=2.20+i*0.55
     pill(s,tm,0.92,y,1.18,fill=PALE_BLUE,color=NAVY,size=9)
-    text(s,desc,2.30,y+0.02,5.05,0.27,size=12,color=INK,bold=(i in [2,3,4]),margin=0)
+    text(s,desc,2.30,y+0.02,5.05,0.27,size=14,color=INK,bold=(i in [2,3,4]),margin=0)
     if i<6: line(s,1.50,y+0.34,1.50,y+0.55,LINE,1.2)
 rect(s,8.05,1.50,4.55,2.20,MINT,radius=True)
 text(s,"WHAT WORKED",8.34,1.77,3.8,0.27,size=15,color=GREEN,bold=True,margin=0)
-bullet(s,"Sessions revoked and password reset",8.34,2.25,3.85,size=12,dot=GREEN,h=0.38)
-bullet(s,"All-adapter containment applied",8.34,2.76,3.85,size=12,dot=GREEN,h=0.38)
-bullet(s,"Write-blocked image later verified",8.34,3.23,3.85,size=12,dot=GREEN,h=0.34)
+bullet(s,"Sessions revoked and password reset",8.34,2.25,3.85,size=13,dot=GREEN,h=0.38)
+bullet(s,"All-adapter containment applied",8.34,2.76,3.85,size=13,dot=GREEN,h=0.38)
+bullet(s,"Write-blocked image later verified",8.34,3.23,3.85,size=13,dot=GREEN,h=0.34)
 rect(s,8.05,3.94,4.55,2.44,PALE_RED,radius=True)
 text(s,"WHAT WEAKENED EVIDENCE",8.34,4.20,3.95,0.27,size=14,color=RED,bold=True,margin=0)
-bullet(s,"DLP alert did not block first upload",8.34,4.67,3.85,size=12,dot=RED,h=0.38)
-bullet(s,"Wired-only isolation left Wi-Fi active",8.34,5.16,3.85,size=12,dot=RED,h=0.38)
-bullet(s,"Process / task removed before memory capture",8.34,5.66,3.85,size=12,dot=RED,h=0.42)
+bullet(s,"DLP alert did not block first upload",8.34,4.67,3.85,size=13,dot=RED,h=0.38)
+bullet(s,"Wired-only isolation left Wi-Fi active",8.34,5.16,3.85,size=13,dot=RED,h=0.38)
+bullet(s,"Process / task removed before memory capture",8.34,5.66,3.85,size=13,dot=RED,h=0.42)
 notes(s,"1:30","DLP raised a high-severity alert at 09:20, but it was alert-only and the wired upload had already started. At 09:31 the wired port was quarantined, but Wi-Fi renewed its lease and a further two-megabyte attempt continued until DLP reset it. This shows why isolation must cover every interface. EDR then terminated PowerShell and deleted the scheduled task before memory acquisition, reducing volatile and persistence evidence. Later actions were stronger: sessions were revoked, the password reset, and all-adapter EDR containment applied. Memory was acquired and hash-verified, followed by E01 imaging through a hardware write blocker with verification passed. The response was effective eventually, but earlier preservation and complete isolation would have improved the evidence.")
 
 # 16. Recommendations
@@ -522,7 +522,7 @@ recs=[
 for i,(title,body,c) in enumerate(recs):
     x=0.62+(i%2)*6.08
     y=1.52+(i//2)*1.53
-    card(s,x,y,5.72,1.28,title,body,accent=c,title_size=13,body_size=11)
+    card(s,x,y,5.72,1.28,title,body,accent=c,title_size=14,body_size=13)
 notes(s,"1:30","The recommendations follow directly from the response gaps. First, confidential archive uploads to unapproved destinations should be blocked or held for approval rather than merely alerted, with proxy receipts retained. Second, containment must verify wired, Wi-Fi, VPN and other interfaces before the endpoint is declared isolated. Third, where safe, volatile evidence and EDR records should be preserved before automated remediation removes processes, scripts or scheduled tasks. For prevention, enforce DMARC alignment and quarantine lookalike review domains and risky HTML or archive attachments. Restrict hidden or encoded PowerShell and enable Script Block Logging, Module Logging and AMSI. Enforce phishing-resistant MFA and session revocation. Finally, synchronise clocks and rehearse the response sequence, including approval and rollback for emergency blocking rules.")
 
 # 17. Ethical / legal reflection
@@ -536,7 +536,7 @@ cards=[
 for i,(t,b,c) in enumerate(cards):
     x=0.62+(i%2)*6.08
     y=1.55+(i//2)*1.78
-    card(s,x,y,5.72,1.52,t,b,accent=c,title_size=13,body_size=12)
+    card(s,x,y,5.72,1.52,t,b,accent=c,title_size=14,body_size=14)
 rect(s,0.84,5.42,11.65,0.85,NAVY,radius=True)
 text(s,"Critical reflection",1.10,5.65,2.0,0.25,size=13,color="7DE0D0",bold=True,margin=0)
 text(s,"Containment was necessary — but deleting the task and terminating PowerShell before memory capture reduced evidence.",3.15,5.58,9.00,0.42,size=14,color=WHITE,bold=True,margin=0)
@@ -587,7 +587,7 @@ for col,arr in enumerate([refs_left,refs_right]):
         y=1.55+i*1.16
         rect(s,x,y,5.72,0.94,WHITE,radius=True,line=LINE)
         text(s,num,x+0.18,y+0.18,0.52,0.28,size=13,color=TEAL,bold=True,margin=0)
-        text(s,body,x+0.82,y+0.14,4.68,0.66,size=11,color=INK,margin=0)
+        text(s,body,x+0.82,y+0.14,4.68,0.66,size=12,color=INK,margin=0)
 rect(s,0.85,6.35,11.60,0.40,NAVY,radius=True)
 text(s,"Questions",1.05,6.44,11.20,0.18,size=13,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
 notes(s,"0:20","Close by acknowledging the main forensic and legal references and the supplied CPS6004 Assessment 2 brief. The detailed case evidence, hashes, tool outputs and screenshots are retained in the project repository. Thank the audience and invite questions.")
