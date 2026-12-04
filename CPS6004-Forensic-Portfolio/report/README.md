@@ -10,7 +10,7 @@ The report is being checked against both the 12-page CPS6004 assessment brief an
 - **Task 4 — Incident Response Evaluation:** containment-action table, evidence-preservation assessment and ACPO/NIST-aligned recommendations.
 - **Task 5 — Reporting and Reflection:** executive summary, detailed findings, timeline, conclusion, recommendations, privacy/proportionality/evidential-integrity reflection, and Appendices D and E.
 
-## Tool and evidence qualifications
+## Tools and evidence examined
 
 - Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1 run on Ubuntu 24.04.
 - Thunderbird is used for offline EML and message-source review.
@@ -21,7 +21,7 @@ The report is being checked against both the 12-page CPS6004 assessment brief an
 
 ## Cover page
 
-The cover uses the University of Hull logo/layout from the supplied reference image. The name shown there, **Wahid Tausif Islam**, has been retained. The student ID was not present in the supplied material and must be added before submission.
+The cover uses the University of Hull logo/layout from the supplied reference image. The name shown there, **Wahid Tausif Islam**, has been retained. Add the student ID to the cover page before submission.
 
 ## Build and validation
 
