@@ -124,49 +124,86 @@ if [[ "$probe_rc" -ne 0 ]] || ! grep -q "Ingest profile list complete" "$RESULTS
   exit 10
 fi
 
-# Create a native Autopsy case in its own command.
-set +e
-run_autopsy 10 "$AUTOPSY_BIN" --userdir "$USERDIR" --createCase --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
-  > "$RESULTS/68_autopsy_create_case_console.txt" 2>&1
-create_rc=$?
-set -e
-echo "Autopsy create-case exit code: $create_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-CASE_FILE="$(find "$CASES" -type f -name '*.aut' -print -quit)"
-if [[ "$create_rc" -ne 0 || -z "$CASE_FILE" ]]; then
-  echo "Native Autopsy case was not created; stopping before data-source processing." | tee -a "$RESULTS/60_autopsy_execution.txt"
-  find "$USERDIR" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/69_autopsy_log_inventory.txt" || true
-  while IFS= read -r log; do
-    [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 500 "$log"; }
-  done < "$RESULTS/69_autopsy_log_inventory.txt" > "$RESULTS/70_autopsy_platform_logs.txt" 2>&1 || true
-  exit 11
+# Reuse the native case if a previous verified run already created one.
+# This avoids creating duplicate cases on each GitHub Actions retry.
+CASE_FILE="$(find "$CASES" -type f -name '*.aut' -printf '%T@ %p\n' | sort -nr | head -n1 | cut -d' ' -f2-)"
+if [[ -z "$CASE_FILE" ]]; then
+  set +e
+  run_autopsy 10 "$AUTOPSY_BIN" --userdir "$USERDIR" --createCase --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+    > "$RESULTS/68_autopsy_create_case_console.txt" 2>&1
+  create_rc=$?
+  set -e
+  echo "Autopsy create-case exit code: $create_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+  CASE_FILE="$(find "$CASES" -type f -name '*.aut' -printf '%T@ %p\n' | sort -nr | head -n1 | cut -d' ' -f2-)"
+  if [[ "$create_rc" -ne 0 || -z "$CASE_FILE" ]]; then
+    echo "Native Autopsy case was not created; stopping before data-source processing." | tee -a "$RESULTS/60_autopsy_execution.txt"
+    find "$USERDIR" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/69_autopsy_log_inventory.txt" || true
+    while IFS= read -r log; do
+      [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 500 "$log"; }
+    done < "$RESULTS/69_autopsy_log_inventory.txt" > "$RESULTS/70_autopsy_platform_logs.txt" 2>&1 || true
+    exit 11
+  fi
+else
+  echo "Reusing existing Autopsy case: $CASE_FILE" | tee "$RESULTS/68_autopsy_create_case_console.txt"
 fi
 CASE_DIR="$(dirname "$CASE_FILE")"
 echo "Autopsy native case: $CASE_FILE" | tee -a "$RESULTS/60_autopsy_execution.txt"
 
-# Add the disk image to the case. This step registers and processes the data
-# source; ingest modules are started separately below.
-set +e
-run_autopsy 20 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
-  --addDataSource --dataSourcePath="$IMAGE" \
-  > "$RESULTS/71_autopsy_add_datasource_console.txt" 2>&1
-add_rc=$?
-set -e
-echo "Autopsy add-data-source exit code: $add_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-if [[ "$add_rc" -ne 0 ]]; then
-  echo "Autopsy failed while adding the disk image; see results/71 and platform logs." | tee -a "$RESULTS/60_autopsy_execution.txt"
-  exit 12
-fi
+# Ask Autopsy for its data-source list and parse the JSON with Python. The
+# earlier grep used basic-regex +, which did not match the numeric object ID.
+get_datasource_id() {
+  python3 - "$CASE_DIR/Command Output" "$(basename "$IMAGE")" <<'PY'
+import glob, json, os, sys
+folder, expected_name = sys.argv[1], sys.argv[2]
+files = sorted(glob.glob(os.path.join(folder, "listAllDataSources*.json")), reverse=True)
+for path in files:
+    try:
+        with open(path, encoding="utf-8") as handle:
+            record = json.load(handle)
+        if isinstance(record, dict) and record.get("@dataSourceName") == expected_name:
+            value = record.get("@dataSourceObjectId")
+            if value is not None:
+                print(value)
+                raise SystemExit(0)
+    except (OSError, ValueError, TypeError):
+        continue
+raise SystemExit(1)
+PY
+}
 
-# Retrieve the data-source object ID from Autopsy's own case output.
 set +e
 run_autopsy 5 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
   --listAllDataSources > "$RESULTS/72_autopsy_list_datasources_console.txt" 2>&1
 list_rc=$?
 set -e
-echo "Autopsy list-data-sources exit code: $list_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+echo "Autopsy initial list-data-sources exit code: $list_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
 if [[ "$list_rc" -ne 0 ]]; then exit 13; fi
-find "$CASE_DIR" -type f -path '*/Command Output/*' -print > "$RESULTS/73_autopsy_command_output_inventory.txt" || true
-DS_ID="$(grep -Rho '"@dataSourceObjectId"[[:space:]]*:[[:space:]]*"[0-9]+"' "$CASE_DIR/Command Output" 2>/dev/null | head -n1 | sed -E 's/.*"([0-9]+)"/\1/' || true)"
+DS_ID="$(get_datasource_id || true)"
+
+# Add the image only when it is not already registered in this case.
+if [[ -z "$DS_ID" ]]; then
+  echo "Disk image is not yet registered; adding it to the native case." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  set +e
+  run_autopsy 20 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+    --addDataSource --dataSourcePath="$IMAGE" \
+    > "$RESULTS/71_autopsy_add_datasource_console.txt" 2>&1
+  add_rc=$?
+  set -e
+  echo "Autopsy add-data-source exit code: $add_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+  if [[ "$add_rc" -ne 0 ]]; then
+    echo "Autopsy failed while adding the disk image; see results/71 and platform logs." | tee -a "$RESULTS/60_autopsy_execution.txt"
+    exit 12
+  fi
+  set +e
+  run_autopsy 5 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+    --listAllDataSources > "$RESULTS/72_autopsy_list_datasources_console.txt" 2>&1
+  list_rc=$?
+  set -e
+  echo "Autopsy refreshed list-data-sources exit code: $list_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
+  if [[ "$list_rc" -ne 0 ]]; then exit 13; fi
+  DS_ID="$(get_datasource_id || true)"
+fi
+
 if [[ -z "$DS_ID" ]]; then
   echo "Autopsy did not return a data-source object ID; cannot run ingest." | tee -a "$RESULTS/60_autopsy_execution.txt"
   exit 14
