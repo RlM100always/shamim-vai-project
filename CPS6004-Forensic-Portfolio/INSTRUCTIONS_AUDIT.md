@@ -11,7 +11,7 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 | Task 2: case synopsis, objectives, evidence mapping and process model | Task 2 tables and plan | Complete |
 | Task 3: email/header and attachment examination | Thunderbird offline EML review, Message Source screenshot, MIME/header analysis | Complete if both Thunderbird screenshots are present |
 | Task 3: network examination | Wireshark/TShark outputs, beacon and upload analysis, screenshots | Complete |
-| Task 3: disk examination | Sleuth Kit outputs and native Autopsy case/ingest, GUI screenshots | Complete |
+| Task 3: disk examination | Sleuth Kit outputs and native Autopsy case/ingest, File Types and Deleted Files GUI screenshots | Complete when latest Autopsy run succeeds |
 | Task 3: memory examination | Supplied Volatility 3 triage export and memory notes | Partial: original 8 GiB memory image was not supplied, so a fresh Volatility 3 raw-image run is impossible |
 | Task 4: incident response evaluation | Containment timeline/table, evidence-preservation assessment, ACPO/NIST references | Complete |
 | Task 5: final report and reflection | Executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection, references | Complete |
