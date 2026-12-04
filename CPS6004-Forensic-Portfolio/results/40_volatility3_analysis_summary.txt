@@ -1,0 +1,53 @@
+VOLATILITY 3 MEMORY ARTEFACT ANALYSIS
+Case: INC-2026-441
+Host: WS-LPATEL
+User: SMR\lpatel
+Acquisition time recorded in the source evidence: 17 September 2026, 10:05:51 BST
+Source artefacts: Task3_Volatility3_Triage_Output.txt and Task3_MemoryDump_Notes.txt
+
+1. PROCESS LIST AND PROCESS TREE
+- OUTLOOK.EXE (PID 4116 in examiner notes; PID 4020 in the triage export) launched msedge.exe at 08:47:52 BST.
+- msedge.exe opened the cached Tender_Clarification_17Sep.html attachment and was associated with the viewer ZIP download.
+- powershell.exe PID 6124 started at approximately 08:50:18–08:50:22 BST and was terminated by EDR at 09:38:17 BST.
+- 7z.exe was recorded at 09:09:12 BST creating SMR_Tender_2026-09-17.zip. The process is PID 7884 in the triage export and PID 6880 in the examiner notes.
+- OneDrive.exe was present as a normal background process. Its Run-key entry points to the standard Microsoft OneDrive executable.
+
+2. COMMAND-LINE AND SCRIPT CONTENT
+- The PowerShell command used -NoProfile, -WindowStyle Hidden, -ExecutionPolicy Bypass and -EncodedCommand.
+- The decoded script checks telemetry-sync.example/api/v2/check, tests for SMR_Tender_2026-09-17.zip and sends the archive to vaultshare-files.example using HTTP PUT.
+- Recovered copy commands identify five confidential files copied from FILES-SRV1 into the NSAE_work staging folder:
+  1. NSAE_Tender_Pricing_v7.xlsx
+  2. WTG_Cable_Route_RevC.dwg
+  3. Risk_Register_Internal.xlsx
+  4. Bid_Strategy_Notes.docx
+  5. Supplier_Discount_Schedule.xlsx
+- The archive is recorded as 48,371,944 bytes with SHA-256 88b0f6d88be6e264f741728d8f0c60c3d0b581d3d50f5f9eaf2a2fa0a6c31f24.
+- A command fragment references deletion of the NSAE_work staging folder; this is treated as a recovered command, not independent proof of successful execution.
+
+3. NETWORK SOCKETS
+- PID 6124 is associated with TLS connections to 203.0.113.44:443 (telemetry-sync.example) and 192.0.2.145:443 (vaultshare-files.example) on both wired and Wi-Fi addresses.
+- OneDrive.exe connects to 192.0.2.40:443, the corporate SharePoint/OneDrive service.
+- msedge.exe connects to 192.0.2.30:443, the Teams CDN.
+- The process/socket records correlate with the periodic C2-like traffic and upload flows identified in the Wireshark/TShark examination.
+
+4. FILE-SCAN AND BROWSER ARTEFACTS
+- Memory file-scan records include sync.ps1, Tender_Clarification_Viewer.zip, SMR_Tender_2026-09-17.zip, and the TelemetrySync scheduled-task file.
+- Browser strings include the review URL https://secure-greengrid.example/review?ref=RNL-4821 and the viewer ZIP download URL.
+- The browser title is recorded as “GreenGrid Secure Tender Review”; SmartScreen reputation is recorded as unknown/first-seen.
+
+5. PERSISTENCE AND REGISTRY
+- The TelemetrySync scheduled task runs hidden PowerShell from C:\Users\lpatel\AppData\Roaming\sync.ps1.
+- It is configured for logon of SMR\lpatel and repeats every 15 minutes for four hours.
+- The task was created at 08:54:11 BST and removed by EDR at 09:40:09 BST.
+- The HKCU Run entry for OneDrive points to the standard OneDrive executable and is treated as likely legitimate. No TelemetrySync Run-key value is recorded; the scheduled task is the relevant persistence artefact.
+
+6. MALFIND AND BENIGN-LOOKALIKE REVIEW
+- The terminated PowerShell process has no live VAD at the recorded capture point.
+- The selected msedge.exe scan contains no direct injected-code finding.
+- A WmiPrvSE.exe RWX region is flagged heuristically, but its hash maps to a signed EDR sensor plugin in the allow-list cache. It is not classified as malicious injection.
+
+7. CORRELATION AND ASSESSMENT
+- The email attachment, browser launch, downloaded viewer ZIP, hidden PowerShell, TelemetrySync task, periodic TLS sessions, archive staging and outbound upload form a consistent event sequence.
+- The OneDrive and Teams connections are distinguished from the suspicious telemetry and file-sharing endpoints using their process ownership and known-good service records.
+- The process and PID records contain differences between the triage export and examiner notes. The 7z PID is 7884 in one source and 6880 in the other; both sources place its start at 09:09:12 BST. The analysis therefore relies on the command line, executable, timestamp and corroborating network/archive records rather than PID alone.
+- The strongest supported conclusion is hidden PowerShell execution, scheduled-task persistence, collection of five confidential files, archive creation and attempted transfer to the unauthorised file-sharing service. Network/proxy records support probable transfer completion at the proxy layer.
