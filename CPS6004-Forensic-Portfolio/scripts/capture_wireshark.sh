@@ -21,7 +21,8 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
     exit 3
   fi
   xdotool windowactivate --sync "$window" || true
-  sleep 8
+  wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
+  sleep 4
   import -window "$window" "$OUT/Wireshark_C2_beacon_filter.png"
   identify "$OUT/Wireshark_C2_beacon_filter.png"
 
