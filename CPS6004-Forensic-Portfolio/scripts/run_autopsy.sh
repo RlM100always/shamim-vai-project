@@ -184,8 +184,11 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # Capture the File Types view. In the expanded File Views tree, File Types
-    # is the first child row (y=162); Deleted Files is the next row (y=181).
+    # Expand the File Views parent first. Without this click the child rows are
+    # hidden and the later coordinates capture the unchanged Data Sources view.
+    xdotool mousemove 35 144 click 1 || true
+    sleep 3
+    # In the expanded tree, File Types is the first child row (y=162).
     xdotool mousemove 78 162 click 1 || true
     sleep 6
     filetypes_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \\$1}" || true)
