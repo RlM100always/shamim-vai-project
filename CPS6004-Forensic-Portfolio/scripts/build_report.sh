@@ -22,6 +22,8 @@ test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
 test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
 test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
+test -s "$SCREENSHOTS/Wireshark_C2_beacon_filter.png"
+test -s "$SCREENSHOTS/Wireshark_upload_endpoint_filter.png"
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
 python3 -c "import docx"
