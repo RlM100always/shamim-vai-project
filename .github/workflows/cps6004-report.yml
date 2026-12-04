@@ -7,6 +7,7 @@ on:
       - 'CPS6004-Forensic-Portfolio/report/draft_report.md'
       - 'CPS6004-Forensic-Portfolio/report/format_report.py'
       - 'CPS6004-Forensic-Portfolio/scripts/build_report.sh'
+      - 'CPS6004-Forensic-Portfolio/scripts/verify_report.py'
       - 'CPS6004-Forensic-Portfolio/results/05_archive_hashes.txt'
       - 'CPS6004-Forensic-Portfolio/results/06_evidence_register.csv'
       - 'CPS6004-Forensic-Portfolio/results/31_thunderbird_execution.txt'
