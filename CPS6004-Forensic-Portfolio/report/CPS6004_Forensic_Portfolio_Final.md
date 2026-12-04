@@ -1,10 +1,10 @@
 ## Executive Summary
 
-Evidence supports a phishing-led compromise of project manager L. Patel’s workstation, WS-LPATEL, on 17 September 2026. A supplier-themed email led to a review page and viewer ZIP download, followed by hidden PowerShell, scheduled-task persistence, access to five confidential North Sea Array Expansion files and outbound traffic to an unapproved file-sharing service.
+Evidence supports a phishing-led compromise of WS-LPATEL on 17 September 2026. A supplier-themed email led to a review-page visit, viewer ZIP download, hidden PowerShell, scheduled-task persistence and staging of five confidential North Sea tender files.
 
-Twelve short TLS sessions to telemetry-sync.example followed a near five-minute pattern. Two wired upload sessions to vaultshare-files.example carried an estimated 48,649,688 TCP payload bytes, matching the DLP alert. The resumed session ended with a proxy HTTP 200 response, so upload completion at network/proxy level is probable. Remote retention of a file matching the EDR archive hash is not proven because TLS content is encrypted and no remote receipt is available.
+Twelve near-five-minute TLS sessions to telemetry-sync.example are consistent with C2-like traffic. Two wired upload sessions carried 48,649,688 TCP payload bytes, matching the DLP alert; a resumed session ended with proxy HTTP 200. Upload completion at network/proxy level is probable, but remote possession of the EDR archive is unproven.
 
-Wireshark/TShark, Sleuth Kit and Autopsy were run on the supplied evidence. Memory conclusions rely on the supplied Volatility 3 triage export because the raw 8 GB memory image was not included. The reduced 32 MiB disk image and source discrepancies limit the conclusions.
+Wireshark/TShark, Sleuth Kit and Autopsy were run. Memory findings use the supplied Volatility 3 export because the raw 8 GiB image is absent. The disk image is a reduced 32 MiB teaching image.
 
 
 ## Task 1 – Evidence Handling and Integrity
@@ -13,7 +13,7 @@ The original St Mary’s assessment archive was retained unchanged and extracted
 
 ### Evidence Collected
 
-For Task 1, GNU coreutils 9.7 calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. The sample is 3,328 bytes. The commands used were md5sum and sha256sum on the source, followed by the same commands on the working copy.
+For Task 1, GNU coreutils (`md5sum` and `sha256sum`) calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. HashMyFiles v2.52 [6] was also run natively as a GUI application on a Windows Server 2022 analysis runner. It displayed the source and working-copy rows and exported the two hash values. The sample is 3,328 bytes. GNU coreutils and HashMyFiles returned matching MD5 and SHA-256 values for both files; the command output, CSV and genuine application screenshot are retained in Appendices A and C.
 
 | Item | MD5 | SHA-256 |
 |---|---|---|
@@ -22,20 +22,20 @@ For Task 1, GNU coreutils 9.7 calculated MD5 and SHA-256 for Task1_Evidence_Samp
 
 ### Forensic soundness and chain of custody
 
-The matching values show that the compared source and working copy are bit-for-bit identical at the time of checking. SHA-256 is the stronger integrity control because MD5 is vulnerable to deliberate collision attacks; MD5 is retained because it is requested by the assessment and remains useful for comparison with older records. A hash does not prove who created a file, when it was created, whether the original acquisition was complete, or whether the source was already altered before collection.
+Matching hashes show that the source and working copy were identical when checked. SHA-256 is the stronger integrity control because MD5 is vulnerable to deliberate collision attacks; MD5 is retained because the assessment requests it. A hash does not prove who created a file, when it was created, or whether it was already altered before receipt.
 
-Forensic soundness also depends on handling. Originals should be preserved read-only; each transfer, examination and export should be logged; and analysis should be performed on verified copies. The evidence register should identify each item, source, collector, date/time, acquisition method, hash, storage location and access history. Clock offsets and timezone should be recorded before a master timeline is built. A write blocker should be used for offline disk acquisition where appropriate. The incident log states that the later NVMe E01 image was acquired through a hardware write blocker and passed verification.
+Forensic soundness also depends on handling. Originals should be preserved read-only; transfers, examinations and exports should be logged; and analysis should use verified copies. The register records each item's source, collection details where supplied, hashes, storage path and limitations. Clock offsets and timezone should be recorded before building a timeline. The incident log says the later NVMe E01 image was acquired through a hardware write blocker and passed verification.
 
-A hostname error in the evidence register was corrected by a signed, timestamped amendment while retaining the original entry. This preserves the audit trail and is preferable to silently overwriting a record. The evidence archive is a synthetic assessment dataset, and no independent real-world custody history was supplied. This report therefore records only the handling checks that can be verified; it does not invent collector names, transfer signatures or earlier custody events. Appendix A contains the hash transcript and evidence register.
+A hostname error in the evidence register was corrected by a signed, timestamped amendment while retaining the original entry. The assessment archive is synthetic and provides no independent real-world custody history. This report records only verifiable handling checks and does not invent earlier signatures or transfers. Appendix A contains the hash transcript and evidence register.
 
 
 ## Task 2 – Case Review and Investigation Plan
 
-The investigation concerns WS-LPATEL and the North Sea Array Expansion tender. Objectives are to identify initial access, reconstruct execution/persistence, determine what was staged, assess the outbound transfer and evaluate response actions.
+The case description records a supplier-themed email followed by an opened HTML attachment, contact with an unapproved review domain, hidden PowerShell, scheduled-task persistence, repeated encrypted connections, access to confidential North Sea tender material, archive creation and a large outbound transfer. It leaves two central questions: whether the upload probably completed and whether containment preserved evidence. The investigation concerns WS-LPATEL and the North Sea Array Expansion tender. Objectives are to identify initial access, reconstruct execution/persistence, determine what was staged, assess the outbound transfer and evaluate response actions. Known-good services and unrelated alerts are tested rather than automatically treated as malicious.
 
 Sources include MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1, DLP01, EDR-SRV1, IDP01 and FIREWALL-EDGE1. The workstation used wired address 10.24.16.57 and Wi-Fi address 10.24.17.57; both interfaces matter to containment.
 
-The method preserves originals, hashes verified copies, correlates sources and states limitations. This follows NIST SP 800-86 [1].
+The plan preserves originals, hashes verified copies, correlates sources and tests alternative explanations, following NIST SP 800-86 [1].
 
 | Evidence source | Question and method | Limitation |
 |---|---|---|
@@ -57,25 +57,24 @@ The method preserves originals, hashes verified copies, correlates sources and s
 | Analysis | Normalise timestamps, correlate independent records and test alternative explanations |
 | Reporting | Separate facts from interpretation, grade confidence and state limitations |
 
-Network, proxy, DNS and DLP logs use UTC; memory notes and incident-response logs use BST (UTC+1). The email Date header is BST and Received headers are UTC. The chronology is shown in BST, retaining source times where needed. Conflicts are reported, not silently corrected.
+Network, proxy, DNS and DLP logs use UTC; memory notes and incident-response logs use BST (UTC+1). The email Date header is BST and Received headers are UTC. The chronology is shown in BST, with source conflicts retained.
 
-
-The practical examination used GNU coreutils 9.7 for hashes, Wireshark/TShark 4.2.2 for the PCAPNG, Sleuth Kit 4.15.0 for filesystem examination and Autopsy 4.23.1 for case creation, image import and ingest. Python was used to parse the email and verify the decoded attachment. The supplied Volatility 3 triage export and memory notes were reviewed; Volatility was not rerun against a raw memory image because the 8 GB dump was not supplied. This approach follows the preservation and analysis principles in NIST SP 800-86 [1].
+The examination used GNU coreutils 9.7 and HashMyFiles 2.52 for hashes, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1. Thunderbird [7] was used for offline EML review; Python cross-checked MIME headers and the decoded attachment. No mailbox was connected. The supplied Volatility 3 export and memory notes were reviewed, but the raw 8 GiB image was not supplied for a new run. The method follows NIST SP 800-86 [1].
 
 
 ## Task 3 – Forensic Analysis and Correlation
 
 ### 4.1 Email and Initial Access
 
-The email arrived at 08:44:58 BST. The visible From was aaron.mills@greengrid-energy.co.uk, while Return-Path, Reply-To and Message-ID used greengrid-docs.example. SPF and DKIM passed for greengrid-docs.example, but DMARC failed for the visible From domain. These results do not authenticate the displayed sender.
+The email arrived at 08:44:58 BST. The visible From was `aaron.mills@greengrid-energy.co.uk`, while Return-Path, Reply-To and Message-ID used `greengrid-docs.example`. SPF and DKIM passed for greengrid-docs.example, but DMARC failed for the visible From domain. These results do not authenticate the displayed sender. Thunderbird was used to open the original EML offline and inspect its message source; the header and MIME findings were cross-checked against the parsed analysis output.
 
-The 512-byte HTML attachment links to secure-greengrid.example/review?ref=RNL-4821. Endpoint and network records show it opened at 08:47:46, Edge launched from Outlook at 08:47:52, DNS resolved the review domain at 08:48:01, the proxy connected at 08:48:03 and a viewer ZIP downloaded at 08:49:11 BST. This supports phishing-led initial access. No supplied evidence confirms whether the user entered credentials.
+The 512-byte HTML attachment links to secure-greengrid.example/review?ref=RNL-4821. Records show it opened at 08:47:46, Edge launched from Outlook at 08:47:52, DNS resolved the domain at 08:48:01 and a viewer ZIP downloaded at 08:49:11 BST. This supports phishing-led access; credential entry is not confirmed.
 
 ### 4.2 Network and C2 / Exfiltration Analysis
 
 The PCAPNG contains 34,857 packets; 34,794 are truncated by its 128-byte snap length. TLS application data remains encrypted, limiting payload inspection.
 
-Twelve short TLS sessions to 203.0.113.44:443 occur between 08:51:04 and 09:46:07 BST. Their mean interval is 300.27 seconds (range 295–308). The first nine use wired IP 10.24.16.57 and the last three use Wi-Fi IP 10.24.17.57. DNS maps the endpoint to telemetry-sync.example; supplied memory triage links it to powershell.exe PID 6124 and the recovered script fragment. The timing and cross-source correlation support a high-confidence C2-like interpretation, although the encrypted commands cannot be read from the PCAP.
+Twelve short TLS sessions to 203.0.113.44:443 occur between 08:51:04 and 09:46:07 BST. Their mean interval is 300.27 seconds (range 295–308). The first nine use wired IP 10.24.16.57 and the last three use Wi-Fi IP 10.24.17.57. DNS maps the endpoint to telemetry-sync.example; supplied memory triage links it to powershell.exe PID 6124 and the recovered script fragment. The timing and cross-source correlation support a high-confidence C2-like interpretation, although the encrypted commands cannot be read from the PCAP. One network-log annotation also conflicts with its timestamp: a connection marked `connection-established-before-port-quarantine` is timestamped 08:31:09 UTC (09:31:09 BST), seven seconds after the 09:31:02 BST wired-port quarantine recorded in the incident log. The PCAP contains the same flow start. This is retained as an unresolved source inconsistency; the annotation is not treated as proof that the connection pre-dated quarantine.
 
 The file-sharing destination vaultshare-files.example resolves to 192.0.2.145. Three upload conversations are relevant:
 
@@ -85,11 +84,9 @@ The file-sharing destination vaultshare-files.example resolves to 192.0.2.145. T
 | VS-7782, wired | 09:17:18–09:19:07 | 16,143,832 | Resume header, FIN and proxy HTTP 200 |
 | VS-7790, Wi-Fi | 09:34:11–09:34:44 | 2,097,152 | DLP reset/block |
 
-The two wired sessions total 48,649,688 bytes, matching the 09:20:05 BST DLP alert. EDR records a 48,371,944-byte archive; the 277,744-byte difference may reflect transport overhead or retransmissions and does not identify the remote file's contents.
+The wired sessions total 48,649,688 bytes, matching the 09:20:05 BST DLP alert. EDR records a 48,371,944-byte archive; the 277,744-byte difference may reflect transport overhead or retransmissions, not proof of remote file contents. The first session reset; the resumed second ended with FIN and proxy HTTP 200, supporting probable network/proxy completion. Remote possession of a file matching the EDR hash remains unconfirmed because TLS is encrypted and no remote receipt/hash exists. The first DLP alert was alert-only.
 
-The first session reset. The resumed second session ended with FIN and proxy HTTP 200, supporting probable network/proxy completion. Remote possession of an archive matching the EDR hash is unconfirmed because TLS is encrypted and no remote receipt/hash exists. The first DLP alert was alert-only.
-
-A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing wired-only quarantine was insufficient. The rare-destination alert for LAB-ENG07 and 198.51.100.199 was later linked to an approved test service. The legitimate supplier portal at 198.51.100.201 is separate from the phishing infrastructure.
+A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing wired-only quarantine was insufficient. The LAB-ENG07 alert was later linked to an approved test service; the legitimate supplier portal at 198.51.100.201 is separate from the phishing infrastructure.
 
 | Finding | Supporting evidence | Interpretation and confidence |
 |---|---|---|
@@ -105,7 +102,7 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 
 Supplied triage records show hidden, encoded powershell.exe PID 6124 starting at about 08:50 BST. The recovered command fragment contacts telemetry-sync.example, checks for SMR_Tender_2026-09-17.zip and sends it by HTTP PUT to vaultshare-files.example. This aligns with the repeated TLS sessions.
 
-Five confidential files were accessed: NSAE_Tender_Pricing_v7.xlsx, WTG_Cable_Route_RevC.dwg, Risk_Register_Internal.xlsx, Bid_Strategy_Notes.docx and Supplier_Discount_Schedule.xlsx. A separate client-questions PDF is marked PUBLIC. EDR records a 48,371,944-byte ZIP with SHA-256 88b0f6d88be6e264f741728d8f0c60c3d0b581d3d50f5f9eaf2a2fa0a6c31f24.
+Five confidential files were accessed: NSAE_Tender_Pricing_v7.xlsx, WTG_Cable_Route_RevC.dwg, Risk_Register_Internal.xlsx, Bid_Strategy_Notes.docx and Supplier_Discount_Schedule.xlsx. A separate client-questions PDF is marked PUBLIC. EDR records a 48,371,944-byte ZIP (SHA-256 88b0f6d88be6e264f741728d8f0c60c3d0b581d3d50f5f9eaf2a2fa0a6c31f24).
 
 TelemetrySync has a logon trigger and hidden PowerShell action for C:\\Users\\lpatel\\AppData\\Roaming\\sync.ps1, repeating every 15 minutes for four hours. The OneDrive Run entry is likely legitimate. The WmiPrvSE RWX heuristic maps to a signed EDR sensor plugin and is not proof of injection.
 
@@ -113,7 +110,7 @@ Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z 
 
 ### 4.4 File and Disk Artefacts
 
-The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe. It has MBR signature 55 AA and a type 0x0E FAT16 LBA partition from sector 2048, with 512-byte sectors and label SMR_EVID26. Autopsy independently imported this image into the native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest and the earlier working-copy verification. Autopsy logs also record that Edge artefacts could not be parsed on the non-Windows runner and that the Prefetch parser executable returned permission denied; these are tool limitations, not proof that the source image lacks those artefacts.
+The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe. It has MBR signature 55 AA and a type 0x0E FAT16 LBA partition from sector 2048, with 512-byte sectors and label SMR_EVID26. The incident log records full E01 SHA-256 `3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31`; the E01 file is absent for independent re-hashing. Autopsy imported the reduced image into a native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest. Autopsy could not parse some Edge artefacts on Linux, and the Prefetch parser returned permission denied; these are tool limits, not proof the artefacts are absent.
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte reduced ZIP (09:11:32). The cached HTML contains the suspicious review URL but differs from the 512-byte email attachment.
 
@@ -186,9 +183,9 @@ The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell 
 
 ### 7.3 Ethical and Legal Reflection
 
-The case contains employee activity and confidential records. Collection should be relevant, access restricted and retention defined. UK GDPR Article 5 requires data minimisation, integrity and confidentiality [4]; the Data Protection Act 2018 supplements the framework [5]. Unrelated personal data and bearer tokens are excluded.
+Although this is a synthetic training case, the report applies live-investigation safeguards. Collection should have an approved purpose and legal basis, remain proportionate, and exclude unrelated personal material. Access and retention should be restricted. UK GDPR Article 5 requires data minimisation, accuracy, storage limitation, integrity and confidentiality [4]; the Data Protection Act 2018 supplements the framework [5]. No unrelated personal data or bearer tokens are reproduced.
 
-Facts must remain separate from interpretation. The deleted disk-image script is an inert marker, not the EDR-quarantined script. Memory records disagree on process IDs and start times, and the task timestamps differ. Retaining these discrepancies lets another analyst assess the same evidence.
+Facts remain separate from interpretation. The deleted disk-image script is an inert marker, not the EDR-quarantined script. Memory and task records contain timestamp/PID conflicts. The 32 MiB image is not the full NVMe; the original 8 GiB memory image and remote cloud receipt were not supplied. The conclusion is probable network/proxy completion, not proven remote possession. Professional conduct requires impartial language, complete notes and clear disclosure of tool limits; these limits should be preserved in any later review, without attributing intent to the user.
 
 
 
@@ -204,6 +201,10 @@ Facts must remain separate from interpretation. The deleted disk-image script is
 
 [5] Data Protection Act 2018. https://www.legislation.gov.uk/ukpga/2018/12/contents
 
+[6] NirSoft. (2026). *HashMyFiles v2.52*. Retrieved 4 December 2026, from https://www.nirsoft.net/utils/hash_my_files.html
+
+[7] Mozilla. (2026). *Install Thunderbird on Linux*. Retrieved 4 December 2026, from https://support.mozilla.org/en-US/kb/installing-thunderbird-linux
+
 <!-- CPS6004 final portfolio source; generated Word/PDF files are built from this file. -->
 
 ---
@@ -213,11 +214,31 @@ Facts must remain separate from interpretation. The deleted disk-image script is
 ## Appendix A. Evidence integrity and toolchain
 
 
+**Archive MD5/SHA-256 verification**
+
+~~~text
+CPS6004 evidence archive integrity check
+Verification time: 2026-12-04T16:27:46+00:00
+Method: GNU md5sum and sha256sum before/after extraction.
+
+File: CPS6004_Assessment1_St Marys_Dataset.zip
+Size: 438732 bytes
+MD5: 68107101bb02ff23fc0cc8dd0adeef92
+SHA-256: 341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f
+
+File: CPS6004_Evidence_Support_Pack.zip
+Size: 328550 bytes
+MD5: b993209cda346a5bd1fc44b3444f8c5f
+SHA-256: b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e
+
+
+~~~
+
 **Tool versions, source hashes and working-copy verification**
 
 ~~~text
 CPS6004 Linux forensic execution
-2026-12-04T11:59:21+00:00
+2026-12-04T16:27:31+00:00
 
 Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
@@ -226,6 +247,14 @@ TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 The Sleuth Kit ver 4.15.0
 The Sleuth Kit ver 4.15.0
 The Sleuth Kit ver 4.15.0
+
+Original archive hashes:
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip 438732 bytes
+68107101bb02ff23fc0cc8dd0adeef92  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip
+341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Evidence_Support_Pack.zip 328550 bytes
+b993209cda346a5bd1fc44b3444f8c5f  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Evidence_Support_Pack.zip
+b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Evidence_Support_Pack.zip
 
 Dataset source hashes:
 Task3_Network_Capture.pcapng: OK
@@ -264,20 +293,82 @@ Working-copy verification:
 
 ~~~
 
+**HashMyFiles publisher, binary integrity and native Windows execution**
+
+~~~text
+HashMyFiles provenance and native Windows execution
+Official product page: https://www.nirsoft.net/utils/hash_my_files.html
+Official 64-bit download: https://www.nirsoft.net/utils/hashmyfiles-x64.zip
+Publisher version: 2.52
+Executable file version: 2.52
+Runner: Windows Server 2022 GitHub-hosted runner
+Downloaded archive SHA-256: 892B7CE8D40E50BCFA2619110828EB76B2733145F5F3DD392D6E1FC97563261B
+Executable SHA-256: E1CD8B61969A5E8FE31A9E07A2E034A3497089765BDAB9218651AD8B44DC33C1
+
+~~~
+
+**HashMyFiles GUI engine output**
+
+~~~text
+HashMyFiles command-line export completed on Windows.
+Source file: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\dataset\CPS6004_Assessment1_St Marys_Dataset\Task1_Evidence_Sample.txt
+Working copy: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\Task1_Evidence_Sample_working_copy.txt
+Source MD5: 1a7782c4976c7eb47509d26ad332cf06
+Working-copy MD5: 1a7782c4976c7eb47509d26ad332cf06
+Source SHA-256: 32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5
+Working-copy SHA-256: 32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5
+HashMyFiles raw CSV: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\results\34_hashmyfiles_results_raw.csv
+Normalized UTF-8 CSV: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\results\34_hashmyfiles_results.csv
+Result: HashMyFiles source and working-copy hashes match; independent Get-FileHash values also match.
+Captured native HashMyFiles GUI screenshot: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\screenshots\HashMyFiles_Task1_hash_verification.png (19389 bytes)
+
+~~~
+
+**HashMyFiles source and working-copy CSV**
+
+~~~text
+"FileName","MD5","SHA1","CRC32","SHA256","SHA512","SHA384","FullPath","ModifiedTime","CreatedTime","AccessedTime","FileSize","FileVersion","ProductName","FileAttributes","Extension","FileType","HashingStartTime","HashingEndTime","HashingDuration"
+"Task1_Evidence_Sample.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\dataset\CPS6004_Assessment1_St Marys_Dataset\Task1_Evidence_Sample.txt","10/22/2026 9:13:04 AM","12/4/2026 4:30:31 PM","12/4/2026 4:30:31 PM","3,328","","","1","txt","A","12/4/2026 4:30:32 PM","12/4/2026 4:30:32 PM","00:00:00.000"
+"Task1_Evidence_Sample_working_copy.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\Task1_Evidence_Sample_working_copy.txt","10/22/2026 9:13:04 AM","12/4/2026 4:30:31 PM","12/4/2026 4:30:31 PM","3,328","","","1","txt","A","12/4/2026 4:30:32 PM","12/4/2026 4:30:32 PM","00:00:00.000"
+
+~~~
+
+**Thunderbird offline EML review**
+
+~~~text
+Thunderbird offline email examination
+Official Linux download endpoint: https://download.mozilla.org/?product=thunderbird-latest&os=linux64&lang=en-US
+Mozilla Thunderbird 161.0
+Downloaded archive SHA-256:
+dabba4ad768d14d3d840947ed966377a0978e3c16546fe429ac371ca2ae5c055  /home/runner/work/_temp/thunderbird-linux.tar.xz
+Source EML SHA-256:
+b6f3bacc118d948b8270f50db8ac357087feb0ed75534b136279164bf72bbc47  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml
+Network accounts configured: none
+Review method: open the supplied EML locally; no message was sent and no external mailbox was connected.
+Thunderbird email screenshot verified: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Thunderbird_phishing_email.png
+Thunderbird raw-header screenshot verified: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Thunderbird_message_source.png
+
+~~~
+
 **Evidence register**
 
 ~~~text
-Evidence ID,Item,Size bytes,MD5,SHA-256,Repository source,Notes
-EV-01,Original assessment dataset ZIP,438732,68107101bb02ff23fc0cc8dd0adeef92,341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f,data/CPS6004_Assessment1_St Marys_Dataset.zip,Original archive retained unchanged
-EV-02,Task1 evidence sample,3328,1a7782c4976c7eb47509d26ad332cf06,32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5,CPS6004_Assessment1_St Marys_Dataset/Task1_Evidence_Sample.txt,Working-copy hash matched the supplied source
-EV-03,Task2 case description PDF,122065,294577c1e5444cc9e3c08ff0a24bed43,f0d65215c3cceecf32039883f7eb5637c029edfc768ae4a6ff359d027913b7da,CPS6004_Assessment1_St Marys_Dataset/Task2_Case_Description.pdf,Case instructions and scope
-EV-04,Task3 network capture PCAPNG,5573152,d792031fe05ac0940716369d9d1e5765,6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca,CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capture.pcapng,Manifest-verified packet capture
-EV-05,Task3 workstation image DD,33554432,ccd2c69180c6ce5057b3ef4d3b7bdf08,86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3,CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd,Reduced 32 MiB teaching image; not the full NVMe
-EV-06,Task3 phishing email EML,3216,40f87eed7c07df139e552451c4bfdb05,b6f3bacc118d948b8270f50db8ac357087feb0ed75534b136279164bf72bbc47,CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml,Attachment separately hashed after MIME decoding
-EV-07,Task3 memory dump notes,11494,b41fdf8531309fd00f7fe5c1729e9c93,bbf0d24339b900926df53e5c2eb7fd0acec3ae1cc79fe1d9cb283e864028426e,CPS6004_Assessment1_St Marys_Dataset/Task3_MemoryDump_Notes.txt,Notes supplied; raw 8 GiB memory image not included
-EV-08,Task3 Volatility3 triage export,3489,4ac6e5b5e416bb42d7a48f370dbdd259,ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16,CPS6004_Assessment1_St Marys_Dataset/Task3_Volatility3_Triage_Output.txt,Supplied text export; not a fresh raw-memory analysis
-EV-09,Task4 incident log,10195,d8cc89465600fee0c69d02e28a4bfece,44cbf33fcb090e0e91b265161cd8599dadbd971cdd176c71d13781b6d07afcbe,CPS6004_Assessment1_St Marys_Dataset/Task4_Incident_Log_St Marys.txt,Incident response record
-EV-10,Supplementary support pack ZIP,328550,not recorded,not recorded,data/CPS6004_Evidence_Support_Pack.zip,Reference pack only; supplied parser illustrations are not software screenshots; do not use as application evidence
+Evidence ID,Item,Availability,Size bytes,MD5,SHA-256,Source/Origin,Collection/receipt record,Collector/handler,Examination method,Working/storage path,Notes
+EV-01,Original assessment dataset archive,Available in supplied archive/repository,438732,68107101bb02ff23fc0cc8dd0adeef92,341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f,data/CPS6004_Assessment1_St Marys_Dataset.zip,Student-supplied archive; receipt time not stated,Not stated in archive,Archive retained unchanged; extracted to isolated working copy,data/CPS6004_Assessment1_St Marys_Dataset.zip,Original assessment ZIP; hash independently recomputed by this workflow
+EV-02,Task1_Evidence_Sample.txt,Available in supplied archive/repository,3328,1a7782c4976c7eb47509d26ad332cf06,32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task1_Evidence_Sample.txt,Contained in supplied assessment archive,Not stated in archive,"md5sum, sha256sum; HashMyFiles v2.52 GUI/CSV export on Windows runner",work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task1_Evidence_Sample.txt,Working-copy hashes compared with source
+EV-03,Task2_Case_Description.pdf,Available in supplied archive/repository,122065,294577c1e5444cc9e3c08ff0a24bed43,f0d65215c3cceecf32039883f7eb5637c029edfc768ae4a6ff359d027913b7da,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task2_Case_Description.pdf,Contained in supplied assessment archive,Not stated in archive,Read-only PDF text extraction for scope review,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task2_Case_Description.pdf,Source case description
+EV-04,Task3_Network_Capture.pcapng,Available in supplied archive/repository,5573152,d792031fe05ac0940716369d9d1e5765,6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capture.pcapng,Contained in supplied assessment archive,Not stated in archive,Wireshark/TShark read-only examination,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capture.pcapng,128-byte snap length; TLS payload remains encrypted
+EV-05,Task3_Workstation_Image.dd,Available in supplied archive/repository,33554432,ccd2c69180c6ce5057b3ef4d3b7bdf08,86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd,Contained in supplied assessment archive,Not stated in archive,Sleuth Kit and Autopsy 4.23.1,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd,Reduced 32 MiB teaching image; not the full NVMe
+EV-06,Task3_Phish_Alert.eml,Available in supplied archive/repository,3216,40f87eed7c07df139e552451c4bfdb05,b6f3bacc118d948b8270f50db8ac357087feb0ed75534b136279164bf72bbc47,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml,Contained in supplied assessment archive,Not stated in archive,Thunderbird offline review and MIME/header parsing,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Phish_Alert.eml,Decoded HTML attachment separately SHA-256 hashed
+EV-07,Task3_MemoryDump_Notes.txt,Available in supplied archive/repository,11494,b41fdf8531309fd00f7fe5c1729e9c93,bbf0d24339b900926df53e5c2eb7fd0acec3ae1cc79fe1d9cb283e864028426e,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_MemoryDump_Notes.txt,Contained in supplied assessment archive,Not stated in archive,Read-only review and cross-correlation,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_MemoryDump_Notes.txt,Examiner notes; not a raw memory image
+EV-08,Task3_Volatility3_Triage_Output.txt,Available in supplied archive/repository,3489,4ac6e5b5e416bb42d7a48f370dbdd259,ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Volatility3_Triage_Output.txt,Contained in supplied assessment archive,Not stated in archive,Review of supplied Volatility 3 examiner export,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Volatility3_Triage_Output.txt,Raw 8 GiB memory image is not supplied; no fresh raw-image Volatility run claimed
+EV-09,Task4_Incident_Log_St Marys.txt,Available in supplied archive/repository,10195,d8cc89465600fee0c69d02e28a4bfece,44cbf33fcb090e0e91b265161cd8599dadbd971cdd176c71d13781b6d07afcbe,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task4_Incident_Log_St Marys.txt,Contained in supplied assessment archive,Not stated in archive,Read-only review and timeline correlation,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task4_Incident_Log_St Marys.txt,Source timestamps retained and normalised to BST in report
+EV-10,Appendix_D_Forensic_Timeline_Master_Reference.txt,Available in supplied archive/repository,4071,dd604cd321eff703bea11f550706c4b9,f275591288ef1dc48408815f11a21b08c54a7412f81817a948a4bf0af7c46d85,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_D_Forensic_Timeline_Master_Reference.txt,Contained in supplied assessment archive,Not stated in archive,Chronology cross-check,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_D_Forensic_Timeline_Master_Reference.txt,"Contextual anchor source, not a complete timeline"
+EV-11,Appendix_E_Analyst_Summary_Sheet.txt,Available in supplied archive/repository,5000,3cd7e3fb8cffa51196062292557a06c8,a67c26d2deeba6a7a03e7a456fdc39bc6ba0a2ebb96bd8443eb8f1faf1d12248,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_E_Analyst_Summary_Sheet.txt,Contained in supplied assessment archive,Not stated in archive,IOC and known-good/uncertain candidate cross-check,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Appendix_E_Analyst_Summary_Sheet.txt,Triage support; indicators independently validated
+EV-12,Task5_Forensic_Report_Template.docx,Available in supplied archive/repository,41255,a16d87cf8f12d97b14031c4206abcb5a,b0616c9fca76e18cf6fec0b673a15d5c4a59e5ed28b1e55bfe64be1347dc7425,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task5_Forensic_Report_Template.docx,Contained in supplied assessment archive,Not stated in archive,Used as report style/template source,work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task5_Forensic_Report_Template.docx,Template body cleaned before report generation; styles retained
+EV-13,Supplementary evidence support pack archive,Available in supplied archive/repository,328550,b993209cda346a5bd1fc44b3444f8c5f,b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e,data/CPS6004_Evidence_Support_Pack.zip,Student-supplied reference archive,Not stated in archive,Archive hash only; reference material cross-checked,data/CPS6004_Evidence_Support_Pack.zip,Parser illustrations are not labelled as application screenshots
+EV-14,WS-LPATEL_20260917.mem (original memory image),Referenced only — raw image not supplied,8589934592,Not available,4ebc7bf2cdf2cb5ba194a9f79bbd7f5486d5018c701497189c28eef69408baf3,SHA-256 and size reported in supplied Volatility 3 triage export,Reported acquisition completion: 17 Sep 2026 10:05:51 BST,IR-COLLECT; post-copy verification recorded by IR-ANALYST,Supplied examiner triage export and memory notes only,Not supplied,"Incident log records a post-copy SHA-256 match; raw memory bytes are not supplied here for independent re-hashing, and no fresh Volatility 3 run is claimed"
+EV-15,WS-LPATEL_NVMe.E01 (full workstation image),Referenced only — E01 image not supplied,Not available,Not available,3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31,SHA-256 reported in supplied incident log,17 Sep 2026 10:28:11–11:41:22 BST; hardware write blocker Tableau-T356789,IR-COLLECT; verification recorded by IR-ANALYST,Not examined as a file; only the separate reduced teaching image was examined,Not supplied,SHA-256 is transcribed from the incident log; E01 bytes are not supplied here for independent re-hashing
 
 ~~~
 
@@ -812,8 +903,7 @@ Continuing to native case validation; the actual case and ingest commands determ
 Autopsy native case: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/StMarys_INC_2026_441.aut
 Autopsy initial list-data-sources exit code: 0
 Autopsy data-source object ID: 1
-Autopsy ingest exit code: 0
-Autopsy command-line ingest completed.
+Existing completed Autopsy ingest found for data source object 1; reusing verified case.
 Autopsy GUI capture exit code: 0
 Autopsy GUI case screenshot verified: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui.png
 
@@ -825,9 +915,9 @@ Autopsy GUI case screenshot verified: /home/runner/work/shamim-vai-project/shami
 WARNING: Unknown module: javafx.base specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-opens
-2026-12-04T12:00:06.962427956Z main ERROR Log4j API could not find a logging provider.
+2026-12-04T16:28:45.990111379Z main ERROR Log4j API could not find a logging provider.
 
-(java:23282): dbind-WARNING **: 12:00:09.585: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+(java:23646): dbind-WARNING **: 16:28:48.078: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
 Processing Autopsy command line options
 Completed processing Autopsy command line options
 WARNING: A terminally deprecated method in java.lang.System has been called
@@ -846,9 +936,9 @@ Job processing task finished
 WARNING: Unknown module: javafx.base specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-opens
-2026-12-04T12:00:42.575652483Z main ERROR Log4j API could not find a logging provider.
+2026-12-04T14:56:56.142121628Z main ERROR Log4j API could not find a logging provider.
 
-(java:23968): dbind-WARNING **: 12:00:43.173: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+(java:24310): dbind-WARNING **: 14:56:56.655: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
 Processing Autopsy command line options
 Completed processing Autopsy command line options
 WARNING: A terminally deprecated method in java.lang.System has been called
@@ -857,6 +947,7 @@ WARNING: Please consider reporting this to the maintainers of org.netbeans.TopSe
 WARNING: System::setSecurityManager will be removed in a future release
 Processing 'Run Ingest' command
 Job processing task finished
+Existing completed Autopsy ingest found for data source object 1; reusing verified case.
 
 ~~~
 
@@ -873,18 +964,20 @@ Command Output/listAllDataSources_2026_12_04_08_53_51.json	85 bytes
 Command Output/listAllDataSources_2026_12_04_09_02_37.json	85 bytes
 Command Output/listAllDataSources_2026_12_04_10_56_06.json	85 bytes
 Command Output/listAllDataSources_2026_12_04_12_00_25.json	85 bytes
+Command Output/listAllDataSources_2026_12_04_14_56_37.json	85 bytes
+Command Output/listAllDataSources_2026_12_04_16_29_01.json	85 bytes
 Config/CasePreferences.properties	56 bytes
 Log/autopsy.log.0	4795 bytes
 Log/autopsy.log.0.lck	0 bytes
-Log/autopsy.log.1	26083 bytes
-Log/autopsy.log.2	7161 bytes
-Log/autopsy.log.3	26088 bytes
-Log/autopsy.log.4	7167 bytes
-Log/autopsy.log.5	26081 bytes
-Log/autopsy.log.6	7162 bytes
-Log/autopsy.log.7	26086 bytes
-Log/autopsy.log.8	7163 bytes
-Log/autopsy.log.9	23761 bytes
+Log/autopsy.log.1	7161 bytes
+Log/autopsy.log.2	4790 bytes
+Log/autopsy.log.3	26081 bytes
+Log/autopsy.log.4	7162 bytes
+Log/autopsy.log.5	4795 bytes
+Log/autopsy.log.6	26083 bytes
+Log/autopsy.log.7	7161 bytes
+Log/autopsy.log.8	26088 bytes
+Log/autopsy.log.9	7167 bytes
 ModuleOutput/EFE/19_0_0	133 bytes
 ModuleOutput/EFE/19_0_1	132 bytes
 ModuleOutput/EFE/30_0_0	117 bytes
@@ -911,6 +1004,10 @@ ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_3_0_1048576/repo
 ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_3_0_1048576/run_log.txt	1247 bytes
 ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_7_1157632_33554432/report.xml	1724 bytes
 ModuleOutput/PhotoRec Carver/1_12-04-2026-12-00-52-0391/Unalloc_7_1157632_33554432/run_log.txt	1239 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_3_0_1048576/report.xml	1532 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_3_0_1048576/run_log.txt	1247 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_7_1157632_33554432/report.xml	1724 bytes
+ModuleOutput/PhotoRec Carver/1_12-04-2026-14-57-14-0503/Unalloc_7_1157632_33554432/run_log.txt	1239 bytes
 ModuleOutput/RecentActivity/reg_0/regripper-info.txt	0 bytes
 ModuleOutput/keywordsearch/data/solr8_schema2.3/index/segments_1	69 bytes
 ModuleOutput/keywordsearch/data/solr8_schema2.3/index/write.lock	0 bytes
@@ -918,7 +1015,392 @@ ModuleOutput/prefetch/Error.txt	0 bytes
 ModuleOutput/prefetch/Output.txt	0 bytes
 SolrCore.properties	338 bytes
 StMarys_INC_2026_441.aut	753 bytes
-autopsy.db	532480 bytes
+autopsy.db	536576 bytes
+
+~~~
+
+**Autopsy GUI startup log**
+
+~~~text
+GUI DISPLAY=:99
+JAVA_TOOL_OPTIONS= -Djava.awt.headless=false
+Case file=/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/StMarys_INC_2026_441.aut
+Launching: /opt/autopsy/autopsy-4.23.1/bin/autopsy --userdir /home/runner/.autopsy/cps6004 /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/StMarys_INC_2026_441.aut
+name of display:    :99
+version number:    11.0
+vendor string:    The X.Org Foundation
+vendor release number:    12101011
+X.Org version: 21.1.11
+maximum request size:  16777212 bytes
+motion buffer size:  256
+bitmap unit, bit order, padding:    32, LSBFirst, 32
+image byte order:    LSBFirst
+number of supported pixmap formats:    6
+supported pixmap formats:
+    depth 1, bits_per_pixel 1, scanline_pad 32
+Picked up JAVA_TOOL_OPTIONS:  -Djava.awt.headless=false
+WARNING: Unknown module: javafx.base specified to --add-exports
+WARNING: Unknown module: javafx.controls specified to --add-exports
+WARNING: Unknown module: javafx.controls specified to --add-opens
+2026-12-04T16:29:17.616748453Z main ERROR Log4j API could not find a logging provider.
+
+(java:24357): dbind-WARNING **: 16:29:18.119: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Processing Autopsy command line options
+WARNING: A terminally deprecated method in java.lang.System has been called
+WARNING: System::setSecurityManager has been called by org.netbeans.TopSecurityManager (file:/opt/autopsy/autopsy-4.23.1/platform/lib/boot.jar)
+WARNING: Please consider reporting this to the maintainers of org.netbeans.TopSecurityManager
+WARNING: System::setSecurityManager will be removed in a future release
+Captured visible Autopsy case window: 0x00400054
+
+~~~
+
+**Autopsy ingest and platform diagnostics**
+
+~~~text
+===== Autopsy/Solr process state =====
+runner     23411   23410  0 16:28 ?        00:00:00 bash CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
+
+===== Solr HTTP status =====
+curl: (7) Failed to connect to 127.0.0.1 port 23232 after 0 ms: Couldn't connect to server
+
+===== Solr log inventory =====
+/opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr-23232-console.log
+/opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr_gc.log
+/opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr.log
+/opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr_slow_requests.log
+===== /opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr-23232-console.log =====
+[0.001s][warning][pagesize] UseLargePages disabled, no large pages configured and available on the system.
+2026-12-04 16:28:53.590 INFO  (main) [   ] o.e.j.u.log Logging initialized @1228ms to org.eclipse.jetty.util.log.Slf4jLog
+2026-12-04 16:28:53.870 INFO  (main) [   ] o.e.j.s.Server jetty-9.4.44.v20210927; built: 2021-09-27T23:02:44.612Z; git: 8da83308eeca865e495e53ef315a249d63ba9332; jvm 17.0.21.1+2-1-24.04.1-Ubuntu
+2026-12-04 16:28:53.913 INFO  (main) [   ] o.e.j.d.p.ScanningAppProvider Deployment monitor [file:///opt/autopsy/autopsy-4.23.1/autopsy/solr/server/contexts/] at interval 0
+2026-12-04 16:28:54.290 INFO  (main) [   ] o.e.j.w.StandardDescriptorProcessor NO JSP Support for /solr, did not find org.apache.jasper.servlet.JspServlet
+2026-12-04 16:28:54.308 INFO  (main) [   ] o.e.j.s.session DefaultSessionIdManager workerName=node0
+2026-12-04 16:28:54.308 INFO  (main) [   ] o.e.j.s.session No SessionScavenger set, using defaults
+2026-12-04 16:28:54.313 INFO  (main) [   ] o.e.j.s.session node0 Scavenging every 660000ms
+2026-12-04 16:28:54.452 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter Using logger factory org.apache.logging.slf4j.Log4jLoggerFactory
+2026-12-04 16:28:54.457 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter  ___      _       Welcome to Apache Solr™ version 8.11.1
+2026-12-04 16:28:54.457 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter / __| ___| |_ _   Starting in standalone mode on port 23232
+2026-12-04 16:28:54.458 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter \__ \/ _ \ | '_|  Install dir: /opt/autopsy/autopsy-4.23.1/autopsy/solr
+2026-12-04 16:28:54.458 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter |___/\___/_|_|    Start time: 2026-12-04T16:28:54.458917831Z
+===== /opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr_gc.log =====
+[2026-12-04T16:28:52.381+0000][0.021s] Using G1
+[2026-12-04T16:28:52.481+0000][0.121s] Version: 17.0.21.1+2-1-24.04.1-Ubuntu (release)
+[2026-12-04T16:28:52.481+0000][0.121s] CPUs: 4 total, 4 available
+[2026-12-04T16:28:52.481+0000][0.121s] Memory: 15701M
+[2026-12-04T16:28:52.481+0000][0.121s] Large Page Support: Disabled
+[2026-12-04T16:28:52.481+0000][0.121s] NUMA Support: Disabled
+[2026-12-04T16:28:52.481+0000][0.121s] Compressed Oops: Enabled (32-bit)
+[2026-12-04T16:28:52.481+0000][0.121s] Heap Region Size: 1M
+[2026-12-04T16:28:52.481+0000][0.121s] Heap Min Capacity: 8M
+[2026-12-04T16:28:52.481+0000][0.121s] Heap Initial Capacity: 246M
+[2026-12-04T16:28:52.481+0000][0.121s] Heap Max Capacity: 2G
+[2026-12-04T16:28:52.481+0000][0.121s] Pre-touch: Enabled
+[2026-12-04T16:28:52.481+0000][0.121s] Parallel Workers: 4
+[2026-12-04T16:28:52.481+0000][0.121s] Concurrent Workers: 1
+[2026-12-04T16:28:52.481+0000][0.121s] Concurrent Refinement Workers: 4
+[2026-12-04T16:28:52.481+0000][0.121s] Periodic GC: Disabled
+[2026-12-04T16:28:52.490+0000][0.130s] CDS archive(s) mapped at: [0x00007f6017000000-0x00007f6017bcb000-0x00007f6017bcb000), size 12365824, SharedBaseAddress: 0x00007f6017000000, ArchiveRelocationMode: 1.
+[2026-12-04T16:28:52.490+0000][0.130s] Compressed class space mapped at: 0x00007f6018000000-0x00007f6058000000, reserved size: 1073741824
+[2026-12-04T16:28:52.490+0000][0.130s] Narrow klass base: 0x00007f6017000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+[2026-12-04T16:28:53.229+0000][0.869s] GC(0) Pause Young (Normal) (G1 Evacuation Pause)
+[2026-12-04T16:28:53.229+0000][0.869s] GC(0) Using 4 workers of 4 for evacuation
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0)   Pre Evacuate Collection Set: 0.08ms
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0)   Merge Heap Roots: 0.07ms
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0)   Evacuate Collection Set: 3.47ms
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0)   Post Evacuate Collection Set: 0.41ms
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0)   Other: 0.12ms
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) Eden regions: 17->0(31)
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) Survivor regions: 0->3(3)
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) Old regions: 0->0
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) Archive regions: 2->2
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) Humongous regions: 0->0
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) Metaspace: 6260K(6400K)->6260K(6400K) NonClass: 5513K(5568K)->5513K(5568K) Class: 746K(832K)->746K(832K)
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 17M->3M(248M) 4.211ms
+[2026-12-04T16:28:53.233+0000][0.873s] GC(0) User=0.01s Sys=0.00s Real=0.01s
+[2026-12-04T16:28:53.961+0000][1.601s] GC(1) Pause Young (Normal) (G1 Evacuation Pause)
+[2026-12-04T16:28:53.961+0000][1.601s] GC(1) Using 4 workers of 4 for evacuation
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1)   Pre Evacuate Collection Set: 1.25ms
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1)   Merge Heap Roots: 0.65ms
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1)   Evacuate Collection Set: 21.95ms
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1)   Post Evacuate Collection Set: 1.02ms
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1)   Other: 0.15ms
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) Eden regions: 29->0(33)
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) Survivor regions: 3->4(4)
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) Old regions: 0->8
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) Archive regions: 2->2
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) Humongous regions: 4->4
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) Metaspace: 14705K(14912K)->14705K(14912K) NonClass: 12958K(13056K)->12958K(13056K) Class: 1746K(1856K)->1746K(1856K)
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 36M->16M(248M) 25.096ms
+[2026-12-04T16:28:53.986+0000][1.626s] GC(1) User=0.05s Sys=0.00s Real=0.02s
+[2026-12-04T16:28:54.435+0000][2.075s] GC(2) Pause Young (Normal) (G1 Evacuation Pause)
+[2026-12-04T16:28:54.435+0000][2.075s] GC(2) Using 4 workers of 4 for evacuation
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2)   Pre Evacuate Collection Set: 0.10ms
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2)   Merge Heap Roots: 0.07ms
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2)   Evacuate Collection Set: 11.50ms
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2)   Post Evacuate Collection Set: 0.54ms
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2)   Other: 0.17ms
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) Eden regions: 32->0(86)
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) Survivor regions: 4->5(5)
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) Old regions: 8->14
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) Archive regions: 2->2
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) Humongous regions: 4->4
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) Metaspace: 16699K(16960K)->16699K(16960K) NonClass: 14711K(14848K)->14711K(14848K) Class: 1988K(2112K)->1988K(2112K)
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 48M->23M(248M) 12.454ms
+[2026-12-04T16:28:54.447+0000][2.087s] GC(2) User=0.02s Sys=0.00s Real=0.01s
+[2026-12-04T16:28:54.705+0000][2.345s] GC(3) Pause Young (Concurrent Start) (Metadata GC Threshold)
+[2026-12-04T16:28:54.705+0000][2.345s] GC(3) Using 4 workers of 4 for evacuation
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3)   Pre Evacuate Collection Set: 0.07ms
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3)   Merge Heap Roots: 0.05ms
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3)   Evacuate Collection Set: 3.66ms
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3)   Post Evacuate Collection Set: 0.36ms
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3)   Other: 0.16ms
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) Eden regions: 23->0(141)
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) Survivor regions: 5->6(12)
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) Old regions: 14->14
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) Archive regions: 2->2
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) Humongous regions: 4->4
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) Metaspace: 21289K(21504K)->21289K(21504K) NonClass: 18840K(18944K)->18840K(18944K) Class: 2448K(2560K)->2448K(2560K)
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) Pause Young (Concurrent Start) (Metadata GC Threshold) 46M->24M(248M) 4.342ms
+[2026-12-04T16:28:54.709+0000][2.349s] GC(3) User=0.01s Sys=0.00s Real=0.00s
+[2026-12-04T16:28:54.709+0000][2.349s] GC(4) Concurrent Mark Cycle
+[2026-12-04T16:28:54.709+0000][2.349s] GC(4) Concurrent Clear Claimed Marks
+[2026-12-04T16:28:54.709+0000][2.349s] GC(4) Concurrent Clear Claimed Marks 0.018ms
+[2026-12-04T16:28:54.709+0000][2.349s] GC(4) Concurrent Scan Root Regions
+[2026-12-04T16:28:54.710+0000][2.350s] GC(4) Concurrent Scan Root Regions 0.713ms
+[2026-12-04T16:28:54.710+0000][2.350s] GC(4) Concurrent Mark
+[2026-12-04T16:28:54.710+0000][2.350s] GC(4) Concurrent Mark From Roots
+[2026-12-04T16:28:54.710+0000][2.350s] GC(4) Using 1 workers of 1 for marking
+[2026-12-04T16:28:54.731+0000][2.371s] GC(4) Concurrent Mark From Roots 20.890ms
+[2026-12-04T16:28:54.731+0000][2.371s] GC(4) Concurrent Preclean
+[2026-12-04T16:28:54.731+0000][2.371s] GC(4) Concurrent Preclean 0.131ms
+[2026-12-04T16:28:54.731+0000][2.371s] GC(4) Pause Remark
+[2026-12-04T16:28:54.734+0000][2.374s] GC(4) Pause Remark 27M->27M(97M) 2.748ms
+[2026-12-04T16:28:54.734+0000][2.374s] GC(4) User=0.00s Sys=0.00s Real=0.00s
+[2026-12-04T16:28:54.737+0000][2.377s] GC(4) Concurrent Mark 26.680ms
+[2026-12-04T16:28:54.737+0000][2.377s] GC(4) Concurrent Rebuild Remembered Sets
+[2026-12-04T16:28:54.751+0000][2.391s] GC(4) Concurrent Rebuild Remembered Sets 14.631ms
+[2026-12-04T16:28:54.751+0000][2.392s] GC(4) Pause Cleanup
+[2026-12-04T16:28:54.752+0000][2.392s] GC(4) Pause Cleanup 28M->28M(97M) 0.073ms
+[2026-12-04T16:28:54.752+0000][2.392s] GC(4) User=0.00s Sys=0.00s Real=0.00s
+[2026-12-04T16:28:54.752+0000][2.392s] GC(4) Concurrent Cleanup for Next Mark
+[2026-12-04T16:28:54.753+0000][2.393s] GC(4) Concurrent Cleanup for Next Mark 1.222ms
+[2026-12-04T16:28:54.753+0000][2.393s] GC(4) Concurrent Mark Cycle 43.751ms
+[2026-12-04T16:28:56.054+0000][3.694s] GC(5) Pause Young (Concurrent Start) (GCLocker Initiated GC)
+[2026-12-04T16:28:56.054+0000][3.694s] GC(5) Using 4 workers of 4 for evacuation
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5)   Pre Evacuate Collection Set: 0.09ms
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5)   Merge Heap Roots: 0.08ms
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5)   Evacuate Collection Set: 9.33ms
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5)   Post Evacuate Collection Set: 0.62ms
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5)   Other: 0.18ms
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) Eden regions: 52->0(39)
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) Survivor regions: 6->5(8)
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) Old regions: 14->20
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) Archive regions: 2->2
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) Humongous regions: 4->4
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) Metaspace: 30367K(30656K)->30367K(30656K) NonClass: 26842K(27008K)->26842K(27008K) Class: 3525K(3648K)->3525K(3648K)
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) Pause Young (Concurrent Start) (GCLocker Initiated GC) 76M->28M(97M) 10.381ms
+[2026-12-04T16:28:56.065+0000][3.705s] GC(5) User=0.02s Sys=0.00s Real=0.01s
+[2026-12-04T16:28:56.065+0000][3.705s] GC(6) Concurrent Mark Cycle
+[2026-12-04T16:28:56.065+0000][3.705s] GC(6) Concurrent Clear Claimed Marks
+[2026-12-04T16:28:56.065+0000][3.705s] GC(6) Concurrent Clear Claimed Marks 0.022ms
+[2026-12-04T16:28:56.065+0000][3.705s] GC(6) Concurrent Scan Root Regions
+[2026-12-04T16:28:56.069+0000][3.709s] GC(6) Concurrent Scan Root Regions 4.396ms
+[2026-12-04T16:28:56.069+0000][3.709s] GC(6) Concurrent Mark
+[2026-12-04T16:28:56.069+0000][3.709s] GC(6) Concurrent Mark From Roots
+[2026-12-04T16:28:56.069+0000][3.709s] GC(6) Using 1 workers of 1 for marking
+[2026-12-04T16:28:56.090+0000][3.730s] GC(6) Concurrent Mark From Roots 20.612ms
+[2026-12-04T16:28:56.090+0000][3.730s] GC(6) Concurrent Preclean
+[2026-12-04T16:28:56.090+0000][3.730s] GC(6) Concurrent Preclean 0.087ms
+[2026-12-04T16:28:56.090+0000][3.730s] GC(6) Pause Remark
+[2026-12-04T16:28:56.093+0000][3.733s] GC(6) Pause Remark 30M->30M(97M) 2.564ms
+[2026-12-04T16:28:56.093+0000][3.733s] GC(6) User=0.00s Sys=0.00s Real=0.00s
+[2026-12-04T16:28:56.093+0000][3.733s] GC(6) Concurrent Mark 23.431ms
+[2026-12-04T16:28:56.093+0000][3.733s] GC(6) Concurrent Rebuild Remembered Sets
+[2026-12-04T16:28:56.103+0000][3.743s] GC(6) Concurrent Rebuild Remembered Sets 10.789ms
+[2026-12-04T16:28:56.104+0000][3.744s] GC(6) Pause Cleanup
+[2026-12-04T16:28:56.104+0000][3.744s] GC(6) Pause Cleanup 31M->31M(97M) 0.074ms
+[2026-12-04T16:28:56.104+0000][3.744s] GC(6) User=0.00s Sys=0.00s Real=0.00s
+[2026-12-04T16:28:56.104+0000][3.744s] GC(6) Concurrent Cleanup for Next Mark
+[2026-12-04T16:28:56.104+0000][3.744s] GC(6) Concurrent Cleanup for Next Mark 0.191ms
+[2026-12-04T16:28:56.104+0000][3.744s] GC(6) Concurrent Mark Cycle 39.153ms
+[2026-12-04T16:28:59.355+0000][6.995s] GC(7) Pause Young (Normal) (G1 Evacuation Pause)
+[2026-12-04T16:28:59.355+0000][6.995s] GC(7) Using 4 workers of 4 for evacuation
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7)   Pre Evacuate Collection Set: 0.06ms
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7)   Merge Heap Roots: 0.08ms
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7)   Evacuate Collection Set: 8.75ms
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7)   Post Evacuate Collection Set: 0.56ms
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7)   Other: 0.10ms
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) Eden regions: 39->0(38)
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) Survivor regions: 5->4(6)
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) Old regions: 20->24
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) Archive regions: 2->2
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) Humongous regions: 4->4
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) Metaspace: 38636K(38912K)->38636K(38912K) NonClass: 34019K(34176K)->34019K(34176K) Class: 4616K(4736K)->4616K(4736K)
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 67M->31M(97M) 9.607ms
+[2026-12-04T16:28:59.365+0000][7.005s] GC(7) User=0.01s Sys=0.00s Real=0.01s
+[2026-12-04T16:28:59.727+0000][7.367s] GC(8) Pause Young (Normal) (G1 Evacuation Pause)
+[2026-12-04T16:28:59.727+0000][7.367s] GC(8) Using 4 workers of 4 for evacuation
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8)   Pre Evacuate Collection Set: 0.06ms
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8)   Merge Heap Roots: 0.04ms
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8)   Evacuate Collection Set: 6.49ms
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8)   Post Evacuate Collection Set: 0.44ms
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8)   Other: 0.12ms
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) Eden regions: 38->0(36)
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) Survivor regions: 4->6(6)
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) Old regions: 24->24
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) Archive regions: 2->2
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) Humongous regions: 4->4
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) Metaspace: 44134K(44480K)->44134K(44480K) NonClass: 38769K(38976K)->38769K(38976K) Class: 5365K(5504K)->5365K(5504K)
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 69M->34M(97M) 7.212ms
+[2026-12-04T16:28:59.734+0000][7.374s] GC(8) User=0.02s Sys=0.00s Real=0.01s
+[2026-12-04T16:29:03.819+0000][11.459s] Heap
+[2026-12-04T16:29:03.819+0000][11.459s]  garbage-first heap   total 99328K, used 51347K [0x0000000080000000, 0x0000000100000000)
+[2026-12-04T16:29:03.819+0000][11.459s]   region size 1024K, 19 young (19456K), 6 survivors (6144K)
+[2026-12-04T16:29:03.819+0000][11.459s]  Metaspace       used 45927K, committed 46272K, reserved 1114112K
+[2026-12-04T16:29:03.819+0000][11.459s]   class space    used 5597K, committed 5760K, reserved 1048576K
+===== /opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr.log =====
+2026-12-04 16:28:53.590 INFO  (main) [   ] o.e.j.u.log Logging initialized @1228ms to org.eclipse.jetty.util.log.Slf4jLog
+2026-12-04 16:28:53.870 INFO  (main) [   ] o.e.j.s.Server jetty-9.4.44.v20210927; built: 2021-09-27T23:02:44.612Z; git: 8da83308eeca865e495e53ef315a249d63ba9332; jvm 17.0.21.1+2-1-24.04.1-Ubuntu
+2026-12-04 16:28:53.913 INFO  (main) [   ] o.e.j.d.p.ScanningAppProvider Deployment monitor [file:///opt/autopsy/autopsy-4.23.1/autopsy/solr/server/contexts/] at interval 0
+2026-12-04 16:28:54.290 INFO  (main) [   ] o.e.j.w.StandardDescriptorProcessor NO JSP Support for /solr, did not find org.apache.jasper.servlet.JspServlet
+2026-12-04 16:28:54.308 INFO  (main) [   ] o.e.j.s.session DefaultSessionIdManager workerName=node0
+2026-12-04 16:28:54.308 INFO  (main) [   ] o.e.j.s.session No SessionScavenger set, using defaults
+2026-12-04 16:28:54.313 INFO  (main) [   ] o.e.j.s.session node0 Scavenging every 660000ms
+2026-12-04 16:28:54.452 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter Using logger factory org.apache.logging.slf4j.Log4jLoggerFactory
+2026-12-04 16:28:54.457 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter  ___      _       Welcome to Apache Solr™ version 8.11.1
+2026-12-04 16:28:54.457 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter / __| ___| |_ _   Starting in standalone mode on port 23232
+2026-12-04 16:28:54.458 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter \__ \/ _ \ | '_|  Install dir: /opt/autopsy/autopsy-4.23.1/autopsy/solr
+2026-12-04 16:28:54.458 INFO  (main) [   ] o.a.s.s.SolrDispatchFilter |___/\___/_|_|    Start time: 2026-12-04T16:28:54.458917831Z
+2026-12-04 16:28:54.479 INFO  (main) [   ] o.a.s.c.SolrPaths Using system property solr.solr.home: /home/runner/.autopsy/cps6004/solr
+2026-12-04 16:28:54.480 INFO  (main) [   ] o.a.s.c.SolrXmlConfig Loading container configuration from /home/runner/.autopsy/cps6004/solr/solr.xml
+2026-12-04 16:28:54.569 INFO  (main) [   ] o.a.s.c.SolrXmlConfig MBean server found: com.sun.jmx.mbeanserver.JmxMBeanServer@2e8c1c9b, but no JMX reporters were configured - adding default JMX reporter.
+2026-12-04 16:28:55.287 INFO  (main) [   ] o.a.s.c.CoreContainer Allowing use of paths: [_ALL_]
+2026-12-04 16:28:55.371 INFO  (main) [   ] o.a.s.h.c.HttpShardHandlerFactory Host whitelist initialized: WhitelistHostChecker [whitelistHosts=null, whitelistHostCheckingEnabled=true]
+2026-12-04 16:28:55.639 WARN  (main) [   ] o.e.j.u.s.S.config Trusting all certificates configured for Client@5c60b0a0[provider=null,keyStore=null,trustStore=null]
+2026-12-04 16:28:55.639 WARN  (main) [   ] o.e.j.u.s.S.config No Client EndPointIdentificationAlgorithm configured for Client@5c60b0a0[provider=null,keyStore=null,trustStore=null]
+2026-12-04 16:28:55.877 WARN  (main) [   ] o.e.j.u.s.S.config Trusting all certificates configured for Client@1fac1d5c[provider=null,keyStore=null,trustStore=null]
+2026-12-04 16:28:55.877 WARN  (main) [   ] o.e.j.u.s.S.config No Client EndPointIdentificationAlgorithm configured for Client@1fac1d5c[provider=null,keyStore=null,trustStore=null]
+2026-12-04 16:28:55.921 WARN  (main) [   ] o.a.s.c.CoreContainer Not all security plugins configured!  authentication=disabled authorization=disabled.  Solr is only as secure as you make it. Consider configuring authentication/authorization before exposing Solr to users internal or external.  See https://s.apache.org/solrsecurity for more info
+2026-12-04 16:28:56.067 INFO  (main) [   ] o.a.s.c.TransientSolrCoreCacheDefault Allocating transient core cache for max 2147483647 cores with initial capacity of 1024
+2026-12-04 16:28:56.075 INFO  (main) [   ] o.a.s.h.a.MetricsHistoryHandler No .system collection, keeping metrics history in memory.
+2026-12-04 16:28:56.131 INFO  (main) [   ] o.a.s.m.r.SolrJmxReporter JMX monitoring for 'solr.node' (registry 'solr.node') enabled at server: com.sun.jmx.mbeanserver.JmxMBeanServer@2e8c1c9b
+2026-12-04 16:28:56.133 INFO  (main) [   ] o.a.s.m.r.SolrJmxReporter JMX monitoring for 'solr.jvm' (registry 'solr.jvm') enabled at server: com.sun.jmx.mbeanserver.JmxMBeanServer@2e8c1c9b
+2026-12-04 16:28:56.143 INFO  (main) [   ] o.a.s.m.r.SolrJmxReporter JMX monitoring for 'solr.jetty' (registry 'solr.jetty') enabled at server: com.sun.jmx.mbeanserver.JmxMBeanServer@2e8c1c9b
+2026-12-04 16:28:56.174 INFO  (main) [   ] o.a.s.c.CorePropertiesLocator Found 0 core definitions underneath /home/runner/.autopsy/cps6004/solr
+2026-12-04 16:28:56.219 INFO  (main) [   ] o.e.j.s.h.ContextHandler Started o.e.j.w.WebAppContext@619bfe29{/solr,file:///opt/autopsy/autopsy-4.23.1/autopsy/solr/server/solr-webapp/webapp/,AVAILABLE}{/opt/autopsy/autopsy-4.23.1/autopsy/solr/server/solr-webapp/webapp}
+2026-12-04 16:28:56.225 INFO  (main) [   ] o.e.j.s.AbstractConnector Started ServerConnector@758705fa{HTTP/1.1, (http/1.1, h2c)}{0.0.0.0:23232}
+2026-12-04 16:28:56.225 INFO  (main) [   ] o.e.j.s.Server Started @3865ms
+2026-12-04 16:28:57.424 INFO  (qtp1333041165-22) [   ] o.a.s.s.HttpSolrCall [admin] webapp=null path=/admin/cores params={action=STATUS&indexInfo=true&wt=javabin&version=2} status=0 QTime=12
+2026-12-04 16:28:59.005 INFO  (qtp1333041165-18) [   ] o.a.s.s.HttpSolrCall [admin] webapp=null path=/admin/cores params={action=STATUS&indexInfo=true&wt=javabin&version=2} status=0 QTime=0
+2026-12-04 16:28:59.010 INFO  (qtp1333041165-21) [   ] o.a.s.s.HttpSolrCall [admin] webapp=null path=/admin/cores params={action=STATUS&indexInfo=true&wt=javabin&version=2} status=0 QTime=0
+2026-12-04 16:28:59.015 INFO  (qtp1333041165-21) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.s.HttpSolrCall [admin] webapp=null path=/admin/cores params={core=stmarys_inc_2026_441_20261204_043653_20261204_043654&action=STATUS&indexInfo=true&wt=javabin&version=2} status=0 QTime=0
+2026-12-04 16:28:59.021 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.h.a.CoreAdminOperation core create command loadOnStartup=false&transient=true&dataDir=/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/ModuleOutput/keywordsearch/data/solr8_schema2.3&name=stmarys_inc_2026_441_20261204_043653_20261204_043654&action=CREATE&configSet=AutopsyConfig&wt=javabin&version=2
+2026-12-04 16:28:59.064 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/extraction/lib filtered by .*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/extraction/lib
+2026-12-04 16:28:59.064 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist filtered by apache-solr-cell-\d.*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist
+2026-12-04 16:28:59.064 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/clustering/lib filtered by .*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/clustering/lib
+2026-12-04 16:28:59.065 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist filtered by apache-solr-clustering-\d.*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist
+2026-12-04 16:28:59.065 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/langid/lib filtered by .*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/langid/lib
+2026-12-04 16:28:59.065 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist filtered by apache-solr-langid-\d.*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist
+2026-12-04 16:28:59.065 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/velocity/lib filtered by .*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../contrib/velocity/lib
+2026-12-04 16:28:59.065 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist filtered by apache-solr-velocity-\d.*\.jar to classpath: java.nio.file.NoSuchFileException: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/../../../dist
+2026-12-04 16:28:59.065 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Couldn't add files from /total/crap/dir/ignored filtered by null to classpath: java.nio.file.NoSuchFileException: /total/crap/dir/ignored
+2026-12-04 16:28:59.066 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig Using Lucene MatchVersion: 8.6.3
+2026-12-04 16:28:59.092 WARN  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrConfig solrconfig.xml: <jmx> is no longer supported, use solr.xml:/metrics/reporter section instead
+2026-12-04 16:28:59.103 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.s.ManagedIndexSchemaFactory The schema is configured as managed, but managed schema resource managed-schema  not found - loading non-managed schema schema.xml instead
+2026-12-04 16:28:59.123 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.s.IndexSchema Schema name=Autopsy Keyword Search
+2026-12-04 16:28:59.316 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.s.IndexSchema Loaded schema Autopsy Keyword Search/2.3 with uniqueid field id
+2026-12-04 16:28:59.336 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.s.ManagedIndexSchema Upgraded to managed schema at /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/conf/managed-schema
+2026-12-04 16:28:59.339 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.s.ManagedIndexSchemaFactory After upgrading to managed schema, renamed the non-managed schema /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/conf/schema.xml to /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/conf/schema.xml.bak
+2026-12-04 16:28:59.339 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.CoreContainer Creating SolrCore 'stmarys_inc_2026_441_20261204_043653_20261204_043654' using configuration from configset /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig, trusted=true
+2026-12-04 16:28:59.346 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.m.r.SolrJmxReporter JMX monitoring for 'solr.core.stmarys_inc_2026_441_20261204_043653_20261204_043654' (registry 'solr.core.stmarys_inc_2026_441_20261204_043653_20261204_043654') enabled at server: com.sun.jmx.mbeanserver.JmxMBeanServer@2e8c1c9b
+2026-12-04 16:28:59.354 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrCore [[stmarys_inc_2026_441_20261204_043653_20261204_043654] ] Opening new SolrCore at [/home/runner/.autopsy/cps6004/solr/stmarys_inc_2026_441_20261204_043653_20261204_043654], dataDir=[/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/ModuleOutput/keywordsearch/data/solr8_schema2.3/]
+2026-12-04 16:28:59.419 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.r.XSLTResponseWriter xsltCacheLifetimeSeconds=5
+2026-12-04 16:28:59.674 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.u.UpdateHandler Using UpdateLog implementation: org.apache.solr.update.UpdateLog
+2026-12-04 16:28:59.674 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.u.UpdateLog Initializing UpdateLog: dataDir= defaultSyncLevel=FLUSH numRecordsToKeep=100 maxNumLogsToKeep=10 numVersionBuckets=65536
+2026-12-04 16:28:59.682 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.u.CommitTracker Hard AutoCommit: if uncommitted for 300000ms; 
+2026-12-04 16:28:59.682 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.u.CommitTracker Soft AutoCommit: disabled
+2026-12-04 16:28:59.745 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.r.ManagedResourceStorage File-based storage initialized to use dir: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/conf
+2026-12-04 16:28:59.753 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.h.c.SpellCheckComponent Initializing spell checkers
+2026-12-04 16:28:59.758 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.s.DirectSolrSpellChecker init: {name=default,field=name,classname=solr.DirectSolrSpellChecker,distanceMeasure=internal,accuracy=0.5,maxQueryFrequency=0.01,maxEdits=2,minPrefix=1,maxInspections=5,minQueryLength=4}
+2026-12-04 16:28:59.763 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.h.c.QueryElevationComponent Loading QueryElevation from: /home/runner/.autopsy/cps6004/solr/configsets/AutopsyConfig/conf/elevate.xml
+2026-12-04 16:28:59.776 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.h.ReplicationHandler Commits will be reserved for 10000 ms
+2026-12-04 16:28:59.778 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.u.UpdateLog Could not find max version in index or recent updates, using new clock 1883663750689456128
+2026-12-04 16:28:59.788 INFO  (qtp1333041165-23) [   ] o.a.s.s.HttpSolrCall [admin] webapp=null path=/admin/cores params={loadOnStartup=false&transient=true&dataDir=/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/ModuleOutput/keywordsearch/data/solr8_schema2.3&name=stmarys_inc_2026_441_20261204_043653_20261204_043654&action=CREATE&configSet=AutopsyConfig&wt=javabin&version=2} status=0 QTime=767
+2026-12-04 16:28:59.817 INFO  (searcherExecutor-15-thread-1-processing-x:stmarys_inc_2026_441_20261204_043653_20261204_043654) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.S.Request [stmarys_inc_2026_441_20261204_043653_20261204_043654]  webapp=null path=null params={q=static+firstSearcher+warming+in+solrconfig.xml&distrib=false&event=firstSearcher} hits=0 status=0 QTime=35
+2026-12-04 16:28:59.818 INFO  (searcherExecutor-15-thread-1-processing-x:stmarys_inc_2026_441_20261204_043653_20261204_043654) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.QuerySenderListener QuerySenderListener done.
+2026-12-04 16:28:59.818 INFO  (searcherExecutor-15-thread-1-processing-x:stmarys_inc_2026_441_20261204_043653_20261204_043654) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.h.c.SpellCheckComponent Loading spell index for spellchecker: default
+2026-12-04 16:28:59.818 INFO  (searcherExecutor-15-thread-1-processing-x:stmarys_inc_2026_441_20261204_043653_20261204_043654) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.h.c.SpellCheckComponent Loading spell index for spellchecker: wordbreak
+2026-12-04 16:28:59.822 INFO  (searcherExecutor-15-thread-1-processing-x:stmarys_inc_2026_441_20261204_043653_20261204_043654) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.SolrCore [stmarys_inc_2026_441_20261204_043653_20261204_043654]  Registered new searcher autowarm time: 0 ms
+2026-12-04 16:28:59.826 INFO  (qtp1333041165-21) [   ] o.a.s.s.HttpSolrCall [admin] webapp=null path=/admin/cores params={core=stmarys_inc_2026_441_20261204_043653_20261204_043654&action=STATUS&indexInfo=true&wt=javabin&version=2} status=0 QTime=30
+2026-12-04 16:28:59.868 INFO  (qtp1333041165-17) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.S.Request [stmarys_inc_2026_441_20261204_043653_20261204_043654]  webapp=/solr path=/select params={q=*:*&rows=0&wt=javabin&version=2} hits=0 status=0 QTime=5
+2026-12-04 16:28:59.920 INFO  (qtp1333041165-21) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.c.S.Request [stmarys_inc_2026_441_20261204_043653_20261204_043654]  webapp=/solr path=/select params={q=id:*_*&rows=0&wt=javabin&version=2} hits=0 status=0 QTime=35
+2026-12-04 16:29:03.331 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.m.SolrMetricManager Closing metric reporters for registry=solr.core.stmarys_inc_2026_441_20261204_043653_20261204_043654 tag=null
+2026-12-04 16:29:03.332 INFO  (qtp1333041165-23) [   x:stmarys_inc_2026_441_20261204_043653_20261204_043654] o.a.s.m.r.SolrJmxReporter Closing reporter [org.apache.solr.metrics.reporters.SolrJmxReporter@2ae37cba: rootName = null, domain = solr.core.stmarys_inc_2026_441_20261204_043653_20261204_043654, service url = null, agent id = null] for registry solr.core.stmarys_inc_2026_441_20261204_043653_20261204_043654/com.codahale.metrics.MetricRegistry@11211c76
+2026-12-04 16:29:03.347 INFO  (qtp1333041165-23) [   ] o.a.s.c.SolrCore [stmarys_inc_2026_441_20261204_043653_20261204_043654]  CLOSING SolrCore org.apache.solr.core.SolrCore@3af0274e
+2026-12-04 16:29:03.347 INFO  (qtp1333041165-23) [   ] o.a.s.m.SolrMetricManager Closing metric reporters for registry=solr.core.stmarys_inc_2026_441_20261204_043653_20261204_043654 tag=SolrCore@3af0274e
+2026-12-04 16:29:03.348 INFO  (qtp1333041165-23) [   ] o.a.s.u.DirectUpdateHandler2 Committing on IndexWriter.close()  ... SKIPPED (unnecessary).
+2026-12-04 16:29:03.356 INFO  (qtp1333041165-23) [   ] o.a.s.s.HttpSolrCall [admin] webapp=null path=/admin/cores params={deleteInstanceDir=false&core=stmarys_inc_2026_441_20261204_043653_20261204_043654&deleteDataDir=false&action=UNLOAD&indexInfo=true&wt=javabin&version=2&deleteIndex=false} status=0 QTime=26
+2026-12-04 16:29:03.764 INFO  (ShutdownMonitor) [   ] o.e.j.s.AbstractConnector Stopped ServerConnector@758705fa{HTTP/1.1, (http/1.1, h2c)}{0.0.0.0:23232}
+2026-12-04 16:29:03.764 INFO  (ShutdownMonitor) [   ] o.e.j.s.session node0 Stopped scavenging
+2026-12-04 16:29:03.766 INFO  (ShutdownMonitor) [   ] o.a.s.c.CoreContainer Shutting down CoreContainer instance=806738808
+2026-12-04 16:29:03.773 INFO  (ShutdownMonitor) [   ] o.a.s.m.SolrMetricManager Closing metric reporters for registry=solr.node tag=null
+2026-12-04 16:29:03.773 INFO  (ShutdownMonitor) [   ] o.a.s.m.r.SolrJmxReporter Closing reporter [org.apache.solr.metrics.reporters.SolrJmxReporter@4b0b64cc: rootName = null, domain = solr.node, service url = null, agent id = null] for registry solr.node/com.codahale.metrics.MetricRegistry@7ca3a028
+2026-12-04 16:29:03.775 INFO  (ShutdownMonitor) [   ] o.a.s.m.SolrMetricManager Closing metric reporters for registry=solr.jvm tag=null
+2026-12-04 16:29:03.775 INFO  (ShutdownMonitor) [   ] o.a.s.m.r.SolrJmxReporter Closing reporter [org.apache.solr.metrics.reporters.SolrJmxReporter@3c79088e: rootName = null, domain = solr.jvm, service url = null, agent id = null] for registry solr.jvm/com.codahale.metrics.MetricRegistry@572e859b
+2026-12-04 16:29:03.782 INFO  (ShutdownMonitor) [   ] o.a.s.m.SolrMetricManager Closing metric reporters for registry=solr.jetty tag=null
+2026-12-04 16:29:03.782 INFO  (ShutdownMonitor) [   ] o.a.s.m.r.SolrJmxReporter Closing reporter [org.apache.solr.metrics.reporters.SolrJmxReporter@4a37191a: rootName = null, domain = solr.jetty, service url = null, agent id = null] for registry solr.jetty/com.codahale.metrics.MetricRegistry@84f2b10
+2026-12-04 16:29:03.798 INFO  (ShutdownMonitor) [   ] o.e.j.s.h.ContextHandler Stopped o.e.j.w.WebAppContext@619bfe29{/solr,null,STOPPED}{/opt/autopsy/autopsy-4.23.1/autopsy/solr/server/solr-webapp/webapp}
+===== /opt/autopsy/autopsy-4.23.1/autopsy/solr/server/logs/solr_slow_requests.log =====
+
+===== Autopsy case logs =====
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.0
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.1
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.2
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.3
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.4
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.5
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.6
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.7
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.8
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.9
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.0 =====
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.1 =====
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.2 =====
+WARNING: Microsoft Edge files found, unable to parse on Non-Windows system
+SEVERE: Error parsing prefetch files
+WARNING: Thumbcache only Supported on Windows Platform.
+INFO: Finished all ingest tasks for tier 0 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for tier 1 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Ingest job 0 completed at 1796396237004
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.3 =====
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.4 =====
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.5 =====
+WARNING: Microsoft Edge files found, unable to parse on Non-Windows system
+SEVERE: Error parsing prefetch files
+WARNING: Thumbcache only Supported on Windows Platform.
+INFO: Finished all ingest tasks for tier 0 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for tier 1 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Ingest job 0 completed at 1796385653593
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.6 =====
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.7 =====
+WARNING: Microsoft Edge files found, unable to parse on Non-Windows system
+SEVERE: Error parsing prefetch files
+WARNING: Thumbcache only Supported on Windows Platform.
+INFO: Finished all ingest tasks for tier 0 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for tier 1 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Ingest job 0 completed at 1796381801767
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.8 =====
+===== /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/Log/autopsy.log.9 =====
+WARNING: Microsoft Edge files found, unable to parse on Non-Windows system
+SEVERE: Error parsing prefetch files
+WARNING: Thumbcache only Supported on Windows Platform.
+INFO: Finished all ingest tasks for tier 0 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for tier 1 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Finished all ingest tasks for ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
+INFO: Ingest job 0 completed at 1796374981067
 
 ~~~
 
@@ -935,6 +1417,18 @@ autopsy.db	532480 bytes
 **Autopsy 4.23.1 — native case open with the workstation image registered as a data source**
 
 ![Autopsy case open in GUI](../screenshots/Autopsy_case_open_in_gui.png)
+
+**HashMyFiles 2.52 — source and working-copy MD5/SHA-256 verification**
+
+![HashMyFiles Task 1 hash verification](../screenshots/HashMyFiles_Task1_hash_verification.png)
+
+**Thunderbird — original phishing EML opened offline**
+
+![Thunderbird phishing email review](../screenshots/Thunderbird_phishing_email.png)
+
+**Thunderbird — original message source and headers**
+
+![Thunderbird message source](../screenshots/Thunderbird_message_source.png)
 
 ## Appendix D. Forensic Timeline Master Reference
 
