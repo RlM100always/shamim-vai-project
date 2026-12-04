@@ -213,6 +213,12 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Refresh checkout to include Linux evidence commit
+        shell: pwsh
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+
       - name: Run HashMyFiles natively and capture the real GUI
         shell: pwsh
         run: |
@@ -225,8 +231,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f "CPS6004-Forensic-Portfolio/results/32_hashmyfiles_tool_integrity.txt" "CPS6004-Forensic-Portfolio/results/33_hashmyfiles_command_output.txt" "CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results.csv" "CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png"
           git commit -m "[bot] add native HashMyFiles verification and screenshot" || Write-Host "No HashMyFiles changes to commit"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git push origin main
 
       - name: Upload HashMyFiles evidence
         if: always()
