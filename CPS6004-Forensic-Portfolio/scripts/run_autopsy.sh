@@ -80,6 +80,105 @@ run_autopsy() {
   ' _ "$@"
 }
 
+
+# Launch the desktop application in Xvfb and capture it while the X server is
+# still alive. The command-line case-opening mode exits after processing; the
+# GUI must be started without a case argument and the case opened from File.
+run_autopsy_gui() {
+  local minutes="$1"
+  shift
+  local screenshot="$1"
+  shift
+  local gui_log="$1"
+  shift
+  local case_file="$1"
+  shift
+  local case_name="$1"
+  shift
+  local case_log_dir="$1"
+  shift
+  timeout --signal=TERM --kill-after=30s "\${minutes}m" dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+    screenshot="$1"; shift
+    gui_log="$1"; shift
+    case_file="$1"; shift
+    case_name="$1"; shift
+    case_log_dir="$1"; shift
+    openbox --sm-disable >/tmp/cps6004-openbox-gui.log 2>&1 &
+    wm_pid=$!
+    sleep 2
+    "$@" > "$gui_log" 2>&1 &
+    launcher_pid=$!
+    window=""
+    for i in $(seq 1 150); do
+      dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
+      if [[ -n "$dialog" ]]; then
+        xdotool windowactivate --sync "$dialog" || true
+        xdotool key --clearmodifiers Return || true
+      fi
+      window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|Welcome" | head -n1 | awk "{print \\$1}" || true)
+      if [[ -n "$window" ]]; then break; fi
+      sleep 2
+    done
+    if [[ -z "$window" ]]; then
+      echo "Autopsy desktop window did not appear." >> "$gui_log"
+      ps -ef | grep -Ei "[a]utopsy|[j]ava|[s]olr" >> "$gui_log" || true
+      wmctrl -l -p >> "$gui_log" 2>&1 || true
+      xwininfo -root -tree >> "$gui_log" 2>&1 || true
+      exit 17
+    fi
+
+    wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
+    xdotool windowactivate --sync "$window" || true
+    sleep 5
+
+    # Open the existing native case through Autopsy's GUI.
+    xdotool key --clearmodifiers ctrl+o
+    sleep 3
+    xdotool key --clearmodifiers ctrl+l || true
+    sleep 1
+    xdotool type --clearmodifiers --delay 2 "$case_file"
+    xdotool key Return
+    case_open=0
+    for i in $(seq 1 90); do
+      dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
+      if [[ -n "$dialog" ]]; then
+        xdotool windowactivate --sync "$dialog" || true
+        xdotool key --clearmodifiers Return || true
+      fi
+      if wmctrl -l 2>/dev/null | grep -Fqi "$case_name"; then
+        case_open=1
+        break
+      fi
+      if grep -R -q "Opened case .*stmarys_inc_2026_441" "$case_log_dir" 2>/dev/null; then
+        case_open=1
+        break
+      fi
+      sleep 2
+    done
+
+    wmctrl -l -p > "$gui_log.windows.txt" 2>&1 || true
+    xwininfo -root -tree > "$gui_log.tree.txt" 2>&1 || true
+    if [[ "$case_open" -ne 1 ]]; then
+      echo "Autopsy GUI started, but opening the native case could not be confirmed." >> "$gui_log"
+      ps -ef | grep -Ei "[a]utopsy|[j]ava|[s]olr" >> "$gui_log" || true
+      exit 18
+    fi
+
+    sleep 20
+    # Re-resolve the main application window after the case is opened.
+    case_window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|StMarys" | head -n1 | awk "{print \\$1}" || true)
+    [[ -n "$case_window" ]] && window="$case_window"
+    wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
+    import -window "$window" "$screenshot"
+    identify "$screenshot"
+    echo "Captured visible Autopsy case window: $window" >> "$gui_log"
+    xdotool key --clearmodifiers alt+F4 || true
+    sleep 3
+    kill "$launcher_pid" 2>/dev/null || true
+    exit 0
+  ' _ "$screenshot" "$gui_log" "$case_file" "$case_name" "$case_log_dir" "$@"
+}
+
 # Lightweight test of Autopsy's own CLI option processor, without opening
 # evidence or creating a case. Capture a screenshot and JVM thread dump if it
 # has not returned after three minutes.
@@ -317,48 +416,19 @@ SOLR_DIR="$(find /opt/autopsy -type d -path '*/autopsy/solr' -print -quit 2>/dev
   done
 } > "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt" 2>&1
 
-# Open the native case in the actual Autopsy desktop UI. A screenshot is saved
-# only if a visible Autopsy window is detected.
+# Open the existing case in the real Autopsy desktop GUI and capture the
+# visible application window from inside the same Xvfb session.
 set +e
-timeout --signal=TERM --kill-after=30s 6m dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
-  openbox --sm-disable >/tmp/cps6004-openbox-gui.log 2>&1 &
-  wm_pid=$!
-  sleep 2
-  "$AUTOPSY_BIN" --userdir "$USERDIR" "$CASE_FILE" > "$RESULTS/75_autopsy_gui_startup.log" 2>&1 &
-  pid=$!
-  window=""
-  for i in $(seq 1 150); do
-    dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
-    if [[ -n "$dialog" ]]; then
-      xdotool windowactivate --sync "$dialog" || true
-      xdotool key --clearmodifiers Return || true
-      echo "Dismissed Autopsy first-run Information dialog."
-    fi
-    window=$(wmctrl -l 2>/dev/null | grep -i autopsy | head -n1 | awk "{print \$1}" || true)
-    if [[ -n "$window" ]]; then break; fi
-    if ! kill -0 "$pid" 2>/dev/null; then break; fi
-    sleep 2
-  done
-  wmctrl -l -p > "$RESULTS/76_autopsy_gui_windows.txt" 2>&1 || true
-  xwininfo -root -tree > "$RESULTS/77_autopsy_gui_window_tree.txt" 2>&1 || true
-  if [[ -n "$window" ]]; then
-    wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
-    sleep 20
-    import -window "$window" "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
-    identify "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
-  else
-    echo "No visible Autopsy window was detected; no screenshot has been created." | tee "$RESULTS/75_autopsy_gui_startup.log"
-    ps -ef | grep -Ei "[a]utopsy|[j]ava|[s]olr" >> "$RESULTS/75_autopsy_gui_startup.log" || true
-  fi
-  kill "$pid" 2>/dev/null || true
-  wait "$pid" 2>/dev/null || true
-'
+run_autopsy_gui 6 \
+  "$SCREENSHOTS/Autopsy_case_open_in_gui.png" \
+  "$RESULTS/75_autopsy_gui_startup.log" \
+  "$CASE_FILE" "$CASE_NAME" "$CASE_DIR/Log" \
+  "$AUTOPSY_BIN" --userdir "$USERDIR"
 gui_rc=$?
 set -e
 echo "Autopsy GUI capture exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-if [[ "$gui_rc" -ne 0 ]]; then exit 15; fi
-if [[ ! -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
-  echo "Autopsy GUI was not captured; no blank screenshot will be submitted." | tee -a "$RESULTS/60_autopsy_execution.txt"
+if [[ "$gui_rc" -ne 0 || ! -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
+  echo "Autopsy GUI case screenshot was not verified; no blank screenshot is retained." | tee -a "$RESULTS/60_autopsy_execution.txt"
   exit 17
 fi
 
