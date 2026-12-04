@@ -20,8 +20,8 @@ test -s "$DATA/Appendix_D_Forensic_Timeline_Master_Reference.txt"
 test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
 test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
 test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
-test -s "$SCREENSHOTS/Autopsy_deleted_files_view.png"
-test -s "$SCREENSHOTS/Autopsy_data_source_view.png"
+test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
+test -s "$SCREENSHOTS/Autopsy_file_types_view.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
@@ -71,7 +71,7 @@ EOF
 
 append_block "Archive MD5/SHA-256 verification" "$RESULTS/05_archive_hashes.txt"
 append_block "Tool versions, source hashes and working-copy verification" "$RESULTS/00_tool_versions_and_hashes.txt"
-append_block "HashMyFiles publisher, binary integrity and Wine execution" "$RESULTS/32_hashmyfiles_tool_integrity.txt"
+append_block "HashMyFiles publisher, binary integrity and native Windows execution" "$RESULTS/32_hashmyfiles_tool_integrity.txt"
 append_block "HashMyFiles GUI engine output" "$RESULTS/33_hashmyfiles_command_output.txt"
 append_block "HashMyFiles source and working-copy CSV" "$RESULTS/34_hashmyfiles_results.csv"
 append_block "Thunderbird offline EML review" "$RESULTS/31_thunderbird_execution.txt"
@@ -129,13 +129,9 @@ cat <<'EOF' >> "$FINAL_MD"
 
 ![Thunderbird message source](../screenshots/Thunderbird_message_source.png)
 
-**Autopsy 4.23.1 — Deleted Files view**
+**Autopsy 4.23.1 — File Types view**
 
-![Autopsy deleted files view](../screenshots/Autopsy_deleted_files_view.png)
-
-**Autopsy 4.23.1 — data source tree view**
-
-![Autopsy data source view](../screenshots/Autopsy_data_source_view.png)
+![Autopsy File Types view](../screenshots/Autopsy_file_types_view.png)
 
 ## Appendix D. Forensic Timeline Master Reference
 
