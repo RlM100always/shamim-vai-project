@@ -21,6 +21,8 @@ test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
 test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
 test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
 test -s "$SCREENSHOTS/Autopsy_deleted_files_view.png"
+test -s "$SCREENSHOTS/Autopsy_data_source_view.png"
+test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
 python3 -c "import docx"
