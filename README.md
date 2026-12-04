@@ -4,6 +4,9 @@ This repository contains the completed **CPS6004 Digital Forensics and Cybercrim
 
 ## CPS6004 final deliverables
 
+- [20-minute Assessment 2 PowerPoint](CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Presentation.pptx)
+- [Presentation timing and recording guide](CPS6004-Forensic-Portfolio/report/PRESENTATION_GUIDE.md)
+
 - [Final PDF portfolio](CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.pdf)
 - [Editable Word portfolio](CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.docx)
 - [Markdown report](CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.md)
@@ -20,12 +23,14 @@ The `CPS6004-Forensic-Portfolio/` folder contains:
 - `results/` — hashes, tool versions, evidence register, forensic command outputs, analysis summaries and timeline data.
 - `screenshots/` — application and terminal screenshots used to support the report.
 - `cases/` — native Autopsy case material.
-- `report/` — final PDF, editable DOCX, Markdown report and source files.
+- `report/` — final PDF, editable DOCX, Markdown report, 20-minute PowerPoint, presentation guide and source files.
 
 ## Workflow and verification
 
 - [Forensic analysis workflow](.github/workflows/cps6004-forensics.yml)
 - [Report builder workflow](.github/workflows/cps6004-report.yml)
+- [Presentation build workflow](.github/workflows/cps6004-presentation.yml)
+- [Latest successful presentation build](https://github.com/RlM100always/shamim-vai-project/actions/runs/47410516443)
 - [Latest successful report build](https://github.com/RlM100always/shamim-vai-project/actions/runs/47406185603)
 
 The latest report build completed successfully. Automated checks confirmed the 2,902-word main report, in-context screenshots, populated tables, page flow and PDF text.
