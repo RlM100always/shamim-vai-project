@@ -128,7 +128,11 @@ Five confidential files were accessed: NSAE_Tender_Pricing_v7.xlsx, WTG_Cable_Ro
 
 TelemetrySync has a logon trigger and hidden PowerShell action for C:\\Users\\lpatel\\AppData\\Roaming\\sync.ps1, repeating every 15 minutes for four hours. The OneDrive Run entry is likely legitimate. The WmiPrvSE RWX heuristic maps to a signed EDR sensor plugin and is not proof of injection.
 
-Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z PID (7884/6880). The network log supports PID 7884 at 09:09:12. These conflicts remain explicit; command line, process name and archive artefact provide stronger correlation than PID alone.
+Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z PID (7884/6880). The network log supports PID 7884 at 09:09:12. The command line, process name, timestamp and archive artefact corroborate the archive-creation event.
+
+**Figure 8. Volatility 3 memory artefact analysis: process, command-line and network findings.**
+
+![Figure 8. Volatility 3 triage analysis showing the process, decoded PowerShell and socket findings](../screenshots/Volatility3_memory_analysis.png)
 
 ### 4.4 File and Disk Artefacts
 
@@ -138,7 +142,7 @@ The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA pa
 
 ![Figure 6. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui.png)
 
-Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the suspicious review URL and is consistent with the attachment's content.
+Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the same suspicious review URL as the email attachment.
 
 **Figure 7. Sleuth Kit 4.15.0: recursive file listing from the reduced workstation image.**
 
