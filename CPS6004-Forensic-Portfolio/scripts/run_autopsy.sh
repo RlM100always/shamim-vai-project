@@ -216,11 +216,12 @@ echo "Autopsy data-source object ID: $DS_ID" | tee -a "$RESULTS/60_autopsy_execu
 PROFILE_DIR="$USERDIR/config/ModuleConfig/IngestSettings"
 PROFILE_FILE="$PROFILE_DIR/CommandLineModeContext.properties"
 mkdir -p "$PROFILE_DIR"
-python3 - "$PROFILE_FILE" <<'PY'
+python3 - "$PROFILE_FILE" "$CASE_DIR/Log" <<'PY'
 from pathlib import Path
-import sys
+import re, sys
 
 path = Path(sys.argv[1])
+log_dir = Path(sys.argv[2])
 props = {}
 if path.exists():
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -245,18 +246,31 @@ disabled = {
 }
 disabled.update(x.strip() for x in props.get("Disabled_Ingest_Modules", "").split(",") if x.strip())
 
-# An empty enabled list tells Autopsy to populate every loaded module
-# except the explicit disabled list below. This avoids leaving a Windows-only
-# module in the default-enabled set on Linux.
-props["Enabled_Ingest_Modules"] = ""
+# Read Autopsy's own module-factory inventory from the case log, then enable
+# every discovered module except modules known to be unsupported/unavailable
+# on this Linux runner.
+available = set()
+for log_file in sorted(log_dir.glob("autopsy.log.*")):
+    try:
+        for line in log_file.read_text(encoding="utf-8", errors="replace").splitlines():
+            match = re.search(r"Found ingest module factory: name = (.*), version =", line)
+            if match:
+                available.add(match.group(1).strip())
+    except OSError:
+        pass
+
+if not available:
+    raise SystemExit(f"No Autopsy ingest module inventory found in {log_dir}")
+enabled = sorted(available - disabled)
+props["Enabled_Ingest_Modules"] = ", ".join(enabled)
 props["Disabled_Ingest_Modules"] = ", ".join(sorted(disabled))
 path.write_text(
     "\n".join(f"{key}={value}" for key, value in sorted(props.items())) + "\n",
     encoding="utf-8",
 )
 print(f"Linux-compatible Autopsy ingest settings: {path}")
+print(f"Enabled modules ({len(enabled)}): {props['Enabled_Ingest_Modules']}")
 print(f"Disabled modules: {props['Disabled_Ingest_Modules']}")
-print(f"Enabled list explicitly set: {'Enabled_Ingest_Modules' in props}")
 PY
 cp "$PROFILE_FILE" "$RESULTS/73_autopsy_ingest_profile_config.txt"
 
@@ -334,7 +348,7 @@ timeout --signal=TERM --kill-after=30s 6m dbus-run-session -- xvfb-run -a -s "-s
     identify "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
   else
     echo "No visible Autopsy window was detected; no screenshot has been created." | tee "$RESULTS/75_autopsy_gui_startup.log"
-    ps -ef | grep -Ei '[a]utopsy|[j]ava|[s]olr' >> "$RESULTS/75_autopsy_gui_startup.log" || true
+    ps -ef | grep -Ei "[a]utopsy|[j]ava|[s]olr" >> "$RESULTS/75_autopsy_gui_startup.log" || true
   fi
   kill "$pid" 2>/dev/null || true
   wait "$pid" 2>/dev/null || true
