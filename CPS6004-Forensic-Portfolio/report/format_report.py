@@ -7,7 +7,7 @@ from pathlib import Path
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
-from docx.shared import Cm, Inches, Pt, RGBColor
+from docx.shared import Cm, Inches, Pt, RGBColor, Twips
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
@@ -174,6 +174,78 @@ for paragraph in doc.paragraphs:
         paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     for run in paragraph.runs:
         set_run(run, 11, color=TEXT)
+
+# Format every native table to the usable A4 text width. Fixed column widths
+# prevent long hashes and URLs from forcing LibreOffice to collapse columns.
+TABLE_WIDTH = 9360  # 6.5 inches in twips
+TABLE_COLUMN_WIDTHS = {
+    0: [1450, 2450, 5460],  # filename, MD5, SHA-256
+    1: [2200, 4300, 2860],  # evidence source, method, limitation
+    2: [2400, 6960],        # forensic process model
+    3: [1550, 1950, 2100, 3760],  # upload sessions
+    4: [2000, 3900, 3460],  # finding, support, confidence
+    5: [1200, 1800, 3200, 3160],  # response evaluation
+    6: [1200, 5000, 3160],  # consolidated timeline
+}
+
+for table_index, table in enumerate(doc.tables):
+    widths = TABLE_COLUMN_WIDTHS.get(
+        table_index,
+        [TABLE_WIDTH // len(table.columns)] * len(table.columns),
+    )
+    # Correct rounding on the final column so the sum is exactly the page width.
+    widths[-1] += TABLE_WIDTH - sum(widths)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    tbl_pr = table._tbl.tblPr
+    tbl_w = tbl_pr.find(qn("w:tblW"))
+    if tbl_w is None:
+        tbl_w = OxmlElement("w:tblW")
+        tbl_pr.append(tbl_w)
+    tbl_w.set(qn("w:w"), str(TABLE_WIDTH))
+    tbl_w.set(qn("w:type"), "dxa")
+    layout = tbl_pr.find(qn("w:tblLayout"))
+    if layout is None:
+        layout = OxmlElement("w:tblLayout")
+        tbl_pr.append(layout)
+    layout.set(qn("w:type"), "fixed")
+    for grid_col, width in zip(table._tbl.tblGrid, widths):
+        grid_col.set(qn("w:w"), str(width))
+    set_table_borders(table, color=MID, size=4)
+    for row_index, row in enumerate(table.rows):
+        set_row_no_split(row)
+        if row_index == 0:
+            tr_pr = row._tr.get_or_add_trPr()
+            if tr_pr.find(qn("w:tblHeader")) is None:
+                tr_pr.append(OxmlElement("w:tblHeader"))
+        for cell, width in zip(row.cells, widths):
+            cell.width = Twips(width)
+            tc_pr = cell._tc.get_or_add_tcPr()
+            tc_w = tc_pr.find(qn("w:tcW"))
+            if tc_w is None:
+                tc_w = OxmlElement("w:tcW")
+                tc_pr.append(tc_w)
+            tc_w.set(qn("w:w"), str(width))
+            tc_w.set(qn("w:type"), "dxa")
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            set_cell_margins(cell, top=70, start=90, bottom=70, end=90)
+            if row_index == 0:
+                shade(cell, NAVY)
+            elif row_index % 2 == 0:
+                shade(cell, "F4F7FA")
+            for paragraph in cell.paragraphs:
+                paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                paragraph.paragraph_format.line_spacing = 1.0
+                paragraph.paragraph_format.space_before = Pt(0)
+                paragraph.paragraph_format.space_after = Pt(2)
+                paragraph.paragraph_format.keep_together = True
+                for run in paragraph.runs:
+                    set_run(
+                        run,
+                        8.5,
+                        bold=(row_index == 0),
+                        color=(WHITE if row_index == 0 else TEXT),
+                    )
 
 # Start the cover before the first content paragraph, retaining the supplied
 # report template's styles and section properties.
