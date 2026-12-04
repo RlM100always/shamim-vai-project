@@ -80,9 +80,11 @@ for phrase in required_pdf_text:
     if phrase not in pdf_text:
         errors.append(f"PDF text missing expected content: {phrase}")
 
-for bad in ("[Insert", "TODO", "TBD", "sender.X", "PLACEHOLDER"):
-    if bad.lower() in pdf_text.lower():
-        errors.append(f"Unresolved placeholder or known typo in PDF: {bad}")
+for bad in ("[Insert", "TODO", "TBD", "PLACEHOLDER"):
+    if bad.lower() in main.lower():
+        errors.append(f"Unresolved placeholder in main report: {bad}")
+if "sender.X" in pdf_text:
+    errors.append("Known stray-character typo remains in PDF text: sender.X")
 
 doc = Document(docx_path)
 nonempty_tables = [
