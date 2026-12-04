@@ -19,11 +19,3 @@ LD_LIBRARY_PATH=/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib
 	libewf.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libewf.so
 	libafflib.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so.0
 	libafflib.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so
-Autopsy command-line profile probe exit code: 0
-Autopsy native case: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/StMarys_INC_2026_441.aut
-Autopsy initial list-data-sources exit code: 0
-Autopsy data-source object ID: 1
-Autopsy ingest exit code: 0
-Autopsy command-line ingest completed.
-Autopsy GUI capture exit code: 0
-Autopsy GUI was not captured; no blank screenshot will be submitted.
