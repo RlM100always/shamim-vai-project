@@ -194,13 +194,13 @@ The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell 
 
 ### 7.2 Recommendations
 
-1. **Email/web:** enforce DMARC alignment, quarantine visible-From/authenticated-domain mismatches and validate lookalike review domains.
-2. **PowerShell:** enable Script Block Logging, Module Logging and AMSI; restrict hidden/encoded execution; apply application control and least privilege.
-3. **DLP:** block or hold confidential archive uploads to unapproved services; retain proxy IDs and server-side receipts.
-4. **Isolation:** verify wired, Wi-Fi, VPN and secondary interfaces before declaring a host isolated.
-5. **Preservation:** capture volatile data where safe; preserve scripts and tasks with hashes and metadata before remediation.
-6. **Identity:** revoke sessions, reset credentials when indicated, enforce phishing-resistant MFA and review sign-ins.
-7. **Evidence:** synchronise clocks, record timezones, hash copies and retain signed register amendments.
+1. **Email/web:** enforce DMARC alignment; quarantine lookalike review domains and risky HTML/archive attachments.
+2. **PowerShell:** restrict hidden/encoded execution; enable Script Block Logging, Module Logging and AMSI.
+3. **DLP:** block or hold confidential archive uploads to unapproved services; retain proxy receipts.
+4. **Isolation:** verify wired, Wi-Fi, VPN and secondary interfaces before declaring containment.
+5. **Preservation:** retain scripts, task XML, hashes and volatile data before automated remediation where safe.
+6. **Identity:** revoke sessions, reset credentials when indicated and enforce phishing-resistant MFA.
+7. **Evidence:** synchronise clocks, record timezones, hash copies and document signed register amendments.
 8. **Training:** rehearse multi-interface isolation, preservation decisions and confidence-based reporting.
 
 ### 7.3 Ethical and Legal Reflection
