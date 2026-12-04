@@ -1,328 +1,106 @@
-2026-12-04 04:53:56.326 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:45.975 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Clearing case temp directory...
-2026-12-04 04:53:56.327 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:45.979 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening case database...
-2026-12-04 04:53:56.869 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.246 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening case-level services...
-2026-12-04 04:53:56.896 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.284 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening application service case resources...
-2026-12-04 04:53:56.896 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:47.284 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:56.897 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.29 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Checking for schema updates...
-2026-12-04 04:53:56.899 org.sleuthkit.autopsy.centralrepository.datamodel.RdbmsCentralRepo upgradeSchema
+2026-12-04 08:53:47.296 org.sleuthkit.autopsy.centralrepository.datamodel.RdbmsCentralRepo upgradeSchema
 INFO: Central Repository is up to date
-2026-12-04 04:53:56.903 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.316 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Starting events listener...
-2026-12-04 04:53:56.904 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:47.318 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:56.904 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:47.318 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:56.906 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:47.334 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:53:56.906 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:47.334 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:53:56.907 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.35 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Looking for text index metadata file, 7 of 0 total work units completed
-2026-12-04 04:53:56.908 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.351 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Looking for existing text index directories, 1 of 0 total work units completed
-2026-12-04 04:53:56.909 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.36 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Looking for text index with latest Solr and schema version, 2 of 0 total work units completed
-2026-12-04 04:53:56.942 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:47.477 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening text index. For large cases this may take several minutes., 6 of 0 total work units completed
-2026-12-04 04:54:55.366 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-WARNING: Local Solr server failed to respond to status requests.
-2026-12-04 04:54:55.367 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
+2026-12-04 08:53:49.583 org.sleuthkit.autopsy.keywordsearch.Server isLocalSolrRunning
+INFO: Solr server is running
+2026-12-04 08:53:49.607 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
+INFO: New Solr process PID: [24023]
+2026-12-04 08:53:49.607 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
 INFO: Starting local Solr SOLR8 server
-2026-12-04 04:54:55.368 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-INFO: Port [23,232] available, starting Solr
-2026-12-04 04:54:55.368 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-INFO: Starting Solr 8 server
-2026-12-04 04:54:55.368 org.sleuthkit.autopsy.keywordsearch.Server runLocalSolr8ControlCommand
-INFO: Setting Solr 8 directory: /opt/autopsy/autopsy-4.23.1/autopsy/solr
-2026-12-04 04:54:55.368 org.sleuthkit.autopsy.keywordsearch.Server runLocalSolr8ControlCommand
-INFO: Running Solr 8 command: [/opt/autopsy/autopsy-4.23.1/autopsy/solr/bin/autopsy-solr, start, -p, 23232] from /opt/autopsy/autopsy-4.23.1/autopsy/solr
-2026-12-04 04:54:55.369 org.sleuthkit.autopsy.keywordsearch.Server runLocalSolr8ControlCommand
-INFO: Finished running Solr 8 command
-2026-12-04 04:55:55.374 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
-WARNING: Local Solr server failed to respond to status requests.
-2026-12-04 04:55:55.375 org.sleuthkit.autopsy.keywordsearch.Server configureSolrConnection
-SEVERE: Local Solr server is not running
-2026-12-04 04:55:55.375 org.sleuthkit.autopsy.casemodule.Case openAppServiceCaseResources
-SEVERE: Solr Keyword Search Service failed to open case resources for StMarys_INC_2026_441
-java.util.concurrent.ExecutionException: org.sleuthkit.autopsy.appservices.AutopsyService$AutopsyServiceException: Failed to open or create core for /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-org.sleuthkit.autopsy.appservices.AutopsyService$AutopsyServiceException: Failed to open or create core for /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-org.sleuthkit.autopsy.keywordsearch.KeywordSearchModuleException: Unable to connect to Solr server Local keyword search service not yet running
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-org.sleuthkit.autopsy.keywordsearch.KeywordSearchModuleException: Local keyword search service not yet running
-	java.base/java.util.concurrent.FutureTask.report(FutureTask.java:122)
-	java.base/java.util.concurrent.FutureTask.get(FutureTask.java:191)
-	org.sleuthkit.autopsy.casemodule.Case.openAppServiceCaseResources(Case.java:2972)
-	org.sleuthkit.autopsy.casemodule.Case.open(Case.java:2288)
-	org.sleuthkit.autopsy.casemodule.Case.lambda$doOpenCaseAction$6(Case.java:2156)
-	java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-	java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-	java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:55.376 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:49.611 org.sleuthkit.autopsy.keywordsearch.Server isLocalSolrRunning
+INFO: Solr server is running
+2026-12-04 08:53:49.611 org.sleuthkit.autopsy.keywordsearch.Server startLocalSolr
+INFO: Local Solr SOLR8 server is already running
+2026-12-04 08:53:49.613 org.sleuthkit.autopsy.keywordsearch.Server isLocalSolrRunning
+INFO: Solr server is running
+2026-12-04 08:53:50.419 org.sleuthkit.autopsy.keywordsearch.Server$Collection <init>
+INFO: Using Solr document queue size = 30
+2026-12-04 08:53:50.478 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+INFO: Text index successfully opened, 7 of 0 total work units completed
+2026-12-04 08:53:50.479 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:55:55.376 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:50.479 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:55:55.378 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:50.484 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening Image Gallery databases...
-2026-12-04 04:55:55.514 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB setPragmas
+2026-12-04 08:53:50.623 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB setPragmas
 INFO: sqlite-jdbc version 3.49.1.0 loaded in native mode
-2026-12-04 04:55:55.55 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:50.666 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opened Image Gallery databases.
-2026-12-04 04:55:55.55 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:50.666 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:55:55.552 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
-INFO: Finished
-2026-12-04 04:55:55.553 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:50.669 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Retrieving images for case: autopsy.db...
-2026-12-04 04:55:55.553 org.sleuthkit.autopsy.casemodule.Case openAsCurrentCase
+2026-12-04 08:53:50.669 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+INFO: Finished
+2026-12-04 08:53:50.67 org.sleuthkit.autopsy.casemodule.Case openAsCurrentCase
 INFO: Opened StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653) in /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53 as the current case
-2026-12-04 04:55:55.553 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:50.67 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Opening all filesystems for image: Task3_Workstation_Image.dd...
-2026-12-04 04:55:55.738 org.sleuthkit.autopsy.commandlineingest.CommandLineManager openExistingCase
+2026-12-04 08:53:51.342 org.sleuthkit.autopsy.commandlineingest.CommandLineManager openExistingCase
 INFO: Opened case stmarys_inc_2026_441_20261204_043653
-2026-12-04 04:55:55.739 org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask analyze
-INFO: Starting ingest modules analysis for Task3_Workstation_Image.dd 
-2026-12-04 04:55:55.76 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Cyber Triage Malware Scanner, version = 1.0.0
-2026-12-04 04:55:55.763 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Central Repository, version = 4.23.1
-2026-12-04 04:55:55.766 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Data Source Integrity, version = 4.23.1
-2026-12-04 04:55:55.77 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = DJI Drone Analyzer, version = 4.23.1
-2026-12-04 04:55:55.774 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Embedded File Extractor, version = 4.23.1
-2026-12-04 04:55:55.775 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Encryption Detection, version = 4.23.1
-2026-12-04 04:55:55.779 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Extension Mismatch Detector, version = 4.23.1
-2026-12-04 04:55:55.784 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = File Type Identification, version = 4.23.1
-2026-12-04 04:55:55.788 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Hash Lookup, version = 4.23.1
-2026-12-04 04:55:55.788 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Interesting Files Identifier, version = 4.23.1
-2026-12-04 04:55:55.792 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Android Analyzer (aLEAPP), version = 4.23.1
-2026-12-04 04:55:55.792 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = iOS Analyzer (iLEAPP), version = 4.23.1
-2026-12-04 04:55:55.796 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = PhotoRec Carver, version = 7.0
-2026-12-04 04:55:55.8 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Picture Analyzer, version = 4.23.1
-2026-12-04 04:55:55.804 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Plaso, version = 4.23.1
-2026-12-04 04:55:55.808 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Virtual Machine Extractor, version = 4.23.1
-2026-12-04 04:55:55.812 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = YARA Analyzer, version = 4.23.1
-2026-12-04 04:55:55.813 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Keyword Search, version = 4.23.1
-2026-12-04 04:55:55.815 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Email Parser, version = 4.23.1
-2026-12-04 04:55:55.816 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader addFactory
-INFO: Found ingest module factory: name = Recent Activity, version = 4.23.1
-2026-12-04 04:55:55.846 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader getIngestModuleFactories
-INFO: Found ingest module factory: name = GPX Parser, version = 1.2
-2026-12-04 04:55:55.846 org.sleuthkit.autopsy.ingest.IngestModuleFactoryLoader getIngestModuleFactories
-INFO: Found ingest module factory: name = Android Analyzer, version = 4.23.1
-2026-12-04 04:55:55.948 org.sleuthkit.autopsy.corecomponents.DataContentViewerHex <init>
-INFO: Created HexView instance: org.sleuthkit.autopsy.corecomponents.DataContentViewerHex[,0,0,0x0,invalid,layout=javax.swing.GroupLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=java.awt.Dimension[width=100,height=58]]
-2026-12-04 04:55:56.249 org.sleuthkit.autopsy.contentviewers.MediaFileViewer <init>
-INFO: Created MediaView instance: org.sleuthkit.autopsy.contentviewers.MediaFileViewer[,0,0,0x0,invalid,layout=java.awt.CardLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=]
-2026-12-04 04:55:57.441 org.sleuthkit.autopsy.contentviewers.FileViewer <init>
-INFO: Created ApplicationContentViewer instance: org.sleuthkit.autopsy.contentviewers.FileViewer[,0,0,0x0,invalid,layout=javax.swing.OverlayLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=9,maximumSize=,minimumSize=,preferredSize=]
-2026-12-04 04:55:57.663 org.sleuthkit.autopsy.corecomponents.DataContentTopComponent <init>
-INFO: Created DataContentTopComponent instance: org.sleuthkit.autopsy.corecomponents.DataContentTopComponent[Data Content,0,0,0x0,invalid,layout=javax.swing.BoxLayout,alignmentX=0.0,alignmentY=0.0,border=,flags=256,maximumSize=,minimumSize=,preferredSize=]
-2026-12-04 04:55:57.75 org.sleuthkit.autopsy.ingest.IngestMonitor$MonitorTimerAction logMonitoredRootDirectory
-INFO: Monitoring disk space of /
-2026-12-04 04:55:57.754 org.sleuthkit.autopsy.ingest.IngestManager startIngestJob
-INFO: Starting ingest job 0 at 1796360157754
-2026-12-04 04:55:57.76 org.sleuthkit.autopsy.ingest.IngestPipelinesConfiguration getInstance
-INFO: Creating ingest module loader instance
-2026-12-04 04:55:57.969 org.sleuthkit.autopsy.recentactivity.SearchEngineURLQueryAnalyzer loadConfigFile
-INFO: Load successful
-2026-12-04 04:55:58.512 org.sleuthkit.autopsy.ingest.IngestManager startIngestJob
-SEVERE: Error starting Android Analyzer (aLEAPP) ingest module for job 0
-org.sleuthkit.autopsy.ingest.IngestModule$IngestModuleException: aLeapp module requires windows.
-	org.sleuthkit.autopsy.modules.leappanalyzers.ALeappAnalyzerIngestModule.startUp(ALeappAnalyzerIngestModule.java:110)
-	org.sleuthkit.autopsy.ingest.IngestPipeline$PipelineModule.startUp(IngestPipeline.java:418)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUpIngestModules(IngestPipeline.java:159)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUp(IngestPipeline.java:113)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipeline(IngestJobExecutor.java:259)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipelines(IngestJobExecutor.java:221)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUp(IngestJobExecutor.java:193)
-	org.sleuthkit.autopsy.ingest.IngestJob.start(IngestJob.java:235)
-	org.sleuthkit.autopsy.ingest.IngestManager.startIngestJob(IngestManager.java:630)
-	org.sleuthkit.autopsy.ingest.IngestManager.beginIngestJob(IngestManager.java:540)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.analyze(CommandLineIngestManager.java:554)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.run(CommandLineIngestManager.java:264)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:58.512 org.sleuthkit.autopsy.ingest.IngestJobExecutor logInfoMessage
-INFO: Finished all ingest tasks for tier 0 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
-2026-12-04 04:55:58.512 org.sleuthkit.autopsy.ingest.IngestManager startIngestJob
-SEVERE: Error starting iOS Analyzer (iLEAPP) ingest module for job 0
-org.sleuthkit.autopsy.ingest.IngestModule$IngestModuleException: iLeapp module requires windows.
-	org.sleuthkit.autopsy.modules.leappanalyzers.ILeappAnalyzerIngestModule.startUp(ILeappAnalyzerIngestModule.java:114)
-	org.sleuthkit.autopsy.ingest.IngestPipeline$PipelineModule.startUp(IngestPipeline.java:418)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUpIngestModules(IngestPipeline.java:159)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUp(IngestPipeline.java:113)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipeline(IngestJobExecutor.java:259)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipelines(IngestJobExecutor.java:221)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUp(IngestJobExecutor.java:193)
-	org.sleuthkit.autopsy.ingest.IngestJob.start(IngestJob.java:235)
-	org.sleuthkit.autopsy.ingest.IngestManager.startIngestJob(IngestManager.java:630)
-	org.sleuthkit.autopsy.ingest.IngestManager.beginIngestJob(IngestManager.java:540)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.analyze(CommandLineIngestManager.java:554)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.run(CommandLineIngestManager.java:264)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:58.512 org.sleuthkit.autopsy.ingest.IngestManager startIngestJob
-SEVERE: Error starting YARA Analyzer ingest module for job 0
-org.sleuthkit.autopsy.ingest.IngestModule$IngestModuleException: The YARA ingest module is only available on 64bit Windows.
-	org.sleuthkit.autopsy.modules.yara.YaraIngestModule.startUp(YaraIngestModule.java:89)
-	org.sleuthkit.autopsy.ingest.IngestPipeline$PipelineModule.startUp(IngestPipeline.java:418)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUpIngestModules(IngestPipeline.java:159)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUp(IngestPipeline.java:113)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipeline(IngestJobExecutor.java:259)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipelines(IngestJobExecutor.java:225)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUp(IngestJobExecutor.java:193)
-	org.sleuthkit.autopsy.ingest.IngestJob.start(IngestJob.java:235)
-	org.sleuthkit.autopsy.ingest.IngestManager.startIngestJob(IngestManager.java:630)
-	org.sleuthkit.autopsy.ingest.IngestManager.beginIngestJob(IngestManager.java:540)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.analyze(CommandLineIngestManager.java:554)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.run(CommandLineIngestManager.java:264)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:58.512 org.sleuthkit.autopsy.ingest.IngestManager startIngestJob
-SEVERE: Ingest job 0 could not be started
-2026-12-04 04:55:58.513 org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask analyze
-SEVERE: Android Analyzer (aLEAPP) ingest module startup error for Task3_Workstation_Image.dd
-org.sleuthkit.autopsy.ingest.IngestModule$IngestModuleException: aLeapp module requires windows.
-	org.sleuthkit.autopsy.modules.leappanalyzers.ALeappAnalyzerIngestModule.startUp(ALeappAnalyzerIngestModule.java:110)
-	org.sleuthkit.autopsy.ingest.IngestPipeline$PipelineModule.startUp(IngestPipeline.java:418)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUpIngestModules(IngestPipeline.java:159)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUp(IngestPipeline.java:113)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipeline(IngestJobExecutor.java:259)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipelines(IngestJobExecutor.java:221)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUp(IngestJobExecutor.java:193)
-	org.sleuthkit.autopsy.ingest.IngestJob.start(IngestJob.java:235)
-	org.sleuthkit.autopsy.ingest.IngestManager.startIngestJob(IngestManager.java:630)
-	org.sleuthkit.autopsy.ingest.IngestManager.beginIngestJob(IngestManager.java:540)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.analyze(CommandLineIngestManager.java:554)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.run(CommandLineIngestManager.java:264)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:58.513 org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask analyze
-SEVERE: iOS Analyzer (iLEAPP) ingest module startup error for Task3_Workstation_Image.dd
-org.sleuthkit.autopsy.ingest.IngestModule$IngestModuleException: iLeapp module requires windows.
-	org.sleuthkit.autopsy.modules.leappanalyzers.ILeappAnalyzerIngestModule.startUp(ILeappAnalyzerIngestModule.java:114)
-	org.sleuthkit.autopsy.ingest.IngestPipeline$PipelineModule.startUp(IngestPipeline.java:418)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUpIngestModules(IngestPipeline.java:159)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUp(IngestPipeline.java:113)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipeline(IngestJobExecutor.java:259)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipelines(IngestJobExecutor.java:221)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUp(IngestJobExecutor.java:193)
-	org.sleuthkit.autopsy.ingest.IngestJob.start(IngestJob.java:235)
-	org.sleuthkit.autopsy.ingest.IngestManager.startIngestJob(IngestManager.java:630)
-	org.sleuthkit.autopsy.ingest.IngestManager.beginIngestJob(IngestManager.java:540)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.analyze(CommandLineIngestManager.java:554)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.run(CommandLineIngestManager.java:264)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:58.513 org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask analyze
-SEVERE: YARA Analyzer ingest module startup error for Task3_Workstation_Image.dd
-org.sleuthkit.autopsy.ingest.IngestModule$IngestModuleException: The YARA ingest module is only available on 64bit Windows.
-	org.sleuthkit.autopsy.modules.yara.YaraIngestModule.startUp(YaraIngestModule.java:89)
-	org.sleuthkit.autopsy.ingest.IngestPipeline$PipelineModule.startUp(IngestPipeline.java:418)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUpIngestModules(IngestPipeline.java:159)
-	org.sleuthkit.autopsy.ingest.IngestPipeline.startUp(IngestPipeline.java:113)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipeline(IngestJobExecutor.java:259)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUpIngestModulePipelines(IngestJobExecutor.java:225)
-	org.sleuthkit.autopsy.ingest.IngestJobExecutor.startUp(IngestJobExecutor.java:193)
-	org.sleuthkit.autopsy.ingest.IngestJob.start(IngestJob.java:235)
-	org.sleuthkit.autopsy.ingest.IngestManager.startIngestJob(IngestManager.java:630)
-	org.sleuthkit.autopsy.ingest.IngestManager.beginIngestJob(IngestManager.java:540)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.analyze(CommandLineIngestManager.java:554)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.run(CommandLineIngestManager.java:264)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:58.513 org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask analyze
-SEVERE: Failed to analyze data source due to ingest job startup error
-2026-12-04 04:55:58.513 org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask run
-SEVERE: Error running ingest on data source 
-org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask$AnalysisStartupException: Error(s) during ingest module startup for Task3_Workstation_Image.dd
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.analyze(CommandLineIngestManager.java:593)
-	org.sleuthkit.autopsy.commandlineingest.CommandLineIngestManager$JobProcessingTask.run(CommandLineIngestManager.java:264)
-	java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-04 04:55:58.515 org.sleuthkit.autopsy.casemodule.Case closeCurrentCase
+2026-12-04 08:53:51.383 org.sleuthkit.autopsy.casemodule.Case closeCurrentCase
 INFO: Closing current case StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653) in /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53
-2026-12-04 04:55:58.516 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:51.383 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:55:58.516 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:51.383 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Closing case-specific application service resources...
-2026-12-04 04:55:58.516 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:51.383 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:55:58.517 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:51.384 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Finishing adding data to central repository database....
-2026-12-04 04:55:58.537 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:51.385 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:55:58.537 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:51.385 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:55:58.537 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:51.386 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:55:58.537 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:51.386 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:55:58.54 org.sleuthkit.autopsy.ingest.IngestJobExecutor logInfoMessage
-INFO: Scheduling ingest tasks for tier 1 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
-2026-12-04 04:55:58.54 org.sleuthkit.autopsy.ingest.IngestJobExecutor logInfoMessage
-INFO: Finished all ingest tasks for tier 1 of ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
-2026-12-04 04:55:58.54 org.sleuthkit.autopsy.ingest.IngestJobExecutor logInfoMessage
-INFO: Finished all ingest tasks for ingest job (data source = Task3_Workstation_Image.dd, data source object ID = 1, job ID = 0)
-2026-12-04 04:55:58.544 org.sleuthkit.autopsy.ingest.IngestManager finishIngestJob
-INFO: Ingest job 0 cancelled at 1796360158544
-2026-12-04 04:56:00.54 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:53.425 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:56:00.54 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
+2026-12-04 08:53:53.426 org.sleuthkit.autopsy.progress.LoggingProgressIndicator start
 INFO: Preparing...
-2026-12-04 04:56:00.54 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
+2026-12-04 08:53:53.426 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
 INFO: Shutting down image gallery controller for case StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653)
-2026-12-04 04:56:00.541 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB close
+2026-12-04 08:53:53.427 org.sleuthkit.autopsy.imagegallery.datamodel.DrawableDB close
 INFO: Closing the drawable.db
-2026-12-04 04:56:00.541 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
+2026-12-04 08:53:53.428 org.sleuthkit.autopsy.imagegallery.ImageGalleryController shutDown
 INFO: Completed shut down of image gallery controller for case StMarys_INC_2026_441 (stmarys_inc_2026_441_20261204_043653)
-2026-12-04 04:56:00.541 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
+2026-12-04 08:53:53.428 org.sleuthkit.autopsy.progress.LoggingProgressIndicator finish
 INFO: Finished
-2026-12-04 04:56:00.542 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:53.428 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Closing case database...
-2026-12-04 04:56:00.55 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:53.436 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Clearing case temp directory...
-2026-12-04 04:56:00.551 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
+2026-12-04 08:53:53.437 org.sleuthkit.autopsy.progress.LoggingProgressIndicator progress
 INFO: Switching log directory...
