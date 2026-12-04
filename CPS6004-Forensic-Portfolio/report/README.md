@@ -4,7 +4,7 @@ The source evidence archive and support pack are stored under `data/`. The analy
 
 ## Verified work
 
-- Ubuntu 24.04 forensic runner installed Wireshark/TShark 4.2.2, Sleuth Kit 4.12.1 CLI, Autopsy 4.23.1 and matching Sleuth Kit 4.15.0 Java/JNI bindings.
+- Ubuntu 24.04 forensic runner installed Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 CLI, Autopsy 4.23.1 and matching Sleuth Kit 4.15.0 Java/JNI bindings.
 - TShark analysed the original PCAPNG and generated capture metadata, protocol hierarchy, TCP conversations, DNS queries, endpoint packet lists, upload-flow summaries and a consolidated timeline.
 - Two genuine screenshots were captured from the Wireshark 4.2.2 GUI.
 - Sleuth Kit examined the reduced 32 MiB FAT16 disk image using `mmls`, `fsstat`, `fls` and `tsk_recover`; selected files were recovered into `results/recovered_files/`.
