@@ -11,14 +11,13 @@ The source evidence archive and support pack are stored under `data/`. The analy
 - Email headers and attachment were parsed and hashes were checked against the supplied manifest.
 - Memory findings are based on the supplied Volatility 3 triage export and notes. The raw 8 GB memory image is not included in the assessment archive.
 
-## Autopsy limitation
+## Autopsy results
 
-Autopsy 4.23.1 installation succeeded, but the command-line case/ingest attempt timed out with exit code 124 before a native `.aut` case was created. Therefore **no Autopsy ingest result or Autopsy GUI screenshot is claimed**. The disk findings in this portfolio are from Sleuth Kit CLI, not Autopsy. The limitation is recorded in:
+Autopsy 4.23.1 was installed with matching Sleuth Kit 4.15.0 JNI libraries. The latest verified case run created the native case `StMarys_INC_2026_441`, imported `Task3_Workstation_Image.dd` as data-source object ID 1 and completed ingest job 0. The Autopsy case database, `.aut` file, command outputs and logs are committed under `cases/`.
 
-- `results/60_autopsy_execution.txt`
-- `results/61_autopsy_add_datasource_console.txt`
-- `results/63_autopsy_platform_logs.txt`
-- `results/64_autopsy_case_inventory.txt`
+Autopsy's Data Source Integrity module calculated MD5 `ccd2c69180c6ce5057b3ef4d3b7bdf08`, SHA-1 `299613ab8b69294ae03e438ed086f7bc02fc15d1` and SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`. The SHA-256 matches the supplied evidence manifest. The ingest log records completion of both ingest tiers. It also records Linux limitations: Edge parsing is unavailable on the non-Windows runner and the Prefetch parser executable returned permission denied. These module limitations are stated in the report.
+
+The desktop GUI capture remains a separate check. No Autopsy GUI screenshot is claimed unless the actual visible application window is detected and captured. The two Wireshark screenshots are genuine application captures; support-pack parser images are not used as software screenshots.
 
 ## Key evidence outputs
 
@@ -36,8 +35,8 @@ Autopsy 4.23.1 installation succeeded, but the command-line case/ingest attempt 
 - [Wireshark C2 screenshot](../screenshots/Wireshark_C2_beacon_filter.png)
 - [Wireshark upload-endpoint screenshot](../screenshots/Wireshark_upload_endpoint_filter.png)
 
-## Latest Linux run
+## Latest verified work
 
-[GitHub Actions run 47167330704](https://github.com/RlM100always/shamim-vai-project/actions/runs/47167330704) completed the Wireshark, TShark, Sleuth Kit, email and hash steps successfully. The job is marked failed only because the Autopsy case/ingest step did not complete.
+The latest forensic run completed Wireshark/TShark analysis, Sleuth Kit examination, email/hash checks and Autopsy command-line ingest. The job's remaining failure was the desktop GUI screenshot step; it did not invalidate the completed native case or ingest. The current workflow retries the GUI launch with AWT explicitly set to non-headless mode, while preserving the completed ingest if GUI capture remains unavailable.
 
-The report draft is in [draft_report.md](draft_report.md). Do not describe this submission as having a successful Autopsy examination unless a later verified run creates a native case and application evidence.
+The report draft is in [draft_report.md](draft_report.md). The final Word/PDF build runs from the supplied DOCX template and includes the source appendices, tool outputs, case inventory and genuine screenshots only.
