@@ -159,6 +159,11 @@ jobs:
         run: |
           CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh
 
+      - name: Validate Autopsy script syntax
+        if: steps.dataset.outputs.available == 'true'
+        run: |
+          bash -n CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
+
       - name: Run Autopsy ingest and capture its GUI
         if: steps.dataset.outputs.available == 'true'
         run: |
