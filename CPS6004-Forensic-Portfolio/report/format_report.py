@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+import re
+import sys
+from pathlib import Path
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.shared import Cm, Inches, Pt, RGBColor
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.text.paragraph import Paragraph
+
+doc_path, logo_path, markdown_path = sys.argv[1:4]
+md = Path(markdown_path).read_text(encoding="utf-8")
+main = md.split("## References", 1)[0]
+main = re.sub(r"~~~[\s\S]*?~~~", "", main)
+word_count = len(re.findall(r"\b[\w’'-]+\b", main))
+
+doc = Document(doc_path)
+
+NAVY = "102B57"
+BLUE = "244D7A"
+TEAL = "2AAB9B"
+PALE = "EAF0F7"
+MID = "C3CEDB"
+WHITE = "FFFFFF"
+TEXT = "202833"
+
+def set_run(run, size=11, bold=False, color=TEXT, name="Times New Roman", italic=False):
+    run.font.name = name
+    run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), name)
+    run.font.size = Pt(size)
+    run.bold = bold
+    run.italic = italic
+    run.font.color.rgb = RGBColor.from_string(color)
+
+def add_page_field(paragraph, field):
+    run = paragraph.add_run()
+    begin = OxmlElement("w:fldChar")
+    begin.set(qn("w:fldCharType"), "begin")
+    instr = OxmlElement("w:instrText")
+    instr.set(qn("xml:space"), "preserve")
+    instr.text = field
+    separate = OxmlElement("w:fldChar")
+    separate.set(qn("w:fldCharType"), "separate")
+    text = OxmlElement("w:t")
+    text.text = "1"
+    end = OxmlElement("w:fldChar")
+    end.set(qn("w:fldCharType"), "end")
+    run._r.append(begin)
+    run._r.append(instr)
+    run._r.append(separate)
+    run._r.append(text)
+    run._r.append(end)
+    set_run(run, 8, color=BLUE)
+
+def add_bottom_rule(paragraph, color=NAVY, size=10):
+    p_pr = paragraph._p.get_or_add_pPr()
+    borders = OxmlElement("w:pBdr")
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), str(size))
+    bottom.set(qn("w:space"), "1")
+    bottom.set(qn("w:color"), color)
+    borders.append(bottom)
+    p_pr.append(borders)
+
+def shade(cell, fill):
+    tc_pr = cell._tc.get_or_add_tcPr()
+    shd = OxmlElement("w:shd")
+    shd.set(qn("w:fill"), fill)
+    tc_pr.append(shd)
+
+def set_cell_margins(cell, top=75, start=90, bottom=75, end=90):
+    tc = cell._tc
+    tc_pr = tc.get_or_add_tcPr()
+    tc_mar = tc_pr.first_child_found_in("w:tcMar")
+    if tc_mar is None:
+        tc_mar = OxmlElement("w:tcMar")
+        tc_pr.append(tc_mar)
+    for m, v in (("top", top), ("start", start), ("bottom", bottom), ("end", end)):
+        node = tc_mar.find(qn("w:" + m))
+        if node is None:
+            node = OxmlElement("w:" + m)
+            tc_mar.append(node)
+        node.set(qn("w:w"), str(v))
+        node.set(qn("w:type"), "dxa")
+
+def set_table_borders(table, color=MID, size=4):
+    tbl_pr = table._tbl.tblPr
+    borders = tbl_pr.first_child_found_in("w:tblBorders")
+    if borders is None:
+        borders = OxmlElement("w:tblBorders")
+        tbl_pr.append(borders)
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        tag = "w:" + edge
+        element = borders.find(qn(tag))
+        if element is None:
+            element = OxmlElement(tag)
+            borders.append(element)
+        element.set(qn("w:val"), "single")
+        element.set(qn("w:sz"), str(size))
+        element.set(qn("w:space"), "0")
+        element.set(qn("w:color"), color)
+
+def set_row_no_split(row):
+    tr_pr = row._tr.get_or_add_trPr()
+    if tr_pr.find(qn("w:cantSplit")) is None:
+        tr_pr.append(OxmlElement("w:cantSplit"))
+
+# Page setup and running header/footer. The first page is kept clean.
+for section in doc.sections:
+    section.page_width = Cm(21)
+    section.page_height = Cm(29.7)
+    section.top_margin = Cm(2.0)
+    section.bottom_margin = Cm(2.0)
+    section.left_margin = Cm(2.2)
+    section.right_margin = Cm(2.2)
+    section.header_distance = Cm(0.8)
+    section.footer_distance = Cm(0.8)
+    section.different_first_page_header_footer = True
+
+    hp = section.header.paragraphs[0]
+    hp.text = "CPS6004  |  DIGITAL FORENSICS AND CYBERCRIME INVESTIGATION PORTFOLIO"
+    hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    hp.paragraph_format.space_after = Pt(2)
+    for run in hp.runs:
+        set_run(run, 8, color=BLUE)
+
+    section.first_page_header.paragraphs[0].text = ""
+    fp = section.footer.paragraphs[0]
+    fp.text = "Page "
+    fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for run in fp.runs:
+        set_run(run, 8, color=BLUE)
+    add_page_field(fp, "PAGE")
+    section.first_page_footer.paragraphs[0].text = ""
+
+# Main document typography.
+normal = doc.styles["Normal"]
+normal.font.name = "Times New Roman"
+normal._element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+normal.font.size = Pt(11)
+normal.font.color.rgb = RGBColor.from_string(TEXT)
+normal.paragraph_format.line_spacing = 1.15
+normal.paragraph_format.space_after = Pt(6)
+
+for style_name, size in (("Heading 1", 16), ("Heading 2", 13), ("Heading 3", 11.5)):
+    style = doc.styles[style_name]
+    style.font.name = "Times New Roman"
+    style._element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+    style.font.size = Pt(size)
+    style.font.bold = True
+    style.font.color.rgb = RGBColor.from_string(NAVY if style_name != "Heading 3" else BLUE)
+    style.paragraph_format.space_before = Pt(12 if size >= 13 else 8)
+    style.paragraph_format.space_after = Pt(5)
+    style.paragraph_format.keep_with_next = True
+
+for paragraph in doc.paragraphs:
+    if paragraph.style.name.startswith("Heading"):
+        paragraph.paragraph_format.keep_with_next = True
+        continue
+    if paragraph.style.name.lower().find("source") >= 0 or paragraph.style.name.lower().find("verbatim") >= 0:
+        for run in paragraph.runs:
+            set_run(run, 8.5, color=TEXT, name="Courier New")
+        paragraph.paragraph_format.line_spacing = 1.0
+        paragraph.paragraph_format.space_after = Pt(2)
+        continue
+    paragraph.paragraph_format.line_spacing = 1.15
+    paragraph.paragraph_format.space_after = Pt(6)
+    if paragraph.text.strip():
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    for run in paragraph.runs:
+        set_run(run, 11, color=TEXT)
+
+# Start the cover before the first content paragraph, retaining the supplied
+# report template's styles and section properties.
+body = doc._element.body
+anchor = next(child for child in body if child.tag != qn("w:sectPr"))
+
+def insert_paragraph(text="", align=WD_ALIGN_PARAGRAPH.LEFT, size=11,
+                     bold=False, color=TEXT, before=0, after=6, italic=False):
+    element = OxmlElement("w:p")
+    anchor.addprevious(element)
+    paragraph = Paragraph(element, body)
+    paragraph.alignment = align
+    paragraph.paragraph_format.space_before = Pt(before)
+    paragraph.paragraph_format.space_after = Pt(after)
+    paragraph.paragraph_format.line_spacing = 1.0
+    if text:
+        run = paragraph.add_run(text)
+        set_run(run, size, bold=bold, color=color, italic=italic)
+    return paragraph
+
+# University wordmark taken from the supplied CPS6004 assessment brief.
+logo_p = insert_paragraph(align=WD_ALIGN_PARAGRAPH.CENTER, before=18, after=24)
+if Path(logo_path).exists():
+    logo_p.add_run().add_picture(logo_path, width=Inches(2.0))
+
+rule = insert_paragraph(after=24)
+add_bottom_rule(rule, NAVY, 10)
+
+insert_paragraph(
+    "CYBERCRIME AND DIGITAL FORENSICS",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=10, color=BLUE, after=40
+)
+insert_paragraph(
+    "Digital Forensics and Cybercrime\nInvestigation Portfolio",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=23, bold=True, color=NAVY, after=12
+)
+insert_paragraph(
+    "St Mary’s Renewables Ltd.  |  Case SMR-FOR26-0917",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=11, color=BLUE, after=18
+)
+accent = insert_paragraph(after=18)
+add_bottom_rule(accent, TEAL, 12)
+insert_paragraph("", after=52)
+
+insert_paragraph("SUBMISSION DETAILS", size=10, bold=True, color=NAVY, after=8)
+
+details = [
+    ("Assessment", "Digital Forensics and Cybercrime Investigation Portfolio"),
+    ("Module", "Cybercrime and Digital Forensics"),
+    ("Module code", "CPS6004"),
+    ("Module convenor", "Harshil Joshi"),
+    ("Student name", "[Enter student name]"),
+    ("Student ID", "[Enter student ID]"),
+    ("Submission date", "11 December 2026"),
+    ("Main report word count", f"{word_count:,} (excluding references and appendices)"),
+]
+cover_table = doc.add_table(rows=len(details), cols=2)
+anchor.addprevious(cover_table._tbl)
+cover_table.alignment = WD_TABLE_ALIGNMENT.CENTER
+cover_table.autofit = False
+cover_table.style = "Table Grid"
+for i, (label, value) in enumerate(details):
+    row = cover_table.rows[i]
+    row.cells[0].width = Inches(1.7)
+    row.cells[1].width = Inches(4.9)
+    row.cells[0].text = label
+    row.cells[1].text = value
+    for j, cell in enumerate(row.cells):
+        cell.width = Inches(1.7 if j == 0 else 4.9)
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+        set_cell_margins(cell)
+        if j == 0:
+            shade(cell, PALE)
+        for p in cell.paragraphs:
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.space_after = Pt(1)
+            p.paragraph_format.line_spacing = 1.0
+            for run in p.runs:
+                set_run(run, 9.5, bold=(j == 0), color=NAVY if j == 0 else TEXT)
+
+page_break = insert_paragraph(after=0)
+page_break.add_run().add_break(WD_BREAK.PAGE)
+
+# Format the report's evidence tables so columns use the available A4 width.
+width_map = {
+    2: [1.55, 5.05],
+    3: [1.25, 3.15, 2.20],
+    4: [1.05, 1.40, 2.25, 1.90],
+}
+for index, table in enumerate(doc.tables):
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    set_table_borders(table)
+    if index == 0:
+        continue
+    ncols = len(table.columns)
+    widths = width_map.get(ncols, [6.6 / ncols] * ncols)
+    for r_index, row in enumerate(table.rows):
+        set_row_no_split(row)
+        for c_index, cell in enumerate(row.cells):
+            cell.width = Inches(widths[c_index])
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            set_cell_margins(cell, top=65, start=75, bottom=65, end=75)
+            if r_index == 0:
+                shade(cell, NAVY)
+            elif r_index % 2 == 0:
+                shade(cell, "F4F7FA")
+            for paragraph in cell.paragraphs:
+                paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+                paragraph.paragraph_format.space_after = Pt(1)
+                paragraph.paragraph_format.line_spacing = 1.0
+                for run in paragraph.runs:
+                    set_run(run, 8.5, bold=(r_index == 0), color=WHITE if r_index == 0 else TEXT)
+    if table.rows:
+        tr_pr = table.rows[0]._tr.get_or_add_trPr()
+        header = OxmlElement("w:tblHeader")
+        header.set(qn("w:val"), "true")
+        tr_pr.append(header)
+
+# Keep appendix and reference sections on clean new pages.
+for paragraph in doc.paragraphs:
+    label = paragraph.text.strip().lower()
+    if label in ("appendices", "references") or label.startswith("appendix a."):
+        paragraph.paragraph_format.page_break_before = True
+
+# Keep screenshots within the text block; the cover logo remains at its set size.
+for shape in doc.inline_shapes:
+    if shape.width.inches > 3.2:
+        shape.width = Inches(6.2)
+
+doc.core_properties.title = "Digital Forensics and Cybercrime Investigation Portfolio"
+doc.core_properties.subject = "CPS6004 — St Mary's Renewables Ltd. case study"
+doc.save(doc_path)
+print(f"Formatted {doc_path}; main report word count: {word_count}")
