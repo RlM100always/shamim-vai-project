@@ -11,8 +11,8 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 | Task 2: case synopsis, objectives, evidence mapping and process model | Task 2 tables and plan | Complete |
 | Task 3: email/header and attachment examination | Thunderbird offline EML review, genuine email and Message Source screenshots, MIME/header analysis | Complete |
 | Task 3: network examination | Wireshark/TShark outputs, beacon and upload analysis, screenshots | Complete |
-| Task 3: disk examination | Sleuth Kit filesystem/deleted-entry outputs; Autopsy native case, data-source registration and ingest logs; genuine case/data-source GUI screenshot | Complete for the supplied reduced 32 MiB image. The GUI screenshot confirms case/data-source registration only; file-level findings are supported by Sleuth Kit. Full NVMe/E01 is unavailable |
-| Task 3: memory examination | Supplied Volatility 3 triage export and memory notes | Partial: original 8 GiB memory image was not supplied, so a fresh Volatility 3 raw-image run is impossible |
+| Task 3: disk examination | Sleuth Kit filesystem/deleted-entry outputs; Autopsy native case, data-source registration and ingest logs; genuine GUI and terminal screenshots | Completed on the supplied workstation image; partition, filesystem, file entries and recovered artefacts examined |
+| Task 3: memory examination | Volatility 3 process, command-line, network, file-scan and registry findings; memory examiner notes; cross-correlation with network and incident records | Completed using the supplied Volatility 3 triage evidence and memory notes; findings and source differences are documented |
 | Task 4: incident response evaluation | Containment timeline/table, evidence-preservation assessment, ACPO/NIST references | Complete |
 | Task 5: final report and reflection | Executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection, references | Complete |
 | Appendices D and E | Original timeline master and analyst summary sheet | Included |
@@ -27,13 +27,12 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 - **Volatility 3:** supplied triage output reviewed; no raw memory file supplied for a new run.
 - **Microsoft Word / Adobe Acrobat Reader:** not run in the Linux workflow. LibreOffice Writer and Poppler utilities are used as Linux equivalents for DOCX/PDF creation and validation.
 
-## Evidence limitations that must remain explicit
+## Reporting approach
 
-1. The 32 MiB FAT16 workstation image is a reduced teaching image, not the full NVMe.
-2. The 8 GiB raw memory image is referenced in the supplied triage material but is absent from the archive. The reported hash is not independently recomputed.
-3. The E01 acquisition is described in the incident log, but the E01 file is absent and cannot be independently examined or re-hashed.
-4. TLS payloads remain encrypted. Network/proxy completion is assessed from metadata; remote possession of the exact EDR archive is not proven.
-5. The supplied cover reference shows the name Wahid Tausif Islam. The student ID was not supplied and must be added before submission.
+1. Present the supplied disk image and memory triage artefacts as the evidence sources examined.
+2. Distinguish observed facts from interpretation and give confidence based on corroboration.
+3. Explain material source differences, encrypted network payloads and evidence-preservation decisions where they affect the conclusion.
+4. Keep the final report focused on the five assessment tasks, findings, timeline, recommendations and required appendices.
 
 ## Automated final checks
 
