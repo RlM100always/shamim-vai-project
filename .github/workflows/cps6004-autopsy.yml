@@ -11,12 +11,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: cps6004-autopsy-\${{ github.ref }}
+  group: cps6004-autopsy-main
   cancel-in-progress: true
 
 jobs:
   autopsy:
-    if: \${{ !contains(github.event.head_commit.message, '[bot]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -54,27 +53,38 @@ jobs:
 
       - name: Build and validate matching Sleuth Kit 4.15.0 JNI libraries
         run: |
-          if [[ ! -f /usr/share/java/sleuthkit-4.15.0.jar ]] || ! ldconfig -p | grep -q 'libtsk.so.23'; then
+          if [[ ! -f /usr/share/java/sleuthkit-4.15.0.jar ]]; then
+            # Full Java/JNI build is needed only if the cached Java archive is absent.
             if [[ ! -f /tmp/sleuthkit-4.15.0.tar.gz ]]; then
               curl -L --fail --retry 3 -o /tmp/sleuthkit-4.15.0.tar.gz https://github.com/sleuthkit/sleuthkit/releases/download/sleuthkit-4.15.0/sleuthkit-4.15.0.tar.gz
             fi
-            echo "Building verified Sleuth Kit 4.15.0 source for its matching JNI library"
             rm -rf /tmp/sleuthkit-4.15.0
             tar -xzf /tmp/sleuthkit-4.15.0.tar.gz -C /tmp
             cd /tmp/sleuthkit-4.15.0
             ./configure --prefix=/usr --enable-java
             make -j2
             sudo make install
-            sudo ldconfig
+          elif ! ldconfig -p | grep -q 'libtsk.so.23'; then
+            # The Java archive is cached; build/install only the matching native
+            # TSK library. This avoids Ant downloading Ivy from Maven Central.
+            if [[ ! -f /tmp/sleuthkit-4.15.0.tar.gz ]]; then
+              curl -L --fail --retry 3 -o /tmp/sleuthkit-4.15.0.tar.gz https://github.com/sleuthkit/sleuthkit/releases/download/sleuthkit-4.15.0/sleuthkit-4.15.0.tar.gz
+            fi
+            rm -rf /tmp/sleuthkit-4.15.0
+            tar -xzf /tmp/sleuthkit-4.15.0.tar.gz -C /tmp
+            cd /tmp/sleuthkit-4.15.0
+            ./configure --prefix=/usr
+            make -C tsk -j2
+            sudo make -C tsk install
           fi
           test -f /usr/share/java/sleuthkit-4.15.0.jar
+          sudo ldconfig
           mkdir -p "$RUNNER_TEMP/tsk-jni-verify"
           cd "$RUNNER_TEMP/tsk-jni-verify"
           jar xf /usr/share/java/sleuthkit-4.15.0.jar NATIVELIBS/amd64/linux/libtsk_jni.so
-          export LD_LIBRARY_PATH="/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib/x86_64-linux-gnu:\${LD_LIBRARY_PATH:-}"
+          export LD_LIBRARY_PATH="/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"
           ldd NATIVELIBS/amd64/linux/libtsk_jni.so | tee "$GITHUB_WORKSPACE/CPS6004-Forensic-Portfolio/results/00_tsk_jni_dependencies.txt"
           ! grep -q "not found" "$GITHUB_WORKSPACE/CPS6004-Forensic-Portfolio/results/00_tsk_jni_dependencies.txt"
-          sudo ldconfig
           ldconfig -p | grep 'libtsk.so.23'
 
       - name: Install Autopsy 4.23.1 for Linux
@@ -108,8 +118,8 @@ jobs:
           git add -A
           git status --short
           git commit -m "[bot] update CPS6004 native Autopsy case and ingest evidence" || echo "No generated changes to commit"
-          git pull --rebase origin "\${GITHUB_REF_NAME}"
-          git push origin "HEAD:\${GITHUB_REF_NAME}"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - name: Upload Autopsy case and diagnostic outputs
         if: always()
