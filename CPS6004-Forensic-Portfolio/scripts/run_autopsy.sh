@@ -429,6 +429,7 @@ SOLR_DIR="$(find /opt/autopsy -type d -path '*/autopsy/solr' -print -quit 2>/dev
 # Open the existing case in the real Autopsy desktop GUI and capture the
 # visible application window from inside the same Xvfb session.
 set +e
+# Pass the native .aut case file to the GUI launcher so the visible desktop opens the existing case.
 run_autopsy_gui 6 \
   "$SCREENSHOTS/Autopsy_case_open_in_gui.png" \
   "$RESULTS/75_autopsy_gui_startup.log" \
