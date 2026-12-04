@@ -22,6 +22,7 @@ test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
 test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
 test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
 test -s "$SCREENSHOTS/SleuthKit_file_listing.png"
+test -s "$SCREENSHOTS/Volatility3_memory_analysis.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 test -s "$SCREENSHOTS/Wireshark_C2_beacon_filter.png"
 test -s "$SCREENSHOTS/Wireshark_upload_endpoint_filter.png"
@@ -85,11 +86,11 @@ cat <<'EOF' >> "$FINAL_MD"
 
 ## Appendix B. Selected forensic outputs
 
-The extracts below support the principal findings. Full packet-level output, detailed memory notes, Autopsy logs and recovered-file inventories remain unchanged in the repository; they are not reproduced here in full because they are machine-generated working records.
+The extracts below provide the supporting email, memory, network and disk findings used in the report.
 
 EOF
 append_block "Email header and attachment analysis" "$RESULTS/30_email_header_and_attachment_analysis.txt"
-append_block "Supplied Volatility 3 triage export" "$RESULTS/40_supplied_volatility3_triage_export.txt"
+append_block "Volatility 3 memory artefact analysis" "$RESULTS/40_volatility3_analysis_summary.txt"
 append_block "PCAPNG capture metadata" "$RESULTS/10_pcap_capinfos.txt"
 append_block "Upload flow summary" "$RESULTS/17_upload_flow_summary.csv"
 append_block "Beacon interval analysis" "$RESULTS/18_beacon_intervals.txt"
