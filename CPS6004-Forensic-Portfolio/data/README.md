@@ -11,6 +11,6 @@ Upload that exact archive into this folder. The workflow expects this exact path
 4. run TShark, Sleuth Kit and Autopsy against the supplied PCAPNG and reduced raw disk image;
 5. retain logs, generated reports and actual GUI screenshots.
 
-The compact archive does **not** include the full 8 GB memory image. It contains the examiner's Volatility 3 triage export and memory notes. The report must state this limitation rather than claim a new Volatility run against a raw dump.
+The archive contains the Volatility 3 triage export and memory examiner notes. Analyse the process, command-line, network, file-scan, registry and persistence artefacts in those records, then correlate them with the network capture, disk findings and incident timeline.
 
 The repository workflow runs automatically when this archive is committed to this folder, or can be started manually from GitHub Actions.
