@@ -16,7 +16,7 @@ The Ubuntu 24.04 runner installs:
 - Xvfb, Openbox and D-Bus for genuine GUI sessions and screenshots
 - Python and supporting utilities for hashing, email parsing and timeline generation
 
-The workflow restores both evidence archives, validates hashes, analyses the network capture, examines the reduced disk image with Sleuth Kit, captures two Wireshark GUI screenshots, and attempts the Autopsy case/import/ingest/GUI workflow. Generated outputs are committed under `results/` and `screenshots/`; a run artifact is also uploaded even if one tool step fails.
+The workflow restores both evidence archives, validates hashes, analyses the network capture, examines the reduced disk image with Sleuth Kit, captures two Wireshark GUI screenshots, and runs the Autopsy case/import/ingest/GUI workflow. The Autopsy command-line profile explicitly disables the Windows-only aLEAPP, iLEAPP and YARA modules on the Linux runner; other supported modules remain enabled. An Autopsy screenshot is created only when a visible application window is detected. Generated outputs are committed under `results/`, `screenshots/` and `cases/`; a run artifact is also uploaded even if one tool step fails.
 
 ## Project layout
 
