@@ -23,8 +23,8 @@ if errors:
 
 markdown = md_path.read_text(encoding="utf-8")
 main = markdown.split("## References", 1)[0]
-main = re.sub(r"~~~[\\s\\S]*?~~~", "", main)
-word_count = len(re.findall(r"\\b[\\w’'-]+\\b", main))
+main = re.sub(r"~~~[\s\S]*?~~~", "", main)
+word_count = len(re.findall(r"\b[\w’'-]+\b", main))
 print(f"Main report word count: {word_count}/3000")
 if word_count > 3000:
     errors.append(f"Main report exceeds 3,000 words: {word_count}")
@@ -65,7 +65,7 @@ for name, caption in required_screenshots.items():
 pdf_text = subprocess.check_output(
     ["pdftotext", "-layout", str(pdf_path), "-"], text=True, errors="replace"
 )
-pages_text = pdf_text.split("\\f")
+pages_text = pdf_text.split("\f")
 appendix_page_index = next(
     (i for i, page in enumerate(pages_text) if "Appendices" in page and "Appendix A" in page),
     None,
@@ -74,7 +74,7 @@ if appendix_page_index is None:
     errors.append("Could not locate the start of appendices in the rendered PDF.")
     appendix_page_index = len(pages_text)
 
-main_pdf_text = "\\f".join(pages_text[:appendix_page_index])
+main_pdf_text = "\f".join(pages_text[:appendix_page_index])
 for caption in required_screenshots.values():
     if caption not in main_pdf_text:
         errors.append(f"Rendered PDF is missing main-body figure caption: {caption}")
@@ -92,7 +92,7 @@ image_listing = subprocess.check_output(
 )
 image_pages = []
 for line in image_listing.splitlines():
-    match = re.match(r"^\\s*(\\d+)\\s+\\d+\\s+(image|smask)\\s+", line)
+    match = re.match(r"^\s*(\d+)\s+\d+\s+(image|smask)\s+", line)
     if match and match.group(2) == "image":
         image_pages.append(int(match.group(1)))
 main_screenshot_pages = [p for p in image_pages if 2 <= p < appendix_page_index + 1]
@@ -106,7 +106,7 @@ if len(main_screenshot_pages) < 6:
 # is allowed to contain less extracted text because the image carries evidence.
 image_page_set = set(main_screenshot_pages)
 for page_number, page in enumerate(pages_text[1:appendix_page_index], start=2):
-    cleaned = re.sub(r"CPS6004.*?PORTFOLIO|Page \\d+", "", page, flags=re.I | re.S)
+    cleaned = re.sub(r"CPS6004.*?PORTFOLIO|Page \d+", "", page, flags=re.I | re.S)
     if len(cleaned.strip()) < 100 and page_number not in image_page_set:
         errors.append(f"Main-report page {page_number} is blank or contains only an orphan fragment.")
 
@@ -120,7 +120,7 @@ if len(nonempty_tables) < 5:
     errors.append(f"Expected at least five populated Word tables; found {len(nonempty_tables)}")
 
 info = subprocess.check_output(["pdfinfo", str(pdf_path)], text=True, errors="replace")
-pages_match = re.search(r"^Pages:\\s+(\\d+)", info, re.M)
+pages_match = re.search(r"^Pages:\s+(\d+)", info, re.M)
 if not pages_match:
     errors.append("Could not read PDF page count.")
 else:
