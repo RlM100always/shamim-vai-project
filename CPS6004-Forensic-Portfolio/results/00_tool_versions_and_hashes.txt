@@ -1,13 +1,13 @@
 CPS6004 Linux forensic execution
-2026-12-03T17:54:06+00:00
+2026-12-04T04:20:40+00:00
 
 Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
 TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
-The Sleuth Kit ver 4.12.1
-The Sleuth Kit ver 4.12.1
-The Sleuth Kit ver 4.12.1
+The Sleuth Kit ver 4.15.0
+The Sleuth Kit ver 4.15.0
+The Sleuth Kit ver 4.15.0
 
 Dataset source hashes:
 Task3_Network_Capture.pcapng: OK

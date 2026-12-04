@@ -1,7 +1,23 @@
 Autopsy executable: /opt/autopsy/autopsy-4.23.1/bin/autopsy
 Autopsy package version: 4.23.1 (release archive SHA-256 verified during installation)
+Disk image: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/work/dataset/CPS6004_Assessment1_St Marys_Dataset/Task3_Workstation_Image.dd
+Disk image size: 33554432 bytes
 openjdk version "17.0.21.1" 2026-11-17
 OpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)
 OpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
-Autopsy case creation and data-source add exit code: 124
-Autopsy ingest did not finish (exit 124); checking whether the native case and source were created before timeout.
+LD_LIBRARY_PATH=/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib/x86_64-linux-gnu:/usr/lib/jni:/usr/lib/x86_64-linux-gnu/jni:
+	libvmdk.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvmdk.so.1
+	libvmdk.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libvmdk.so
+	libvhdi.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libvhdi.so.1
+	libvhdi.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libvhdi.so
+	libtsk_jni.so.0 (libc6,x86-64) => /lib/libtsk_jni.so.0
+	libtsk_jni.so (libc6,x86-64) => /lib/libtsk_jni.so
+	libtsk.so.23 (libc6,x86-64) => /lib/libtsk.so.23
+	libtsk.so.19 (libc6,x86-64) => /lib/x86_64-linux-gnu/libtsk.so.19
+	libtsk.so (libc6,x86-64) => /lib/libtsk.so
+	libewf.so.2 (libc6,x86-64) => /lib/x86_64-linux-gnu/libewf.so.2
+	libewf.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libewf.so
+	libafflib.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so.0
+	libafflib.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so
+Autopsy command-line profile probe exit code: 124
+Autopsy command-line startup did not complete the profile-list test; see results/61-67 and diagnostic screenshot.
