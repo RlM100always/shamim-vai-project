@@ -30,10 +30,27 @@ export AUTOPSY_BIN USERDIR RESULTS SCREENSHOTS CASES CASE_NAME IMAGE
   java -version 2>&1
 } | tee "$RESULTS/60_autopsy_execution.txt"
 
-# Verify that Autopsy's own command-line option processor is alive before
-# creating a case. This lightweight operation does not touch the evidence.
+# Run each Autopsy task in a fresh Xvfb + D-Bus session with a lightweight
+# window manager. NetBeans/Swing startup can stall in a bare Xvfb session.
+run_autopsy() {
+  local minutes="$1"
+  shift
+  timeout --signal=TERM --kill-after=30s "${minutes}m" dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+    openbox --sm-disable >/tmp/cps6004-openbox.log 2>&1 &
+    wm_pid=$!
+    sleep 2
+    "$@"
+  ' _ "$@"
+}
+
+# Lightweight test of Autopsy's own CLI option processor, without opening
+# evidence or creating a case. Capture a screenshot and JVM thread dump if it
+# has not returned after three minutes.
 set +e
-timeout --signal=TERM --kill-after=30s 7m xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+timeout --signal=TERM --kill-after=30s 7m dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  openbox --sm-disable >/tmp/cps6004-openbox-probe.log 2>&1 &
+  wm_pid=$!
+  sleep 2
   "$AUTOPSY_BIN" --userdir "$USERDIR" --listAllIngestProfiles > "$RESULTS/61_autopsy_cli_probe.txt" 2>&1 &
   pid=$!
   for i in $(seq 1 90); do
@@ -56,7 +73,7 @@ probe_rc=$?
 set -e
 echo "Autopsy command-line profile probe exit code: $probe_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
 if [[ "$probe_rc" -ne 0 ]] || ! grep -q "Ingest profile list complete" "$RESULTS/61_autopsy_cli_probe.txt"; then
-  echo "Autopsy command-line startup did not complete the profile-list test; see results/61-65 and screenshot diagnostic." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  echo "Autopsy command-line startup did not complete the profile-list test; see results/61-67 and diagnostic screenshot." | tee -a "$RESULTS/60_autopsy_execution.txt"
   find "$USERDIR" -type f \( -name 'messages.log' -o -name '*.log' \) -print 2>/dev/null | head -n 100 > "$RESULTS/66_autopsy_log_inventory.txt" || true
   while IFS= read -r log; do
     [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 500 "$log"; }
@@ -64,11 +81,9 @@ if [[ "$probe_rc" -ne 0 ]] || ! grep -q "Ingest profile list complete" "$RESULTS
   exit 10
 fi
 
-# Create a native Autopsy case in its own short command. A successful return
-# and the .aut file are both required before the disk image is added.
+# Create a native Autopsy case in its own command.
 set +e
-timeout --signal=TERM --kill-after=30s 10m xvfb-run -a -s "-screen 0 1600x1000x24" \
-  "$AUTOPSY_BIN" --userdir "$USERDIR" --createCase --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+run_autopsy 10 "$AUTOPSY_BIN" --userdir "$USERDIR" --createCase --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
   > "$RESULTS/68_autopsy_create_case_console.txt" 2>&1
 create_rc=$?
 set -e
@@ -85,12 +100,10 @@ fi
 CASE_DIR="$(dirname "$CASE_FILE")"
 echo "Autopsy native case: $CASE_FILE" | tee -a "$RESULTS/60_autopsy_execution.txt"
 
-# Add the disk image to the native case. Autopsy's ADD_DATA_SOURCE command
-# registers the image and prepares its data-source content; ingest is a
-# separate operation below.
+# Add the disk image to the case. This step registers and processes the data
+# source; ingest modules are started separately below.
 set +e
-timeout --signal=TERM --kill-after=30s 20m xvfb-run -a -s "-screen 0 1600x1000x24" \
-  "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+run_autopsy 20 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
   --addDataSource --dataSourcePath="$IMAGE" \
   > "$RESULTS/71_autopsy_add_datasource_console.txt" 2>&1
 add_rc=$?
@@ -101,29 +114,25 @@ if [[ "$add_rc" -ne 0 ]]; then
   exit 12
 fi
 
-# Ask Autopsy for its own data-source object ID, then run the default ingest
-# profile against that object ID.
+# Retrieve the data-source object ID from Autopsy's own case output.
 set +e
-timeout --signal=TERM --kill-after=30s 5m xvfb-run -a -s "-screen 0 1600x1000x24" \
-  "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+run_autopsy 5 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
   --listAllDataSources > "$RESULTS/72_autopsy_list_datasources_console.txt" 2>&1
 list_rc=$?
 set -e
 echo "Autopsy list-data-sources exit code: $list_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-if [[ "$list_rc" -ne 0 ]]; then
-  exit 13
-fi
+if [[ "$list_rc" -ne 0 ]]; then exit 13; fi
 find "$CASE_DIR" -type f -path '*/Command Output/*' -print > "$RESULTS/73_autopsy_command_output_inventory.txt" || true
-DS_ID="$(grep -Rho '"@dataSourceObjectId"[[:space:]]*:[[:space:]]*"[0-9]+"' "$CASE_DIR/Command Output" 2>/dev/null | head -n1 | grep -o '[0-9]\+' || true)"
+DS_ID="$(grep -Rho '"@dataSourceObjectId"[[:space:]]*:[[:space:]]*"[0-9]+"' "$CASE_DIR/Command Output" 2>/dev/null | head -n1 | sed -E 's/.*"([0-9]+)"/\1/' || true)"
 if [[ -z "$DS_ID" ]]; then
   echo "Autopsy did not return a data-source object ID; cannot run ingest." | tee -a "$RESULTS/60_autopsy_execution.txt"
   exit 14
 fi
 echo "Autopsy data-source object ID: $DS_ID" | tee -a "$RESULTS/60_autopsy_execution.txt"
 
+# Run the default ingest profile on the registered disk image.
 set +e
-timeout --signal=TERM --kill-after=60s 45m xvfb-run -a -s "-screen 0 1600x1000x24" \
-  "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
+run_autopsy 45 "$AUTOPSY_BIN" --userdir "$USERDIR" --caseName="$CASE_NAME" --caseBaseDir="$CASES" \
   --runIngest --dataSourceObjectId="$DS_ID" \
   > "$RESULTS/74_autopsy_ingest_console.txt" 2>&1
 ingest_rc=$?
@@ -136,13 +145,16 @@ else
 fi
 
 # Open the native case in the actual Autopsy desktop UI and capture the
-# application window. The screenshot is retained even when ingest fails.
+# application window even if ingest reports a problem.
 set +e
-timeout --signal=TERM --kill-after=30s 6m xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+timeout --signal=TERM --kill-after=30s 6m dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  openbox --sm-disable >/tmp/cps6004-openbox-gui.log 2>&1 &
+  wm_pid=$!
+  sleep 2
   "$AUTOPSY_BIN" --userdir "$USERDIR" "$CASE_FILE" > "$RESULTS/75_autopsy_gui_startup.log" 2>&1 &
   pid=$!
   window=""
-  for i in $(seq 1 120); do
+  for i in $(seq 1 150); do
     window=$(wmctrl -l 2>/dev/null | grep -i autopsy | head -n1 | awk "{print \$1}" || true)
     if [[ -n "$window" ]]; then break; fi
     if ! kill -0 "$pid" 2>/dev/null; then break; fi
@@ -164,12 +176,7 @@ timeout --signal=TERM --kill-after=30s 6m xvfb-run -a -s "-screen 0 1600x1000x24
 gui_rc=$?
 set -e
 echo "Autopsy GUI capture exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
-if [[ "$gui_rc" -ne 0 ]]; then
-  exit 15
-fi
+if [[ "$gui_rc" -ne 0 ]]; then exit 15; fi
 
-# Save a fresh inventory and ingest status for the report.
 find "$CASE_DIR" -maxdepth 5 -type f -printf '%P\t%s bytes\n' | sort > "$RESULTS/78_autopsy_case_inventory.txt"
-if [[ "$ingest_rc" -ne 0 ]]; then
-  exit 16
-fi
+if [[ "$ingest_rc" -ne 0 ]]; then exit 16; fi
