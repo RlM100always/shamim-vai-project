@@ -7,6 +7,9 @@ mkdir -p "$OUT"
 test -f "$PCAP"
 export PCAP OUT
 xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  openbox --sm-disable >/tmp/cps6004-wireshark-openbox.log 2>&1 &
+  wm_pid=$!
+  sleep 2
   wireshark -r "$PCAP" -Y "ip.addr == 203.0.113.44" >/tmp/wireshark-session.log 2>&1 &
   app_pid=$!
   window=""
