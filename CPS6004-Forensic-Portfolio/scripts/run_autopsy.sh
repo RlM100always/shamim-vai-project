@@ -230,7 +230,7 @@ if [[ "$probe_rc" -ne 0 ]] || ! grep -q "Ingest profile list complete" "$RESULTS
   while IFS= read -r log; do
     [[ -f "$log" ]] && { echo "===== $log ====="; tail -n 500 "$log"; }
   done < "$RESULTS/66_autopsy_log_inventory.txt" > "$RESULTS/67_autopsy_platform_logs.txt" 2>&1 || true
-  exit 10
+  echo "Continuing to native case validation; the actual case and ingest commands determine success." | tee -a "$RESULTS/60_autopsy_execution.txt"
 fi
 
 # Reuse the native case if a previous verified run already created one.
