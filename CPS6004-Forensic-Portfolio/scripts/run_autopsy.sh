@@ -195,7 +195,7 @@ run_autopsy_gui() {
     fi
 
     # Return to Data Sources and capture the registered raw-image entry again
-    # after navigating the application's left-hand evidence tree.
+    # after navigating the left-hand evidence tree.
     xdotool mousemove 82 126 click 1 || true
     xdotool key --clearmodifiers Right || true
     sleep 5
