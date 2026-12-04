@@ -37,7 +37,7 @@ A hostname error in the evidence register was corrected by a signed, timestamped
 
 ## Task 2 – Case Review and Investigation Plan
 
-The case description records a supplier-themed email followed by an opened HTML attachment, contact with an unapproved review domain, hidden PowerShell, scheduled-task persistence, repeated encrypted connections, access to confidential North Sea tender material, archive creation and a large outbound transfer. It leaves two central questions: whether the upload probably completed and whether containment preserved evidence. The investigation concerns WS-LPATEL and the North Sea Array Expansion tender. Objectives are to identify initial access, reconstruct execution/persistence, determine what was staged, assess the outbound transfer and evaluate response actions. Known-good services and unrelated alerts are tested rather than automatically treated as malicious.
+The case concerns WS-LPATEL and the North Sea Array Expansion tender. Supplied records describe a supplier-themed email, HTML review page, hidden PowerShell, scheduled-task persistence, repeated encrypted connections, access to tender files, archive creation and outbound transfer. The investigation tests initial access, execution and persistence, staged data, transfer completion and evidence preservation. Known-good services and unrelated alerts are checked rather than presumed malicious.
 
 Sources include MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1, DLP01, EDR-SRV1, IDP01 and FIREWALL-EDGE1. The workstation used wired address 10.24.16.57 and Wi-Fi address 10.24.17.57; both interfaces matter to containment.
 
@@ -65,7 +65,7 @@ The plan preserves originals, hashes verified copies, correlates sources and tes
 
 Network, proxy, DNS and DLP logs use UTC; memory notes and incident-response logs use BST (UTC+1). The email Date header is BST and Received headers are UTC. The chronology is shown in BST, with source conflicts retained.
 
-The examination used GNU coreutils 9.7 and HashMyFiles 2.52 for hashes, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1. Thunderbird [7] was used for offline EML review; Python cross-checked MIME headers and the decoded attachment. No mailbox was connected. The supplied Volatility 3 export and memory notes were reviewed, but the raw 8 GiB image was not supplied for a new run. The method follows NIST SP 800-86 [1].
+Tools were GNU coreutils 9.7, HashMyFiles 2.52, Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0, Autopsy 4.23.1 and Thunderbird [7]. Python cross-checked MIME headers and attachment decoding. Thunderbird was offline; no mailbox was connected. The supplied Volatility 3 triage export and memory notes were reviewed; the raw 8 GiB image was unavailable for a new run. The method follows NIST SP 800-86 [1].
 
 
 ## Task 3 – Forensic Analysis and Correlation
@@ -88,7 +88,7 @@ The 512-byte HTML attachment links to secure-greengrid.example/review?ref=RNL-48
 
 The PCAPNG contains 34,857 packets; 34,794 are truncated by its 128-byte snap length. TLS application data remains encrypted, limiting payload inspection.
 
-Twelve short TLS sessions to 203.0.113.44:443 occur between 08:51:04 and 09:46:07 BST. Their mean interval is 300.27 seconds (range 295–308). The first nine use wired IP 10.24.16.57 and the last three use Wi-Fi IP 10.24.17.57. DNS maps the endpoint to telemetry-sync.example; supplied memory triage links it to powershell.exe PID 6124 and the recovered script fragment. The timing and cross-source correlation support a high-confidence C2-like interpretation, although the encrypted commands cannot be read from the PCAP. One network-log annotation also conflicts with its timestamp: a connection marked `connection-established-before-port-quarantine` is timestamped 08:31:09 UTC (09:31:09 BST), seven seconds after the 09:31:02 BST wired-port quarantine recorded in the incident log. The PCAP contains the same flow start. This is retained as an unresolved source inconsistency; the annotation is not treated as proof that the connection pre-dated quarantine.
+Twelve TLS sessions to 203.0.113.44:443 ran from 08:51:04 to 09:46:07 BST at a mean interval of 300.27 seconds (range 295–308). The first nine used wired IP 10.24.16.57; the last three used Wi-Fi IP 10.24.17.57. DNS maps the endpoint to telemetry-sync.example, and supplied triage links it to powershell.exe PID 6124 and the recovered script fragment. This timing and correlation support high-confidence C2-like activity; TLS commands remain unreadable. One network-log annotation says the connection preceded quarantine, but its timestamp is 08:31:09 UTC (09:31:09 BST), seven seconds after the 09:31:02 BST wired-port quarantine. The PCAP shows the same flow start. This conflict remains unresolved and does not prove pre-quarantine traffic.
 
 **Figure 4. Wireshark 4.2.2: display filter for the C2 endpoint 203.0.113.44.**
 
@@ -102,7 +102,7 @@ The file-sharing destination vaultshare-files.example resolves to 192.0.2.145. T
 | VS-7782, wired | 09:17:18–09:19:07 | 16,143,832 | Resume header, FIN and proxy HTTP 200 |
 | VS-7790, Wi-Fi | 09:34:11–09:34:44 | 2,097,152 | DLP reset/block |
 
-The wired sessions total 48,649,688 bytes, matching the 09:20:05 BST DLP alert. EDR records a 48,371,944-byte archive; the 277,744-byte difference may reflect transport overhead or retransmissions, not proof of remote file contents. The first session reset; the resumed second ended with FIN and proxy HTTP 200, supporting probable network/proxy completion. Remote possession of a file matching the EDR hash remains unconfirmed because TLS is encrypted and no remote receipt/hash exists. The first DLP alert was alert-only.
+The wired sessions total 48,649,688 bytes, matching the 09:20:05 BST DLP alert. EDR records a 48,371,944-byte archive; the 277,744-byte difference may reflect transport overhead or retransmissions. VS-7781 reset; resumed VS-7782 ended with FIN and proxy HTTP 200, supporting probable network/proxy completion. TLS encryption and the absence of a remote receipt/hash mean remote possession is unconfirmed. The first DLP alert was alert-only.
 
 A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing wired-only quarantine was insufficient. The LAB-ENG07 alert was later linked to an approved test service; the legitimate supplier portal at 198.51.100.201 is separate from the phishing infrastructure.
 
@@ -144,13 +144,13 @@ The deleted script entry is named YNC.PS1 because its first character is missing
 
 ## Task 4 – Incident Response Evaluation
 
-The DLP policy detected encrypted archive uploads but initially ran in alert-only mode. The first wired transfer had started before the 09:20:05 BST alert, so detection did not prevent it. Confidential archive uploads to unapproved services should be blocked or held for approval, with controlled exceptions.
+DLP detected encrypted archive uploads but was initially alert-only. The first wired transfer had begun before the 09:20:05 BST alert, so it was not prevented. Unapproved confidential archive uploads should be blocked or held for approval.
 
-Only the wired port was first quarantined. Wi-Fi renewed its lease and transferred 2 MiB before DLP reset it. Isolation should be confirmed across wired, Wi-Fi, VPN and other interfaces.
+Only the wired port was quarantined. Wi-Fi renewed its lease and transferred 2 MiB before DLP reset it. Containment must cover wired, Wi-Fi, VPN and other interfaces.
 
-PowerShell termination, script quarantine and task deletion preceded memory acquisition, reducing volatile evidence. Where safe, preserve scripts, hashes and volatile data first. This follows ACPO principles on avoiding alteration, competent access and audit trails [3].
+PowerShell termination, script quarantine and task deletion preceded memory acquisition, reducing volatile evidence. Where safe, preserve memory, scripts and hashes first, consistent with ACPO principles [3].
 
-Later actions were stronger: sessions were revoked, the password reset and all-adapter EDR containment applied. Memory was acquired before shutdown; NVMe imaging used a hardware write blocker and passed verification. A hostname error in the evidence register was corrected by a signed amendment while retaining the original. The broad file-sharing block also affected a supplier portal, so emergency rules need approval, time limits and rollback. This fits NIST SP 800-61 Rev. 3's wider risk-management approach [2].
+Later, sessions were revoked, the password reset and all-adapter EDR containment applied. Memory was acquired before shutdown; NVMe imaging used a hardware write blocker and passed verification. A hostname error in the evidence register was corrected by signed amendment, retaining the original. A broad file-sharing block affected a supplier portal but was narrowed after review. Emergency rules need approval, time limits and rollback. This follows NIST SP 800-61 Rev. 3 [2].
 
 | Time (BST) | Action | Outcome and forensic impact | Evaluation |
 |---|---|---|---|
@@ -163,9 +163,7 @@ Later actions were stronger: sessions were revoked, the password reset and all-a
 | 10:28–11:41 | NVMe E01 imaging | Hardware write blocker; verification passed | Retain image and verification records |
 
 
-The incident log also records that a broad newly registered file-sharing block later affected an established supplier portal. The rule was narrowed after review. Emergency controls should be specific, time-limited and monitored for business impact, with a named approver and rollback path. The signed evidence-register amendment retained the original entry and provides a better audit trail than a silent edit.
-
-The response broadly follows the containment, eradication and recovery aims in NIST SP 800-61 Rev. 3 [2], but the alert-only DLP policy and wired-only isolation were inadequate. The main improvement is a preservation checklist: export volatile EDR telemetry, acquire memory, preserve scripts and task definitions, hash the copies, then terminate or quarantine where safe. If immediate containment cannot wait, the responder should record why, what changed and which artefacts may have been lost.
+The response follows NIST SP 800-61 Rev. 3 [2], but alert-only DLP and wired-only isolation were inadequate. The key improvement is a preservation checklist: export volatile EDR data, acquire memory, preserve scripts and task definitions, and hash copies before remediation where safe. If immediate containment cannot wait, record the reason, changes made and evidence potentially lost.
 
 
 ## Task 5 – Reporting and Reflection
@@ -207,9 +205,9 @@ The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell 
 
 ### 7.3 Ethical and Legal Reflection
 
-Although this is a synthetic training case, the report applies live-investigation safeguards. Collection should have an approved purpose and legal basis, remain proportionate, and exclude unrelated personal material. Access and retention should be restricted. UK GDPR Article 5 requires data minimisation, accuracy, storage limitation, integrity and confidentiality [4]; the Data Protection Act 2018 supplements the framework [5]. No unrelated personal data or bearer tokens are reproduced.
+This synthetic case still requires proportionate collection, an approved purpose and legal basis, restricted access and retention, and exclusion of unrelated personal data. UK GDPR Article 5 principles include minimisation, accuracy, storage limitation, integrity and confidentiality; the Data Protection Act 2018 supplements the framework [4][5].
 
-Facts remain separate from interpretation. The deleted disk-image script is an inert marker, not the EDR-quarantined script. Memory and task records contain timestamp/PID conflicts. The 32 MiB image is not the full NVMe; the original 8 GiB memory image and remote cloud receipt were not supplied. The conclusion is probable network/proxy completion, not proven remote possession. Professional conduct requires impartial language, complete notes and clear disclosure of tool limits; these limits should be preserved in any later review, without attributing intent to the user.
+The report separates facts from interpretation and does not attribute intent. YNC.PS1 is an inert marker, not the EDR-quarantined script. Timestamp/PID conflicts remain. The 32 MiB image is not the full NVMe; raw memory and remote receipt were unavailable. The conclusion is probable network/proxy completion, not proven remote possession. These limits must remain visible in later review.
 
 
 
