@@ -63,70 +63,51 @@ append_block() {
 
 # Appendices
 
-## Appendix A. Evidence integrity and toolchain
+## Appendix A. Evidence integrity and tool provenance
+
+Full raw tool transcripts, packet extracts, machine-readable CSVs and the native Autopsy case are retained in the project evidence repository. This appendix contains selected verification records relevant to the report.
 
 EOF
 } >> "$FINAL_MD"
 
-append_block "Archive MD5/SHA-256 verification" "$RESULTS/05_archive_hashes.txt"
-append_block "Tool versions, source hashes and working-copy verification" "$RESULTS/00_tool_versions_and_hashes.txt"
-append_block "HashMyFiles publisher, binary integrity and native Windows execution" "$RESULTS/32_hashmyfiles_tool_integrity.txt"
-append_block "HashMyFiles GUI engine output" "$RESULTS/33_hashmyfiles_command_output.txt"
-append_block "HashMyFiles source and working-copy CSV" "$RESULTS/34_hashmyfiles_results.csv"
-append_block "Thunderbird offline EML review" "$RESULTS/31_thunderbird_execution.txt"
+append_block "Original archive integrity verification" "$RESULTS/05_archive_hashes.txt"
+append_block "Tool versions and source/working-copy hash verification" "$RESULTS/00_tool_versions_and_hashes.txt"
+append_block "HashMyFiles publisher and executable provenance" "$RESULTS/32_hashmyfiles_tool_integrity.txt"
+append_block "HashMyFiles native GUI run output" "$RESULTS/33_hashmyfiles_command_output.txt"
+append_block "HashMyFiles source and working-copy results" "$RESULTS/34_hashmyfiles_results.csv"
+append_block "Thunderbird offline review record" "$RESULTS/31_thunderbird_execution.txt"
 append_block "Evidence register" "$RESULTS/06_evidence_register.csv"
 
 cat <<'EOF' >> "$FINAL_MD"
 
 ## Appendix B. Selected forensic outputs
 
+The extracts below support the principal findings. Full packet-level output, detailed memory notes, Autopsy logs and recovered-file inventories remain unchanged in the repository; they are not reproduced here in full because they are machine-generated working records.
+
 EOF
 append_block "Email header and attachment analysis" "$RESULTS/30_email_header_and_attachment_analysis.txt"
 append_block "Supplied Volatility 3 triage export" "$RESULTS/40_supplied_volatility3_triage_export.txt"
-append_block "Memory examiner notes" "$RESULTS/41_memory_dump_notes.txt"
-append_block "PCAP capture metadata" "$RESULTS/10_pcap_capinfos.txt"
-append_block "Protocol hierarchy" "$RESULTS/11_pcap_protocol_hierarchy.txt"
-append_block "TCP conversations" "$RESULTS/12_pcap_tcp_conversations.txt"
+append_block "PCAPNG capture metadata" "$RESULTS/10_pcap_capinfos.txt"
 append_block "Upload flow summary" "$RESULTS/17_upload_flow_summary.csv"
 append_block "Beacon interval analysis" "$RESULTS/18_beacon_intervals.txt"
 append_block "Disk partition layout" "$RESULTS/20_disk_partition_layout.txt"
-append_block "Disk filesystem metadata" "$RESULTS/22_disk_filesystem_metadata.txt"
-append_block "Disk file entries" "$RESULTS/23_disk_all_file_entries.txt"
 append_block "Deleted disk entries" "$RESULTS/24_disk_deleted_file_entries.txt"
 append_block "Autopsy execution and case status" "$RESULTS/60_autopsy_execution.txt"
-append_block "Autopsy data-source listing" "$RESULTS/72_autopsy_list_datasources_console.txt"
-append_block "Autopsy ingest console output" "$RESULTS/74_autopsy_ingest_console.txt"
-append_block "Autopsy case inventory" "$RESULTS/78_autopsy_case_inventory.txt"
-append_block "Autopsy GUI startup log" "$RESULTS/75_autopsy_gui_startup.log"
-append_block "Autopsy ingest and platform diagnostics" "$RESULTS/79_autopsy_solr_and_ingest_diagnostics.txt"
+append_block "Autopsy registered data source" "$RESULTS/72_autopsy_list_datasources_console.txt"
+append_block "Autopsy ingest console result" "$RESULTS/74_autopsy_ingest_console.txt"
 
 cat <<'EOF' >> "$FINAL_MD"
 
-## Appendix C. Genuine application screenshots
+## Appendix C. Screenshot register
 
-**Wireshark 4.2.2 — C2 endpoint filter**
+The genuine application screenshots are placed beside the findings they support in the main report:
 
-![Wireshark C2 endpoint filter](../screenshots/Wireshark_C2_beacon_filter.png)
+- Figure 1 — HashMyFiles source and working-copy comparison (Task 1)
+- Figures 2–3 — Thunderbird phishing email and original message source (Task 3: email)
+- Figures 4–5 — Wireshark C2 endpoint and upload destination filters (Task 3: network)
+- Figure 6 — Autopsy native case and registered workstation data source (Task 3: disk)
 
-**Wireshark 4.2.2 — upload destination filter**
-
-![Wireshark upload endpoint filter](../screenshots/Wireshark_upload_endpoint_filter.png)
-
-**Autopsy 4.23.1 — native case open with the workstation image registered as a data source**
-
-![Autopsy case open in GUI](../screenshots/Autopsy_case_open_in_gui.png)
-
-**HashMyFiles 2.52 — source and working-copy MD5/SHA-256 verification**
-
-![HashMyFiles Task 1 hash verification](../screenshots/HashMyFiles_Task1_hash_verification.png)
-
-**Thunderbird — original phishing EML opened offline**
-
-![Thunderbird phishing email review](../screenshots/Thunderbird_phishing_email.png)
-
-**Thunderbird — original message source and headers**
-
-![Thunderbird message source](../screenshots/Thunderbird_message_source.png)
+The Autopsy case screenshot demonstrates case/data-source registration only. Sleuth Kit output supports the listed file-system findings. No GUI screenshot is claimed for a fresh Volatility run because the original raw memory image was not supplied.
 
 ## Appendix D. Forensic Timeline Master Reference
 
