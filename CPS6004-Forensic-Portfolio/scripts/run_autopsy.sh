@@ -127,7 +127,7 @@ run_autopsy_gui() {
         xdotool windowactivate --sync "$dialog" || true
         xdotool key --clearmodifiers Return || true
       fi
-      window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|Welcome" | head -n1 | awk "{print \$1}" || true)
+      window=$(wmctrl -l 2>/dev/null | grep -Ei "Autopsy|Welcome|StMarys" | head -n1 | awk "{print \$1}" || true)
       if [[ -n "$window" ]]; then break; fi
       sleep 2
     done
