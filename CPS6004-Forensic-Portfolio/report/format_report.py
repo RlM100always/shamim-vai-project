@@ -145,8 +145,8 @@ normal.font.name = "Times New Roman"
 normal._element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
 normal.font.size = Pt(11)
 normal.font.color.rgb = RGBColor.from_string(TEXT)
-normal.paragraph_format.line_spacing = 1.15
-normal.paragraph_format.space_after = Pt(6)
+normal.paragraph_format.line_spacing = 1.10
+normal.paragraph_format.space_after = Pt(4.5)
 
 for style_name, size in (("Heading 1", 16), ("Heading 2", 13), ("Heading 3", 11.5)):
     style = doc.styles[style_name]
@@ -163,15 +163,28 @@ for paragraph in doc.paragraphs:
     if paragraph.style.name.startswith("Heading"):
         paragraph.paragraph_format.keep_with_next = True
         continue
+    if paragraph.text.strip().startswith("Figure "):
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        paragraph.paragraph_format.keep_with_next = True
+        paragraph.paragraph_format.space_before = Pt(5)
+        paragraph.paragraph_format.space_after = Pt(3)
+        for run in paragraph.runs:
+            set_run(run, 9, bold=True, color=BLUE, italic=True)
+        continue
     if paragraph.style.name.lower().find("source") >= 0 or paragraph.style.name.lower().find("verbatim") >= 0:
         for run in paragraph.runs:
             set_run(run, 8.5, color=TEXT, name="Courier New")
         paragraph.paragraph_format.line_spacing = 1.0
         paragraph.paragraph_format.space_after = Pt(2)
         continue
-    paragraph.paragraph_format.line_spacing = 1.15
-    paragraph.paragraph_format.space_after = Pt(6)
-    if paragraph.text.strip():
+    paragraph.paragraph_format.line_spacing = 1.10
+    paragraph.paragraph_format.space_after = Pt(4.5)
+    if paragraph._p.xpath(".//w:drawing"):
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        paragraph.paragraph_format.keep_together = True
+        paragraph.paragraph_format.space_before = Pt(0)
+        paragraph.paragraph_format.space_after = Pt(7)
+    elif paragraph.text.strip():
         paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     for run in paragraph.runs:
         set_run(run, 11, color=TEXT)
@@ -361,13 +374,13 @@ page_break.add_run().add_break(WD_BREAK.PAGE)
 # Keep appendix and reference sections on clean new pages.
 for paragraph in doc.paragraphs:
     label = paragraph.text.strip().lower()
-    if label in ("appendices", "references"):
+    if label == "appendices":
         paragraph.paragraph_format.page_break_before = True
 
 # Keep screenshots within the text block; the cover logo remains at its set size.
 for shape in doc.inline_shapes:
     if shape.width.inches > 3.2:
-        shape.width = Inches(6.2)
+        shape.width = Inches(5.5)
 
 doc.core_properties.title = "Digital Forensics and Cybercrime Investigation Portfolio"
 doc.core_properties.subject = "CPS6004 — St Mary's Renewables Ltd. case study"
