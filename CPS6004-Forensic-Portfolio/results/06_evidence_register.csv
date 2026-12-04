@@ -1,5 +1,5 @@
 Evidence ID,Item,Size bytes,MD5,SHA-256,Repository source,Notes
-EV-01,Original assessment dataset ZIP,438732,68107101bb02ff23fc0cc8dd0adeef92,341f3c90b3edb9e07926466d00e1dd7ed07c78ac78628619847e8e457ff05ac2,data/CPS6004_Assessment1_St Marys_Dataset.zip,Original archive retained unchanged
+EV-01,Original assessment dataset ZIP,438732,68107101bb02ff23fc0cc8dd0adeef92,341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f,data/CPS6004_Assessment1_St Marys_Dataset.zip,Original archive retained unchanged
 EV-02,Task1 evidence sample,3328,1a7782c4976c7eb47509d26ad332cf06,32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5,CPS6004_Assessment1_St Marys_Dataset/Task1_Evidence_Sample.txt,Working-copy hash matched the supplied source
 EV-03,Task2 case description PDF,122065,294577c1e5444cc9e3c08ff0a24bed43,f0d65215c3cceecf32039883f7eb5637c029edfc768ae4a6ff359d027913b7da,CPS6004_Assessment1_St Marys_Dataset/Task2_Case_Description.pdf,Case instructions and scope
 EV-04,Task3 network capture PCAPNG,5573152,d792031fe05ac0940716369d9d1e5765,6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca,CPS6004_Assessment1_St Marys_Dataset/Task3_Network_Capture.pcapng,Manifest-verified packet capture
@@ -8,4 +8,4 @@ EV-06,Task3 phishing email EML,3216,40f87eed7c07df139e552451c4bfdb05,b6f3bacc118
 EV-07,Task3 memory dump notes,11494,b41fdf8531309fd00f7fe5c1729e9c93,bbf0d24339b900926df53e5c2eb7fd0acec3ae1cc79fe1d9cb283e864028426e,CPS6004_Assessment1_St Marys_Dataset/Task3_MemoryDump_Notes.txt,Notes supplied; raw 8 GiB memory image not included
 EV-08,Task3 Volatility3 triage export,3489,4ac6e5b5e416bb42d7a48f370dbdd259,ff96ce990fc86fe5b593cfc1051e982061c99aadbb31bcff83a7dae536db1e16,CPS6004_Assessment1_St Marys_Dataset/Task3_Volatility3_Triage_Output.txt,Supplied text export; not a fresh raw-memory analysis
 EV-09,Task4 incident log,10195,d8cc89465600fee0c69d02e28a4bfece,44cbf33fcb090e0e91b265161cd8599dadbd971cdd176c71d13781b6d07afcbe,CPS6004_Assessment1_St Marys_Dataset/Task4_Incident_Log_St Marys.txt,Incident response record
-EV-10,Supplementary support pack ZIP,328550,b99343d8aaf934db5b45d94d5e0e9d90,b833d8567b4a39e3d81269a247fcf1b5d4c3b3a7d5c6b0f9,data/CPS6004_Evidence_Support_Pack.zip,Reference pack only; supplied parser illustrations are not software screenshots
+EV-10,Supplementary support pack ZIP,328550,not recorded,not recorded,data/CPS6004_Evidence_Support_Pack.zip,Reference pack only; supplied parser illustrations are not software screenshots; do not use as application evidence
