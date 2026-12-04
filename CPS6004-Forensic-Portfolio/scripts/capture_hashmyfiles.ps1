@@ -15,6 +15,13 @@ $outputLog = Join-Path $results "33_hashmyfiles_command_output.txt"
 $screenshot = Join-Path $screenshots "HashMyFiles_Task1_hash_verification.png"
 
 New-Item -ItemType Directory -Force -Path $results, $screenshots, $work, $toolDir | Out-Null
+# Give the native GUI enough desktop width to show the full filename and SHA-256 columns.
+try {
+    Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop
+    Start-Sleep -Seconds 3
+} catch {
+    Write-Warning "Could not change runner display resolution; retaining the native HashMyFiles capture at the available resolution."
+}
 if (-not (Test-Path $archive)) { throw "Assessment dataset archive missing: $archive" }
 
 $datasetRoot = Join-Path $work "dataset"
