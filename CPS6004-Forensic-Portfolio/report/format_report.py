@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import re
 import sys
+import subprocess
 from pathlib import Path
 
 from docx import Document
@@ -193,73 +194,94 @@ def insert_paragraph(text="", align=WD_ALIGN_PARAGRAPH.LEFT, size=11,
         set_run(run, size, bold=bold, color=color, italic=italic)
     return paragraph
 
-# A restrained typographic wordmark keeps the cover in the style of the
-# supplied reference without copying another university's identity.
-insert_paragraph(
-    "ST MARY’S UNIVERSITY",
-    align=WD_ALIGN_PARAGRAPH.CENTER, size=18, bold=True, color=NAVY, before=18, after=3
-)
-insert_paragraph(
-    "TWICKENHAM  |  LONDON",
-    align=WD_ALIGN_PARAGRAPH.CENTER, size=9, color=BLUE, after=24
-)
+# Use the University of Hull logo and the same clean hierarchy as the supplied cover reference.
+repo_root = Path(__file__).resolve().parents[2]
+logo_svg = repo_root / "assets" / "university_hull_logo.svg"
+logo_png = Path(doc_path).resolve().parent / "university_hull_logo.png"
+if not logo_svg.is_file():
+    raise FileNotFoundError(f"University of Hull logo asset not found: {logo_svg}")
 
-rule = insert_paragraph(after=24)
-add_bottom_rule(rule, NAVY, 10)
+svg_text = logo_svg.read_text(encoding="utf-8")
+svg_text = re.sub(r"<svg\\b", '<svg fill="#102B57"', svg_text, count=1)
+temporary_svg = logo_png.with_suffix(".navy.svg")
+temporary_svg.write_text(svg_text, encoding="utf-8")
+subprocess.run(
+    ["rsvg-convert", "--format", "png", "--width", "1200", "--output", str(logo_png), str(temporary_svg)],
+    check=True,
+)
+temporary_svg.unlink(missing_ok=True)
+
+logo_paragraph = insert_paragraph(
+    align=WD_ALIGN_PARAGRAPH.CENTER, before=12, after=24
+)
+logo_paragraph.add_run().add_picture(str(logo_png), width=Inches(2.75))
+
+rule = insert_paragraph(after=25)
+add_bottom_rule(rule, NAVY, 8)
 
 insert_paragraph(
     "CYBERCRIME AND DIGITAL FORENSICS",
-    align=WD_ALIGN_PARAGRAPH.CENTER, size=10, color=BLUE, after=40
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=10, color=BLUE, after=35
 )
 insert_paragraph(
-    "Digital Forensics and Cybercrime\nInvestigation Portfolio",
-    align=WD_ALIGN_PARAGRAPH.CENTER, size=23, bold=True, color=NAVY, after=12
+    "Digital Forensics and Cybercrime\\nInvestigation Portfolio",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=22, bold=True, color=NAVY, after=12
 )
 insert_paragraph(
-    "St Mary’s Renewables Ltd.  |  Case SMR-FOR26-0917",
-    align=WD_ALIGN_PARAGRAPH.CENTER, size=11, color=BLUE, after=18
+    "St Mary’s Renewables Ltd. case study",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=11, color=BLUE, after=16
 )
-accent = insert_paragraph(after=18)
-add_bottom_rule(accent, TEAL, 12)
-insert_paragraph("", after=52)
+insert_paragraph(
+    "________________________",
+    align=WD_ALIGN_PARAGRAPH.CENTER, size=10, color=TEAL, after=0
+)
+insert_paragraph("", after=112)
 
-insert_paragraph("SUBMISSION DETAILS", size=10, bold=True, color=NAVY, after=8)
+details_heading = insert_paragraph(
+    "SUBMISSION DETAILS", size=10, bold=True, color=NAVY, after=9
+)
+add_bottom_rule(details_heading, MID, 4)
 
 details = [
-    ("Assessment", "Digital Forensics and Cybercrime Investigation Portfolio"),
-    ("Assessment number", "1"),
-    ("Assessment weighting", "60%"),
+    ("Assessment", "Digital Forensics Portfolio"),
     ("Module", "Cybercrime and Digital Forensics"),
-    ("Module code", "CPS6004"),
-    ("Module convenor", "Harshil Joshi"),
-    ("Student name", "[Enter student name]"),
-    ("Student ID", "[Enter student ID]"),
-    ("Submission date", "11 December 2026"),
-    ("Main report word count", f"{word_count:,} (excluding references and appendices)"),
+    ("Lecturer", "Harshil Joshi"),
+    ("Student name", "Wahid Tausif Islam"),
 ]
 cover_table = doc.add_table(rows=len(details), cols=2)
 anchor.addprevious(cover_table._tbl)
 cover_table.alignment = WD_TABLE_ALIGNMENT.CENTER
 cover_table.autofit = False
-cover_table.style = "Table Grid"
+
+# Remove all table borders: the reference cover uses open two-column details.
+tbl_pr = cover_table._tbl.tblPr
+borders = tbl_pr.first_child_found_in("w:tblBorders")
+if borders is None:
+    borders = OxmlElement("w:tblBorders")
+    tbl_pr.append(borders)
+for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+    node = borders.find(qn("w:" + edge))
+    if node is None:
+        node = OxmlElement("w:" + edge)
+        borders.append(node)
+    node.set(qn("w:val"), "nil")
+
 for i, (label, value) in enumerate(details):
     row = cover_table.rows[i]
-    row.cells[0].width = Inches(1.7)
-    row.cells[1].width = Inches(4.9)
-    row.cells[0].text = label
-    row.cells[1].text = value
+    row.cells[0].width = Inches(1.65)
+    row.cells[1].width = Inches(4.95)
     for j, cell in enumerate(row.cells):
-        cell.width = Inches(1.7 if j == 0 else 4.9)
+        cell.width = Inches(1.65 if j == 0 else 4.95)
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
-        set_cell_margins(cell)
-        if j == 0:
-            shade(cell, PALE)
-        for p in cell.paragraphs:
-            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            p.paragraph_format.space_after = Pt(1)
-            p.paragraph_format.line_spacing = 1.0
-            for run in p.runs:
-                set_run(run, 9.5, bold=(j == 0), color=NAVY if j == 0 else TEXT)
+        set_cell_margins(cell, top=105, start=0, bottom=105, end=0)
+        cell.text = label if j == 0 else value
+        for paragraph in cell.paragraphs:
+            paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            paragraph.paragraph_format.space_before = Pt(1)
+            paragraph.paragraph_format.space_after = Pt(1)
+            paragraph.paragraph_format.line_spacing = 1.0
+            for run in paragraph.runs:
+                set_run(run, 10, bold=False, color=BLUE if j == 0 else TEXT)
 
 page_break = insert_paragraph(after=0)
 page_break.add_run().add_break(WD_BREAK.PAGE)
