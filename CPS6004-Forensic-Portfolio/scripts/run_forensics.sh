@@ -3,7 +3,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DATA="$ROOT/work/dataset/CPS6004_Assessment1_St Marys_Dataset"
 RESULTS="$ROOT/results"
+ARCHIVE="$ROOT/data/CPS6004_Assessment1_St Marys_Dataset.zip"
+SUPPORT="$ROOT/data/CPS6004_Evidence_Support_Pack.zip"
 mkdir -p "$RESULTS" "$ROOT/screenshots"
+cp "$DATA/Task4_Incident_Log_St Marys.txt" "$RESULTS/43_incident_log_source.txt"
+cp "$DATA/Task3_Network_Log.txt" "$RESULTS/42_network_log_source.txt"
 PCAP="$DATA/Task3_Network_Capture.pcapng"
 IMAGE="$DATA/Task3_Workstation_Image.dd"
 TASK1="$DATA/Task1_Evidence_Sample.txt"
@@ -276,13 +280,13 @@ rows.extend([
     {
       "Evidence ID":"EV-15","Item":"WS-LPATEL_NVMe.E01 (full workstation image)",
       "Availability":"Referenced only — E01 image not supplied","Size bytes":"Not available","MD5":"Not available",
-      "SHA-256":"3fd1dd018c62c57a13861bf9463f401e6e6ae9b58fdb682c78ff498d23d66a31",
+      "SHA-256":"Not independently available",
       "Source/Origin":"SHA-256 reported in supplied incident log",
       "Collection/receipt record":"17 Sep 2026 10:28:11–11:41:22 BST; hardware write blocker Tableau-T356789",
-      "Collector/handler":"IR-COLLECT; original evidence register records custodians K. Morgan and J. Blake for sealed NVMe",
+      "Collector/handler":"See incident log; not independently assumed",
       "Examination method":"Not examined as a file; only the separate reduced teaching image was examined",
       "Working/storage path":"Not supplied",
-      "Notes":"Reported verification pass in incident log; hash not independently recomputed"
+      "Notes":"Incident log reports a write-blocked acquisition and verification pass; E01 bytes are not supplied for independent re-hashing"
     }
 ])
 with output.open("w", newline="", encoding="utf-8") as f:
