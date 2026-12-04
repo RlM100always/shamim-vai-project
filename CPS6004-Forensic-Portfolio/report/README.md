@@ -1,6 +1,6 @@
 # CPS6004 forensic portfolio — report status
 
-The report is being checked against both the 12-page CPS6004 assessment brief and the uploaded Lecture 9 portfolio guidance. It covers all five tasks and keeps the main text within the 3,000-word limit. The current report source is 2,982 words before references and appendices.
+The report is being checked against both the 12-page CPS6004 assessment brief and the uploaded Lecture 9 portfolio guidance. It covers all five tasks and keeps the main text within the 3,000-word limit. The current report source is 2,914 words before references and appendices. Genuine application screenshots are embedded beside the relevant Task 1 and Task 3 findings rather than grouped only at the end.
 
 ## Task coverage
 
@@ -15,7 +15,7 @@ The report is being checked against both the 12-page CPS6004 assessment brief an
 - Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1 run on Ubuntu 24.04.
 - Thunderbird is used for offline EML and message-source review.
 - HashMyFiles v2.52 runs natively on a Windows Server 2022 runner; its GUI screenshot and CSV are retained.
-- The original 8 GiB memory image is absent. The supplied Volatility 3 triage export and examiner notes are analysed, but no fresh raw-image Volatility run is claimed.
+- The original 8 GiB memory image is absent. The supplied Volatility 3 triage export and examiner notes are analysed, but no fresh raw-image Volatility run or screenshot is claimed.
 - The supplied 32 MiB FAT16 image is a reduced teaching image, not the full NVMe. The incident log refers to an E01 acquisition, but the E01 file is not supplied for independent examination.
 - LibreOffice Writer and Poppler are used as Linux equivalents for the reporting workflow; Microsoft Word and Adobe Acrobat Reader are not claimed as used.
 
@@ -25,4 +25,4 @@ The cover uses the University of Hull logo/layout from the supplied reference im
 
 ## Build and validation
 
-`scripts/build_report.sh` creates the final Markdown, editable DOCX and PDF using the supplied Task 5 template as its style reference. `scripts/verify_report.py` checks the word limit, required sections, populated tables, screenshots, embedded PDF images and expected report text.
+`scripts/build_report.sh` creates the final Markdown, editable DOCX and PDF using the supplied Task 5 template as its style reference. `scripts/verify_report.py` checks the word limit, required sections, populated tables, each in-context screenshot caption, embedded images before the appendices, blank/orphan main-report pages and expected PDF text.
