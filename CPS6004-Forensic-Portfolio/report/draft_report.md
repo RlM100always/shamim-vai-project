@@ -11,19 +11,19 @@
 
 ## Executive Summary
 
-On 17 September 2026, St Mary's Renewables Ltd. investigated suspected compromise of project manager L. Patel's workstation, WS-LPATEL. The supplied evidence supports a phishing-led intrusion: a supplier-themed email led to a review page and viewer ZIP, followed by hidden PowerShell execution, scheduled-task persistence, access to confidential North Sea Array Expansion files and outbound traffic to an unapproved file-sharing service.
+Evidence supports a phishing-led compromise of project manager L. Patel's workstation, WS-LPATEL: a supplier-themed email led to a review page and viewer ZIP, followed by hidden PowerShell, scheduled-task persistence, access to five confidential North Sea Array Expansion files and outbound traffic to unapproved file-sharing.
 
-The visible sender domain, greengrid-energy.co.uk, did not align with the Return-Path, Reply-To or DKIM domain, greengrid-docs.example. SPF and DKIM passed for the latter, but DMARC failed for the visible From domain. Endpoint and proxy records link the HTML attachment to Edge activity and a viewer ZIP download.
+The visible sender domain, greengrid-energy.co.uk, differed from Return-Path, Reply-To and DKIM domain greengrid-docs.example. SPF/DKIM passed for the latter, but DMARC failed for the visible From domain. Endpoint and proxy records link the HTML attachment to Edge and a viewer ZIP download.
 
-The supplied memory triage records hidden encoded PowerShell. Its recovered command fragment checks telemetry-sync.example and sends a staged ZIP by HTTP PUT to vaultshare-files.example. Five confidential project files were accessed. EDR records a 48,371,944-byte archive and a TelemetrySync scheduled task configured to run PowerShell at logon and every 15 minutes for four hours.
+Memory triage records hidden encoded PowerShell, a command fragment checking telemetry-sync.example and an HTTP PUT to vaultshare-files.example. Five confidential files were accessed. EDR records a 48,371,944-byte archive and a TelemetrySync task running hidden PowerShell at logon and every 15 minutes for four hours.
 
-The capture contains 12 short TLS sessions to 203.0.113.44:443 at a mean interval of about 300 seconds. Two wired sessions to 192.0.2.145:443 carried 48,649,688 bytes of TCP payload. The first was reset; the second had a resume indicator, FIN and proxy HTTP 200. DLP recorded the same outbound byte total. This supports a **high-confidence conclusion that the upload probably completed at the network/proxy level**. Encrypted TLS and the absence of remote server evidence prevent confirmation that a complete archive matching the EDR hash was retained remotely.
+The capture contains 12 short TLS sessions to 203.0.113.44:443 at a mean 300-second interval. Two wired sessions to 192.0.2.145:443 carried 48,649,688 TCP payload bytes. The first reset; the second had a resume indicator, FIN and proxy HTTP 200. DLP recorded the same total. This supports **high confidence that the upload probably completed at network/proxy level**. Encrypted TLS and no remote receipt prevent confirmation that the matching EDR archive was retained remotely.
 
-The first containment action quarantined only the wired port. Wi-Fi remained active and a later 2 MiB upload attempt was reset by DLP. PowerShell termination, script quarantine and task deletion preceded memory acquisition, reducing volatile evidence. Full EDR isolation across adapters followed. The later NVMe acquisition used a hardware write blocker and passed verification.
+Containment first quarantined only the wired port; Wi-Fi remained active until a later 2 MiB attempt was reset by DLP. PowerShell termination, script quarantine and task deletion preceded memory acquisition. Full EDR isolation followed. NVMe imaging later used a hardware write blocker and passed verification.
 
 ## 1. Case Review and Investigation Plan
 
-The investigation concerns WS-LPATEL, used by L. Patel on the North Sea Array Expansion tender. The objectives are to identify initial access, reconstruct execution and persistence, determine which information was accessed and staged, assess the outbound transfer, and evaluate the response.
+The investigation concerns WS-LPATEL and the North Sea Array Expansion tender. Objectives are to identify initial access, reconstruct execution/persistence, determine what was staged, assess the outbound transfer and evaluate response actions.
 
 Sources include MAIL-GW1, DNS-SRV1, PROXY-SVR1, FILES-SRV1, DLP01, EDR-SRV1, IDP01 and FIREWALL-EDGE1. The workstation used wired address 10.24.16.57 and Wi-Fi address 10.24.17.57; both interfaces matter to containment.
 
@@ -52,11 +52,11 @@ flowchart TD
  H --> I[Report findings and recommendations]
 ~~~
 
-The network, proxy, DNS and DLP log uses UTC. The memory notes and incident-response log use British Summer Time (BST), which is UTC+1. The email Date header is also BST, while Received headers are UTC. This report presents the consolidated chronology in BST and retains UTC where needed to avoid ambiguity. A source timestamp or description that conflicts with another source is reported as a discrepancy rather than silently corrected.
+Network, proxy, DNS and DLP logs use UTC; memory notes and incident-response logs use BST (UTC+1). The email Date header is BST and Received headers are UTC. The chronology is shown in BST, retaining source times where needed. Conflicts are reported, not silently corrected.
 
 ## 2. Evidence Handling and Integrity
 
-The supplied archive was checked read-only. Its SHA-256 is 341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f. The supplementary manifest records the same 438,732-byte archive, MD5 68107101bb02ff23fc0cc8dd0adeef92 and SHA-256. Manifest hashes for the PCAPNG, reduced disk image and Volatility triage export match the extracted files.
+The archive was checked read-only: 438,732 bytes, MD5 68107101bb02ff23fc0cc8dd0adeef92 and SHA-256 341f3a1029f166313f4a61efafc3be8ca46e37916df9d405164b9a319616c15f. Manifest hashes for the PCAPNG, reduced image and Volatility triage export match the extracted files.
 
 The Task 1 sample, Task1_Evidence_Sample.txt, has these values:
 
@@ -89,7 +89,7 @@ The 512-byte HTML attachment links to secure-greengrid.example/review?ref=RNL-48
 
 ### 4.2 Network and C2 / Exfiltration Analysis
 
-The PCAPNG contains 34,857 packets and uses a 128-byte snap length; 34,794 packets are truncated. This limits payload inspection. TLS application data remains encrypted, so the capture cannot reveal the full application content.
+The PCAPNG contains 34,857 packets; 34,794 are truncated by its 128-byte snap length. TLS application data remains encrypted, limiting payload inspection.
 
 Twelve short TLS sessions to 203.0.113.44:443 occur between 08:51:04 and 09:46:07 BST. Their mean interval is 300.27 seconds (range 295–308). The first nine use wired IP 10.24.16.57 and the last three use Wi-Fi IP 10.24.17.57. DNS maps the endpoint to telemetry-sync.example; supplied memory triage links it to powershell.exe PID 6124 and the recovered script fragment. The timing and cross-source correlation support a high-confidence C2-like interpretation, although the encrypted commands cannot be read from the PCAP.
 
@@ -103,7 +103,7 @@ The file-sharing destination vaultshare-files.example resolves to 192.0.2.145. T
 
 The two wired sessions total 48,649,688 bytes, matching the 09:20:05 BST DLP alert. EDR records a 48,371,944-byte archive; the 277,744-byte difference may reflect transport overhead or retransmissions and does not identify the remote file's contents.
 
-The first session ended with an upstream reset. The second had a resume indicator, FIN and proxy HTTP 200. This supports probable completion at the network/proxy level, but not confirmed remote possession of an archive matching the EDR hash: TLS is encrypted and no remote receipt or hash is supplied. The first DLP alert was alert-only.
+The first session reset. The resumed second session ended with FIN and proxy HTTP 200, supporting probable network/proxy completion. Remote possession of an archive matching the EDR hash is unconfirmed because TLS is encrypted and no remote receipt/hash exists. The first DLP alert was alert-only.
 
 A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing wired-only quarantine was insufficient. The rare-destination alert for LAB-ENG07 and 198.51.100.199 was later linked to an approved test service. The legitimate supplier portal at 198.51.100.201 is separate from the phishing infrastructure.
 
@@ -129,7 +129,7 @@ Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z 
 
 ### 4.4 File and Disk Artefacts
 
-The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe acquisition. It has MBR signature 55 AA, a type 0x0E FAT16 LBA partition starting at sector 2048, 512-byte sectors and label SMR_EVID26. Autopsy independently imported this image into the native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest and the earlier working-copy verification. Autopsy logs also record that Edge artefacts could not be parsed on the non-Windows runner and that the Prefetch parser executable returned permission denied; these are tool limitations, not proof that the source image lacks those artefacts.
+The supplied image is a reduced 32 MiB FAT16 teaching image, not the full NVMe. It has MBR signature 55 AA and a type 0x0E FAT16 LBA partition from sector 2048, with 512-byte sectors and label SMR_EVID26. Autopsy independently imported this image into the native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the manifest and the earlier working-copy verification. Autopsy logs also record that Edge artefacts could not be parsed on the non-Windows runner and that the Prefetch parser executable returned permission denied; these are tool limitations, not proof that the source image lacks those artefacts.
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte reduced ZIP (09:11:32). The cached HTML contains the suspicious review URL but differs from the 512-byte email attachment.
 
@@ -170,9 +170,9 @@ Network-log times are UTC and are shown here as BST (UTC+1). The 09:31:09 BST co
 
 The DLP policy detected encrypted archive uploads but initially ran in alert-only mode. The first wired transfer had started before the 09:20:05 BST alert, so detection did not prevent it. Confidential archive uploads to unapproved services should be blocked or held for approval, with controlled exceptions.
 
-The first containment action quarantined only the wired port. Wi-Fi renewed its lease and later transferred 2 MiB before DLP reset it. A host should not be called isolated until wired, Wi-Fi, VPN and other active interfaces are checked and EDR isolation is verified.
+Only the wired port was first quarantined. Wi-Fi renewed its lease and transferred 2 MiB before DLP reset it. Isolation should be confirmed across wired, Wi-Fi, VPN and other interfaces.
 
-PowerShell termination, script quarantine and task deletion preceded memory acquisition. These actions may have stopped activity, but reduced volatile evidence and changed the host. Where safe, responders should first preserve the script and task, record hashes and metadata, and capture volatile evidence, then remediate.
+PowerShell termination, script quarantine and task deletion preceded memory acquisition, changing the host and reducing volatile evidence. Where safe, preserve scripts/tasks, hashes and volatile data before remediation.
 
 Later actions were stronger: sessions were revoked, the password reset and all-adapter EDR containment applied. Memory was acquired before shutdown; NVMe imaging used a hardware write blocker and passed verification. A hostname error in the evidence register was corrected by a signed amendment while retaining the original. The broad file-sharing block also affected a supplier portal, so emergency rules need approval, time limits and rollback. This fits NIST SP 800-61 Rev. 3's wider risk-management approach [2].
 
@@ -205,7 +205,7 @@ The evidence supports a phishing-led compromise of WS-LPATEL, hidden PowerShell 
 
 ### 7.3 Ethical and Legal Reflection
 
-The case contains employee activity and confidential business records. Collection should be limited to relevant material, access restricted and retention defined. UK GDPR Article 5 requires data minimisation, integrity and confidentiality [3]; the Data Protection Act 2018 supplements the UK framework [4]. Unrelated personal data and bearer tokens are excluded.
+The case contains employee activity and confidential records. Collection should be relevant, access restricted and retention defined. UK GDPR Article 5 requires data minimisation, integrity and confidentiality [3]; the Data Protection Act 2018 supplements the framework [4]. Unrelated personal data and bearer tokens are excluded.
 
 Facts must remain separate from interpretation. The deleted disk-image script is an inert marker, not the EDR-quarantined script. Memory records disagree on process IDs and start times, and the task timestamps differ. Retaining these discrepancies lets another analyst assess the same evidence.
 
