@@ -116,6 +116,10 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 | PowerShell and task | Encoded command, process records and TelemetrySync task | Suspicious execution/persistence; high with timestamp/PID conflicts |
 | Disk artefacts | Cached HTML, viewer ZIP, deleted entries and reduced ZIP | Corroborating traces; image is reduced |
 
+**Figure 5. Wireshark 4.2.2: display filter for the upload destination 192.0.2.145.**
+
+![Figure 5. Wireshark upload destination filter and matching TLS packets](../screenshots/Wireshark_upload_endpoint_filter.png)
+
 ### 4.3 Memory, Execution and Persistence
 
 Supplied triage records show hidden, encoded powershell.exe PID 6124 starting at about 08:50 BST. The recovered command fragment contacts telemetry-sync.example, checks for SMR_Tender_2026-09-17.zip and sends it by HTTP PUT to vaultshare-files.example. This aligns with the repeated TLS sessions.
