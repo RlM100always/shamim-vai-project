@@ -1,0 +1,1 @@
+Disabled_Ingest_Modules=Android Analyzer (aLEAPP), Cyber Triage Malware Scanner, Keyword Search, Plaso, YARA Analyzer, iOS Analyzer (iLEAPP)

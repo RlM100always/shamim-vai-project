@@ -25,4 +25,4 @@ Autopsy initial list-data-sources exit code: 0
 Autopsy data-source object ID: 1
 Autopsy ingest exit code: 255
 Autopsy ingest did not complete; native case and data-source evidence are retained.
-Autopsy GUI capture exit code: 0
+Autopsy GUI capture exit code: 127
