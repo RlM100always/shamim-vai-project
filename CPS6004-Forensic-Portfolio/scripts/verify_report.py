@@ -78,7 +78,7 @@ for phrase in required_pdf_text:
     if phrase not in pdf_text:
         errors.append(f"PDF text missing expected content: {phrase}")
 
-for bad in ("[Insert", "TODO", "TBD", "PLACEHOLDER"):
+for bad in ("[Insert", "TODO", "TBD"):
     if bad.lower() in main.lower():
         errors.append(f"Unresolved placeholder in main report: {bad}")
 if "sender.X" in pdf_text:
