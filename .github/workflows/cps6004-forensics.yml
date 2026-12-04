@@ -66,6 +66,8 @@ jobs:
         env:
           JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
         run: |
+          # The Actions cache restores library files but not ld.so.cache.
+          sudo ldconfig
           if [[ ! -f /usr/share/java/sleuthkit-4.15.0.jar ]] || ! ldconfig -p | grep -q 'libtsk.so.23'; then
             curl --fail --location --retry 3 \
               -o /tmp/sleuthkit-4.15.0.tar.gz \
