@@ -49,7 +49,7 @@ The report builder uses the supplied Task 5 template as its style reference, Lib
 - The full E01 image is also not supplied for independent re-hashing; the incident log's acquisition record is distinguished from files actually examined.
 - Encrypted TLS payloads are not described as decrypted. Upload completion is assessed from packet, proxy and DLP metadata and is qualified accordingly.
 - The support-pack illustrations are not presented as software screenshots. Only captures from the actual application windows are labelled as GUI evidence.
-- The report's cover uses the University of Hull logo/layout from the supplied reference. The displayed student name is the name shown in that reference; the student ID still needs to be supplied.
+- The report cover uses the University of Hull logo/layout and the student name shown in the supplied reference. Confirm that the displayed student name is correct before submission; no student ID was present in the supplied guidance.
 
 ## Reproducibility
 
