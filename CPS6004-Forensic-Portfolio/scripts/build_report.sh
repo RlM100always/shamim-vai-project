@@ -166,8 +166,6 @@ pandoc "$(basename "$FINAL_MD")" \
   --to=docx \
   --reference-doc="$CLEAN_TEMPLATE" \
   --resource-path=.:.. \
-  --metadata title="Digital Forensics and Cybercrime Investigation Portfolio" \
-  --metadata author="Student submission" \
   -o "$(basename "$FINAL_DOCX")"
 
 python3 "$FORMATTER" "$FINAL_DOCX" "$FINAL_MD"
