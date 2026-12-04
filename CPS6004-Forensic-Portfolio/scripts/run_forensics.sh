@@ -208,7 +208,7 @@ items = [
      "Student-supplied archive; receipt time not stated", "Not stated in archive", "Archive retained unchanged; extracted to isolated working copy",
      "Original assessment ZIP; hash independently recomputed by this workflow"),
     ("EV-02", "Task1_Evidence_Sample.txt", data / "Task1_Evidence_Sample.txt",
-     "Contained in supplied assessment archive", "Not stated in archive", "md5sum, sha256sum and HashMyFiles GUI (if capture step completes)",
+     "Contained in supplied assessment archive", "Not stated in archive", "md5sum, sha256sum; HashMyFiles v2.52 GUI/CSV export on Windows runner",
      "Working-copy hashes compared with source"),
     ("EV-03", "Task2_Case_Description.pdf", data / "Task2_Case_Description.pdf",
      "Contained in supplied assessment archive", "Not stated in archive", "Read-only PDF text extraction for scope review",
