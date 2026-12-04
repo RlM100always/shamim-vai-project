@@ -1,1 +1,0 @@
-/home/runner/.autopsy/cps6004/var/log/messages.log

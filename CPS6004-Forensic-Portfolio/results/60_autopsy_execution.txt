@@ -19,3 +19,5 @@ LD_LIBRARY_PATH=/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib
 	libewf.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libewf.so
 	libafflib.so.0 (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so.0
 	libafflib.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libafflib.so
+Autopsy command-line profile probe exit code: 1
+Autopsy command-line startup did not complete the profile-list test; see results/61-67 and diagnostic screenshot.
