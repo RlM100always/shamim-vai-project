@@ -36,13 +36,15 @@ test -s "$EXE"
   wine64 --version
 } | tee "$RESULTS/32_hashmyfiles_tool_integrity.txt"
 
+export WINEPREFIX="$RUNNER_TEMP/cps6004-hashmyfiles-wine"
+export WINEDEBUG=-all
 TASK1_WIN="$(winepath -w "$TASK1")"
 COPY_WIN="$(winepath -w "$COPY")"
 CSV_WIN="$(winepath -w "$CSV")"
 
 # Use HashMyFiles itself to export both source and working-copy hashes.
 # The GUI capture below independently shows the same two entries in the app.
-timeout 90s wine64 "$EXE" \
+xvfb-run -a -s "-screen 0 1600x1000x24" timeout 90s wine64 "$EXE" \
   /files "$TASK1_WIN" "$COPY_WIN" \
   /MD5 1 /SHA1 0 /CRC32 0 /SHA256 1 /SHA512 0 /SHA384 0 \
   /scomma "$CSV_WIN" \
@@ -78,8 +80,6 @@ export HMF_EXE="$EXE"
 export HMF_TASK1_WIN="$TASK1_WIN"
 export HMF_COPY_WIN="$COPY_WIN"
 export HMF_SHOT="$SHOT"
-export WINEPREFIX="$RUNNER_TEMP/cps6004-hashmyfiles-wine"
-export WINEDEBUG=-all
 
 xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   openbox --sm-disable >/tmp/cps6004-hashmyfiles-openbox.log 2>&1 &
