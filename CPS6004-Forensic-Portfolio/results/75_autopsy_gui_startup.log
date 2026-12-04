@@ -18,9 +18,9 @@ Picked up JAVA_TOOL_OPTIONS:  -Djava.awt.headless=false
 WARNING: Unknown module: javafx.base specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-opens
-2026-12-04T18:22:32.082008442Z main ERROR Log4j API could not find a logging provider.
+2026-12-04T18:34:12.798770700Z main ERROR Log4j API could not find a logging provider.
 
-(java:24853): dbind-WARNING **: 18:22:32.666: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+(java:24854): dbind-WARNING **: 18:34:13.377: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
 Processing Autopsy command line options
 WARNING: A terminally deprecated method in java.lang.System has been called
 WARNING: System::setSecurityManager has been called by org.netbeans.TopSecurityManager (file:/opt/autopsy/autopsy-4.23.1/platform/lib/boot.jar)
