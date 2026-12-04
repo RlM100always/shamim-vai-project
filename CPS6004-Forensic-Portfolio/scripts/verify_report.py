@@ -53,6 +53,7 @@ required_screenshots = {
     "Wireshark_upload_endpoint_filter.png": "Figure 5.",
     "Autopsy_case_open_in_gui.png": "Figure 6.",
     "SleuthKit_file_listing.png": "Figure 7.",
+    "Volatility3_memory_analysis.png": "Figure 8.",
 }
 for name, caption in required_screenshots.items():
     path = screens / name
@@ -98,9 +99,9 @@ for line in image_listing.splitlines():
         image_pages.append(int(match.group(1)))
 main_screenshot_pages = [p for p in image_pages if 2 <= p < appendix_page_index + 1]
 print(f"Embedded image pages before appendices: {main_screenshot_pages}")
-if len(main_screenshot_pages) < 7:
+if len(main_screenshot_pages) < 8:
     errors.append(
-        f"Expected at least seven genuine screenshots in the main report; found {len(main_screenshot_pages)}."
+        f"Expected at least eight genuine screenshots in the main report; found {len(main_screenshot_pages)}."
     )
 
 # Catch blank/orphan pages in the main report. A page with a genuine screenshot
