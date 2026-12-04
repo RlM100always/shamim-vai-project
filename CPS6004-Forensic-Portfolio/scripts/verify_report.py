@@ -29,7 +29,7 @@ if word_count > 3000:
 required_headings = [
     "Executive Summary",
     "Task 1 – Evidence Handling and Integrity",
-    "Task 2 – Case Review and Planning",
+    "Task 2 – Case Review and Investigation Plan",
     "Task 3 – Forensic Analysis and Correlation",
     "Task 4 – Incident Response Evaluation",
     "Task 5 – Reporting and Reflection",
@@ -62,7 +62,7 @@ pdf_text = subprocess.check_output(
 required_pdf_text = [
     "Executive Summary",
     "Evidence Handling and Integrity",
-    "Case Review and Planning",
+    "Case Review and Investigation Plan",
     "Forensic Analysis and Correlation",
     "Incident Response Evaluation",
     "Reporting and Reflection",
