@@ -189,4 +189,5 @@ test -s "$FINAL_DOCX"
 test -s "$FINAL_PDF"
 file "$FINAL_DOCX" "$FINAL_PDF"
 pdfinfo "$FINAL_PDF" | grep -E 'Pages:|Page size:'
+python3 "$ROOT/scripts/verify_report.py" "$REPORT"
 ls -lh "$FINAL_MD" "$FINAL_DOCX" "$FINAL_PDF"
