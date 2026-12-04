@@ -1,14 +1,12 @@
 # Genuine application screenshots
 
-The report uses screenshots captured from the actual application windows, not support-pack illustrations or recreated mock-ups.
+These images are captures from the actual applications used during the evidence examination. They are embedded beside the matching findings in the main report, not collected only at the end.
 
-Expected evidence captures:
-
-- `Wireshark_C2_beacon_filter.png` — Wireshark 4.2.2 C2 endpoint filter
-- `Wireshark_upload_endpoint_filter.png` — Wireshark 4.2.2 upload endpoint view
-- `Autopsy_case_open_in_gui.png` — native Autopsy case with workstation image registered
+- `HashMyFiles_Task1_hash_verification.png` — native HashMyFiles 2.52 window with source and working-copy rows; full hashes are also provided in the CSV and text output
 - `Thunderbird_phishing_email.png` — supplied EML opened offline in Thunderbird
-- `Thunderbird_message_source.png` — Thunderbird message-source/header view
-- `HashMyFiles_Task1_hash_verification.png` — native HashMyFiles window showing source and working-copy hashes
+- `Thunderbird_message_source.png` — original message headers and authentication results in Thunderbird
+- `Wireshark_C2_beacon_filter.png` — Wireshark display filter for the C2 endpoint
+- `Wireshark_upload_endpoint_filter.png` — Wireshark display filter for the upload destination
+- `Autopsy_case_open_in_gui.png` — native Autopsy case open with the reduced workstation data source registered
 
-Each screenshot is checked for existence and embedded in the final PDF. Console output and parsed summaries remain labelled as text evidence, not application screenshots.
+No screenshot is labelled as a fresh Volatility run because the original raw memory image was not supplied. The Autopsy case screenshot confirms case and data-source registration only; Sleuth Kit outputs support the file-system findings.
