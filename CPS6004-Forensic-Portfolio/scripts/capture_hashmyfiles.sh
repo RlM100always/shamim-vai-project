@@ -60,14 +60,25 @@ if [[ ! -s "$CSV" ]]; then
 fi
 
 python3 - "$CSV" <<'PY'
-import csv, sys
+import csv, io, sys
 from pathlib import Path
 p = Path(sys.argv[1])
-with p.open(encoding="utf-8-sig", newline="") as f:
-    rows = list(csv.DictReader(f))
+raw = p.read_bytes()
+decoded = None
+for encoding in ("utf-8-sig", "utf-16", "utf-16-le", "cp1252"):
+    try:
+        candidate = raw.decode(encoding)
+        if "\\x00" not in candidate:
+            decoded = candidate
+            break
+    except UnicodeDecodeError:
+        pass
+if decoded is None:
+    raise SystemExit("Could not decode HashMyFiles CSV using UTF-8, UTF-16 or Windows-1252")
+rows = list(csv.DictReader(io.StringIO(decoded)))
 if len(rows) < 2:
     raise SystemExit(f"Expected source and working-copy rows, found {len(rows)}")
-fields = {k.lower(): k for k in rows[0]}
+fields = {k.strip().lower(): k for k in rows[0]}
 md5_key = fields.get("md5")
 sha_key = fields.get("sha-256") or fields.get("sha256")
 if not md5_key or not sha_key:
@@ -75,7 +86,7 @@ if not md5_key or not sha_key:
 values = [(r[md5_key].strip().lower(), r[sha_key].strip().lower()) for r in rows[:2]]
 if values[0] != values[1]:
     raise SystemExit(f"HashMyFiles source/copy hashes differ: {values}")
-print("HashMyFiles GUI/engine export: source and working copy MD5/SHA-256 values match.")
+print("HashMyFiles engine export: source and working copy MD5/SHA-256 values match.")
 for row in rows[:2]:
     print(row)
 PY
