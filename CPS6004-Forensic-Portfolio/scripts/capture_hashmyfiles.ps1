@@ -54,12 +54,18 @@ if (-not (Test-Path $csvRaw)) { throw "HashMyFiles did not create the requested 
 
 $bytes = [System.IO.File]::ReadAllBytes($csvRaw)
 $encoding = if ($bytes.Length -ge 2 -and $bytes[0] -eq 0xFF -and $bytes[1] -eq 0xFE) { "Unicode" } else { "UTF8" }
-$rows = @(Import-Csv -LiteralPath $csvRaw -Encoding $encoding)
-if ($rows.Count -lt 2) { throw "HashMyFiles CSV contains fewer than two file rows." }
-$properties = @($rows[0].PSObject.Properties.Name)
-$md5Key = $properties | Where-Object { $_.Trim().ToLowerInvariant() -eq "md5" } | Select-Object -First 1
-$shaKey = $properties | Where-Object { $_.Trim().ToLowerInvariant() -in @("sha-256","sha256") } | Select-Object -First 1
-if (-not $md5Key -or -not $shaKey) { throw "HashMyFiles CSV lacks MD5 and SHA-256 columns: $($properties -join ', ')" }
+# HashMyFiles' /scomma export omits the header row by default. Supply the
+# documented column order so date/time values are not mistaken for headers.
+$headers = @(
+    "FileName", "MD5", "SHA1", "CRC32", "SHA256", "SHA512", "SHA384",
+    "FullPath", "ModifiedTime", "CreatedTime", "AccessedTime", "FileSize",
+    "FileVersion", "ProductName", "FileAttributes", "Extension", "FileType",
+    "HashingStartTime", "HashingEndTime", "HashingDuration"
+)
+$rows = @(Import-Csv -LiteralPath $csvRaw -Encoding $encoding -Header $headers)
+if ($rows.Count -ne 2) { throw "Expected exactly two HashMyFiles file rows, found $($rows.Count)." }
+$md5Key = "MD5"
+$shaKey = "SHA256"
 
 $expectedMD5 = (Get-FileHash -LiteralPath $sample -Algorithm MD5).Hash.ToLowerInvariant()
 $expectedSHA = (Get-FileHash -LiteralPath $sample -Algorithm SHA256).Hash.ToLowerInvariant()
