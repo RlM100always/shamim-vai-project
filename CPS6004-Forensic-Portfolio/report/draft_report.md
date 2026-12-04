@@ -142,6 +142,10 @@ This GUI view confirms the case and data-source registration. The specific file 
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte reduced ZIP (09:11:32). The cached HTML contains the suspicious review URL but differs from the 512-byte email attachment.
 
+**Figure 7. Sleuth Kit 4.15.0: recursive file listing from the reduced workstation image.**
+
+![Figure 7. Actual Sleuth Kit fls output showing cached files, the reduced ZIP, deleted script and scheduled task](../screenshots/SleuthKit_file_listing.png)
+
 The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP is a placeholder, not the 48,371,944-byte EDR archive. Absence from this reduced image does not prove absence from the original workstation.
 
 
