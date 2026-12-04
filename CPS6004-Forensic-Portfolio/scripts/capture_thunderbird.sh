@@ -45,7 +45,7 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   pid=$!
   window=""
   for i in $(seq 1 90); do
-    window=$(wmctrl -l 2>/dev/null | grep -Ei "Thunderbird|North Sea Array|tender clarification" | tail -n1 | awk "{print \$1}" || true)
+    window=$(wmctrl -l 2>/dev/null | grep -Ei "North Sea Array|tender clarification" | tail -n1 | awk "{print \$1}" || true)
     if [[ -n "$window" ]]; then break; fi
     sleep 2
   done
