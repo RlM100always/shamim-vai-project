@@ -20,6 +20,7 @@ if [[ ! -s "$IMAGE" ]]; then
 fi
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 export PATH="$JAVA_HOME/bin:$PATH"
+export LD_LIBRARY_PATH="/usr/lib:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/usr/local/lib/x86_64-linux-gnu:/usr/lib/jni:/usr/lib/x86_64-linux-gnu/jni:${LD_LIBRARY_PATH:-}"
 export AUTOPSY_BIN USERDIR RESULTS SCREENSHOTS CASES CASE_NAME IMAGE
 
 {
@@ -28,7 +29,24 @@ export AUTOPSY_BIN USERDIR RESULTS SCREENSHOTS CASES CASE_NAME IMAGE
   echo "Disk image: $IMAGE"
   echo "Disk image size: $(stat -c '%s bytes' "$IMAGE")"
   java -version 2>&1
+  echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
+  ldconfig -p | grep -E "libtsk|libafflib|libewf|libvhdi|libvmdk" || true
 } | tee "$RESULTS/60_autopsy_execution.txt"
+
+# Verify every shared-library dependency of the native JNI library before
+# launching Autopsy. The JNI .so is embedded in the Sleuth Kit Java archive.
+JNI_CHECK="$RUNNER_TEMP/cps6004-jni-check"
+mkdir -p "$JNI_CHECK"
+(
+  cd "$JNI_CHECK"
+  jar xf /usr/share/java/sleuthkit-4.15.0.jar NATIVELIBS/amd64/linux/libtsk_jni.so
+  ldd NATIVELIBS/amd64/linux/libtsk_jni.so
+) > "$RESULTS/59_autopsy_jni_dependencies.txt" 2>&1
+cat "$RESULTS/59_autopsy_jni_dependencies.txt"
+if grep -q "not found" "$RESULTS/59_autopsy_jni_dependencies.txt"; then
+  echo "Autopsy JNI dependency is missing; refusing to launch Autopsy." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  exit 7
+fi
 
 # Run each Autopsy task in a fresh Xvfb + D-Bus session with a lightweight
 # window manager. NetBeans/Swing startup can stall in a bare Xvfb session.
