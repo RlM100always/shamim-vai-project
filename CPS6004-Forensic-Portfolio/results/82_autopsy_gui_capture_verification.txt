@@ -2,41 +2,50 @@ Autopsy GUI screenshot QA
 Case: StMarys_INC_2026_441
 File Types OCR:
 Case View Tools Window Help
-of recor Mine fj cemmn @ conan Ernie four [neon | gycancon > [|e cmmein | cemeiee_|
-Directory Tree | ing] [DIS
-leli> retype: 2 Result
-(Cable | Thumbran [Summary |]
-@ Data Sources, "
-© File Views
-& File Types: Name
-x, Deleted Fes z
+= a rm
+Spas Mer roms vere prvi of) crm Imes comcnee ecm |) arom
+Directory Tree | ig [>IT]
+ie Tasca Workstation mage.dd_2 Host 7 Result
+(Crabie /Thumenait [Summary |]
+bata Sources "
+@- Bij Task3 Workstation |mage.dd_2 Host Save Table a5 COV
+& Gd Task3_Workstation_image.dd Name ‘Type _| Size (Bytes) | Sector Size (Bytes) | Timezone Device ID
+[@| File Views Bi tesk3 Workstation Imagedd — Image 33594932512 Et/UTC — 9282706¢-5540-4aQa-822b-0040734e7bcc
+& File Types
+x Deleted Files
 MB File Size
-By MIME,
-GH ata artifacts 6 By MIME Type
+Gi data artifacts
 Q Analysis Results
-Bg OS Accounts
-Bl tos
+(EOS Accounts
+(& Tacs
 © score
-‘A Reports
-Data Content
-(cm
+1 Reports
+Data Content EEE
+Application | File Metadata | OS Account | Data Artifacts | Analysis Results Other Occurrences
 
 Deleted Files OCR:
 Case View Tools Window Help
-sf sssostaseore MB insncomices Bj communicton © cessation $2 tinane fff sere [Mi] cenectereeat [qh ceca v [tt | snes | aermmesera |
-Directory Tree | ing] [Dixie
-aes 2 Deleted Files 2 Result:
-(Table [Thumbnail Summa |
-@ Data Sources, "
-f © File Types Ta
-x_ Beleted Files] % File System (2)
-MB File Size alia)
-BB Data artifacts x
-Q Analysis Results
-(24 05 Accounts
-@& Tas
-@ score
-Reports
-Data Content
+= — =
+Ore es Se = arr
+i IDET
+ies OP eteted ries 2 Result
+Gael amar oT]
+@ pata Sources "
+@ Tasks Workstation Jmage.dd_2 Host Save Table a5 C3V
+Ed Task3 Workstation, lmage-dd ype
+| rleviens Fle Sem
+© File Types paw
+x. Deleted Files,
+Tle system a
+one
+MB File Size
+BB bata artifacts
+analysis Results
+BB 08 Accounts
+& Tags
+© score
+© nso
+Data coment Le
+“plestan | File Metadata | OS Account | Data Artfact | Analyse Resale Ofer Oeaarrencee
 
-VISUAL CHECK: manual review required; expected deleted-entry text was not reliably read by OCR.
+VISUAL CHECK FAIL: no recognisable extension results in Autopsy File Types.
