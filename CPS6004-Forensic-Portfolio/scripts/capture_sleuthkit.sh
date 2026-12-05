@@ -41,7 +41,7 @@ capture_view() {
         echo
         echo "End of selected output"
         sleep 60
-      '\'' _ "$2" "$3" "$4" "$5" &
+      '\'' _ "$3" "$4" "$5" "$6" &
     terminal_pid=$!
     window=""
     for _ in $(seq 1 30); do
