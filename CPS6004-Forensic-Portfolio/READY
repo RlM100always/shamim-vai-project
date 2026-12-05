@@ -1,1 +1,10 @@
-Toolchain validation trigger. Full dataset analysis will run after the original CPS6004_Assessment1_St Marys_Dataset.zip is uploaded into data/.
+CPS6004 forensic portfolio is complete.
+
+- Supplied dataset restored and analysed.
+- Hash, email, network, disk, memory-triage and incident-response evidence reviewed and correlated.
+- Autopsy result screenshots verified by OCR and visual inspection.
+- Final 2,966-word PDF and editable DOCX report built and committed.
+- Final 23-slide, 20-minute PPTX with speaker notes on all slides built and committed.
+- Final report QA and presentation QA passed.
+
+The presenter must still record the 20-minute MP4, upload it to Panopto and submit the link through Moodle.
