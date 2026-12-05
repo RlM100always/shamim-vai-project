@@ -15,7 +15,7 @@ SLIDE_CROPS = ROOT / "report" / "slide_crops"
 NOTES_FILE = ROOT / "report" / "presentation_notes.json"
 OUT = ROOT / "report" / "CPS6004_Forensic_Portfolio_Presentation.pptx"
 
-# Evidence-case palette: dark jewel backgrounds, warm sand, and three accents.
+# Source palette values are normalised by the academic theme helpers below.
 NIGHT = "0B1722"
 NAVY = "142A3C"
 PETROL = "103A3D"
@@ -69,15 +69,35 @@ prs.core_properties.keywords = "CPS6004, digital forensics, St Mary's Renewables
 def rgb(value):
     return RGBColor.from_string(value)
 
+ACADEMIC_TEXT = "1F2933"
+ACADEMIC_MUTED = "5B6570"
+ACADEMIC_RULE = "A7AFB7"
+ACADEMIC_PANEL = "E8EBEE"
+
+def neutral_fill(value):
+    """Keep the whole deck in the brief's white, grey and charcoal style."""
+    value = value.upper()
+    if value in {"FFFFFF", "F4F1E8", "F2EEE3"}:
+        return "FFFFFF"
+    if value == "D9D9D9":
+        return value
+    return ACADEMIC_PANEL
+
+def neutral_text(value):
+    """Translate the old accent palette to one readable academic ink colour."""
+    if value.upper() in {MUTED, DARK_MUTED}:
+        return ACADEMIC_MUTED
+    return ACADEMIC_TEXT
+
 def rect(slide, x, y, w, h, fill, line_color=None, line_width=0.8,
          transparency=0, shape_type=MSO_SHAPE.RECTANGLE):
     sh = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
     sh.fill.solid()
-    sh.fill.fore_color.rgb = rgb(fill)
+    sh.fill.fore_color.rgb = rgb(neutral_fill(fill))
     if transparency:
         sh.fill.transparency = transparency
     if line_color:
-        sh.line.color.rgb = rgb(line_color)
+        sh.line.color.rgb = rgb(ACADEMIC_RULE)
         sh.line.width = Pt(line_width)
     else:
         sh.line.fill.background()
@@ -89,7 +109,7 @@ def circle(slide, x, y, diameter, fill, line_color=None, line_width=0.8, transpa
 
 def line(slide, x1, y1, x2, y2, color=LINE, width=1.4, dash=None):
     sh = slide.shapes.add_connector(1, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
-    sh.line.color.rgb = rgb(color)
+    sh.line.color.rgb = rgb(ACADEMIC_RULE)
     sh.line.width = Pt(width)
     if dash:
         sh.line.dash_style = dash
@@ -98,6 +118,8 @@ def line(slide, x1, y1, x2, y2, color=LINE, width=1.4, dash=None):
 def txt(slide, value, x, y, w, h, size=18, color=WHITE, bold=False,
         font=FONT, align=PP_ALIGN.LEFT, valign=MSO_ANCHOR.TOP,
         margin=0.02, italic=False, rotation=0):
+    if size >= 28 and 0.74 <= y <= 0.90:
+        y += 0.15
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     box.rotation = rotation
     tf = box.text_frame
@@ -118,17 +140,44 @@ def txt(slide, value, x, y, w, h, size=18, color=WHITE, bold=False,
     r.font.size = Pt(size)
     r.font.bold = bold
     r.font.italic = italic
-    r.font.color.rgb = rgb(color)
+    r.font.color.rgb = rgb(neutral_text(color))
     return box
 
 def label(slide, value, x, y, w=3.5, color=TEAL, size=12):
-    return txt(slide, value.upper(), x, y, w, 0.24, size=size, color=color,
-               bold=True, margin=0)
+    key = value.strip()[:2]
+    sections = {
+        "01": "1. CASE OVERVIEW (2–3 MINUTES)",
+        "02": "2. FORENSIC PROCESS AND METHODOLOGY (3–4 MINUTES)",
+        "03": "3. KEY FINDINGS AND EVIDENCE CORRELATION (6–7 MINUTES)",
+        "04": "4. INCIDENT RESPONSE AND RECOMMENDATIONS (3–4 MINUTES)",
+        "05": "5. ETHICAL, LEGAL AND PROFESSIONAL REFLECTION (2–3 MINUTES)",
+        "06": "6. CONCLUSION (1–2 MINUTES)",
+    }
+    lowered = value.lower()
+    if key in sections and key.isdigit():
+        section = sections[key]
+    elif "route through" in lowered or "presentation content" in lowered:
+        section = "PRESENTATION CONTENT & STRUCTURE"
+    elif "sources" in lowered or "evidence base" in lowered:
+        section = "REFERENCES"
+    elif "assessment 2" in lowered:
+        section = "ASSESSMENT 2"
+    else:
+        section = value.upper()
+    rect(slide, 0.35, 0.18, 12.10, 0.34, "D9D9D9")
+    txt(slide, "CPS6004 - Cybercrime and Digital Forensics - Assessment Brief",
+        0.58, 0.245, 11.58, 0.20, size=10, color=ACADEMIC_TEXT,
+        bold=True, margin=0)
+    if section != "PRESENTATION CONTENT & STRUCTURE":
+        txt(slide, section, x, 0.58, 11.7, 0.21, size=11.5,
+            color=ACADEMIC_TEXT, bold=True, margin=0)
+        underline_w=min(11.5,max(2.4,len(section)*0.075))
+        line(slide,x,0.83,x+underline_w,0.83,ACADEMIC_RULE,0.8)
+    return slide
 
-def page_num(slide, n, color=TEAL, x=12.38, y=0.32):
-    circle(slide, x, y, 0.36, color)
-    txt(slide, f"{n:02d}", x, y+0.015, 0.36, 0.28, size=10, color=NIGHT,
-        bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, margin=0)
+def page_num(slide, n, color=TEAL, x=12.70, y=0.32):
+    txt(slide, f"{n:02d}", x, 0.245, 0.32, 0.20, size=9.5,
+        color=ACADEMIC_MUTED, bold=True, align=PP_ALIGN.CENTER, margin=0)
 
 def source(slide, value, color=MUTED, x=0.72, y=7.12, w=11.6):
     txt(slide, value, x, y, w, 0.18, size=10.5, color=color, margin=0)
@@ -164,7 +213,7 @@ def pill(slide, value, x, y, w, fill, color, size=11):
 def setup_slide(bg):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = rgb(bg)
+    slide.background.fill.fore_color.rgb = rgb("FFFFFF")
     return slide
 
 def attach_notes(slide, n):
@@ -210,16 +259,6 @@ assert len(NOTES) == 23
 # 1 — Cover: oversized title and genuine source email.
 s = setup_slide(NIGHT)
 rect(s, 7.55, 0, SW-7.55, SH, NAVY)
-# restrained node-and-link motif; the circles sit behind the evidence plate.
-for x,y,r in [(8.15,0.58,0.09),(9.45,0.78,0.11),(11.20,0.52,0.08),
-              (12.55,1.03,0.10),(8.72,6.48,0.08),(10.60,6.75,0.09),
-              (12.12,6.30,0.08)]:
-    circle(s,x,y,r,"477083",transparency=25)
-line(s,8.2,0.66,9.5,0.85,"477083",0.8)
-line(s,9.55,0.82,11.24,0.60,"477083",0.8)
-line(s,11.27,0.61,12.62,1.10,"477083",0.8)
-line(s,8.77,6.52,10.67,6.79,"477083",0.8)
-line(s,10.68,6.78,12.18,6.34,"477083",0.8)
 label(s,"CPS6004  /  Assessment 2",0.78,0.64,4.8,color=TEAL,size=12)
 txt(s,"From the lure\nto a probable\n data transfer",0.76,1.35,6.25,2.75,
     size=43,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
@@ -235,37 +274,32 @@ txt(s,"PHISHING  →  EXECUTION  →  TRANSFER?",7.90,5.99,4.85,0.42,
 page_num(s,1,color=GOLD)
 attach_notes(s,1)
 
-# 2 — Agenda: warm field, one flowing route, large time anchor.
-s = setup_slide(SAND)
+# 2 — Assessment outline: match the brief's numbered headings and bullet hierarchy.
+s = setup_slide("FFFFFF")
 page_num(s,2,color=INK)
-label(s,"The route through the case",0.72,0.42,5.3,color=INK,size=12)
-txt(s,"A 20-minute\nevidence story",0.72,1.15,3.95,1.34,size=37,color=INK,bold=True,font=FONT_HEAD,margin=0)
-txt(s,"Six sections. One central question:\ndid the archive leave the organisation?",0.82,2.86,3.95,0.95,
-    size=21,color=INK,margin=0)
-# Route bends through six timed stops.
-line(s,5.72,1.88,12.05,1.88,INK,2.0)
-line(s,12.05,1.88,12.05,4.95,INK,2.0)
-line(s,12.05,4.95,5.72,4.95,INK,2.0)
-agenda_top=[
-    ("01","CASE OVERVIEW","2:40",TEAL,5.05),
-    ("02","METHOD & INTEGRITY","3:00",BLUE_ACCENT,7.43),
-    ("03","KEY FINDINGS","7:00",CORAL,9.82),
+label(s,"Presentation Content & Structure",0.72,0.42,5.3,color=INK,size=12)
+txt(s,"Presentation Content & Structure",0.74,0.78,11.8,0.48,
+    size=29,color=INK,bold=True,font=FONT_HEAD,margin=0)
+line(s,0.75,1.46,6.28,1.46,ACADEMIC_RULE,1.2)
+txt(s,"Recommended order for the 20-minute assessment presentation:",0.76,1.55,11.8,0.25,
+    size=14,color=INK,margin=0)
+agenda=[
+    ("1.","Case Overview (2–3 minutes)","Introduce St Mary’s Renewables and WS-LPATEL; state the objectives, scope and main evidence."),
+    ("2.","Forensic Process and Methodology (3–4 minutes)","Explain the forensic stages, tool choices, evidence integrity and chain of custody."),
+    ("3.","Key Findings and Evidence Correlation (6–7 minutes)","Compare email, network, memory, files and logs; separate observed facts from interpretation and explain uncertainty."),
+    ("4.","Incident Response and Recommendations (3–4 minutes)","Review containment and evidence preservation; give prioritised, evidence-based improvements."),
+    ("5.","Ethical, Legal and Professional Reflection (2–3 minutes)","Address privacy, confidentiality, integrity, proportionality, admissibility, professional duty and other reasonable interpretations."),
+    ("6.","Conclusion (1–2 minutes)","Summarise the most defensible incident reconstruction and the key organisational lessons."),
 ]
-agenda_bottom=[
-    ("06","CONCLUSION","1:30","2C8065",5.05),
-    ("05","REFLECTION","2:30","7259A2",7.43),
-    ("04","RESPONSE","3:00","A74435",9.82),
-]
-for row,items in enumerate([agenda_top,agenda_bottom]):
-    node_y=1.64 if row==0 else 4.71
-    title_y=2.25 if row==0 else 5.28
-    for n,title,duration,c,x in items:
-        circle(s,x+0.77,node_y,0.48,c)
-        txt(s,n,x+0.77,node_y+0.08,0.48,0.28,size=12,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
-        txt(s,title,x,title_y,2.02,0.28,size=13.2,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
-        txt(s,duration,x,title_y+0.34,2.02,0.25,size=16,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
-txt(s,"TIMINGS FOLLOW THE ASSESSMENT BRIEF",0.82,6.45,4.9,0.24,size=11,color=INK,bold=True,margin=0)
-source(s,"Sections total 19:40; references and close use the final 0:20.",color=INK,x=0.82,y=7.12)
+for i,(n,title,body) in enumerate(agenda):
+    y=1.90+i*0.78
+    txt(s,n,0.82,y,0.38,0.26,size=16,color=INK,bold=True,margin=0)
+    txt(s,title,1.30,y,11.1,0.26,size=15.5,color=INK,bold=True,margin=0)
+    txt(s,"○  "+body,1.58,y+0.31,10.75,0.37,size=13.2,color=INK,margin=0)
+    if i < len(agenda)-1:
+        line(s,1.30,y+0.73,12.25,y+0.73,"D5D9DD",0.55)
+txt(s,"Section timings follow the assessment brief; the reference slide is a short close.",0.82,6.86,11.3,0.22,
+    size=10.5,color=MUTED,margin=0)
 attach_notes(s,2)
 
 # 3 — Case profile: large incident metrics and a clear attack-path ribbon.
@@ -883,7 +917,7 @@ image_count=sum(shape.shape_type==13 for sl in check.slides for shape in sl.shap
 assert image_count >= 13, f"Only {image_count} screenshot images embedded."
 for idx in range(1,24):
     bg=check.slides[idx-1].background.fill.fore_color.rgb
-    assert bg is not None and str(bg) not in {"FFFFFF","FAFAFA","FDFDFD"}, f"Slide {idx} has a plain white canvas."
+    assert bg is not None and str(bg) == "FFFFFF", f"Slide {idx} does not use the consistent white academic canvas."
 for slide_num,filename in (
     (1,"Thunderbird_email_zoom.png"),
     (6,"HashMyFiles_zoom.png"),

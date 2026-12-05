@@ -14,11 +14,11 @@
 ## Final report checks
 
 - Main report: **2,990 / 3,000 words**, excluding references and appendices
-- PDF: **23 A4 pages**
+- PDF: **22 A4 pages**
 - Fourteen evidence screenshots placed beside the relevant findings
 - Autopsy File Types > By Extension > Archives (2) shows both ZIP filenames
 - Autopsy Deleted Files > File System (2) screenshot shows the two deleted records, `_YNC.PS1` and `TelemetrySync`
-- The three Autopsy captures are 1219 × 806 pixels. OCR and visual inspection verified the two result views. The same full-resolution pixels were checked in the PDF, with matching PNG assets in the DOCX and PPTX.
+- The three Autopsy captures are 1600 × 981 pixels. OCR and visual inspection verified the two result views. The same full-resolution pixels were checked in the PDF, with matching PNG assets in the DOCX and PPTX.
 - Seven populated Word tables
 - Required sections, figure captions, screenshot placement, PDF text and page flow passed final validation
 - Appendices D and E are included
