@@ -377,10 +377,17 @@ for paragraph in doc.paragraphs:
     if label == "appendices":
         paragraph.paragraph_format.page_break_before = True
 
-# Keep screenshots within the text block; the cover logo remains at its set size.
-for shape in doc.inline_shapes:
-    if shape.width.inches > 3.2:
-        shape.width = Inches(5.5)
+# Keep the cover logo at its original size. Enlarge every evidence image to
+# the report text width while preserving its original aspect ratio.
+for index, shape in enumerate(doc.inline_shapes):
+    if index == 0:
+        continue
+    original_width = int(shape.width)
+    original_height = int(shape.height)
+    target_width = Inches(6.1)
+    target_height = int(original_height * target_width / original_width)
+    shape.width = target_width
+    shape.height = target_height
 
 doc.core_properties.title = "Digital Forensics and Cybercrime Investigation Portfolio"
 doc.core_properties.subject = "CPS6004 — St Mary's Renewables Ltd. case study"
