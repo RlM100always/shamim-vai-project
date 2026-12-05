@@ -274,7 +274,7 @@ Full raw tool transcripts, packet extracts, machine-readable CSVs and the native
 
 ~~~text
 CPS6004 evidence archive integrity check
-Verification time: 2026-12-05T05:44:54+00:00
+Verification time: 2026-12-05T09:01:51+00:00
 Method: GNU md5sum and sha256sum before/after extraction.
 
 File: CPS6004_Assessment1_St Marys_Dataset.zip
@@ -294,15 +294,15 @@ SHA-256: b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e
 
 ~~~text
 CPS6004 Linux forensic execution
-2026-12-05T05:44:39+00:00
+2026-12-05T09:01:35+00:00
 
 Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
 TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
-The Sleuth Kit ver 4.15.0
-The Sleuth Kit ver 4.15.0
-The Sleuth Kit ver 4.15.0
+The Sleuth Kit ver 4.12.1
+The Sleuth Kit ver 4.12.1
+The Sleuth Kit ver 4.12.1
 
 Original archive hashes:
 /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip 438732 bytes
@@ -395,7 +395,7 @@ Working-copy SHA-256: 32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efa
 HashMyFiles raw CSV: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\results\34_hashmyfiles_results_raw.csv
 Normalized UTF-8 CSV: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\results\34_hashmyfiles_results.csv
 Result: HashMyFiles source and working-copy hashes match; independent Get-FileHash values also match.
-Captured native HashMyFiles GUI screenshot: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\screenshots\HashMyFiles_Task1_hash_verification.png (26325 bytes)
+Captured native HashMyFiles GUI screenshot: D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\screenshots\HashMyFiles_Task1_hash_verification.png (26323 bytes)
 
 ~~~
 
@@ -403,8 +403,8 @@ Captured native HashMyFiles GUI screenshot: D:\a\shamim-vai-project\shamim-vai-p
 
 ~~~text
 "FileName","MD5","SHA1","CRC32","SHA256","SHA512","SHA384","FullPath","ModifiedTime","CreatedTime","AccessedTime","FileSize","FileVersion","ProductName","FileAttributes","Extension","FileType","HashingStartTime","HashingEndTime","HashingDuration"
-"Task1_Evidence_Sample.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\dataset\CPS6004_Assessment1_St Marys_Dataset\Task1_Evidence_Sample.txt","10/22/2026 9:13:04 AM","12/5/2026 4:44:12 AM","12/5/2026 4:44:12 AM","3,328","","","1","txt","A","12/5/2026 4:44:13 AM","12/5/2026 4:44:13 AM","00:00:00.000"
-"Task1_Evidence_Sample_working_copy.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\Task1_Evidence_Sample_working_copy.txt","10/22/2026 9:13:04 AM","12/5/2026 4:44:12 AM","12/5/2026 4:44:12 AM","3,328","","","1","txt","A","12/5/2026 4:44:13 AM","12/5/2026 4:44:13 AM","00:00:00.000"
+"Task1_Evidence_Sample.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\dataset\CPS6004_Assessment1_St Marys_Dataset\Task1_Evidence_Sample.txt","10/22/2026 9:13:04 AM","12/5/2026 9:06:11 AM","12/5/2026 9:06:11 AM","3,328","","","1","txt","A","12/5/2026 9:06:12 AM","12/5/2026 9:06:12 AM","00:00:00.000"
+"Task1_Evidence_Sample_working_copy.txt","1a7782c4976c7eb47509d26ad332cf06","","","32fa2d8537d2a1479fc0d25c5a9d4bd2601d961a1750e76144e0296efab293d5","","","D:\a\shamim-vai-project\shamim-vai-project\CPS6004-Forensic-Portfolio\work\hashmyfiles\Task1_Evidence_Sample_working_copy.txt","10/22/2026 9:13:04 AM","12/5/2026 9:06:11 AM","12/5/2026 9:06:11 AM","3,328","","","1","txt","A","12/5/2026 9:06:12 AM","12/5/2026 9:06:12 AM","00:00:00.000"
 
 ~~~
 
