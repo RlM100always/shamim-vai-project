@@ -62,13 +62,13 @@ dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   if [[ -z "$window" ]]; then
     {
       echo "Wireshark GUI did not expose a visible window in the current Xvfb session."
-      echo "PCAP SHA-256: $(sha256sum "$PCAP" | awk '{print $1}')"
+      echo "PCAP SHA-256: $(sha256sum "$PCAP" | awk "{print \$1}")"
       echo "===== Wireshark startup log ====="
       cat /tmp/wireshark-session.log || true
       echo "===== Window inventory ====="
       wmctrl -l -p -G 2>&1 || true
       echo "===== Process inventory ====="
-      ps -ef | grep -Ei '[w]ireshark|[q]t' || true
+      ps -ef | grep -Ei "[w]ireshark|[q]t" || true
     } >> "$RESULTS/20_wireshark_gui_startup_diagnostics.txt"
     kill "$app_pid" 2>/dev/null || true
 
@@ -84,9 +84,9 @@ dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
     tesseract "$OUT/Wireshark_C2_beacon_filter.png" stdout --psm 6 2>/dev/null > "$RUNNER_TEMP/wireshark_c2_fallback_ocr.txt"
     tesseract "$OUT/Wireshark_upload_endpoint_filter.png" stdout --psm 6 2>/dev/null > "$RUNNER_TEMP/wireshark_upload_fallback_ocr.txt"
     tesseract "$OUT/Wireshark_upload_stream_8.png" stdout --psm 6 2>/dev/null > "$RUNNER_TEMP/wireshark_stream_fallback_ocr.txt"
-    grep -Eq '203\.0\.113\.44' "$RUNNER_TEMP/wireshark_c2_fallback_ocr.txt"
-    grep -Eq '192\.0\.2\.145' "$RUNNER_TEMP/wireshark_upload_fallback_ocr.txt"
-    grep -Eiq 'tcp\.stream|stream eq 8' "$RUNNER_TEMP/wireshark_stream_fallback_ocr.txt"
+    grep -Eq "203\\.0\\.113\\.44" "$RUNNER_TEMP/wireshark_c2_fallback_ocr.txt"
+    grep -Eq "192\\.0\\.2\\.145" "$RUNNER_TEMP/wireshark_upload_fallback_ocr.txt"
+    grep -Eiq "tcp\\.stream|stream eq 8" "$RUNNER_TEMP/wireshark_stream_fallback_ocr.txt"
     {
       echo "Wireshark GUI startup was unavailable in this runner."
       echo "Reused three previously captured native Wireshark application screenshots."
