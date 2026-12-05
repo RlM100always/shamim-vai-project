@@ -71,7 +71,11 @@ pdf_text = subprocess.check_output(
 )
 pages_text = pdf_text.split("\f")
 appendix_page_index = next(
-    (i for i, page in enumerate(pages_text) if "Appendices" in page and "Appendix A" in page),
+    (
+        i for i, page in enumerate(pages_text)
+        if re.search(r"(?m)^\\s*Appendices\\s*$", page)
+        and re.search(r"(?m)^\\s*Appendix A\\.", page)
+    ),
     None,
 )
 if appendix_page_index is None:
