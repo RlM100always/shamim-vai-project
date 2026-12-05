@@ -73,8 +73,7 @@ pages_text = pdf_text.split("\f")
 appendix_page_index = next(
     (
         i for i, page in enumerate(pages_text)
-        if re.search(r"(?m)^\\s*Appendices\\s*$", page)
-        and re.search(r"(?m)^\\s*Appendix A\\.", page)
+        if "Appendix A. Evidence integrity and tool provenance" in page
     ),
     None,
 )
