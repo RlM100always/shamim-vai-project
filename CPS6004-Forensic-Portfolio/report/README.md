@@ -12,7 +12,7 @@
 
 ## Final report checks
 
-- Main report: **2,964 / 3,000 words**, excluding references and appendices
+- Main report: **2,966 / 3,000 words**, excluding references and appendices
 - PDF: **22 A4 pages**
 - Fourteen evidence screenshots placed beside the relevant findings
 - Autopsy File Types > By Extension screenshot shows the populated seven-category results table
@@ -42,8 +42,8 @@
 ## Final workflow verification
 
 - [Forensic evidence refresh — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47501693347)
-- [Final Word/PDF report build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47502509170)
-- [Final PowerPoint build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47502646566)
+- [Final Word/PDF report build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47502951108)
+- [Final PowerPoint build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47503082701)
 
 ## Cover page and final submission step
 
