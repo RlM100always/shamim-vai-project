@@ -190,6 +190,10 @@ run_autopsy_gui() {
     xdotool mousemove --window "$window" 80 163 click 1 || true
     xdotool key --clearmodifiers Home
     xdotool key --clearmodifiers --repeat 4 --delay 120 Down
+    # Force File Types into a known collapsed state, then reselect it.
+    xdotool key --clearmodifiers Left
+    xdotool key --clearmodifiers Home
+    xdotool key --clearmodifiers --repeat 4 --delay 120 Down
     xdotool key --clearmodifiers Right
     sleep 2
     # File Views > File Types > By Extension
@@ -206,6 +210,10 @@ run_autopsy_gui() {
     xdotool key --clearmodifiers --repeat 4 --delay 120 Down
     xdotool key --clearmodifiers Left
     sleep 1
+    xdotool key --clearmodifiers Home
+    xdotool key --clearmodifiers --repeat 5 --delay 120 Down
+    # Force Deleted Files into a known collapsed state, then reselect it.
+    xdotool key --clearmodifiers Left
     xdotool key --clearmodifiers Home
     xdotool key --clearmodifiers --repeat 5 --delay 120 Down
     xdotool key --clearmodifiers Right
