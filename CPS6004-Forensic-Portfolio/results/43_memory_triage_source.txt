@@ -1,0 +1,2 @@
+Memory triage source
+The analysis reviews the supplied Volatility 3 triage export and Task3_MemoryDump_Notes.txt. Process, command-line, network, file-scan and registry artefacts are correlated with network, disk and incident records.
