@@ -42,8 +42,8 @@
 ## Final workflow verification
 
 - [Forensic evidence refresh — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47501693347)
-- [Final Word/PDF report build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47502951108)
-- [Final PowerPoint build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47503082701)
+- [Final Word/PDF report build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47503281663)
+- [Final PowerPoint build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47503361284)
 
 ## Cover page and final submission step
 
