@@ -116,7 +116,7 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   window=""
   for _ in $(seq 1 30); do
     sleep 1
-    window="$(wmctrl -l 2>/dev/null | grep -F "TShark 4.2.2 - TCP conversations" | head -n1 | awk "{print \\$1}" || true)"
+    window="$(wmctrl -l 2>/dev/null | grep -F "TShark 4.2.2 - TCP conversations" | head -n1 | cut -d" " -f1 || true)"
     [[ -n "$window" ]] && break
   done
   if [[ -z "$window" ]]; then

@@ -2,7 +2,7 @@
 
 **PowerPoint:** [CPS6004_Forensic_Portfolio_Presentation.pptx](CPS6004_Forensic_Portfolio_Presentation.pptx)
 
-The deck contains 19 widescreen slides, with large headings, concise on-slide text, ten embedded genuine application screenshots, native diagrams and a timed narration script in each slide's speaker notes.
+The deck contains 23 widescreen slides, with large headings, concise on-slide text, fourteen embedded genuine application screenshots, native diagrams and a timed narration script in each slide's speaker notes.
 
 ## 20-minute timing plan
 
@@ -10,12 +10,12 @@ The deck contains 19 widescreen slides, with large headings, concise on-slide te
 |---|---:|---:|
 | 1. Case overview | 1–4 | 2:40 |
 | 2. Forensic process and methodology | 5–7 | 3:00 |
-| 3. Key findings and evidence correlation | 8–14 | 7:00 |
-| 4. Incident response and recommendations | 15–16 | 3:00 |
-| 5. Ethical, legal and professional reflection | 17 | 2:30 |
-| 6. Conclusion | 18 | 1:30 |
-| References / close | 19 | 0:20 |
-| **Total** | **19 slides** | **20:00** |
+| 3. Key findings and evidence correlation | 8–18 | 7:00 |
+| 4. Incident response and recommendations | 19–20 | 3:00 |
+| 5. Ethical, legal and professional reflection | 21 | 2:30 |
+| 6. Conclusion | 22 | 1:30 |
+| References / close | 23 | 0:20 |
+| **Total** | **23 slides** | **20:00** |
 
 The six required sections and their order follow the CPS6004 Assessment 2 brief, pages 5–6. The opening and roadmap are included in the case-overview allocation.
 
@@ -41,15 +41,19 @@ The six required sections and their order follow the CPS6004 Assessment 2 brief,
 9. Phishing email and initial access
 10. Hidden PowerShell and scheduled-task persistence
 11. Periodic encrypted C2-like sessions
-12. Autopsy and Sleuth Kit disk artefacts
-13. Wired and Wi-Fi upload flows; confidence of exfiltration
-14. Evidence correlation and fact-versus-inference distinction
-15. Containment sequence and evidential trade-offs
-16. Prioritised technical and response recommendations
-17. Ethical, legal and professional reflection
-18. Defensible reconstruction and organisational lessons
-19. References and close
+12. Focused Wireshark view of the first wired upload
+13. TShark TCP conversation comparison
+14. Disk overview: Sleuth Kit and Autopsy
+15. Autopsy File Types results by extension
+16. Autopsy Deleted Files results
+17. Wired and Wi-Fi upload flows; confidence of exfiltration
+18. Evidence correlation and fact-versus-inference distinction
+19. Containment sequence and evidential trade-offs
+20. Prioritised technical and response recommendations
+21. Ethical, legal and professional reflection
+22. Defensible reconstruction and organisational lessons
+23. References and close
 
 ## Build
 
-The presentation is generated from `scripts/build_presentation.py` by `.github/workflows/cps6004-presentation.yml`. The workflow validates 19 slides, speaker notes on every slide, embedded screenshots and the generated file before committing the PPTX to this folder.
+The presentation is generated from `scripts/build_presentation.py` by `.github/workflows/cps6004-presentation.yml`. The workflow validates 23 slides, speaker notes on every slide, fourteen embedded screenshots and the generated file before committing the PPTX to this folder.

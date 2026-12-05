@@ -33,6 +33,6 @@ The `CPS6004-Forensic-Portfolio/` folder contains:
 - [Latest successful presentation build](https://github.com/RlM100always/shamim-vai-project/actions/runs/47410516443)
 - [Latest successful report build](https://github.com/RlM100always/shamim-vai-project/actions/runs/47406185603)
 
-The latest report build completed successfully. Automated checks confirmed the 2,902-word main report, in-context screenshots, populated tables, page flow and PDF text.
+The current rebuild expands the report to fourteen in-context forensic screenshots and the presentation to twenty-three slides. Final build links will be updated after the refreshed screenshot capture and QA workflows finish.
 
 **Evidence scope note:** memory findings use the supplied Volatility 3 triage export and examiner notes. The raw memory image was not included in the assessment archive.

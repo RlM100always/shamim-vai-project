@@ -42,7 +42,11 @@ jobs:
           test -s CPS6004-Forensic-Portfolio/screenshots/Thunderbird_message_source_report.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Wireshark_C2_beacon_filter_report.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_endpoint_filter_report.png
+          test -s CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_stream_8_report.png
+          test -s CPS6004-Forensic-Portfolio/screenshots/TShark_tcp_conversations_report.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui_report.png
+          test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_file_types_view_report.png
+          test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_deleted_files_view_report.png
           test -s CPS6004-Forensic-Portfolio/screenshots/SleuthKit_file_listing_report.png
           test -s CPS6004-Forensic-Portfolio/screenshots/SleuthKit_deleted_entries_report.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Volatility3_memory_analysis_report.png

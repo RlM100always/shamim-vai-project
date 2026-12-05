@@ -5,7 +5,7 @@ All case facts and conclusions are sourced from the committed final portfolio,
 its result files and the CPS6004 Assessment 2 presentation brief.
 """
 from pathlib import Path
-# Final evidence refresh: all ten report screenshots are embedded and checked.
+# Final evidence refresh: all fourteen report screenshots are embedded and checked.
 from PIL import Image
 from pptx import Presentation
 from pptx.util import Inches, Pt
@@ -173,7 +173,7 @@ def base_slide(section, title, number, source=None, subtitle=None):
     line(slide, 0.48, 7.18, 12.86, 7.18, LINE, 0.7)
     if source:
         text(slide, source, 0.50, 7.22, 10.9, 0.16, size=8, color=MUTED, margin=0)
-    text(slide, f"{number:02d} / 19", 11.85, 7.21, 0.98, 0.18, size=8, color=MUTED,
+    text(slide, f"{number:02d} / 23", 11.85, 7.21, 0.98, 0.18, size=8, color=MUTED,
          align=PP_ALIGN.RIGHT, margin=0)
     if subtitle:
         text(slide, subtitle, 0.50, 1.30, 12.0, 0.30, size=13, color=MUTED, margin=0)
@@ -362,7 +362,7 @@ for row in range(2):
         pill(s,tag,x+0.35,y+1.23,1.10,fill=PALE_BLUE,color=NAVY,size=8)
 rect(s,0.80,6.28,11.75,0.48,NAVY,radius=True)
 text(s,"Key transition: wired-only isolation did not stop the Wi-Fi path.",1.00,6.38,11.3,0.22,size=14,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"1:00","This timeline is built from email, endpoint, DNS, network, DLP and incident-response sources. The email was delivered at 08:44:58 BST. Edge launched at 08:47:52. Hidden PowerShell appears at approximately 08:50:18 to 08:50:22, followed by the TelemetrySync task at 08:54:11. The archive process starts at 09:09:12 and the first large upload session begins at 09:13:17. DLP alerts at 09:20:05. The wired port is quarantined at 09:31:02, but Wi-Fi renews and a further attempt is blocked at 09:34:44. Full all-adapter containment is recorded at 09:47:30. This cross-source sequence is more reliable than any single log.")
+notes(s,"0:48","This timeline is built from email, endpoint, DNS, network, DLP and incident-response sources. The email was delivered at 08:44:58 BST. Edge launched at 08:47:52. Hidden PowerShell appears at approximately 08:50:18 to 08:50:22, followed by the TelemetrySync task at 08:54:11. The archive process starts at 09:09:12 and the first large upload session begins at 09:13:17. DLP alerts at 09:20:05. The wired port is quarantined at 09:31:02, but Wi-Fi renews and a further attempt is blocked at 09:34:44. Full all-adapter containment is recorded at 09:47:30. This cross-source sequence is more reliable than any single log.")
 
 # 9. Email evidence
 s=base_slide("03  Key findings & evidence correlation","Initial access: the supplier-themed email",9,"Source: EML, Thunderbird message source and results/30_email_header_and_attachment_analysis.txt.")
@@ -381,7 +381,7 @@ text(s,"Edge launched",5.42,5.80,1.55,0.22,size=13,color=WHITE,margin=0)
 text(s,"→",7.04,5.77,0.32,0.30,size=20,color=TEAL,bold=True,margin=0)
 text(s,"08:49:11",7.43,5.79,1.25,0.25,size=17,color="7DE0D0",bold=True,margin=0)
 text(s,"Viewer ZIP downloaded",8.70,5.80,3.55,0.22,size=13,color=WHITE,margin=0)
-notes(s,"1:00","The email impersonated GreenGrid Procurement and asked the recipient to review a revised cable schedule. The main Thunderbird view shows the supplied EML; the adjacent Message Source capture exposes the original header fields. The visible From address used greengrid-energy.co.uk, but Return-Path, Reply-To and Message-ID used greengrid-docs.example. SPF and DKIM passed for the docs domain, while DMARC failed for the visible From domain. This is why SPF or DKIM passing does not authenticate the displayed sender. Endpoint and proxy records show the HTML opened, Edge launched, and a viewer ZIP downloaded within roughly two minutes. This supports phishing-led initial access, but does not prove credentials were entered.")
+notes(s,"0:48","The email impersonated GreenGrid Procurement and asked the recipient to review a revised cable schedule. The main Thunderbird view shows the supplied EML; the adjacent Message Source capture exposes the original header fields. The visible From address used greengrid-energy.co.uk, but Return-Path, Reply-To and Message-ID used greengrid-docs.example. SPF and DKIM passed for the docs domain, while DMARC failed for the visible From domain. This is why SPF or DKIM passing does not authenticate the displayed sender. Endpoint and proxy records show the HTML opened, Edge launched, and a viewer ZIP downloaded within roughly two minutes. This supports phishing-led initial access, but does not prove credentials were entered.")
 
 # 10. Execution and persistence
 s=base_slide("03  Key findings & evidence correlation","Execution & persistence: hidden PowerShell",10,"Source: supplied Volatility 3 triage export, memory notes and results/40_volatility3_analysis_summary.txt.")
@@ -395,7 +395,7 @@ rect(s,8.42,4.34,3.92,1.45,PALE_AMBER,radius=True)
 text(s,"PERSISTENCE",8.66,4.56,3.20,0.25,size=13,color="8C5B00",bold=True,margin=0)
 text(s,"TelemetrySync scheduled task\nEvery 15 minutes for 4 hours\nRuns sync.ps1 at user logon",8.66,4.94,3.25,0.62,size=12,color=INK,margin=0)
 text(s,"7z archive process: 09:09:12 BST  •  PID differs between sources; time and artefacts corroborate the event.",0.82,6.52,11.8,0.28,size=12,color=RED,bold=True,margin=0)
-notes(s,"1:00","The supplied Volatility 3 triage records show powershell.exe PID 6124 starting at about 08:50:18 to 08:50:22 BST. Its command line used no profile, hidden window style, execution-policy bypass and an encoded command. The recovered script fragment checks telemetry-sync.example, tests for the archive and sends it to vaultshare-files.example using HTTP PUT. The TelemetrySync scheduled task was created at 08:54:11, runs hidden PowerShell from sync.ps1, and repeats every fifteen minutes for four hours. The 7z process starts at 09:09:12. Its PID differs between the triage export and examiner notes, so the conclusion relies on command line, timestamp and corroborating archive and network evidence rather than PID alone.")
+notes(s,"0:48","The supplied Volatility 3 triage records show powershell.exe PID 6124 starting at about 08:50:18 to 08:50:22 BST. Its command line used no profile, hidden window style, execution-policy bypass and an encoded command. The recovered script fragment checks telemetry-sync.example, tests for the archive and sends it to vaultshare-files.example using HTTP PUT. The TelemetrySync scheduled task was created at 08:54:11, runs hidden PowerShell from sync.ps1, and repeats every fifteen minutes for four hours. The 7z process starts at 09:09:12. Its PID differs between the triage export and examiner notes, so the conclusion relies on command line, timestamp and corroborating archive and network evidence rather than PID alone.")
 
 # 11. Network beaconing
 s=base_slide("03  Key findings & evidence correlation","Network: regular encrypted beaconing",11,"Source: PCAPNG, results/18_beacon_intervals.txt and Wireshark Figure 4.")
@@ -409,10 +409,39 @@ rect(s,8.48,4.43,3.78,1.18,PALE_BLUE,radius=True)
 text(s,"203.0.113.44",8.73,4.63,3.2,0.30,size=19,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
 text(s,"telemetry-sync.example  •  PID 6124",8.73,5.06,3.2,0.22,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
 text(s,"Interpretation: high-confidence C2-like pattern. TLS application data is encrypted; commands are not visible.",0.82,6.50,11.9,0.30,size=14,color=RED,bold=True,margin=0)
-notes(s,"1:00","Wireshark and TShark identified twelve initial TLS sessions to 203.0.113.44, mapped by DNS to telemetry-sync.example. The mean interval is 300.27 seconds, with a narrow range from 295 to 308 seconds. The first nine sessions used the wired address and the final three used Wi-Fi. Supplied process and socket records associate the endpoint with PowerShell PID 6124. The regularity and cross-source process association support high-confidence C2-like activity. However, the traffic is TLS encrypted, and the capture snap length was 128 bytes, so the application commands cannot be read. This is an evidence-based interpretation of the pattern, not proof of the exact content exchanged.")
 
-# 12. Disk and file artefacts
-s=base_slide("03  Key findings & evidence correlation","Disk: browser, archive and persistence artefacts",12,"Source: workstation image, Autopsy case summary and Sleuth Kit file listing / deleted-entry query.")
+notes(s,"0:48","Wireshark and TShark identified twelve initial TLS sessions to 203.0.113.44, mapped by DNS to telemetry-sync.example. The mean interval is 300.27 seconds, ranging from 295 to 308 seconds. The first nine used wired networking and the final three used Wi-Fi. Supplied process and socket records associate the endpoint with PowerShell PID 6124. This supports high-confidence C2-like activity. TLS encryption and the 128-byte capture snap length prevent inspection of application commands.")
+
+# 12. Focused upload stream
+s=base_slide("03  Key findings & evidence correlation","Network: inspect the first wired upload stream",12,"Source: Wireshark TCP stream 8 and results/17_upload_flow_summary.csv.")
+add_image(s,"Wireshark_upload_stream_8_report.png",0.58,1.48,7.55,4.82,"Wireshark: tcp.stream eq 8, first wired upload")
+metric(s,8.48,1.62,1.78,1.20,"32.51 MB","TCP payload",AMBER,value_size=22)
+metric(s,10.48,1.62,1.78,1.20,"22,265","Payload packets",CYAN,value_size=22)
+rect(s,8.48,3.10,3.78,1.12,WHITE,radius=True,line=LINE)
+text(s,"225 seconds",8.73,3.34,3.2,0.34,size=22,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"Observed stream duration",8.73,3.77,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
+rect(s,8.48,4.52,3.78,1.18,PALE_AMBER,radius=True)
+text(s,"TLS APPLICATION DATA",8.73,4.73,3.2,0.24,size=13,color="8C5B00",bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"Encrypted; content not readable",8.73,5.10,3.2,0.22,size=12,color=INK,align=PP_ALIGN.CENTER,margin=0)
+notes(s,"0:21","This focused Wireshark view isolates TCP stream 8, the first wired upload. TShark records 32,505,856 payload bytes across 22,265 payload packets over about 225 seconds. Packet direction and metadata are visible; TLS application content remains encrypted.")
+
+# 13. TCP conversation summary
+s=base_slide("03  Key findings & evidence correlation","TShark: compare the three upload conversations",13,"Source: TShark 4.2.2 conversation table and results/17_upload_flow_summary.csv.")
+add_image(s,"TShark_tcp_conversations_report.png",0.58,1.48,7.55,4.82,"TShark: TCP conversation summary from the original PCAPNG")
+rect(s,8.48,1.62,3.78,1.12,PALE_BLUE,radius=True)
+text(s,"32.51 MB",8.73,1.82,3.2,0.32,size=22,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"First wired upload • stream 8",8.73,2.22,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
+rect(s,8.48,2.98,3.78,1.12,PALE_BLUE,radius=True)
+text(s,"16.14 MB",8.73,3.18,3.2,0.32,size=22,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"Resumed wired upload • stream 10",8.73,3.58,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
+rect(s,8.48,4.34,3.78,1.12,PALE_RED,radius=True)
+text(s,"2.10 MB",8.73,4.54,3.2,0.32,size=22,color=RED,bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"Later Wi-Fi attempt • stream 16",8.73,4.94,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
+text(s,"Conversation totals corroborate the packet-level flow summary.",0.82,6.35,11.7,0.26,size=13,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
+notes(s,"0:21","The TShark conversation table independently shows three large connections to 192.0.2.145. The first two used the wired address and carried about 32.51 and 16.14 megabytes. The later Wi-Fi connection carried about 2.10 megabytes. These totals corroborate the flow analysis; they do not reveal encrypted file contents.")
+
+# 14. Disk and file artefacts
+s=base_slide("03  Key findings & evidence correlation","Disk: browser, archive and persistence artefacts",14,"Source: workstation image, Autopsy case summary and Sleuth Kit file listing / deleted-entry query.")
 add_image(s,"SleuthKit_file_listing_report.png",0.58,1.48,5.65,4.95,"Sleuth Kit: recursive filesystem listing")
 add_image(s,"SleuthKit_deleted_entries_report.png",6.42,1.48,2.92,2.15,"Sleuth Kit: deleted entries")
 add_image(s,"Autopsy_case_open_in_gui_report.png",9.52,1.48,3.02,2.15,"Autopsy 4.23.1: case and data source")
@@ -423,10 +452,33 @@ bullet(s,"Archive artefact and TelemetrySync task",6.68,4.80,5.45,size=12.5,h=0.
 bullet(s,"Deleted _YNC.PS1 is an inert training marker",6.68,5.18,5.45,size=12.5,h=0.30)
 rect(s,6.42,5.78,6.12,0.52,PALE_AMBER,radius=True)
 text(s,"Autopsy ingest completed; Data Source Integrity SHA-256 matched the manifest.",6.62,5.90,5.72,0.24,size=10.5,color="805700",bold=True,margin=0)
-notes(s,"1:00","The workstation image was imported into a native Autopsy case. The case view shows the registered data source; the case summary records successful completion of ingest job zero and a Data Source Integrity SHA-256 matching the supplied manifest. Sleuth Kit independently confirmed the partition and FAT16 filesystem. Its recursive listing shows the cached Tender Clarification HTML, viewer ZIP, archive artefact, deleted script entry and TelemetrySync task. The separate deleted-entry screenshot isolates the two deleted entries. The script entry is named _YNC.PS1 because its first character is missing, but its contents identify it as an inert synthetic training marker with a different hash. It is not the malicious script. This avoids treating a lookalike artefact as proof.")
 
-# 13. Exfiltration
-s=base_slide("03  Key findings & evidence correlation","Exfiltration: probable completion, not proof of possession",13,"Source: upload flow summary, DLP / proxy logs, EDR archive record and Wireshark Figure 5.")
+notes(s,"0:48","The workstation image was imported into a native Autopsy case. The case view shows the registered data source; the case summary records successful completion of ingest job zero and a Data Source Integrity SHA-256 matching the supplied manifest. Sleuth Kit independently confirmed the partition and FAT16 filesystem. Its recursive listing shows the cached review HTML, viewer ZIP, archive artefact, deleted script entry and TelemetrySync task. The deleted script entry is an inert synthetic training marker with a different hash; it is not the malicious script.")
+
+# 15. Autopsy file-type results
+s=base_slide("03  Key findings & evidence correlation","Autopsy: inspect file types by extension",15,"Source: genuine Autopsy 4.23.1 GUI capture after opening File Views > File Types > By Extension.")
+add_image(s,"Autopsy_file_types_view_report.png",0.58,1.48,7.55,4.82,"Autopsy: populated File Types > By Extension result view")
+rect(s,8.48,1.62,3.78,1.12,WHITE,radius=True,line=LINE)
+text(s,"INGEST OUTPUT",8.73,1.84,3.2,0.25,size=14,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"File-type index grouped by extension",8.73,2.20,3.2,0.25,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
+bullet(s,"Used to locate candidate HTML and ZIP artefacts",8.48,3.10,3.75,size=12,h=0.54)
+bullet(s,"Cross-checked with Sleuth Kit paths and names",8.48,3.90,3.75,size=12,h=0.54)
+bullet(s,"File type alone does not establish maliciousness",8.48,4.70,3.75,size=12,dot=AMBER,h=0.60)
+notes(s,"0:21","This is the populated Autopsy File Types view after opening By Extension. It groups ingested files by extension and helps locate candidate HTML and ZIP artefacts. The candidate paths and names were checked against the independent Sleuth Kit listing; an extension alone does not establish maliciousness.")
+
+# 16. Autopsy deleted-file results
+s=base_slide("03  Key findings & evidence correlation","Autopsy: inspect the deleted-file results",16,"Source: genuine Autopsy 4.23.1 GUI capture after opening Deleted Files > All.")
+add_image(s,"Autopsy_deleted_files_view_report.png",0.58,1.48,7.55,4.82,"Autopsy: populated Deleted Files > All result view")
+rect(s,8.48,1.62,3.78,1.12,PALE_BLUE,radius=True)
+text(s,"CROSS-CHECK",8.73,1.84,3.2,0.25,size=14,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"Autopsy results compared with fls -d",8.73,2.20,3.2,0.25,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
+bullet(s,"Deleted script marker: _YNC.PS1",8.48,3.10,3.75,size=12,h=0.42)
+bullet(s,"TelemetrySync task entry also appears",8.48,3.80,3.75,size=12,h=0.42)
+bullet(s,"Recovered content identifies the script marker as inert",8.48,4.50,3.75,size=12,dot=AMBER,h=0.60)
+notes(s,"0:21","The Deleted Files All view exposes the populated deleted-entry results in Autopsy. The listing is cross-checked against Sleuth Kit's independent fls deleted-entry output. The _YNC.PS1 item is a synthetic inert training marker according to its recovered content and hash, not the malicious PowerShell script.")
+
+# 17. Exfiltration
+s=base_slide("03  Key findings & evidence correlation","Exfiltration: probable completion, not proof of possession",17,"Source: upload flow summary, DLP / proxy logs, EDR archive record and Wireshark Figure 5.")
 text(s,"WIRED UPLOAD FLOWS TO 192.0.2.145",0.72,1.48,5.8,0.26,size=13,color=NAVY,bold=True,margin=0)
 bars=[
     ("VS-7781  •  09:13–09:17",32.51,TEAL),
@@ -448,10 +500,10 @@ rect(s,6.78,5.12,5.74,0.90,PALE_RED,radius=True)
 text(s,"WHAT IS NOT PROVEN",7.02,5.30,5.12,0.22,size=12,color=RED,bold=True,margin=0)
 text(s,"Remote retention of an identical archive",7.02,5.64,5.12,0.22,size=13,color=INK,bold=True,margin=0)
 text(s,"EDR archive: 48.37 MB  •  277,744-byte difference may reflect transport overhead / retries.",0.82,6.42,11.7,0.25,size=11,color=MUTED,margin=0)
-notes(s,"1:00","The upload destination was vaultshare-files.example at 192.0.2.145. The Wireshark screenshot shows the endpoint filter and connection-control packets; it does not expose encrypted TLS content. Two wired sessions carried 32,505,856 and 16,143,832 TCP payload bytes, totalling 48,649,688 bytes. The first session reset. The second showed a resume marker and ended with FIN, and the proxy recorded HTTP 200. This supports probable completion at the network or proxy layer. The EDR archive record is 48,371,944 bytes, a difference of 277,744 bytes that may reflect transport overhead or retransmissions. A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it. Because TLS payloads were encrypted and there is no remote receipt or matching remote hash, the evidence does not prove that the destination retained an identical archive.")
+notes(s,"0:48","The upload destination was vaultshare-files.example at 192.0.2.145. Wireshark identifies the TCP control packets, while TLS payloads remain encrypted. Two wired sessions carried 32,505,856 and 16,143,832 payload bytes. The first reset. The second resumed, ended with FIN and had proxy HTTP 200. This supports probable completion at the network/proxy layer. The EDR archive record differs by 277,744 bytes. A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it. Without a remote receipt or matching hash, remote possession is unconfirmed.)
 
 # 14. Evidence correlation
-s=base_slide("03  Key findings & evidence correlation","The conclusion is built across evidence sources",14,"Source: final portfolio Task 3; Appendix D chronology; Appendix E IOC validation.")
+s=base_slide("03  Key findings & evidence correlation","The conclusion is built across evidence sources",18,"Source: final portfolio Task 3; Appendix D chronology; Appendix E IOC validation.")
 rows=[
 ("EMAIL","From / Reply-To mismatch • DMARC fail • review link",CYAN),
 ("MEMORY","Hidden PowerShell • PID 6124 • TelemetrySync task",RED),
@@ -471,10 +523,10 @@ text(s,"Headers • timestamps • byte counts • file entries",2.75,5.72,3.50,
 rect(s,6.80,5.55,5.65,0.80,PALE_AMBER,radius=True)
 text(s,"ANALYST INTERPRETATION",7.05,5.73,2.20,0.23,size=11,color="8C5B00",bold=True,margin=0)
 text(s,"Phishing-led compromise • C2-like • probable upload",9.22,5.68,3.00,0.36,size=11,color=INK,margin=0)
-notes(s,"1:00","The reconstruction is strongest because independent sources converge. Email headers and attachment details identify the initial lure. Memory triage links hidden PowerShell to the suspicious endpoints and persistence task. Network records show regular TLS sessions and large upload flows. Disk records contain the cached HTML, viewer ZIP, archive and task entries. Incident logs show the timing and limits of containment. Direct observations include headers, timestamps, byte counts, process records and file entries. The interpretation is that these events form a phishing-led compromise with C2-like traffic and a probable upload. The conclusion is stronger than any single artefact, but it remains qualified where encrypted payloads and missing remote confirmation prevent certainty.")
+notes(s,"0:48","The reconstruction is strongest because independent sources converge. Email headers and attachment details identify the initial lure. Memory triage links hidden PowerShell to the suspicious endpoints and persistence task. Network records show regular TLS sessions and large upload flows. Disk records contain the cached HTML, viewer ZIP, archive and task entries. Incident logs show the timing and limits of containment. Direct observations include headers, timestamps, byte counts, process records and file entries. The interpretation is that these events form a phishing-led compromise with C2-like traffic and a probable upload. The conclusion is stronger than any single artefact, but it remains qualified where encrypted payloads and missing remote confirmation prevent certainty.")
 
 # 15. Incident response
-s=base_slide("04  Incident response & recommendations","Response: containment worked in stages",15,"Source: Task4 incident log and final portfolio Task 4; times shown in BST.")
+s=base_slide("04  Incident response & recommendations","Response: containment worked in stages",19,"Source: Task4 incident log and final portfolio Task 4; times shown in BST.")
 # timeline left
 rect(s,0.62,1.50,7.15,4.90,WHITE,radius=True,line=LINE)
 text(s,"RESPONSE SEQUENCE",0.90,1.75,3.0,0.26,size=14,color=NAVY,bold=True,margin=0)
@@ -505,7 +557,7 @@ bullet(s,"Process / task removed before memory capture",8.34,5.66,3.85,size=13,d
 notes(s,"1:30","DLP raised a high-severity alert at 09:20, but it was alert-only and the wired upload had already started. At 09:31 the wired port was quarantined, but Wi-Fi renewed its lease and a further two-megabyte attempt continued until DLP reset it. This shows why isolation must cover every interface. EDR then terminated PowerShell and deleted the scheduled task before memory acquisition, reducing volatile and persistence evidence. Later actions were stronger: sessions were revoked, the password reset, and all-adapter EDR containment applied. Memory was acquired and hash-verified, followed by E01 imaging through a hardware write blocker with verification passed. The response was effective eventually, but earlier preservation and complete isolation would have improved the evidence.")
 
 # 16. Recommendations
-s=base_slide("04  Incident response & recommendations","Prioritised improvements for St Mary’s",16,"Recommendations are derived from the incident findings and NIST SP 800-61 Rev. 3 [2].")
+s=base_slide("04  Incident response & recommendations","Prioritised improvements for St Mary’s",20,"Recommendations are derived from the incident findings and NIST SP 800-61 Rev. 3 [2].")
 recs=[
 ("P1  PREVENT EXFILTRATION","Block or hold confidential archive uploads to unapproved services.\nRetain proxy receipts and DLP decision logs.",RED),
 ("P1  ISOLATE COMPLETELY","Check wired, Wi-Fi, VPN and secondary interfaces.\nVerify containment from network telemetry.",AMBER),
@@ -521,7 +573,7 @@ for i,(title,body,c) in enumerate(recs):
 notes(s,"1:30","The recommendations follow directly from the response gaps. First, confidential archive uploads to unapproved destinations should be blocked or held for approval rather than merely alerted, with proxy receipts retained. Second, containment must verify wired, Wi-Fi, VPN and other interfaces before the endpoint is declared isolated. Third, where safe, volatile evidence and EDR records should be preserved before automated remediation removes processes, scripts or scheduled tasks. For prevention, enforce DMARC alignment and quarantine lookalike review domains and risky HTML or archive attachments. Restrict hidden or encoded PowerShell and enable Script Block Logging, Module Logging and AMSI. Enforce phishing-resistant MFA and session revocation. Finally, synchronise clocks and rehearse the response sequence, including approval and rollback for emergency blocking rules.")
 
 # 17. Ethical / legal reflection
-s=base_slide("05  Ethical, legal & professional reflection","Professional judgement: accuracy over certainty",17,"Source: final portfolio Task 5; UK GDPR Article 5 [4]; Data Protection Act 2018 [5].")
+s=base_slide("05  Ethical, legal & professional reflection","Professional judgement: accuracy over certainty",21,"Source: final portfolio Task 5; UK GDPR Article 5 [4]; Data Protection Act 2018 [5].")
 cards=[
 ("CONFIDENTIALITY & PROPORTIONALITY","Collect only evidence relevant to the approved incident purpose. Restrict access, protect tender material and apply retention limits.",CYAN),
 ("INTEGRITY & ADMISSIBILITY","Preserve originals, verify copies, log actions and retain signed amendments. A hash supports integrity; it does not prove provenance.",TEAL),
@@ -538,7 +590,7 @@ text(s,"Containment was necessary — but deleting the task and terminating Powe
 notes(s,"2:30","This case still requires professional care even though the dataset is synthetic. Confidential tender and engineering material should be collected only for an approved purpose, with access restricted and retention controlled. UK GDPR Article 5 principles include minimisation, accuracy, storage limitation, integrity and confidentiality, alongside the Data Protection Act 2018. The report distinguishes malicious indicators from legitimate lookalikes: OneDrive and Teams were normal corporate services, LAB-ENG07 was an approved test service, and the WmiPrvSE memory heuristic mapped to a signed EDR plugin. The strongest uncertainty concerns exfiltration: TLS content is encrypted and proxy HTTP 200 does not prove remote retention of an identical file. There are also PID and timestamp differences. In hindsight, immediate containment was necessary, but terminating PowerShell and deleting the task before memory acquisition reduced volatile evidence. Another analyst could reasonably describe the upload as probable at the proxy layer rather than confirmed at the recipient.")
 
 # 18. Conclusion
-s=base_slide("06  Conclusion","The most defensible reconstruction",18,"Conclusion drawn from the correlated email, memory, network, disk and incident-response evidence.")
+s=base_slide("06  Conclusion","The most defensible reconstruction",22,"Conclusion drawn from the correlated email, memory, network, disk and incident-response evidence.")
 chain=[
 ("PHISH","Supplier-themed email",CYAN),
 ("EXECUTE","Hidden PowerShell",RED),
@@ -563,7 +615,7 @@ text(s,"Organisational lesson: prevent unapproved egress, isolate every interfac
 notes(s,"1:30","The most defensible reconstruction is a supplier-themed phishing email followed by a review-page visit and viewer ZIP download. Hidden PowerShell executed and created scheduled-task persistence. Five confidential files were collected and archived. Regular encrypted sessions support C2-like activity, and two wired upload sessions with a resume marker, FIN and proxy HTTP 200 support probable upload completion. The later Wi-Fi attempt was reset after wired quarantine. The evidence does not establish remote retention of an identical archive. The main organisational lessons are to prevent unapproved egress, isolate every interface and preserve volatile evidence before remediation wherever it is safe to do so.")
 
 # 19. References
-s=base_slide("Sources","References & evidence base",19,"The investigation findings are from the committed Assessment 1 portfolio and supplied St Mary’s dataset.")
+s=base_slide("Sources","References & evidence base",23,"The investigation findings are from the committed Assessment 1 portfolio and supplied St Mary’s dataset.")
 refs_left=[
 ("[1]","Kent, K. et al. (2006). Guide to Integrating Forensic Techniques into Incident Response. NIST SP 800-86. doi:10.6028/NIST.SP.800-86"),
 ("[2]","Nelson, A. et al. (2025). Incident Response Recommendations and Considerations for Cybersecurity Risk Management. NIST SP 800-61 Rev. 3. doi:10.6028/NIST.SP.800-61r3"),
@@ -593,12 +645,12 @@ prs.save(OUT)
 
 # Re-open to verify slide count, speaker notes and embedded images.
 check = Presentation(OUT)
-assert len(check.slides) == 19, f"Expected 19 slides, found {len(check.slides)}"
+assert len(check.slides) == 23, f"Expected 23 slides, found {len(check.slides)}"
 for idx, slide in enumerate(check.slides, start=1):
     assert slide.has_notes_slide, f"Slide {idx} has no speaker notes"
     assert len(slide.notes_slide.notes_text_frame.text.strip()) > 20, f"Slide {idx} notes missing"
 image_count = sum(1 for slide in check.slides for shape in slide.shapes if shape.shape_type == 13)
-assert image_count >= 10, f"Expected all ten report screenshots embedded; found {image_count}"
+assert image_count >= 14, f"Expected all fourteen report screenshots embedded; found {image_count}"
 size = OUT.stat().st_size
 assert size > 500_000, f"Presentation unexpectedly small: {size}"
 print(f"Created: {OUT}")

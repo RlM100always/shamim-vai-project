@@ -28,6 +28,10 @@ test -s "$SCREENSHOTS/Volatility3_memory_analysis.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 test -s "$SCREENSHOTS/Wireshark_C2_beacon_filter.png"
 test -s "$SCREENSHOTS/Wireshark_upload_endpoint_filter.png"
+test -s "$SCREENSHOTS/Wireshark_upload_stream_8.png"
+test -s "$SCREENSHOTS/TShark_tcp_conversations.png"
+test -s "$SCREENSHOTS/Autopsy_file_types_view.png"
+test -s "$SCREENSHOTS/Autopsy_deleted_files_view.png"
 python3 - "$SCREENSHOTS" <<'PY'
 from pathlib import Path
 from PIL import Image
@@ -42,8 +46,12 @@ crops = {
     "Thunderbird_message_source.png": 780,
     "Wireshark_C2_beacon_filter.png": 981,
     "Wireshark_upload_endpoint_filter.png": 981,
+    "Wireshark_upload_stream_8.png": 981,
+    "TShark_tcp_conversations.png": 600,
     "Volatility3_memory_analysis.png": 850,
-    "Autopsy_case_open_in_gui.png": 230,
+    "Autopsy_case_open_in_gui.png": 981,
+    "Autopsy_file_types_view.png": 981,
+    "Autopsy_deleted_files_view.png": 981,
     "SleuthKit_file_listing.png": 720,
     "SleuthKit_deleted_entries.png": 180,
 }
@@ -64,8 +72,12 @@ for screenshot in \
   Thunderbird_message_source_report.png \
   Wireshark_C2_beacon_filter_report.png \
   Wireshark_upload_endpoint_filter_report.png \
+  Wireshark_upload_stream_8_report.png \
+  TShark_tcp_conversations_report.png \
   Volatility3_memory_analysis_report.png \
   Autopsy_case_open_in_gui_report.png \
+  Autopsy_file_types_view_report.png \
+  Autopsy_deleted_files_view_report.png \
   SleuthKit_file_listing_report.png \
   SleuthKit_deleted_entries_report.png; do
   test -s "$SCREENSHOTS/$screenshot"
@@ -153,10 +165,10 @@ The original application and terminal captures are placed beside the findings th
 - Figure 1 — HashMyFiles source and working-copy comparison (Task 1)
 - Figure 2 — GNU coreutils MD5 and SHA-256 verification (Task 1)
 - Figures 3–4 — Thunderbird phishing email and original message source (Task 3: email)
-- Figures 5–6 — Wireshark C2 endpoint and upload destination filters (Task 3: network)
-- Figure 7 — Supplied Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
-- Figure 8 — Autopsy native case and registered workstation data source (Task 3: disk)
-- Figures 9–10 — Sleuth Kit recursive file listing and deleted-entry query (Task 3: disk)
+- Figures 5–8 — Wireshark C2 beaconing, upload endpoint, focused TCP stream and TShark conversation table (Task 3: network)
+- Figure 9 — Supplied Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
+- Figures 10–12 — Autopsy native case, By Extension results and Deleted Files results (Task 3: disk)
+- Figures 13–14 — Sleuth Kit recursive file listing and deleted-entry query (Task 3: disk)
 
 The Volatility 3 capture is a review of supplied plugin output; no fresh plugin run against a raw memory image is claimed.
 

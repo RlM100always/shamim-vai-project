@@ -52,10 +52,14 @@ required_screenshots = {
     "Thunderbird_message_source_report.png": "Figure 4.",
     "Wireshark_C2_beacon_filter_report.png": "Figure 5.",
     "Wireshark_upload_endpoint_filter_report.png": "Figure 6.",
-    "Volatility3_memory_analysis_report.png": "Figure 7.",
-    "Autopsy_case_open_in_gui_report.png": "Figure 8.",
-    "SleuthKit_file_listing_report.png": "Figure 9.",
-    "SleuthKit_deleted_entries_report.png": "Figure 10.",
+    "Wireshark_upload_stream_8_report.png": "Figure 7.",
+    "TShark_tcp_conversations_report.png": "Figure 8.",
+    "Volatility3_memory_analysis_report.png": "Figure 9.",
+    "Autopsy_case_open_in_gui_report.png": "Figure 10.",
+    "Autopsy_file_types_view_report.png": "Figure 11.",
+    "Autopsy_deleted_files_view_report.png": "Figure 12.",
+    "SleuthKit_file_listing_report.png": "Figure 13.",
+    "SleuthKit_deleted_entries_report.png": "Figure 14.",
 }
 for name, caption in required_screenshots.items():
     path = screens / name
@@ -104,9 +108,9 @@ for line in image_listing.splitlines():
         image_pages.append(int(match.group(1)))
 main_screenshot_pages = [p for p in image_pages if 2 <= p < appendix_page_index + 1]
 print(f"Embedded image pages before appendices: {main_screenshot_pages}")
-if len(main_screenshot_pages) < 10:
+if len(main_screenshot_pages) < 14:
     errors.append(
-        f"Expected at least ten genuine screenshots in the main report; found {len(main_screenshot_pages)}."
+        f"Expected at least fourteen genuine screenshots in the main report; found {len(main_screenshot_pages)}."
     )
 
 # Catch blank/orphan pages in the main report. A page with a genuine screenshot
@@ -123,6 +127,8 @@ nonempty_tables = [
     if any(cell.text.strip() for row in table.rows for cell in row.cells)
 ]
 print(f"Word document tables with content: {len(nonempty_tables)}")
+if len(doc.inline_shapes) < 15:
+    errors.append(f"Expected the cover logo plus fourteen embedded screenshots in Word; found {len(doc.inline_shapes)} inline images.")
 if len(nonempty_tables) < 5:
     errors.append(f"Expected at least five populated Word tables; found {len(nonempty_tables)}")
 
