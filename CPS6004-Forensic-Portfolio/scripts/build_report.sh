@@ -57,6 +57,19 @@ for name, height in crops.items():
         image.crop((0, 0, image.width, crop_height)).save(target, format="PNG", optimize=True)
     print(f"Prepared legible report crop: {target.name}")
 PY
+for screenshot in \
+  HashMyFiles_Task1_hash_verification_report.png \
+  HashVerification_terminal_report.png \
+  Thunderbird_phishing_email_report.png \
+  Thunderbird_message_source_report.png \
+  Wireshark_C2_beacon_filter_report.png \
+  Wireshark_upload_endpoint_filter_report.png \
+  Volatility3_memory_analysis_report.png \
+  Autopsy_case_open_in_gui_report.png \
+  SleuthKit_file_listing_report.png \
+  SleuthKit_deleted_entries_report.png; do
+  test -s "$SCREENSHOTS/$screenshot"
+done
 test "$(grep -c '^EV-' "$RESULTS/06_evidence_register.csv")" -eq 14
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
