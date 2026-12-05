@@ -47,13 +47,15 @@ for heading in required_headings:
 
 required_screenshots = {
     "HashMyFiles_Task1_hash_verification.png": "Figure 1.",
-    "Thunderbird_phishing_email.png": "Figure 2.",
-    "Thunderbird_message_source.png": "Figure 3.",
-    "Wireshark_C2_beacon_filter.png": "Figure 4.",
-    "Wireshark_upload_endpoint_filter.png": "Figure 5.",
-    "Autopsy_case_open_in_gui.png": "Figure 6.",
-    "SleuthKit_file_listing.png": "Figure 7.",
-    "Volatility3_memory_analysis.png": "Figure 8.",
+    "HashVerification_terminal.png": "Figure 2.",
+    "Thunderbird_phishing_email.png": "Figure 3.",
+    "Thunderbird_message_source.png": "Figure 4.",
+    "Wireshark_C2_beacon_filter.png": "Figure 5.",
+    "Wireshark_upload_endpoint_filter.png": "Figure 6.",
+    "Volatility3_memory_analysis.png": "Figure 7.",
+    "Autopsy_case_open_in_gui.png": "Figure 8.",
+    "SleuthKit_file_listing.png": "Figure 9.",
+    "SleuthKit_deleted_entries.png": "Figure 10.",
 }
 for name, caption in required_screenshots.items():
     path = screens / name
@@ -99,9 +101,9 @@ for line in image_listing.splitlines():
         image_pages.append(int(match.group(1)))
 main_screenshot_pages = [p for p in image_pages if 2 <= p < appendix_page_index + 1]
 print(f"Embedded image pages before appendices: {main_screenshot_pages}")
-if len(main_screenshot_pages) < 8:
+if len(main_screenshot_pages) < 10:
     errors.append(
-        f"Expected at least eight genuine screenshots in the main report; found {len(main_screenshot_pages)}."
+        f"Expected at least ten genuine screenshots in the main report; found {len(main_screenshot_pages)}."
     )
 
 # Catch blank/orphan pages in the main report. A page with a genuine screenshot
