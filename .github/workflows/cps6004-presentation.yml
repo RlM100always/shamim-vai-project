@@ -6,6 +6,10 @@ on:
     workflows: ["CPS6004 report builder"]
     types: [completed]
     branches: [main]
+  push:
+    paths:
+      - 'CPS6004-Forensic-Portfolio/scripts/build_presentation.py'
+      - 'CPS6004-Forensic-Portfolio/report/PRESENTATION_GUIDE.md'
 
 permissions:
   contents: write
