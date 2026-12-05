@@ -1,18 +1,26 @@
-# CPS6004 forensic portfolio — final report
+# CPS6004 forensic portfolio — final deliverables
 
-**Status: completed and committed to the repository.**
-
-The report and presentation are being rebuilt from expanded, verified application screenshots. The final Word/PDF and PowerPoint will be treated as complete only after their automated visual and content QA passes.
+**Status: report and editable presentation completed, committed and passed automated QA.**
 
 ## Final deliverables
-
-- [20-minute Assessment 2 PowerPoint](CPS6004_Forensic_Portfolio_Presentation.pptx) — 23 slides with speaker notes, fourteen genuine screenshots and diagrams.
-- [Presentation timing and recording guide](PRESENTATION_GUIDE.md)
 
 - [Final PDF portfolio](CPS6004_Forensic_Portfolio_Final.pdf)
 - [Editable Word portfolio](CPS6004_Forensic_Portfolio_Final.docx)
 - [Markdown report](CPS6004_Forensic_Portfolio_Final.md)
-- [Report source draft](draft_report.md)
+- [Assessment 2 PowerPoint](CPS6004_Forensic_Portfolio_Presentation.pptx) — 23 slides, 14 genuine evidence screenshots, diagrams and speaker notes on every slide
+- [Presentation timing and recording guide](PRESENTATION_GUIDE.md)
+
+## Final report checks
+
+- Main report: **2,964 / 3,000 words**, excluding references and appendices
+- PDF: **22 A4 pages**
+- Fourteen evidence screenshots placed beside the relevant findings
+- Autopsy File Types > By Extension screenshot shows the populated seven-category results table
+- Autopsy Deleted Files > File System (2) screenshot shows the two deleted records, `_YNC.PS1` and `TelemetrySync`
+- Both Autopsy screenshots are 1600 × 981 pixels and passed OCR checks
+- Seven populated Word tables
+- Required sections, figure captions, screenshot placement, PDF text and page flow passed final validation
+- Appendices D and E are included
 
 ## Assessment coverage
 
@@ -31,16 +39,14 @@ The report and presentation are being rebuilt from expanded, verified applicatio
 - Volatility 3 findings from the supplied triage export and examiner notes, correlated with network, disk and incident records.
 - LibreOffice Writer for DOCX/PDF production and Poppler for PDF validation.
 
-## Cover-page check before submission
+## Final workflow verification
+
+- [Forensic evidence refresh — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47501693347)
+- [Final Word/PDF report build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47502509170)
+- [Final PowerPoint build — successful](https://github.com/RlM100always/shamim-vai-project/actions/runs/47502646566)
+
+## Cover page and final submission step
 
 The cover retains the student name shown in the supplied reference, **Wahid Tausif Islam**. Add or verify the student ID on the cover page before submitting if required by the assessment.
 
-## Build and validation
-
-- `scripts/build_report.sh` builds the final Markdown, editable DOCX and PDF using the supplied Task 5 template as its style reference.
-- `scripts/verify_report.py` checks the word limit, required sections, populated tables, screenshot captions and placement, PDF images, page flow and expected PDF text.
-- Latest report build: [GitHub Actions run 76](https://github.com/RlM100always/shamim-vai-project/actions/runs/47406185603) — successful.
-
-## Presentation build
-
-The 20-minute Assessment 2 presentation was built and committed by [the successful presentation workflow](https://github.com/RlM100always/shamim-vai-project/actions/runs/47410516443). The deck is rebuilt as 23 slides, with timed speaker notes and fourteen embedded screenshots. See [PRESENTATION_GUIDE.md](PRESENTATION_GUIDE.md) for the section timing plan.
+The editable PPTX and 20-minute narration notes are ready. The assessment's recorded 20-minute MP4 must still be narrated, uploaded to Panopto and submitted through the Moodle link by the presenter.
