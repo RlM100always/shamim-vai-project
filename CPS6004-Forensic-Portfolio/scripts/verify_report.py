@@ -46,16 +46,16 @@ for heading in required_headings:
         errors.append(f"Missing Markdown section: {heading}")
 
 required_screenshots = {
-    "HashMyFiles_Task1_hash_verification.png": "Figure 1.",
-    "HashVerification_terminal.png": "Figure 2.",
-    "Thunderbird_phishing_email.png": "Figure 3.",
-    "Thunderbird_message_source.png": "Figure 4.",
-    "Wireshark_C2_beacon_filter.png": "Figure 5.",
-    "Wireshark_upload_endpoint_filter.png": "Figure 6.",
-    "Volatility3_memory_analysis.png": "Figure 7.",
-    "Autopsy_case_open_in_gui.png": "Figure 8.",
-    "SleuthKit_file_listing.png": "Figure 9.",
-    "SleuthKit_deleted_entries.png": "Figure 10.",
+    "HashMyFiles_Task1_hash_verification_report.png": "Figure 1.",
+    "HashVerification_terminal_report.png": "Figure 2.",
+    "Thunderbird_phishing_email_report.png": "Figure 3.",
+    "Thunderbird_message_source_report.png": "Figure 4.",
+    "Wireshark_C2_beacon_filter_report.png": "Figure 5.",
+    "Wireshark_upload_endpoint_filter_report.png": "Figure 6.",
+    "Volatility3_memory_analysis_report.png": "Figure 7.",
+    "Autopsy_case_open_in_gui_report.png": "Figure 8.",
+    "SleuthKit_file_listing_report.png": "Figure 9.",
+    "SleuthKit_deleted_entries_report.png": "Figure 10.",
 }
 for name, caption in required_screenshots.items():
     path = screens / name
