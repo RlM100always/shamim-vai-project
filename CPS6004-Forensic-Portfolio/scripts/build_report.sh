@@ -19,14 +19,16 @@ test -s "$FORMATTER"
 test -s "$DATA/Appendix_D_Forensic_Timeline_Master_Reference.txt"
 test -s "$DATA/Appendix_E_Analyst_Summary_Sheet.txt"
 test -s "$SCREENSHOTS/HashMyFiles_Task1_hash_verification.png"
+test -s "$SCREENSHOTS/HashVerification_terminal.png"
 test -s "$SCREENSHOTS/Thunderbird_phishing_email.png"
 test -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png"
 test -s "$SCREENSHOTS/SleuthKit_file_listing.png"
+test -s "$SCREENSHOTS/SleuthKit_deleted_entries.png"
 test -s "$SCREENSHOTS/Volatility3_memory_analysis.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 test -s "$SCREENSHOTS/Wireshark_C2_beacon_filter.png"
 test -s "$SCREENSHOTS/Wireshark_upload_endpoint_filter.png"
-test "$(grep -c '^EV-' "$RESULTS/06_evidence_register.csv")" -eq 13
+test "$(grep -c '^EV-' "$RESULTS/06_evidence_register.csv")" -eq 14
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
 python3 -c "import docx"
@@ -77,6 +79,7 @@ EOF
 
 append_block "Original archive integrity verification" "$RESULTS/05_archive_hashes.txt"
 append_block "Tool versions and source/working-copy hash verification" "$RESULTS/00_tool_versions_and_hashes.txt"
+append_block "GNU coreutils independent Task 1 hash verification" "$RESULTS/35_coreutils_task1_hash_verification.txt"
 append_block "HashMyFiles publisher and executable provenance" "$RESULTS/32_hashmyfiles_tool_integrity.txt"
 append_block "HashMyFiles native GUI run output" "$RESULTS/33_hashmyfiles_command_output.txt"
 append_block "HashMyFiles source and working-copy results" "$RESULTS/34_hashmyfiles_results.csv"
@@ -103,16 +106,17 @@ cat <<'EOF' >> "$FINAL_MD"
 
 ## Appendix C. Screenshot register
 
-The application and terminal screenshots are placed beside the findings they support in the main report:
+The original application and terminal captures are placed beside the findings they support:
 
 - Figure 1 — HashMyFiles source and working-copy comparison (Task 1)
-- Figures 2–3 — Thunderbird phishing email and original message source (Task 3: email)
-- Figures 4–5 — Wireshark C2 endpoint and upload destination filters (Task 3: network)
-- Figure 6 — Autopsy case and registered workstation data source (Task 3: disk)
-- Figure 7 — Sleuth Kit filesystem listing, including cached, deleted and scheduled-task entries (Task 3: disk)
-- Figure 8 — Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
+- Figure 2 — GNU coreutils MD5 and SHA-256 verification (Task 1)
+- Figures 3–4 — Thunderbird phishing email and original message source (Task 3: email)
+- Figures 5–6 — Wireshark C2 endpoint and upload destination filters (Task 3: network)
+- Figure 7 — Supplied Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
+- Figure 8 — Autopsy native case and registered workstation data source (Task 3: disk)
+- Figures 9–10 — Sleuth Kit recursive file listing and deleted-entry query (Task 3: disk)
 
-The Volatility 3 terminal capture presents the supplied triage output examined alongside the memory notes and corroborating network and endpoint records.
+The Volatility 3 capture is a review of supplied plugin output; no fresh plugin run against a raw memory image is claimed.
 
 ## Appendix D. Forensic Timeline Master Reference
 
