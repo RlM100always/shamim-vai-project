@@ -2,6 +2,10 @@ name: CPS6004 report builder
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["CPS6004 Linux forensic analysis"]
+    types: [completed]
+    branches: [main]
   push:
     paths:
       - 'CPS6004-Forensic-Portfolio/report/draft_report.md'
@@ -11,15 +15,7 @@ on:
       - 'CPS6004-Forensic-Portfolio/results/32_hashmyfiles_tool_integrity.txt'
       - 'CPS6004-Forensic-Portfolio/results/33_hashmyfiles_command_output.txt'
       - 'CPS6004-Forensic-Portfolio/results/34_hashmyfiles_results.csv'
-      - 'CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png'
-      - 'CPS6004-Forensic-Portfolio/screenshots/Thunderbird_phishing_email.png'
-      - 'CPS6004-Forensic-Portfolio/screenshots/Thunderbird_message_source.png'
-      - 'CPS6004-Forensic-Portfolio/screenshots/Wireshark_C2_beacon_filter.png'
-      - 'CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_endpoint_filter.png'
-      - 'CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui.png'
-      - 'CPS6004-Forensic-Portfolio/screenshots/SleuthKit_file_listing.png'
-      - 'CPS6004-Forensic-Portfolio/screenshots/Volatility3_memory_analysis.png'
-      - '.github/workflows/cps6004-report.yml'
+      - 'CPS6004-Forensic-Portfolio/screenshots/**'
 
 permissions:
   contents: write
@@ -30,6 +26,7 @@ concurrency:
 
 jobs:
   build-report:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
