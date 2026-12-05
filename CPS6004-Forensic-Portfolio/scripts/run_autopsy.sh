@@ -9,7 +9,7 @@ CASES="$ROOT/cases"
 CASE_NAME="StMarys_INC_2026_441"
 USERDIR="$HOME/.autopsy/cps6004"
 mkdir -p "$RESULTS" "$SCREENSHOTS" "$CASES" "$USERDIR"
-rm -f "$SCREENSHOTS/Autopsy_deleted_files_view.png" "$SCREENSHOTS/Autopsy_data_source_view.png" "$SCREENSHOTS/Autopsy_file_types_view.png"
+rm -f "$SCREENSHOTS/Autopsy_deleted_files_view.png" "$SCREENSHOTS/Autopsy_data_source_view.png" "$SCREENSHOTS/Autopsy_file_types_view.png" "$SCREENSHOTS/Autopsy_file_types_tree_expanded_debug.png" "$SCREENSHOTS/Autopsy_deleted_files_tree_expanded_debug.png"
 AUTOPSY_BIN="$(find /opt/autopsy -type f -path '*/bin/autopsy' -print -quit)"
 if [[ -z "$AUTOPSY_BIN" ]]; then
   echo "Autopsy executable was not found under /opt/autopsy" >&2
@@ -184,21 +184,16 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # Navigate the Autopsy Swing tree by keyboard so the capture selects result
-    # nodes rather than their parent categories or the Data Sources root.
-    # First focus the tree; Home then gives a stable starting point.
-    xdotool mousemove --window "$window" 80 163 click 1 || true
-    xdotool key --clearmodifiers Home
-    xdotool key --clearmodifiers --repeat 4 --delay 120 Down
-    # Force File Types into a known collapsed state, then reselect it.
+    # Select the actual File Types result node. The prior capture clicked
+    # x=80,y=163 (the data-source image), so keyboard navigation never reached
+    # File Views. These coordinates target the visible tree labels in the
+    # maximised 1600x1000 Autopsy window.
+    xdotool mousemove --window "$window" 92 197 click 1
     xdotool key --clearmodifiers Left
-    xdotool key --clearmodifiers Home
-    xdotool key --clearmodifiers --repeat 4 --delay 120 Down
     xdotool key --clearmodifiers Right
     sleep 2
-    # File Views > File Types > By Extension > Documents.
-    # Expand both levels and select Documents so the right pane lists the
-    # actual tender files rather than only the category parent.
+    import -window "$window" "$SCREENSHOTS/Autopsy_file_types_tree_expanded_debug.png"
+    # File Types > By Extension > Documents.
     xdotool key --clearmodifiers Down
     xdotool key --clearmodifiers Right
     sleep 2
@@ -208,22 +203,18 @@ run_autopsy_gui() {
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
-    echo "Captured Autopsy File Views > File Types > By Extension > Documents populated result table: $window" >> "$gui_log"
+    echo "Captured Autopsy File Views > File Types > By Extension > Documents result table: $window" >> "$gui_log"
 
-    # Collapse File Types, return to the tree root, then select Deleted Files.
-    xdotool key --clearmodifiers Home
-    xdotool key --clearmodifiers --repeat 4 --delay 120 Down
+    # Collapse File Types so the Deleted Files row returns to its original
+    # position, then expand Deleted Files and choose its All (8) child.
+    xdotool mousemove --window "$window" 92 197 click 1
     xdotool key --clearmodifiers Left
     sleep 1
-    xdotool key --clearmodifiers Home
-    xdotool key --clearmodifiers --repeat 5 --delay 120 Down
-    # Force Deleted Files into a known collapsed state, then reselect it.
+    xdotool mousemove --window "$window" 98 215 click 1
     xdotool key --clearmodifiers Left
-    xdotool key --clearmodifiers Home
-    xdotool key --clearmodifiers --repeat 5 --delay 120 Down
     xdotool key --clearmodifiers Right
     sleep 2
-    # Deleted Files > All (8), not the Deleted Files parent or File System (2).
+    import -window "$window" "$SCREENSHOTS/Autopsy_deleted_files_tree_expanded_debug.png"
     xdotool key --clearmodifiers --repeat 2 --delay 120 Down
     xdotool key --clearmodifiers Return
     sleep 15
