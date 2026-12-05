@@ -84,8 +84,14 @@ jobs:
             cd /tmp/sleuthkit-4.15.0
             # Maven Central rate-limits hosted runners intermittently. Use Google's
             # read-only Maven Central mirror for Ivy bootstrap and dependency resolution.
-            sed -i 's#https://repo1.maven.org/maven2#https://maven-central.storage-download.googleapis.com/maven2#g; s#https://repo.maven.apache.org/maven2#https://maven-central.storage-download.googleapis.com/maven2#g' bindings/java/build.xml bindings/java/ivysettings.xml
-            grep -n 'storage-download.googleapis.com' bindings/java/build.xml bindings/java/ivysettings.xml
+            for config in \
+              bindings/java/build.xml bindings/java/ivysettings.xml \
+              case-uco/java/build.xml case-uco/java/ivysettings.xml; do
+              if [[ -f "$config" ]]; then
+                sed -i 's#https://repo1.maven.org/maven2#https://maven-central.storage-download.googleapis.com/maven2#g; s#https://repo.maven.apache.org/maven2#https://maven-central.storage-download.googleapis.com/maven2#g' "$config"
+              fi
+            done
+            grep -R -n 'storage-download.googleapis.com' bindings/java case-uco/java || true
             ./configure --prefix=/usr --enable-java
             make -j2
             sudo make install
