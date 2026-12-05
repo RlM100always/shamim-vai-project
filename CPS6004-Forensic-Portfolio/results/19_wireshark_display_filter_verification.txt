@@ -18,6 +18,9 @@ Initial SYN packets: 12
 
 Upload control filter: ip.addr == 192.0.2.145 && (tcp.flags.syn == 1 || tcp.flags.fin == 1 || tcp.flags.reset == 1)
 TCP SYN/FIN/RST packets: 9
+
+Focused wired upload stream filter: tcp.stream eq 8 && tcp.len > 0
+Payload packets in TCP stream 8: 22265
 44	1789632797.000000000	10.24.16.57	192.0.2.145	8	0x0002
 45	1789632797.008000000	192.0.2.145	10.24.16.57	8	0x0012
 22316	1789633022.000000000	10.24.16.57	192.0.2.145	8	0x0014
