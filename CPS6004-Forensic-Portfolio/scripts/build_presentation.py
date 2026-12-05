@@ -5,6 +5,7 @@ All case facts and conclusions are sourced from the committed final portfolio,
 its result files and the CPS6004 Assessment 2 presentation brief.
 """
 from pathlib import Path
+# Final evidence refresh: all ten report screenshots are embedded and checked.
 from PIL import Image
 from pptx import Presentation
 from pptx.util import Inches, Pt
