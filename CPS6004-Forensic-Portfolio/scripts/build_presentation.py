@@ -315,7 +315,7 @@ for i,(tag,name,desc,c) in enumerate(tools):
 rect(s,0.58,5.08,8.15,0.82,NAVY,radius=True)
 text(s,"FRAMEWORKS",0.82,5.31,1.35,0.22,size=11,color="7DE0D0",bold=True,margin=0)
 text(s,"NIST SP 800-86  •  ACPO Good Practice Guide v5  •  NIST SP 800-61 Rev. 3",2.23,5.27,6.18,0.30,size=13,color=WHITE,bold=True,margin=0)
-add_image(s,"HashMyFiles_Task1_hash_verification_report.png",9.00,1.50,3.60,3.25,"Native HashMyFiles source / working-copy comparison")
+add_image(s,"HashMyFiles_Task1_hash_verification.png",8.82,3.00,3.95,2.80,"Native HashMyFiles source / working-copy comparison")
 notes(s,"1:05","Tool selection was based on the evidence type. GNU coreutils and the native HashMyFiles application independently calculated hashes. Thunderbird opened the supplied EML offline, without connecting an external mailbox. Wireshark and TShark examined DNS, TLS session timing and upload flows. Volatility 3 findings were reviewed from the supplied triage export and examiner notes, including process, command-line, network, file-scan and registry artefacts. Autopsy created the native case and ingested the workstation image; Sleuth Kit independently checked partition and file entries. The methods are framed by NIST SP 800-86, ACPO digital-evidence principles and NIST SP 800-61 Revision 3 for incident response. The screenshot shows the actual HashMyFiles comparison.")
 
 # 7. Integrity and chain of custody
