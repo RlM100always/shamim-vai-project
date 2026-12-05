@@ -184,6 +184,7 @@ jobs:
 
       - name: Capture genuine Wireshark GUI screenshots
         if: steps.dataset.outputs.available == 'true'
+        continue-on-error: true
         run: |
           CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh
 
@@ -194,7 +195,7 @@ jobs:
           CPS6004-Forensic-Portfolio/scripts/capture_thunderbird.sh
 
       - name: Validate forensic capture script syntax
-        if: steps.dataset.outputs.available == 'true'
+        if: always() && steps.dataset.outputs.available == 'true'
         run: |
           bash -n CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
           bash -n CPS6004-Forensic-Portfolio/scripts/capture_hashes.sh
@@ -203,9 +204,21 @@ jobs:
           bash -n CPS6004-Forensic-Portfolio/scripts/capture_volatility.sh
 
       - name: Run Autopsy ingest and capture its GUI
-        if: steps.dataset.outputs.available == 'true'
+        if: always() && steps.dataset.outputs.available == 'true'
         run: |
           CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
+
+      - name: Verify populated Autopsy result screenshots
+        if: always() && steps.dataset.outputs.available == 'true'
+        run: |
+          test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_file_types_view.png
+          test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_deleted_files_view.png
+          tesseract CPS6004-Forensic-Portfolio/screenshots/Autopsy_file_types_view.png stdout --psm 6 2>/dev/null | tee "$RUNNER_TEMP/autopsy-file-types-final.txt"
+          grep -Eiq 'xlsx|html|zip|docx|dwg|pdf' "$RUNNER_TEMP/autopsy-file-types-final.txt"
+          tesseract CPS6004-Forensic-Portfolio/screenshots/Autopsy_deleted_files_view.png stdout --psm 6 2>/dev/null | tee "$RUNNER_TEMP/autopsy-deleted-files-final.txt"
+          grep -Eiq 'YNC|TelemetrySync|EdgeUpdate' "$RUNNER_TEMP/autopsy-deleted-files-final.txt"
+          identify CPS6004-Forensic-Portfolio/screenshots/Autopsy_file_types_view.png
+          identify CPS6004-Forensic-Portfolio/screenshots/Autopsy_deleted_files_view.png
 
       - name: Commit generated logs and genuine screenshots
         if: always() && steps.dataset.outputs.available == 'true'
