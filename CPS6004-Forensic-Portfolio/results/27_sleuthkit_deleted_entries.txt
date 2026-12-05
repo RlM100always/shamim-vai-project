@@ -1,0 +1,5 @@
+Sleuth Kit 4.15.0 — actual command output
+
+$ fls -r -p -d -o 0000002048 Task3_Workstation_Image.dd
+r/r * 1349:	USERS/LPATEL/APPDATA/ROAMING/_YNC.PS1
+r/r * 1990:	WINDOWS/SYSTEM32/TASKS/Microsoft/WINDOWS/UPDATE/TelemetrySync

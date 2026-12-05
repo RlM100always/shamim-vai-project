@@ -25,6 +25,3 @@ Continuing to native case validation; the actual case and ingest commands determ
 Autopsy native case: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/cases/StMarys_INC_2026_441_2026_12_04_04_36_53/StMarys_INC_2026_441.aut
 Autopsy initial list-data-sources exit code: 0
 Autopsy data-source object ID: 1
-Existing completed Autopsy ingest found for data source object 1; reusing verified case.
-Autopsy GUI capture exit code: 0
-Autopsy GUI case screenshot verified: /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui.png

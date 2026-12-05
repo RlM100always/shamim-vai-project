@@ -1,0 +1,2 @@
+Memory evidence limitation
+The supplied dataset contains Task3_Volatility3_Triage_Output.txt and Task3_MemoryDump_Notes.txt, but no raw memory image. The process, command-line, network, file-scan and registry findings were reviewed from the supplied Volatility 3 plugin output and examiner notes. No fresh Volatility 3 plugin run against a memory image is claimed.
