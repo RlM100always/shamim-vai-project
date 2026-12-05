@@ -55,6 +55,12 @@ crops = {
     "SleuthKit_file_listing.png": 720,
     "SleuthKit_deleted_entries.png": 180,
 }
+# Tight horizontal crops enlarge the two Sleuth Kit terminal captures while
+# preserving every command-output character and keeping the original captures.
+crop_widths = {
+    "SleuthKit_file_listing.png": 1250,
+    "SleuthKit_deleted_entries.png": 1000,
+}
 for name, height in crops.items():
     source = root / name
     target = root / name.replace(".png", "_report.png")
@@ -62,8 +68,9 @@ for name, height in crops.items():
         raise SystemExit(f"Missing original screenshot: {source}")
     with Image.open(source) as image:
         crop_height = min(height, image.height)
-        image.crop((0, 0, image.width, crop_height)).save(target, format="PNG", optimize=True)
-    print(f"Prepared legible report crop: {target.name}")
+        crop_width = min(crop_widths.get(name, image.width), image.width)
+        image.crop((0, 0, crop_width, crop_height)).save(target, format="PNG", optimize=True)
+    print(f"Prepared legible report crop: {target.name} ({crop_width}x{crop_height})")
 PY
 for screenshot in \
   HashMyFiles_Task1_hash_verification_report.png \
