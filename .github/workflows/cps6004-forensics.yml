@@ -82,10 +82,10 @@ jobs:
             rm -rf /tmp/sleuthkit-4.15.0
             tar -xzf /tmp/sleuthkit-4.15.0.tar.gz -C /tmp
             cd /tmp/sleuthkit-4.15.0
-            # Maven Central's repo1 alias intermittently returns HTTP 429 on hosted runners.
-            # Use the canonical Maven Central hostname for Ivy bootstrap and dependency resolution.
-            sed -i 's#https://repo1.maven.org/maven2#https://repo.maven.apache.org/maven2#g' bindings/java/build.xml bindings/java/ivysettings.xml
-            grep -n 'repo.maven.apache.org' bindings/java/build.xml bindings/java/ivysettings.xml
+            # Maven Central rate-limits hosted runners intermittently. Use Google's
+            # read-only Maven Central mirror for Ivy bootstrap and dependency resolution.
+            sed -i 's#https://repo1.maven.org/maven2#https://maven-central.storage-download.googleapis.com/maven2#g; s#https://repo.maven.apache.org/maven2#https://maven-central.storage-download.googleapis.com/maven2#g' bindings/java/build.xml bindings/java/ivysettings.xml
+            grep -n 'storage-download.googleapis.com' bindings/java/build.xml bindings/java/ivysettings.xml
             ./configure --prefix=/usr --enable-java
             make -j2
             sudo make install
