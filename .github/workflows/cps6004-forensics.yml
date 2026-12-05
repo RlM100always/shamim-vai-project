@@ -10,6 +10,7 @@ on:
       - 'CPS6004-Forensic-Portfolio/scripts/run_forensics.sh'
       - 'CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh'
       - 'CPS6004-Forensic-Portfolio/scripts/capture_hashmyfiles.ps1'
+      - 'CPS6004-Forensic-Portfolio/scripts/capture_hashes.sh'
       - 'CPS6004-Forensic-Portfolio/scripts/capture_thunderbird.sh'
       - 'CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip'
       - '.github/workflows/cps6004-forensics.yml'
@@ -49,7 +50,7 @@ jobs:
             libgstreamer1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
             gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav \
             gstreamer1.0-tools gstreamer1.0-x gstreamer1.0-alsa gstreamer1.0-gl \
-            gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio fonts-dejavu-core xterm
+            gstreamer1.0-gtk3 gstreamer1.0-qt5 gstreamer1.0-pulseaudio fonts-dejavu-core xterm tesseract-ocr
 
       - name: Cache Autopsy and Sleuth Kit Java build
         uses: actions/cache@v4
@@ -163,6 +164,12 @@ jobs:
         run: |
           CPS6004-Forensic-Portfolio/scripts/run_forensics.sh
 
+      - name: Capture GNU coreutils Task 1 hash verification screenshot
+        if: steps.dataset.outputs.available == 'true'
+        run: |
+          chmod +x CPS6004-Forensic-Portfolio/scripts/capture_hashes.sh
+          CPS6004-Forensic-Portfolio/scripts/capture_hashes.sh
+
       - name: Capture Volatility 3 memory artefact analysis screenshot
         if: steps.dataset.outputs.available == 'true'
         run: |
@@ -186,10 +193,14 @@ jobs:
         run: |
           CPS6004-Forensic-Portfolio/scripts/capture_thunderbird.sh
 
-      - name: Validate Autopsy script syntax
+      - name: Validate forensic capture script syntax
         if: steps.dataset.outputs.available == 'true'
         run: |
           bash -n CPS6004-Forensic-Portfolio/scripts/run_autopsy.sh
+          bash -n CPS6004-Forensic-Portfolio/scripts/capture_hashes.sh
+          bash -n CPS6004-Forensic-Portfolio/scripts/capture_sleuthkit.sh
+          bash -n CPS6004-Forensic-Portfolio/scripts/capture_wireshark.sh
+          bash -n CPS6004-Forensic-Portfolio/scripts/capture_volatility.sh
 
       - name: Run Autopsy ingest and capture its GUI
         if: steps.dataset.outputs.available == 'true'
