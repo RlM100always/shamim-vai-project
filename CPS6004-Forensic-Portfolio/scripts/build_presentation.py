@@ -319,7 +319,7 @@ notes(s,"1:05","Tool selection was based on the evidence type. GNU coreutils and
 
 # 7. Integrity and chain of custody
 s=base_slide("02  Forensic process & methodology","Integrity: prove the working copy matches",7,"Source: results/05_archive_hashes.txt, results/06_evidence_register.csv and Figure 1.")
-metric(s,0.62,1.52,2.55,1.15,"13","Evidence register items",TEAL)
+metric(s,0.62,1.52,2.55,1.15,"14","Evidence register items",TEAL)
 metric(s,3.35,1.52,2.55,1.15,"MATCH","Source ↔ working copy",GREEN,value_size=24)
 metric(s,6.08,1.52,2.55,1.15,"SHA-256","Primary integrity check",CYAN,value_size=22)
 metric(s,8.81,1.52,2.55,1.15,"UTC + BST","Time normalisation",AMBER,value_size=21)
@@ -327,12 +327,10 @@ rect(s,0.65,3.02,7.30,2.20,WHITE,radius=True,line=LINE)
 text(s,"TASK 1 SAMPLE — SHA-256",0.92,3.28,4.4,0.25,size=13,color=MUTED,bold=True,margin=0)
 text(s,"32fa2d8537d2a1479fc0d25c5a9d4bd2\n601d961a1750e76144e0296efab293d5",0.92,3.75,6.7,0.68,size=18,color=NAVY,bold=True,font="Consolas",margin=0)
 pill(s,"SOURCE HASH = WORKING-COPY HASH",0.92,4.64,3.65,fill=MINT,color=GREEN,size=9)
-rect(s,8.22,3.02,4.38,2.20,PALE_BLUE,radius=True)
-text(s,"CHAIN-OF-CUSTODY CONTROLS",8.48,3.28,3.7,0.25,size=13,color=NAVY,bold=True,margin=0)
-for i,v in enumerate(["Original archive retained unchanged","Separate analysis copy + hash verification","Register records source, method and hashes","Hostname correction retained by signed amendment"]):
-    bullet(s,v,8.50,3.70+i*0.34,3.75,size=12,h=0.30)
-text(s,"A hash proves equality at check time — it does not prove who created a file or whether it was altered before receipt.",0.82,5.75,11.7,0.35,size=15,color=RED,bold=True,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"0:55","The original assessment archive was retained unchanged and extracted into a separate working area. The sample file and its analysis copy had identical MD5 and SHA-256 values using both GNU coreutils and HashMyFiles. The full SHA-256 is shown here; the detailed values are also retained in the evidence register and appendix. The register contains thirteen core evidence items and records source, size, hashes and examination. A hostname error was corrected by a signed, timestamped amendment while retaining the original entry. Time values from network sources were UTC, while endpoint and incident logs used BST, so the timeline was normalised. A hash confirms equality at the time of checking, but does not prove origin or pre-receipt integrity.")
+add_image(s,"HashVerification_terminal.png",8.22,2.85,4.38,2.65,"GNU coreutils: independent MD5 and SHA-256 check")
+text(s,"Chain of custody: original retained • verified working copy • logged actions • signed amendment",0.82,5.48,11.7,0.22,size=12,color=MUTED,bold=True,align=PP_ALIGN.CENTER,margin=0)
+text(s,"A hash proves equality at check time — it does not prove who created a file or whether it was altered before receipt.",0.82,5.82,11.7,0.32,size=13,color=RED,bold=True,align=PP_ALIGN.CENTER,margin=0)
+notes(s,"0:55","The original assessment archive was retained unchanged and extracted into a separate working area. HashMyFiles and GNU coreutils independently calculated MD5 and SHA-256 for the sample and working copy; both pairs matched. The terminal screenshot shows the GNU comparison, while the preceding tool slide shows the native HashMyFiles GUI. The evidence register contains fourteen items and records source, size, hashes and examination. A hostname error was corrected by a signed, timestamped amendment while retaining the original entry. Network sources used UTC, while endpoint and incident logs used BST, so the timeline was normalised. A hash confirms equality at check time, but does not prove origin or pre-receipt integrity.")
 
 # 8. Timeline
 s=base_slide("03  Key findings & evidence correlation","One timeline, multiple independent sources",8,"All displayed times are BST (UTC+1); original UTC source times were retained.")
@@ -413,20 +411,18 @@ text(s,"Interpretation: high-confidence C2-like pattern. TLS application data is
 notes(s,"1:00","Wireshark and TShark identified twelve initial TLS sessions to 203.0.113.44, mapped by DNS to telemetry-sync.example. The mean interval is 300.27 seconds, with a narrow range from 295 to 308 seconds. The first nine sessions used the wired address and the final three used Wi-Fi. Supplied process and socket records associate the endpoint with PowerShell PID 6124. The regularity and cross-source process association support high-confidence C2-like activity. However, the traffic is TLS encrypted, and the capture snap length was 128 bytes, so the application commands cannot be read. This is an evidence-based interpretation of the pattern, not proof of the exact content exchanged.")
 
 # 12. Disk and file artefacts
-s=base_slide("03  Key findings & evidence correlation","Disk: browser, archive and persistence artefacts",12,"Source: workstation image, Autopsy case summary and Sleuth Kit file listing.")
-add_image(s,"SleuthKit_file_listing.png",0.58,1.48,7.50,4.95,"Sleuth Kit fls output: cached HTML, viewer ZIP, archive and deleted entries")
-rect(s,8.34,1.52,4.12,2.06,WHITE,radius=True,line=LINE)
-text(s,"FILESYSTEM FINDINGS",8.60,1.76,3.5,0.26,size=14,color=NAVY,bold=True,margin=0)
-bullet(s,"Tender_Clarification_17Sep.html cached",8.60,2.18,3.48,size=13,h=0.32)
-bullet(s,"Tender_Clarification_Viewer.zip",8.60,2.57,3.48,size=13,h=0.32)
-bullet(s,"SMR_Tender_2026-09-17.zip artefact",8.60,2.96,3.48,size=13,h=0.32)
-rect(s,8.34,3.82,4.12,1.62,PALE_BLUE,radius=True)
-add_image(s,"Autopsy_case_open_in_gui.png",8.48,3.98,1.72,1.28,"Autopsy case")
-text(s,"AUTOPSY 4.23.1",10.34,4.06,1.88,0.28,size=12,color=NAVY,bold=True,margin=0)
-text(s,"Data source registered\nIngest job 0 completed\nSHA-256 matched manifest",10.34,4.42,1.88,0.72,size=10,color=INK,margin=0)
-rect(s,8.34,5.68,4.12,0.60,PALE_AMBER,radius=True)
-text(s,"_YNC.PS1 is an inert training marker — not the malicious script.",8.53,5.82,3.72,0.32,size=11,color="805700",bold=True,margin=0)
-notes(s,"1:00","The workstation image was imported into a native Autopsy case. The case summary records successful registration of the data source and completion of ingest job zero; its SHA-256 matched the supplied manifest. Sleuth Kit independently confirmed the partition and FAT16 filesystem, and its file listing shows the cached Tender Clarification HTML, viewer ZIP, archive artefact, deleted script entry and TelemetrySync task. The cached HTML contains the same review URL as the email. An important distinction: the deleted entry is named _YNC.PS1 because its first character is missing, but its contents identify it as an inert synthetic training marker with a different hash. It is not the malicious script. This avoids treating a lookalike artefact as proof.")
+s=base_slide("03  Key findings & evidence correlation","Disk: browser, archive and persistence artefacts",12,"Source: workstation image, Autopsy case summary and Sleuth Kit file listing / deleted-entry query.")
+add_image(s,"SleuthKit_file_listing.png",0.58,1.48,5.65,4.95,"Sleuth Kit: recursive filesystem listing")
+add_image(s,"SleuthKit_deleted_entries.png",6.42,1.48,2.92,2.15,"Sleuth Kit: deleted entries")
+add_image(s,"Autopsy_case_open_in_gui.png",9.52,1.48,3.02,2.15,"Autopsy 4.23.1: case and data source")
+rect(s,6.42,3.85,6.12,1.75,WHITE,radius=True,line=LINE)
+text(s,"FILESYSTEM FINDINGS",6.68,4.05,5.55,0.24,size=14,color=NAVY,bold=True,margin=0)
+bullet(s,"Cached review HTML and viewer ZIP",6.68,4.42,5.45,size=12.5,h=0.30)
+bullet(s,"Archive artefact and TelemetrySync task",6.68,4.80,5.45,size=12.5,h=0.30)
+bullet(s,"Deleted _YNC.PS1 is an inert training marker",6.68,5.18,5.45,size=12.5,h=0.30)
+rect(s,6.42,5.78,6.12,0.52,PALE_AMBER,radius=True)
+text(s,"Autopsy ingest completed; Data Source Integrity SHA-256 matched the manifest.",6.62,5.90,5.72,0.24,size=10.5,color="805700",bold=True,margin=0)
+notes(s,"1:00","The workstation image was imported into a native Autopsy case. The case view shows the registered data source; the case summary records successful completion of ingest job zero and a Data Source Integrity SHA-256 matching the supplied manifest. Sleuth Kit independently confirmed the partition and FAT16 filesystem. Its recursive listing shows the cached Tender Clarification HTML, viewer ZIP, archive artefact, deleted script entry and TelemetrySync task. The separate deleted-entry screenshot isolates the two deleted entries. The script entry is named _YNC.PS1 because its first character is missing, but its contents identify it as an inert synthetic training marker with a different hash. It is not the malicious script. This avoids treating a lookalike artefact as proof.")
 
 # 13. Exfiltration
 s=base_slide("03  Key findings & evidence correlation","Exfiltration: probable completion, not proof of possession",13,"Source: upload flow summary, DLP / proxy logs, EDR archive record and Wireshark Figure 5.")
@@ -601,7 +597,7 @@ for idx, slide in enumerate(check.slides, start=1):
     assert slide.has_notes_slide, f"Slide {idx} has no speaker notes"
     assert len(slide.notes_slide.notes_text_frame.text.strip()) > 20, f"Slide {idx} notes missing"
 image_count = sum(1 for slide in check.slides for shape in slide.shapes if shape.shape_type == 13)
-assert image_count >= 8, f"Expected all eight report screenshots embedded; found {image_count}"
+assert image_count >= 10, f"Expected all ten report screenshots embedded; found {image_count}"
 size = OUT.stat().st_size
 assert size > 500_000, f"Presentation unexpectedly small: {size}"
 print(f"Created: {OUT}")
