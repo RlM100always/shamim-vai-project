@@ -1,0 +1,42 @@
+Autopsy GUI screenshot QA
+Case: StMarys_INC_2026_441
+File Types OCR:
+Case View Tools Window Help
+of recor Mine fj cemmn @ conan Ernie four [neon | gycancon > [|e cmmein | cemeiee_|
+Directory Tree | ing] [DIS
+leli> retype: 2 Result
+(Cable | Thumbran [Summary |]
+@ Data Sources, "
+© File Views
+& File Types: Name
+x, Deleted Fes z
+MB File Size
+By MIME,
+GH ata artifacts 6 By MIME Type
+Q Analysis Results
+Bg OS Accounts
+Bl tos
+© score
+‘A Reports
+Data Content
+(cm
+
+Deleted Files OCR:
+Case View Tools Window Help
+sf sssostaseore MB insncomices Bj communicton © cessation $2 tinane fff sere [Mi] cenectereeat [qh ceca v [tt | snes | aermmesera |
+Directory Tree | ing] [Dixie
+aes 2 Deleted Files 2 Result:
+(Table [Thumbnail Summa |
+@ Data Sources, "
+f © File Types Ta
+x_ Beleted Files] % File System (2)
+MB File Size alia)
+BB Data artifacts x
+Q Analysis Results
+(24 05 Accounts
+@& Tas
+@ score
+Reports
+Data Content
+
+VISUAL CHECK: manual review required; expected deleted-entry text was not reliably read by OCR.
