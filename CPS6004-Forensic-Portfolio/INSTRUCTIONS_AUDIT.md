@@ -16,7 +16,15 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 | Task 4: incident response evaluation | Containment timeline/table, evidence-preservation assessment, ACPO/NIST references | Complete |
 | Task 5: final report and reflection | Executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection, references | Complete |
 | Appendices D and E | Original timeline master and analyst summary sheet | Included |
-| Screenshots, logs and hash evidence | Figures 1–8 placed beside Task 1 and Task 3 findings; supporting outputs retained in `results/`, `screenshots/` and `cases/` | Complete. Final QA checks in-context placement and page flow |
+| Screenshots, logs and hash evidence | Figures 1–14 placed beside Task 1 and Task 3 findings; supporting outputs retained in `results/`, `screenshots/` and `cases/` | Complete. Fourteen in-context screenshots, full-size Autopsy results, OCR checks, page flow and PDF text passed final QA |
+
+## Assessment 2 presentation
+
+- 23 widescreen slides follow the six required sections in the presentation brief.
+- Speaker notes are present on all 23 slides and provide a 20-minute narration plan.
+- Fourteen genuine evidence screenshots from the final report are embedded, with diagrams and visual summaries.
+- The editable PPTX passed slide-count, speaker-note, image-count and file-size checks.
+- The brief's recorded 20-minute MP4 upload to Panopto remains the presenter's submission step.
 
 ## Tool use and substitutions
 
