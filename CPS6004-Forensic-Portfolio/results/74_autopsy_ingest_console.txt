@@ -1,9 +1,9 @@
 WARNING: Unknown module: javafx.base specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-exports
 WARNING: Unknown module: javafx.controls specified to --add-opens
-2026-12-05T04:42:17.630059467Z main ERROR Log4j API could not find a logging provider.
+2026-12-05T09:28:07.113561413Z main ERROR Log4j API could not find a logging provider.
 
-(java:26458): dbind-WARNING **: 04:42:18.218: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+(java:22019): dbind-WARNING **: 09:28:07.711: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
 Processing Autopsy command line options
 Completed processing Autopsy command line options
 WARNING: A terminally deprecated method in java.lang.System has been called
@@ -12,7 +12,3 @@ WARNING: Please consider reporting this to the maintainers of org.netbeans.TopSe
 WARNING: System::setSecurityManager will be removed in a future release
 Processing 'Run Ingest' command
 Job processing task finished
-Existing completed Autopsy ingest found for data source object 1; reusing verified case.
-Existing completed Autopsy ingest found for data source object 1; reusing verified case.
-Existing completed Autopsy ingest found for data source object 1; reusing verified case.
-Existing completed Autopsy ingest found for data source object 1; reusing verified case.
