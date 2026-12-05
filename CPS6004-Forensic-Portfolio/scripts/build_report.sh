@@ -28,6 +28,35 @@ test -s "$SCREENSHOTS/Volatility3_memory_analysis.png"
 test -s "$SCREENSHOTS/Thunderbird_message_source.png"
 test -s "$SCREENSHOTS/Wireshark_C2_beacon_filter.png"
 test -s "$SCREENSHOTS/Wireshark_upload_endpoint_filter.png"
+python3 - "$SCREENSHOTS" <<'PY'
+from pathlib import Path
+from PIL import Image
+
+root = Path(__import__("sys").argv[1])
+# These display copies retain the original application pixels while removing
+# unused blank desktop area. Unmodified captures remain beside them.
+crops = {
+    "HashMyFiles_Task1_hash_verification.png": 180,
+    "HashVerification_terminal.png": 300,
+    "Thunderbird_phishing_email.png": 650,
+    "Thunderbird_message_source.png": 780,
+    "Wireshark_C2_beacon_filter.png": 981,
+    "Wireshark_upload_endpoint_filter.png": 981,
+    "Volatility3_memory_analysis.png": 850,
+    "Autopsy_case_open_in_gui.png": 230,
+    "SleuthKit_file_listing.png": 720,
+    "SleuthKit_deleted_entries.png": 180,
+}
+for name, height in crops.items():
+    source = root / name
+    target = root / name.replace(".png", "_report.png")
+    if not source.is_file():
+        raise SystemExit(f"Missing original screenshot: {source}")
+    with Image.open(source) as image:
+        crop_height = min(height, image.height)
+        image.crop((0, 0, image.width, crop_height)).save(target, format="PNG", optimize=True)
+    print(f"Prepared legible report crop: {target.name}")
+PY
 test "$(grep -c '^EV-' "$RESULTS/06_evidence_register.csv")" -eq 14
 command -v pandoc >/dev/null
 command -v libreoffice >/dev/null
