@@ -124,13 +124,13 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 
 ![Figure 7. Wireshark packet list filtered to the first wired upload stream](../screenshots/Wireshark_upload_stream_8_report.png)
 
-The focused stream contains 22,265 payload packets and 32,505,856 TCP payload bytes over about 225 seconds. Wireshark exposes packet metadata and direction; TLS application data remains encrypted.
+TCP stream 8 carries 32,505,856 payload bytes across 22,265 packets in about 225 seconds; TLS content remains encrypted.
 
 **Figure 8. TShark 4.2.2: TCP conversation summary from the original PCAPNG.**
 
 ![Figure 8. TShark TCP conversation table showing the three upload conversations](../screenshots/TShark_tcp_conversations_report.png)
 
-The independent conversation table identifies the two wired conversations and the later Wi-Fi attempt to the same destination. Its byte totals are cross-checked against the flow summary and DLP record.
+TShark confirms two wired conversations and one later Wi-Fi attempt to the same destination; totals match the flow summary.
 
 ### 4.3 Memory, Execution and Persistence
 
@@ -158,13 +158,13 @@ The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA pa
 
 ![Figure 11. Autopsy File Types By Extension result listing](../screenshots/Autopsy_file_types_view_report.png)
 
-The By Extension result view provides a second GUI route to locate and review file types generated during ingest. Candidate files were checked against the paths and names independently returned by Sleuth Kit.
+By Extension groups ingested files for review; candidate paths and names were cross-checked against Sleuth Kit.
 
 **Figure 12. Autopsy 4.23.1: Deleted Files results opened to All.**
 
 ![Figure 12. Autopsy Deleted Files All result listing](../screenshots/Autopsy_deleted_files_view_report.png)
 
-The populated Deleted Files listing was reviewed alongside the independent Sleuth Kit deleted-entry output. The deleted script marker is treated according to its recovered content and hash, rather than its filename alone.
+Deleted-file results were cross-checked with Sleuth Kit; the script marker was assessed by recovered content and hash, not its name.
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the same suspicious review URL as the email attachment.
 
