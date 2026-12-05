@@ -93,8 +93,13 @@ jobs:
             done
             grep -R -n 'storage-download.googleapis.com' bindings/java case-uco/java || true
             ./configure --prefix=/usr --enable-java
-            make -j2
-            sudo make install
+            # Autopsy needs the native Sleuth Kit library and its Java/JNI
+            # bindings. The optional Case UCO Java module is not required by
+            # Autopsy and has separate Gson/JUnit dependencies; do not build it.
+            make -C tsk -j2
+            make -C bindings/java -j2
+            sudo make -C tsk install
+            sudo make -C bindings/java install
             sudo ldconfig
           else
             echo "Sleuth Kit 4.15.0 Java bindings restored from cache."
