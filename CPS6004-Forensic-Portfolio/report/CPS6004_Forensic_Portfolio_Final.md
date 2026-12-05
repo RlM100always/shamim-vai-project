@@ -15,10 +15,6 @@ The original St Mary’s assessment archive was retained unchanged and extracted
 
 For Task 1, GNU coreutils (`md5sum` and `sha256sum`) calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. HashMyFiles v2.52 [6] was also run natively as a GUI application on a Windows Server 2022 analysis runner. It displayed the source and working-copy rows and exported the two hash values. The sample is 3,328 bytes. GNU coreutils and HashMyFiles returned matching MD5 and SHA-256 values for both files. Full values are retained in Appendix A; Figure 1 shows the native HashMyFiles comparison.
 
-**Figure 2. GNU coreutils: independent MD5 and SHA-256 verification.**
-
-![Figure 2. Terminal output showing matching source and working-copy hashes](../screenshots/HashVerification_terminal.png)
-
 
 | Item | MD5 | SHA-256 |
 |---|---|---|
@@ -27,8 +23,12 @@ For Task 1, GNU coreutils (`md5sum` and `sha256sum`) calculated MD5 and SHA-256 
 
 **Figure 1. HashMyFiles 2.52: source and working-copy hash comparison.**
 
-![Figure 1. HashMyFiles GUI showing the two comparison rows](../screenshots/HashMyFiles_Task1_hash_verification.png)
+![Figure 1. HashMyFiles GUI showing the two comparison rows](../screenshots/HashMyFiles_Task1_hash_verification_report.png)
 
+
+**Figure 2. GNU coreutils: independent MD5 and SHA-256 verification.**
+
+![Figure 2. Terminal output showing matching source and working-copy hashes](../screenshots/HashVerification_terminal_report.png)
 
 ### Forensic soundness and chain of custody
 
@@ -78,11 +78,11 @@ The 512-byte HTML attachment links to secure-greengrid.example/review?ref=RNL-48
 
 **Figure 3. Thunderbird: supplied phishing email opened offline.**
 
-![Figure 3. Original phishing email displayed in Thunderbird](../screenshots/Thunderbird_phishing_email.png)
+![Figure 3. Original phishing email displayed in Thunderbird](../screenshots/Thunderbird_phishing_email_report.png)
 
 **Figure 4. Thunderbird: original message source and authentication headers.**
 
-![Figure 4. Thunderbird message source showing Return-Path, From and authentication results](../screenshots/Thunderbird_message_source.png)
+![Figure 4. Thunderbird message source showing Return-Path, From and authentication results](../screenshots/Thunderbird_message_source_report.png)
 
 ### 4.2 Network and C2 / Exfiltration Analysis
 
@@ -92,7 +92,7 @@ Twelve TLS sessions to 203.0.113.44:443 ran from 08:51:04 to 09:46:07 BST at a m
 
 **Figure 5. Wireshark 4.2.2: display filter for the C2 endpoint 203.0.113.44.**
 
-![Figure 5. Wireshark C2 endpoint filter and matching packets](../screenshots/Wireshark_C2_beacon_filter.png)
+![Figure 5. Wireshark C2 endpoint filter and matching packets](../screenshots/Wireshark_C2_beacon_filter_report.png)
 
 The file-sharing destination vaultshare-files.example resolves to 192.0.2.145. Three upload conversations are relevant:
 
@@ -118,7 +118,7 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 
 **Figure 6. Wireshark 4.2.2: display filter for the upload destination 192.0.2.145.**
 
-![Figure 6. Wireshark upload destination filter and matching TLS packets](../screenshots/Wireshark_upload_endpoint_filter.png)
+![Figure 6. Wireshark upload destination filter and matching TLS packets](../screenshots/Wireshark_upload_endpoint_filter_report.png)
 
 ### 4.3 Memory, Execution and Persistence
 
@@ -132,7 +132,7 @@ Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z 
 
 **Figure 7. Volatility 3 memory artefact analysis: process, command-line and network findings.**
 
-![Figure 7. Volatility 3 triage analysis showing the process, decoded PowerShell and socket findings](../screenshots/Volatility3_memory_analysis.png)
+![Figure 7. Volatility 3 triage analysis showing the process, decoded PowerShell and socket findings](../screenshots/Volatility3_memory_analysis_report.png)
 
 ### 4.4 File and Disk Artefacts
 
@@ -140,17 +140,17 @@ The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA pa
 
 **Figure 8. Autopsy 4.23.1: native case open with the workstation data source registered.**
 
-![Figure 8. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui.png)
+![Figure 8. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui_report.png)
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the same suspicious review URL as the email attachment.
 
 **Figure 9. Sleuth Kit 4.15.0: recursive file listing from the workstation image.**
 
-![Figure 9. Sleuth Kit fls output showing cached files, archive artefacts, deleted script and scheduled task](../screenshots/SleuthKit_file_listing.png)
+![Figure 9. Sleuth Kit fls output showing cached files, archive artefacts, deleted script and scheduled task](../screenshots/SleuthKit_file_listing_report.png)
 
 **Figure 10. Sleuth Kit 4.15.0: deleted filesystem entries.**
 
-![Figure 10. Sleuth Kit deleted-entry query showing YNC.PS1 and TelemetrySync](../screenshots/SleuthKit_deleted_entries.png)
+![Figure 10. Sleuth Kit deleted-entry query showing YNC.PS1 and TelemetrySync](../screenshots/SleuthKit_deleted_entries_report.png)
 
 The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP artefact is distinct from the 48,371,944-byte archive recorded by EDR; memory and endpoint records provide the archive's size, hash and five confidential filenames.
 
