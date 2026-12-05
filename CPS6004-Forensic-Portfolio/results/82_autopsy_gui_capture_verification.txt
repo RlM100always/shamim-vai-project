@@ -1,339 +1,353 @@
-Autopsy 4.23.1 GUI capture verification
-Case: StMarys_INC_2026_441 (working copy of the ingested native case; workstation image path relinked)
-Visual inspection: Archives (2) displays Tender_Clarification_Viewer.zip and SMR_Tender_2026-09-17.zip.
-Visual inspection: File System (2) displays _YNC.PS1 and TelemetrySync.
-Full application windows saved at 1219 × 806 pixels. No cropping. Original capture pixels stored as PNG.
-screenshots/Autopsy_case_open_in_gui.png PNG 1219x806 1219x806+0+0 8-bit sRGB 157184B 0.000u 0:00.000
-screenshots/Autopsy_file_types_view.png PNG 1219x806 1219x806+0+0 8-bit sRGB 223545B 0.000u 0:00.000
-screenshots/Autopsy_deleted_files_view.png PNG 1219x806 1219x806+0+0 8-bit sRGB 227308B 0.000u 0:00.000
-35fcbf9fb0e316c931f4eb6db0f74c5592efef2445a5a050fe0228d205eb1a3c  screenshots/Autopsy_case_open_in_gui.png
-d5f729703b90d707902096abf76d5a915b97a7b9b9c8277c5832aff87849b381  screenshots/Autopsy_file_types_view.png
-c9baa3361beca36a36a49b19a04f8889c0173c3a4777bf39ba011daf7ae63f11  screenshots/Autopsy_deleted_files_view.png
-
-OCR of screenshots/Autopsy_file_types_view.png (Tesseract PSM 11)
+Autopsy GUI screenshot QA
+Case: StMarys_INC_2026_441
+File Types OCR:
 Case View Tools
 
 Window Help
 
-=
+Pa
 
-3
+ff Avs DataSource ABH imagesvideos (Ej communications Q ceoiecation ES timetine ff) visovery [ls Generate Report |g clase case
 
-S
+Y
 
-ob ce oat sauce ABH iasesveas iG communicate eaten
+L~]
 
-om
+© ~ Keyward Lists | Qe Keyward Search
 
-Timeline EA) discovery lic) Generate Repart
+Directory Tree
 
-D]
+(Gato | (<> if=ifo)
 
-TES RES | Qe Keyword Search
+chives
 
-bear 2 (| pie
+2 Result
 
-“Archives
+ee
 
-2 Results,
+2
 
-bod
+Table
 
-jt
+Thumbnail
 
-| Table [Thumbnail [Summary
+Summary
 
-& BB Data Sources
+@ Data Sources
 
-> [| File views
+(© File Views
+
+Save Table as CSV
+
+© File Types
 
 Name
 
-|s|clo|
+Js|clo|
 
-Maditied Time
-
-Change Time
-
-Access Time
-
-|
-
-Created Time
-
-& & Fite Types
-
-{
-
-|
-
-‘BB Tender Clarification Viewer.zip
-
-2026-09-17 08:48:20 UTC
-
-‘0000-00-00 90:00:00
-
-2026-08-17 00:00:00 UTC
-
-2026-09-17 08:49:10 UTC |
-
-& By Extension
-
-1s
-
-BB se Tender_2026-09-17.2i9
-
-2026-09-17 09:11:32 UTC
-
-‘0000-00-00 00:00:00
-
-2026-09-17 00:00:00 UTC
-
-2026-09-17 09:11:32 UTC
-
-w
-
-Images (0)
-
-|
-
--
-
-i
-
-Videos (0)
-
--o
-
-Audio (0)
-
-Drcives 2]
-
-i
-
-5
-
-Databases (0)
-
-& & Documents
-
-& executable
-
-© & By MIME Type
-
-YX Deleted Files
-
-& MB File size
-
-~ bata artifacts
-
-~ Q& analysis Results
-
-~ B08 Accounts
-
-&
-
-Bi tos
-
-@ score
-
-t
-
-‘
-
-Reports
-
-i i
-
-[>]
-
-Data Content
-
-He
-
-Text
-
-File Metadata
-
-TS AccaunE
-
-Data Artifacts
-
-antext
-
-“Aanatation=
-
-‘ther Occurrences
-
-‘Application
-
-‘alysis Results
-
-OCR of screenshots/Autopsy_deleted_files_view.png (Tesseract PSM 11)
-Case View Tools
-
-Window Help
-
-=
-
-3
-
-S
-
-ob ce oat sauce ABH iasesveas iG communicate eaten
-
-om
-
-Timeline EA) discovery lic) Generate Repart
-
-D]
-
-TES RES | Qe Keyword Search
-
-bear 3 (ism | pie
-
-File System
-
-2 Results,
-
-kod
-
-jt
-
-|Table | Thumb / Simin
-
-& BB Data Sources
-
-> [| File views
-
-Name
-
-sje
-
-9 |
-
-Maditied Time
+Modified Time
 
 Change Time
 
 Access Time
 
 Created Time
-
-|
 
 Sie
 
-& & Fite Types
+Flags(in | Fays(ets |
 
-{
+Known
 
-|
+By Extension
 
- _YNC.PSL
+WE Tender Clarification viewerzip
 
-2026-09-17 08:90:18 UTC
+0
+
+2026-09-17 08:49:20 UTE
 
 ‘0000-00-00 90:00:00
 
-2026-09-17 00:00:00 UTC
+2026-09-17 00:00:00 UTE
 
-2026-08-17 08:50:28 UTE
+2026-09-17 08:49:20 UTE
 
-382
+ay
 
-& By Extension
+Allocated
 
-1s
+Allocated
 
-X TelemetrySync
+unknown
 
-2026-09-17 08:91:02 UTC
-
-‘2000-00-00 0:00:00
-
-2026-09-17 00:00:00 UTC
-
-2026-09-17 08:51:02 UTC
-
-427
-
-w
+a
 
 Images (0)
 
-|
+BB sun Tender 2026-09-17.2ip
 
--
+°
 
-i
+2026-09-17 09:11:32 UTC
+
+‘0000-00-00 0:00:00
+
+2026-09-17 00:00:00 UTC
+
+2026-09-17 09:11:32 UTC
+
+1259
+
+Allocated
+
+Allocated
+
+unknown
+
+u
 
 Videos (0)
 
--o
+‘Audio (0)
 
-Audio (0)
+u
 
-Archives 2)
+archives (2)
 
-i
-
-5
+u
 
 Databases (0)
 
-& & Documents
+Documents
 
-& executable
+Executable
 
-© & By MIME Type
+& By MIME Type
 
-» X Deleted Files
+Deleted Files
 
-i
+MB File Size
 
-Fiesysema]
+Gi vata artifacts
 
-pie
+Q Analysis Results
 
-~ Alle)
+Bg OS Accounts
 
-& MB File size
+(Si Tass
 
-~ Bh bata artitacts
-
-] Analysis Results
-
-88 osacouns
-
-> & tas
-
-S|
-
-[>]
-
-im Score
-
-Data Content
+© score
 
 Reports
 
-He
+|
+
+iT)
+
+Data Content
+
+i
 
 Text
 
+‘Application
+
 File Metadata
 
-TS AccaunE
+5 ACcaUnE
 
 Data Artifacts
 
-antext
+‘Analysis Results
 
-“Aanatation=
+Tantext
+
+‘Aamnatation=
 
 ‘ther Occurrences
 
+Deleted Files OCR:
+Case View Tools
+
+Window Help
+
+Pa
+
+ff Avs DataSource ABH imagesvideos (Ej communications Q ceoiecation ES timetine ff) visovery [ls Generate Report |g clase case
+
+Y
+
+L~]
+
+© ~ Keyward Lists | Qe Keyward Search
+
+Directory Tree
+
+(ara | (<> if=ifo)
+
+File System
+
+2 Result
+
+ee
+
+2
+
+Table
+
+Thumbnail
+
+Summary
+
+@ Data Sources
+
+(© File Views
+
+Save Table as CSV
+
+© File Types
+
+Name
+
+J sje
+
+0 |
+
+Modified Time
+
+Change Time
+
+Access Time
+
+Created Time
+
+Sie
+
+Flags(Dit)
+
+Flags(Meta)
+
+Known
+
+By Extension
+
+Ye _YNC.PSL
+
+2026-09-17 08:50:18 UTC
+
+‘0000-00-00 90:00:00
+
+2026-09-17 00:00:00 UTE
+
+2026-09-17 08:50:18 UTC
+
+352
+
+Unallocated
+
+Unallocated
+
+unknown
+
+Jimg_Task
+
+a
+
+Images (0)
+
+Ye TelemetrySync
+
+2026-09-17 08:91:02 UTC
+
+‘0000-00-00 0:00:00
+
+2026-09-17 00:00:00 UTC
+
+2026-09-17 08:91:02 UTC
+
+a2
+
+Unallocated
+
+Unallocated
+
+unknown
+
+Jimg_Task
+
+u
+
+Videos (0)
+
+‘Audio (0)
+
+u
+
+u
+
+Archives (2)
+
+u
+
+Databases (0)
+
+Documents
+
+Executable
+
+& By MIME Type
+
+Deleted Files
+
+x. fille System (2)]
+
+t
+
+ye All(9)
+
+MB File Size
+
+| Gh ats artifacts
+
+—Q analysis Results
+
+tg 08 Accounts
+
+(Si Tass
+
+© score
+
+t
+
+Reports
+
+Le |
+
+iT)
+
+Data Content
+
+i
+
+Text
+
 ‘Application
 
-‘alysis Results
+File Metadata
+
+5 ACcaUnE
+
+Data Artifacts
+
+‘Analysis Results
+
+Tantext
+
+‘Aamnatation=
+
+‘ther Occurrences
+
+VISUAL CHECK PASS: viewer ZIP filename detected in the Archives results.
+
+VISUAL CHECK PASS: deleted filesystem result names detected.
