@@ -53,3 +53,16 @@ The report builder uses the supplied Task 5 template as its style reference, Lib
 ## Reproducibility
 
 The workflows retain source archives, working copies, hashes, tool versions, raw command outputs, derived tables, screenshots and the native Autopsy case. Check the latest GitHub Actions run and `results/` before relying on any finding.
+
+## Final deliverables
+
+- [Final portfolio PDF](report/CPS6004_Forensic_Portfolio_Final.pdf)
+- [Editable Word portfolio](report/CPS6004_Forensic_Portfolio_Final.docx)
+- [Assessment 2 presentation](report/CPS6004_Forensic_Portfolio_Presentation.pptx)
+- [Presentation guide and 20-minute timing plan](report/PRESENTATION_GUIDE.md)
+
+The main report is 2,784 words, excluding references and appendices, and passed the automated checks for required sections, ten in-context screenshots, populated tables, PDF text and page flow. Appendix D and Appendix E are included.
+
+The 19-slide presentation has speaker notes on every slide and a 20:00 narration plan. It uses the same ten evidence screenshots as the report. The original application captures remain in the screenshots folder; matching _report.png copies remove blank desktop space for legibility without recreating or altering the application content.
+
+The report workflow starts after the forensic evidence workflow succeeds. The presentation workflow starts after the report build succeeds, so both deliverables use the latest committed screenshot set.
