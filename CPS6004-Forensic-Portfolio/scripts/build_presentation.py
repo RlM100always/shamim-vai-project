@@ -467,15 +467,15 @@ bullet(s,"File type alone does not establish maliciousness",8.48,4.70,3.75,size=
 notes(s,"0:21","This is the populated Autopsy File Types view after opening By Extension. It groups ingested files by extension and helps locate candidate HTML and ZIP artefacts. The candidate paths and names were checked against the independent Sleuth Kit listing; an extension alone does not establish maliciousness.")
 
 # 16. Autopsy deleted-file results
-s=base_slide("03  Key findings & evidence correlation","Autopsy: inspect the deleted-file results",16,"Source: genuine Autopsy 4.23.1 GUI capture after opening Deleted Files > All.")
-add_image(s,"Autopsy_deleted_files_view_report.png",0.58,1.48,7.55,4.82,"Autopsy: populated Deleted Files > All result view")
+s=base_slide("03  Key findings & evidence correlation","Autopsy: inspect the deleted-file results",16,"Source: genuine Autopsy 4.23.1 GUI capture after selecting Deleted Files > File System (2).")
+add_image(s,"Autopsy_deleted_files_view_report.png",0.58,1.48,7.55,4.82,"Autopsy: populated Deleted Files > File System (2) result view")
 rect(s,8.48,1.62,3.78,1.12,PALE_BLUE,radius=True)
 text(s,"CROSS-CHECK",8.73,1.84,3.2,0.25,size=14,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
 text(s,"Autopsy results compared with fls -d",8.73,2.20,3.2,0.25,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
 bullet(s,"Deleted script marker: _YNC.PS1",8.48,3.10,3.75,size=12,h=0.42)
 bullet(s,"TelemetrySync task entry also appears",8.48,3.80,3.75,size=12,h=0.42)
 bullet(s,"Recovered content identifies the script marker as inert",8.48,4.50,3.75,size=12,dot=AMBER,h=0.60)
-notes(s,"0:21","The Deleted Files All view exposes the populated deleted-entry results in Autopsy. The listing is cross-checked against Sleuth Kit's independent fls deleted-entry output. The _YNC.PS1 item is a synthetic inert training marker according to its recovered content and hash, not the malicious PowerShell script.")
+notes(s,"0:21","The Deleted Files > File System (2) view shows the two deleted filesystem entries in Autopsy. The listing is cross-checked against Sleuth Kit's independent fls deleted-entry output. The _YNC.PS1 item is a synthetic inert training marker according to its recovered content and hash, not the malicious PowerShell script.")
 
 # 17. Exfiltration
 s=base_slide("03  Key findings & evidence correlation","Exfiltration: probable completion, not proof of possession",17,"Source: upload flow summary, DLP / proxy logs, EDR archive record and Wireshark Figure 5.")
