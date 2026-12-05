@@ -2,45 +2,55 @@ Autopsy GUI screenshot QA
 Case: StMarys_INC_2026_441
 File Types OCR:
 Case View Tools Window Help
-Se use neon icone cx rf) sme [Ronen | qyomeee | een | ene
-Directory Tree | ing] (i if=ifo)
-leli> o 0 Result
-(Fase | Tumba | Summa |]
-@ Data Sources, "
-(©) File Views
-@ File Types Size Range
-x Deleted Files
-© x Fle System (2
-x Ais)
+= = mo
+Ore es Se = a
+Directory Tree | ing] (ia)
+ie by Extension 7 Result
+(Cable | Tumba [Summa]
+@ pata Sources "
+i rie views Save Table 5 (57
+& File Types File Type File Extensions
+© By Extension TP images 0) jp, pe, png, ped, net, tf, bmp, t,t, webp
+images 0) W Videos (0) dat. Sap. ast av, mv, mv, m4, mp4, mov, mpeg. mpg. mpe, mpd, «m, wm, mpy, fv, swf
+BW Audio (0) W Ausio (0) aiff flac, wav, mda, ape, wma,mp2, mpl, mp, aac, mpd, map, mia, m2a, mar, mpa, mu, .mid, mig
+I Archives (2) Wh Archives (2) Zip, rar, 72ip,.72, ar), tar, gzip, beip, bp .cab, jar, cpio, ar, 92, tg, 22
+IL Databases (0) WE Databases (0) ab, .db3, sqlite, salite3
+© Documents & Documents “nt stmt, doe’ doc’, od als, xlsx’, ppt ppt’ pa txt th
+Executable
+& ByMIME Type ® Executable exe!, Lmsi', cmd’, com! bat!, reg’, scr’, ‘ll, “ini
+4 Deleted Files
 MB File Size
-GH ata artifacts
+GD bata artifacts
 Q Analysis Results
-& Taos
+EH os accounts
+@& Taos
 © score
-Reports
+TE Reports
 Data Content
+Application | File Metadata | OS Account | Data Artifacts | Analysis Results Other Occurrences
 
 Deleted Files OCR:
-Case View Tools Window Help
-= ~ =
-Ore es Se = arr
-DirectoryTree | [<> itz
-leli> D) tiesie 3 Result
-(Teo [Tumba [Sommer]
-@ Data Sources, "
-BH nievews Seve Tobe 0 C5V
-® File Types Size Range
-4. Deleted Fes MBS>-2u0we
-TX Fle System 2 MMB sows. 1 0)
-x ANS)
-MB File Size] MB 15+ (0)
-Bo ata artifacts
-Q analysis Results
-BOs Accounts
-& tags
+ff isting [Di
+ye 1 imanes 0 Result
+(©) Fle Views
+@ File Types File Type
+® By Extension
+B images (0)]
+Videos (0)
+[Audio (0)
+LL Archives (2)
+LL batabases (0)
+® Documents
+® Executable
+® By MIME Type
+Deleted Fes
+MB File Size
+Bi pata artifacts
+Q Analysis Results
+Bq 05 Accounts
+(@ Tass
 © score
-Reports
-Data content
-‘Application | File Metadata | OS Account | Data Ariacts | Analysis Results Cer Occurrences
 
-VISUAL CHECK FAIL: no recognisable extension results in Autopsy File Types.
+VISUAL CHECK PASS: populated By Extension results detected.
+
+VISUAL CHECK FAIL: deleted-file result listing was not detected.

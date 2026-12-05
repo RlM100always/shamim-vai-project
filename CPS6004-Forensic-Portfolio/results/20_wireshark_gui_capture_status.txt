@@ -1,0 +1,10 @@
+Wireshark GUI capture verification
+PCAP SHA-256: 6a02dac05ee12a1421cb9c4e57432892ba9613f2ba508214e15bc00a8bd43cca
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Wireshark_C2_beacon_filter.png PNG 1600x981 1600x981+0+0 8-bit sRGB 168096B 0.000u 0:00.000
+16fe4ae186e698e5587172263e9a4fc76d427442230c14d53a6fc0f01609d791  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Wireshark_C2_beacon_filter.png
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_endpoint_filter.png PNG 1600x981 1600x981+0+0 8-bit sRGB 157344B 0.000u 0:00.000
+1f9e35b341742f7d35654a8ff62e748d2f1a9e66934b98aa971eb3da65897d6b  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_endpoint_filter.png
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_stream_8.png PNG 1600x981 1600x981+0+0 8-bit sRGB 361542B 0.000u 0:00.000
+09ba95d947dbc1ca4be4e0286110b28817413d39f39ed346c71a769de6b29104  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_stream_8.png
+/home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/TShark_tcp_conversations.png PNG 1600x981 1600x981+0+0 8-bit sRGB 105343B 0.000u 0:00.000
+9b703fcc210b3d2b0b4da671a30df24617eb956d1a885e0361880d29bbb00570  /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/screenshots/TShark_tcp_conversations.png
