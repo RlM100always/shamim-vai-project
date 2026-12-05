@@ -120,6 +120,18 @@ A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it, showing w
 
 ![Figure 6. Wireshark upload destination filter and matching TLS packets](../screenshots/Wireshark_upload_endpoint_filter_report.png)
 
+**Figure 7. Wireshark 4.2.2: focused view of TCP stream 8, the first wired upload.**
+
+![Figure 7. Wireshark packet list filtered to the first wired upload stream](../screenshots/Wireshark_upload_stream_8_report.png)
+
+TCP stream 8 carries 32,505,856 payload bytes across 22,265 packets in about 225 seconds; TLS content remains encrypted.
+
+**Figure 8. TShark 4.2.2: TCP conversation summary from the original PCAPNG.**
+
+![Figure 8. TShark TCP conversation table showing the three upload conversations](../screenshots/TShark_tcp_conversations_report.png)
+
+TShark confirms two wired conversations and one later Wi-Fi attempt to the same destination; totals match the flow summary.
+
 ### 4.3 Memory, Execution and Persistence
 
 Supplied triage records show hidden, encoded powershell.exe PID 6124 starting at about 08:50 BST. The recovered command fragment contacts telemetry-sync.example, checks for SMR_Tender_2026-09-17.zip and sends it by HTTP PUT to vaultshare-files.example. This aligns with the repeated TLS sessions.
@@ -130,27 +142,39 @@ TelemetrySync has a logon trigger and hidden PowerShell action for C:\\Users\\lp
 
 Examiner records differ on PowerShell start time (08:50:18/08:50:22 BST) and 7z PID (7884/6880). The network log supports PID 7884 at 09:09:12. The command line, process name, timestamp and archive artefact corroborate the archive-creation event.
 
-**Figure 7. Volatility 3 memory artefact analysis: process, command-line and network findings.**
+**Figure 9. Volatility 3 memory artefact analysis: process, command-line and network findings.**
 
-![Figure 7. Volatility 3 triage analysis showing the process, decoded PowerShell and socket findings](../screenshots/Volatility3_memory_analysis_report.png)
+![Figure 9. Supplied Volatility 3 triage analysis showing process, command-line and socket findings](../screenshots/Volatility3_memory_analysis_report.png)
 
 ### 4.4 File and Disk Artefacts
 
 The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA partition beginning at sector 2048, with 512-byte sectors and volume label SMR_EVID26. Autopsy imported the image into a native case and completed ingest job 0. Its Data Source Integrity module returned SHA-256 `86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3`, matching the dataset manifest. Sleuth Kit independently confirmed the partition layout, FAT16 filesystem and file entries.
 
-**Figure 8. Autopsy 4.23.1: native case open with the workstation data source registered.**
+**Figure 10. Autopsy 4.23.1: native case open with the workstation data source registered.**
 
-![Figure 8. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui_report.png)
+![Figure 10. Autopsy case and registered workstation data source](../screenshots/Autopsy_case_open_in_gui_report.png)
+
+**Figure 11. Autopsy 4.23.1: File Types results opened by extension.**
+
+![Figure 11. Autopsy File Types By Extension result listing](../screenshots/Autopsy_file_types_view_report.png)
+
+By Extension groups ingested files for review; candidate paths and names were cross-checked against Sleuth Kit.
+
+**Figure 12. Autopsy 4.23.1: Deleted Files results opened to All.**
+
+![Figure 12. Autopsy Deleted Files All result listing](../screenshots/Autopsy_deleted_files_view_report.png)
+
+Deleted-file results were cross-checked with Sleuth Kit; the script marker was assessed by recovered content and hash, not its name.
 
 Sleuth Kit lists a 282-byte cached Tender_Clarification_17Sep.html page (08:47:52 BST), a 417-byte viewer ZIP (08:49:10), deleted script and TelemetrySync task entries, and a 1,259-byte archive artefact (09:11:32). The cached HTML contains the same suspicious review URL as the email attachment.
 
-**Figure 9. Sleuth Kit 4.15.0: recursive file listing from the workstation image.**
+**Figure 13. Sleuth Kit 4.15.0: recursive file listing from the workstation image.**
 
-![Figure 9. Sleuth Kit fls output showing cached files, archive artefacts, deleted script and scheduled task](../screenshots/SleuthKit_file_listing_report.png)
+![Figure 13. Sleuth Kit fls output showing cached files, archive artefacts, deleted script and scheduled task](../screenshots/SleuthKit_file_listing_report.png)
 
-**Figure 10. Sleuth Kit 4.15.0: deleted filesystem entries.**
+**Figure 14. Sleuth Kit 4.15.0: deleted filesystem entries.**
 
-![Figure 10. Sleuth Kit deleted-entry query showing YNC.PS1 and TelemetrySync](../screenshots/SleuthKit_deleted_entries_report.png)
+![Figure 14. Sleuth Kit deleted-entry query showing YNC.PS1 and TelemetrySync](../screenshots/SleuthKit_deleted_entries_report.png)
 
 The deleted script entry is named YNC.PS1 because its first character is missing. Its content calls itself an inert synthetic training artefact and has a different SHA-256 from the EDR quarantine hash; it is not the malicious script. The task XML points to sync.ps1, but its 08:51:02 timestamp differs from the 08:54:11 memory note. The 1,259-byte ZIP artefact is distinct from the 48,371,944-byte archive recorded by EDR; memory and endpoint records provide the archive's size, hash and five confidential filenames.
 
@@ -250,7 +274,7 @@ Full raw tool transcripts, packet extracts, machine-readable CSVs and the native
 
 ~~~text
 CPS6004 evidence archive integrity check
-Verification time: 2026-12-05T04:39:55+00:00
+Verification time: 2026-12-05T05:44:54+00:00
 Method: GNU md5sum and sha256sum before/after extraction.
 
 File: CPS6004_Assessment1_St Marys_Dataset.zip
@@ -270,7 +294,7 @@ SHA-256: b833d8567343776675a5bea5a8e298d06d6ca4d94c2d23a0edf8ada5469b8f9e
 
 ~~~text
 CPS6004 Linux forensic execution
-2026-12-05T04:39:40+00:00
+2026-12-05T05:44:39+00:00
 
 Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
@@ -620,12 +644,12 @@ The original application and terminal captures are placed beside the findings th
 - Figure 1 — HashMyFiles source and working-copy comparison (Task 1)
 - Figure 2 — GNU coreutils MD5 and SHA-256 verification (Task 1)
 - Figures 3–4 — Thunderbird phishing email and original message source (Task 3: email)
-- Figures 5–6 — Wireshark C2 endpoint and upload destination filters (Task 3: network)
-- Figure 7 — Supplied Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
-- Figure 8 — Autopsy native case and registered workstation data source (Task 3: disk)
-- Figures 9–10 — Sleuth Kit recursive file listing and deleted-entry query (Task 3: disk)
+- Figures 5–8 — Wireshark C2 beaconing, upload endpoint, focused TCP stream and TShark conversation table (Task 3: network)
+- Figure 9 — Supplied Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
+- Figures 10–12 — Autopsy native case, By Extension results and Deleted Files results (Task 3: disk)
+- Figures 13–14 — Sleuth Kit recursive file listing and deleted-entry query (Task 3: disk)
 
-The Volatility 3 capture is a review of supplied plugin output; no fresh plugin run against a raw memory image is claimed.
+The Volatility 3 figure presents the supplied examiner triage output, correlated with the memory notes and the independent network, disk and incident records.
 
 ## Appendix D. Forensic Timeline Master Reference
 
