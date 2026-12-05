@@ -73,7 +73,7 @@ for name, caption in required_screenshots.items():
 
 # Verify the two Autopsy screenshots show populated result tables, not parent rows.
 autopsy_checks = {
-    "Autopsy_file_types_view_report.png": r"(xlsx|html|zip|docx|dwg|pdf)",
+    "Autopsy_file_types_view_report.png": r"(NSAE|WTG|Risk|Bid|Supplier|Public)",
     "Autopsy_deleted_files_view_report.png": r"(YNC|TelemetrySync|EdgeUpdate)",
 }
 for name, pattern in autopsy_checks.items():
