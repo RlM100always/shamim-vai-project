@@ -1,13 +1,13 @@
 CPS6004 Linux forensic execution
-2026-12-05T05:56:21+00:00
+2026-12-05T08:38:10+00:00
 
 Wireshark 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
 TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).
 
-The Sleuth Kit ver 4.15.0
-The Sleuth Kit ver 4.15.0
-The Sleuth Kit ver 4.15.0
+The Sleuth Kit ver 4.12.1
+The Sleuth Kit ver 4.12.1
+The Sleuth Kit ver 4.12.1
 
 Original archive hashes:
 /home/runner/work/shamim-vai-project/shamim-vai-project/CPS6004-Forensic-Portfolio/data/CPS6004_Assessment1_St Marys_Dataset.zip 438732 bytes

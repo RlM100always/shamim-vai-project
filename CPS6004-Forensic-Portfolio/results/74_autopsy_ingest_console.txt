@@ -13,3 +13,4 @@ WARNING: System::setSecurityManager will be removed in a future release
 Processing 'Run Ingest' command
 Job processing task finished
 Existing completed Autopsy ingest found for data source object 1; reusing verified case.
+Existing completed Autopsy ingest found for data source object 1; reusing verified case.

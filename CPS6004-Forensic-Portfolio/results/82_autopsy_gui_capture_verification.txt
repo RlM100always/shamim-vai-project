@@ -2,50 +2,45 @@ Autopsy GUI screenshot QA
 Case: StMarys_INC_2026_441
 File Types OCR:
 Case View Tools Window Help
-= a rm
-Spas Mer roms vere prvi of) crm Imes comcnee ecm |) arom
-Directory Tree | ig [>IT]
-ie Tasca Workstation mage.dd_2 Host 7 Result
-(Crabie /Thumenait [Summary |]
-bata Sources "
-@- Bij Task3 Workstation |mage.dd_2 Host Save Table a5 COV
-& Gd Task3_Workstation_image.dd Name ‘Type _| Size (Bytes) | Sector Size (Bytes) | Timezone Device ID
-[@| File Views Bi tesk3 Workstation Imagedd — Image 33594932512 Et/UTC — 9282706¢-5540-4aQa-822b-0040734e7bcc
-& File Types
+Se use neon icone cx rf) sme [Ronen | qyomeee | een | ene
+Directory Tree | ing] (i if=ifo)
+leli> o 0 Result
+(Fase | Tumba | Summa |]
+@ Data Sources, "
+(©) File Views
+@ File Types Size Range
 x Deleted Files
+© x Fle System (2
+x Ais)
 MB File Size
-Gi data artifacts
+GH ata artifacts
 Q Analysis Results
-(EOS Accounts
-(& Tacs
+& Taos
 © score
-1 Reports
-Data Content EEE
-Application | File Metadata | OS Account | Data Artifacts | Analysis Results Other Occurrences
+Reports
+Data Content
 
 Deleted Files OCR:
 Case View Tools Window Help
-= — =
+= ~ =
 Ore es Se = arr
-i IDET
-ies OP eteted ries 2 Result
-Gael amar oT]
-@ pata Sources "
-@ Tasks Workstation Jmage.dd_2 Host Save Table a5 C3V
-Ed Task3 Workstation, lmage-dd ype
-| rleviens Fle Sem
-© File Types paw
-x. Deleted Files,
-Tle system a
-one
-MB File Size
-BB bata artifacts
-analysis Results
-BB 08 Accounts
-& Tags
+DirectoryTree | [<> itz
+leli> D) tiesie 3 Result
+(Teo [Tumba [Sommer]
+@ Data Sources, "
+BH nievews Seve Tobe 0 C5V
+® File Types Size Range
+4. Deleted Fes MBS>-2u0we
+TX Fle System 2 MMB sows. 1 0)
+x ANS)
+MB File Size] MB 15+ (0)
+Bo ata artifacts
+Q analysis Results
+BOs Accounts
+& tags
 © score
-© nso
-Data coment Le
-“plestan | File Metadata | OS Account | Data Artfact | Analyse Resale Ofer Oeaarrencee
+Reports
+Data content
+‘Application | File Metadata | OS Account | Data Ariacts | Analysis Results Cer Occurrences
 
 VISUAL CHECK FAIL: no recognisable extension results in Autopsy File Types.
