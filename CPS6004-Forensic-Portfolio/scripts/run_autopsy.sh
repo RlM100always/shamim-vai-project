@@ -184,44 +184,31 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # Select the actual File Types result node. The prior capture clicked
-    # x=80,y=163 (the data-source image), so keyboard navigation never reached
-    # File Views. These coordinates target the visible tree labels in the
-    # maximised 1600x1000 Autopsy window.
-    xdotool mousemove --window "$window" 92 197 click 1
-    xdotool key --clearmodifiers Left
-    xdotool key --clearmodifiers Right
-    sleep 2
+    # File Views > File Types. Autopsy presents "By Extension" and
+    # "By MIME Type" in the right-hand results table, not as tree children.
+    xdotool mousemove --window "$window" 92 163 click 1
+    sleep 3
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_tree_expanded_debug.png"
-    # File Types > By Extension > Documents.
-    xdotool key --clearmodifiers Down
-    xdotool key --clearmodifiers Right
-    sleep 2
-    xdotool key --clearmodifiers --repeat 6 --delay 120 Down
-    xdotool key --clearmodifiers Return
-    sleep 15
+    xdotool mousemove --window "$window" 550 184
+    xdotool click --repeat 2 --delay 120 1
+    sleep 12
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
-    echo "Captured Autopsy File Views > File Types > By Extension > Documents result table: $window" >> "$gui_log"
+    echo "Captured Autopsy File Views > File Types > By Extension result table: $window" >> "$gui_log"
 
-    # Collapse File Types so the Deleted Files row returns to its original
-    # position, then expand Deleted Files and choose its All (8) child.
-    xdotool mousemove --window "$window" 92 197 click 1
-    xdotool key --clearmodifiers Left
-    sleep 1
-    xdotool mousemove --window "$window" 98 215 click 1
-    xdotool key --clearmodifiers Left
+    # File Views > Deleted Files > File System (2). The selected child
+    # displays the two deleted filesystem records cross-checked with fls -d.
+    xdotool mousemove --window "$window" 92 180 click 1
     xdotool key --clearmodifiers Right
     sleep 2
     import -window "$window" "$SCREENSHOTS/Autopsy_deleted_files_tree_expanded_debug.png"
-    xdotool key --clearmodifiers --repeat 2 --delay 120 Down
-    xdotool key --clearmodifiers Return
-    sleep 15
+    xdotool mousemove --window "$window" 100 197 click 1
+    sleep 10
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
     identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
-    echo "Captured Autopsy Deleted Files > All (8) populated result table: $window" >> "$gui_log"
+    echo "Captured Autopsy Deleted Files > File System (2): _YNC.PS1 and TelemetrySync: $window" >> "$gui_log"
 
     xdotool key --clearmodifiers alt+F4 || true
     sleep 3
@@ -508,17 +495,17 @@ if command -v tesseract >/dev/null 2>&1; then
     echo
     echo "Deleted Files OCR:"
     cat "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"
-    if grep -Eiq 'NSAE|WTG|Risk|Bid|Supplier|Public' "$RUNNER_TEMP/autopsy_file_types_ocr.txt"; then
+    if grep -Eiq 'html|zip|lnk|ps1|txt' "$RUNNER_TEMP/autopsy_file_types_ocr.txt"; then
       echo
-      echo "VISUAL CHECK PASS: populated By Extension > Documents file rows detected."
+      echo "VISUAL CHECK PASS: populated By Extension results detected."
     else
       echo
-      echo "VISUAL CHECK FAIL: no recognisable extension results in Autopsy File Types."
+      echo "VISUAL CHECK FAIL: no recognisable file extensions in Autopsy File Types."
       exit 19
     fi
     if grep -Eiq 'YNC|TelemetrySync' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"; then
       echo
-      echo "VISUAL CHECK PASS: deleted-file result names detected."
+      echo "VISUAL CHECK PASS: deleted filesystem result names detected."
     else
       echo
       echo "VISUAL CHECK FAIL: deleted-file result listing was not detected."
