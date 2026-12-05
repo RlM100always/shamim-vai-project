@@ -10,9 +10,11 @@ test -s "$PCAP"
 
 BEACON_FILTER='ip.dst == 203.0.113.44 && tcp.flags.syn == 1 && tcp.flags.ack == 0'
 UPLOAD_FILTER='ip.addr == 192.0.2.145 && (tcp.flags.syn == 1 || tcp.flags.fin == 1 || tcp.flags.reset == 1)'
+STREAM_FILTER='tcp.stream eq 8 && tcp.len > 0'
 
 beacon_count="$(tshark -r "$PCAP" -Y "$BEACON_FILTER" -T fields -e frame.number | wc -l)"
 upload_count="$(tshark -r "$PCAP" -Y "$UPLOAD_FILTER" -T fields -e frame.number | wc -l)"
+stream_count="$(tshark -r "$PCAP" -Y "$STREAM_FILTER" -T fields -e frame.number | wc -l)"
 if [[ "$beacon_count" -ne 12 ]]; then
   echo "Expected 12 initial SYN packets for the C2 endpoint; found $beacon_count." >&2
   exit 4
@@ -20,6 +22,10 @@ fi
 if [[ "$upload_count" -lt 4 ]]; then
   echo "Expected at least four upload TCP control packets; found $upload_count." >&2
   exit 5
+fi
+if [[ "$stream_count" -lt 1000 ]]; then
+  echo "Expected a populated TCP stream 8 payload view; found $stream_count packets." >&2
+  exit 6
 fi
 
 {
@@ -33,11 +39,14 @@ fi
   echo
   echo "Upload control filter: $UPLOAD_FILTER"
   echo "TCP SYN/FIN/RST packets: $upload_count"
+  echo
+  echo "Focused wired upload stream filter: $STREAM_FILTER"
+  echo "Payload packets in TCP stream 8: $stream_count"
   tshark -r "$PCAP" -Y "$UPLOAD_FILTER" -T fields \
     -e frame.number -e frame.time_epoch -e ip.src -e ip.dst -e tcp.stream -e tcp.flags
 } > "$RESULTS/19_wireshark_display_filter_verification.txt"
 
-export PCAP OUT BEACON_FILTER UPLOAD_FILTER
+export PCAP OUT BEACON_FILTER UPLOAD_FILTER STREAM_FILTER
 xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   openbox --sm-disable >/tmp/cps6004-wireshark-openbox.log 2>&1 &
   wm_pid=$!
@@ -71,7 +80,58 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   import -window "$window" "$OUT/Wireshark_upload_endpoint_filter.png"
   identify "$OUT/Wireshark_upload_endpoint_filter.png"
 
+  # Focus on the first wired upload TCP stream. This view shows the real
+  # packet sequence and payload lengths; TLS application contents stay encrypted.
+  xdotool mousemove --window "$window" 330 72 click 1
+  xdotool key ctrl+a
+  xdotool type --clearmodifiers "$STREAM_FILTER"
+  xdotool key Return
+  sleep 6
+  import -window "$window" "$OUT/Wireshark_upload_stream_8.png"
+  identify "$OUT/Wireshark_upload_stream_8.png"
+
   kill "$app_pid" 2>/dev/null || true
   pkill -f "wireshark -r $PCAP" 2>/dev/null || true
 '
-echo "Captured focused Wireshark screenshots: $OUT/Wireshark_C2_beacon_filter.png and $OUT/Wireshark_upload_endpoint_filter.png"
+
+# Capture the real TShark TCP conversation table in a desktop terminal so
+# the three upload conversations and their byte totals can be read clearly.
+xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
+  openbox --sm-disable >/tmp/cps6004-tshark-openbox.log 2>&1 &
+  wm_pid=$!
+  sleep 2
+  xterm -title "TShark 4.2.2 - TCP conversations" \
+    -geometry 170x34+0+0 -fa "DejaVu Sans Mono" -fs 10 \
+    -bg white -fg black \
+    -e bash -lc '\''set -euo pipefail
+      echo "TShark 4.2.2 - TCP Conversations"
+      echo "Source: Task3_Network_Capture.pcapng"
+      echo
+      tshark -r "$1" -q -z conv,tcp | sed -n "1,28p"
+      echo
+      echo "End of TCP conversation summary"
+      sleep 60
+    '\'' _ "$PCAP" &
+  terminal_pid=$!
+  window=""
+  for _ in $(seq 1 30); do
+    sleep 1
+    window="$(wmctrl -l 2>/dev/null | grep -F "TShark 4.2.2 - TCP conversations" | head -n1 | awk "{print \\$1}" || true)"
+    [[ -n "$window" ]] && break
+  done
+  if [[ -z "$window" ]]; then
+    echo "TShark terminal window did not appear." >&2
+    kill "$terminal_pid" "$wm_pid" 2>/dev/null || true
+    exit 7
+  fi
+  wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
+  sleep 3
+  import -window "$window" "$OUT/TShark_tcp_conversations.png"
+  identify "$OUT/TShark_tcp_conversations.png"
+  test -s "$OUT/TShark_tcp_conversations.png"
+  kill "$terminal_pid" "$wm_pid" 2>/dev/null || true
+'
+
+test -s "$OUT/Wireshark_upload_stream_8.png"
+test -s "$OUT/TShark_tcp_conversations.png"
+echo "Captured genuine Wireshark GUI and TShark terminal screenshots."

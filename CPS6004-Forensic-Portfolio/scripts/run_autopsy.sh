@@ -184,25 +184,26 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # File Views is already expanded in the opened case. Select the visible
-    # File Types child directly, then open its By Extension result.
-    xdotool mousemove --window "$window" 80 163 click 1 || true
-    sleep 3
-    xdotool mousemove --window "$window" 550 183 click 1 || true
-    sleep 6
+    # File Views is already expanded in the opened case. Open the
+    # "By Extension" result row with a real double-click, rather than only
+    # highlighting the parent row. This exposes the populated extension list.
+    xdotool mousemove --window "$window" 550 183 click --repeat 2 --delay 250 1 || true
+    sleep 8
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
-    echo "Captured Autopsy File Types > By Extension result view: $window" >> "$gui_log"
+    echo "Captured Autopsy File Types > By Extension opened result view: $window" >> "$gui_log"
 
-    # Select the Deleted Files node in the left tree and capture the actual
-    # result list. The view must show filesystem artefacts, not just its label.
+    # Select Deleted Files, then open the "All (8)" result row. The captured
+    # view must expose the deleted file listing, not only the category names.
     xdotool mousemove --window "$window" 80 181 click 1 || true
-    sleep 7
+    sleep 3
+    xdotool mousemove --window "$window" 550 205 click --repeat 2 --delay 250 1 || true
+    sleep 8
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
     identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
-    echo "Captured Autopsy Deleted Files result view: $window" >> "$gui_log"
+    echo "Captured Autopsy Deleted Files > All opened result view: $window" >> "$gui_log"
 
     xdotool key --clearmodifiers alt+F4 || true
     sleep 3
@@ -479,22 +480,31 @@ fi
 
 # OCR is a QA aid only. The captured PNG files remain the original application pixels.
 if command -v tesseract >/dev/null 2>&1; then
-  tesseract "$SCREENSHOTS/Autopsy_file_types_view.png" "$RUNNER_TEMP/autopsy_file_types_ocr" --psm 6 2>/dev/null || true
-  tesseract "$SCREENSHOTS/Autopsy_deleted_files_view.png" "$RUNNER_TEMP/autopsy_deleted_files_ocr" --psm 6 2>/dev/null || true
+  tesseract "$SCREENSHOTS/Autopsy_file_types_view.png" "$RUNNER_TEMP/autopsy_file_types_ocr" --psm 6 2>/dev/null
+  tesseract "$SCREENSHOTS/Autopsy_deleted_files_view.png" "$RUNNER_TEMP/autopsy_deleted_files_ocr" --psm 6 2>/dev/null
   {
     echo "Autopsy GUI screenshot QA"
     echo "Case: $CASE_NAME"
     echo "File Types OCR:"
-    cat "$RUNNER_TEMP/autopsy_file_types_ocr.txt" 2>/dev/null || true
+    cat "$RUNNER_TEMP/autopsy_file_types_ocr.txt"
     echo
     echo "Deleted Files OCR:"
-    cat "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt" 2>/dev/null || true
-    if grep -Eiq 'YNC[.]PS1|TelemetrySync' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt" 2>/dev/null; then
+    cat "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"
+    if grep -Eiq 'html|zip|xlsx|docx|dwg|pdf' "$RUNNER_TEMP/autopsy_file_types_ocr.txt"; then
       echo
-      echo "VISUAL CHECK: expected deleted-entry name detected in the Autopsy Deleted Files view."
+      echo "VISUAL CHECK PASS: populated file-extension results detected."
     else
       echo
-      echo "VISUAL CHECK: manual review required; expected deleted-entry text was not reliably read by OCR."
+      echo "VISUAL CHECK FAIL: no recognisable extension results in Autopsy File Types."
+      exit 19
+    fi
+    if grep -Eiq 'YNC|TelemetrySync|OneDrive|Update' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"; then
+      echo
+      echo "VISUAL CHECK PASS: deleted-file result names detected."
+    else
+      echo
+      echo "VISUAL CHECK FAIL: deleted-file result listing was not detected."
+      exit 20
     fi
   } > "$RESULTS/82_autopsy_gui_capture_verification.txt"
 fi
