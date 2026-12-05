@@ -15,10 +15,6 @@ The original St Mary’s assessment archive was retained unchanged and extracted
 
 For Task 1, GNU coreutils (`md5sum` and `sha256sum`) calculated MD5 and SHA-256 for Task1_Evidence_Sample.txt and a separate analysis copy. HashMyFiles v2.52 [6] was also run natively as a GUI application on a Windows Server 2022 analysis runner. It displayed the source and working-copy rows and exported the two hash values. The sample is 3,328 bytes. GNU coreutils and HashMyFiles returned matching MD5 and SHA-256 values for both files. Full values are retained in Appendix A; Figure 1 shows the native HashMyFiles comparison.
 
-**Figure 2. GNU coreutils: independent MD5 and SHA-256 verification.**
-
-![Figure 2. Terminal output showing matching source and working-copy hashes](../screenshots/HashVerification_terminal_report.png)
-
 
 | Item | MD5 | SHA-256 |
 |---|---|---|
@@ -29,6 +25,10 @@ For Task 1, GNU coreutils (`md5sum` and `sha256sum`) calculated MD5 and SHA-256 
 
 ![Figure 1. HashMyFiles GUI showing the two comparison rows](../screenshots/HashMyFiles_Task1_hash_verification_report.png)
 
+
+**Figure 2. GNU coreutils: independent MD5 and SHA-256 verification.**
+
+![Figure 2. Terminal output showing matching source and working-copy hashes](../screenshots/HashVerification_terminal_report.png)
 
 ### Forensic soundness and chain of custody
 
