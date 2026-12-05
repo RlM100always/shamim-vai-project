@@ -2,7 +2,7 @@
 
 **PowerPoint:** [CPS6004_Forensic_Portfolio_Presentation.pptx](CPS6004_Forensic_Portfolio_Presentation.pptx)
 
-The deck contains 23 widescreen slides in one consistent academic style: white backgrounds, a grey header strip, charcoal typography and subtle grey diagrams. It includes thirteen genuine application screenshots and simple spoken-English narration in every slide's speaker notes. The same 1,707-word script is available as [plain text for recording](PRESENTATION_SPEECH_SIMPLE.md). Evidence captures use fixed, lossless crops of the unchanged originals. The full visual rationale and slide-by-slide composition map are in the [presentation art direction](PRESENTATION_DESIGN_PLAN.md).
+The deck contains 23 widescreen slides with a planned nocturne palette that changes by section, expressive Georgia headlines, Aptos body text and varied evidence-led layouts. It has no white backgrounds or repeated grey banner. Thirteen genuine application screenshots remain, with simple spoken-English narration in every slide's notes. The same 1,707-word script is available as [plain text for recording](PRESENTATION_SPEECH_SIMPLE.md). Evidence captures use fixed, lossless crops of the unchanged originals. The full visual rationale and slide-by-slide composition map are in the [presentation art direction](PRESENTATION_DESIGN_PLAN.md).
 
 ## 20-minute timing plan
 

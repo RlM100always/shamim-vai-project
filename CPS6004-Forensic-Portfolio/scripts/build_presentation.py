@@ -15,7 +15,7 @@ SLIDE_CROPS = ROOT / "report" / "slide_crops"
 NOTES_FILE = ROOT / "report" / "presentation_notes.json"
 OUT = ROOT / "report" / "CPS6004_Forensic_Portfolio_Presentation.pptx"
 
-# Source palette values are normalised by the academic theme helpers below.
+# Curated nocturne palette, grouped by narrative section and evidence type.
 NIGHT = "0B1722"
 NAVY = "142A3C"
 PETROL = "103A3D"
@@ -54,7 +54,7 @@ BLUE_ACCENT = "85C9F2"
 GREEN = "70D1A5"
 LINE = "647884"
 FONT = "Aptos"
-FONT_HEAD = "Aptos Display"
+FONT_HEAD = "Georgia"
 MONO = "Consolas"
 
 SW, SH = 13.333, 7.5
@@ -69,47 +69,78 @@ prs.core_properties.keywords = "CPS6004, digital forensics, St Mary's Renewables
 def rgb(value):
     return RGBColor.from_string(value)
 
-ACADEMIC_TEXT = "1F2933"
-ACADEMIC_MUTED = "5B6570"
-ACADEMIC_RULE = "A7AFB7"
-ACADEMIC_PANEL = "E8EBEE"
+PALETTES = {
+    "backgrounds": [
+        "101B2B", "392A31", "142F41", "172F3D", "14383B", "19363B",
+        "202B39", "472E31", "1D3442", "213444", "123A3C", "1B3446",
+        "2C2A44", "35372F", "3B3930", "273940", "432C3B", "342D44",
+        "462D30", "3E302D", "2E2742", "123B36", "262C34",
+    ],
+    "accents": [
+        GOLD, GOLD, MINT, TEAL, MINT, BLUE_ACCENT, GOLD, CORAL, GOLD, CORAL,
+        TEAL, BLUE_ACCENT, GOLD, MINT, GOLD, CORAL, CORAL, TEAL, GOLD,
+        MINT, LILAC, GOLD, TEAL,
+    ],
+}
+ACCENT_SURFACES = {
+    TEAL: "17474B", MINT: "284B47", GOLD: "5A4829",
+    CORAL: "5B3434", LILAC: "443957", BLUE_ACCENT: "2B4556",
+    GREEN: "22483C",
+}
+BRIGHT_ACCENTS = set(ACCENT_SURFACES)
+PALE_FILLS = {"FFFFFF", "F4F1E8", "F2EEE3", "F0EEE8", "EAE8E0", "D9D9D9"}
 
-def neutral_fill(value):
-    """Keep the whole deck in the brief's white, grey and charcoal style."""
-    value = value.upper()
-    if value in {"FFFFFF", "F4F1E8", "F2EEE3"}:
-        return "FFFFFF"
-    if value == "D9D9D9":
+def theme_fill(value):
+    """Turn old light cards into deep surfaces; keep deliberate dark hues."""
+    value=value.upper()
+    if value in ACCENT_SURFACES:
+        return ACCENT_SURFACES[value]
+    if value in PALE_FILLS:
+        return "303943" if value != "D9D9D9" else "3B444D"
+    channels=[int(value[i:i+2],16) for i in (0,2,4)]
+    if max(channels) <= 118:
         return value
-    return ACADEMIC_PANEL
+    return "".join(f"{max(24,int(c*0.37)):02X}" for c in channels)
 
-def neutral_text(value):
-    """Translate the old accent palette to one readable academic ink colour."""
-    if value.upper() in {MUTED, DARK_MUTED}:
-        return ACADEMIC_MUTED
-    return ACADEMIC_TEXT
+def theme_text(value):
+    value=value.upper()
+    if value in BRIGHT_ACCENTS:
+        return value
+    if value in {MUTED, DARK_MUTED}:
+        return "B7C2C8"
+    return PAPER
+
+def theme_rule(value):
+    value=value.upper()
+    if value in BRIGHT_ACCENTS:
+        return value
+    return "71808A"
+
+def accent_for_slide(slide_no):
+    return PALETTES["accents"][max(0,min(slide_no-1,22))]
 
 def rect(slide, x, y, w, h, fill, line_color=None, line_width=0.8,
          transparency=0, shape_type=MSO_SHAPE.RECTANGLE):
     sh = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
     sh.fill.solid()
-    sh.fill.fore_color.rgb = rgb(neutral_fill(fill))
+    sh.fill.fore_color.rgb = rgb(theme_fill(fill))
     if transparency:
         sh.fill.transparency = transparency
     if line_color:
-        sh.line.color.rgb = rgb(ACADEMIC_RULE)
+        sh.line.color.rgb = rgb(theme_rule(line_color))
         sh.line.width = Pt(line_width)
     else:
         sh.line.fill.background()
     return sh
 
 def circle(slide, x, y, diameter, fill, line_color=None, line_width=0.8, transparency=0):
-    return rect(slide, x, y, diameter, diameter, fill, line_color, line_width,
+    outline=line_color or (fill if fill.upper() in BRIGHT_ACCENTS else LINE)
+    return rect(slide, x, y, diameter, diameter, fill, outline, max(1.0,line_width),
                 transparency, MSO_SHAPE.OVAL)
 
 def line(slide, x1, y1, x2, y2, color=LINE, width=1.4, dash=None):
     sh = slide.shapes.add_connector(1, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
-    sh.line.color.rgb = rgb(ACADEMIC_RULE)
+    sh.line.color.rgb = rgb(theme_rule(color))
     sh.line.width = Pt(width)
     if dash:
         sh.line.dash_style = dash
@@ -140,7 +171,7 @@ def txt(slide, value, x, y, w, h, size=18, color=WHITE, bold=False,
     r.font.size = Pt(size)
     r.font.bold = bold
     r.font.italic = italic
-    r.font.color.rgb = rgb(neutral_text(color))
+    r.font.color.rgb = rgb(theme_text(color))
     return box
 
 def label(slide, value, x, y, w=3.5, color=TEAL, size=12):
@@ -164,20 +195,20 @@ def label(slide, value, x, y, w=3.5, color=TEAL, size=12):
         section = "ASSESSMENT 2"
     else:
         section = value.upper()
-    rect(slide, 0.35, 0.18, 12.10, 0.34, "D9D9D9")
-    txt(slide, "CPS6004 - Cybercrime and Digital Forensics - Assessment Brief",
-        0.58, 0.245, 11.58, 0.20, size=10, color=ACADEMIC_TEXT,
+    slide_no=len(prs.slides)
+    accent=accent_for_slide(slide_no)
+    txt(slide, "CPS6004   /   CYBERCRIME AND DIGITAL FORENSICS   /   ASSESSMENT 2",
+        0.72, 0.18, 10.8, 0.18, size=9.5, color=MUTED,
         bold=True, margin=0)
     if section != "PRESENTATION CONTENT & STRUCTURE":
-        txt(slide, section, x, 0.58, 11.7, 0.21, size=11.5,
-            color=ACADEMIC_TEXT, bold=True, margin=0)
-        underline_w=min(11.5,max(2.4,len(section)*0.075))
-        line(slide,x,0.83,x+underline_w,0.83,ACADEMIC_RULE,0.8)
+        txt(slide, section, x, 0.49, 11.7, 0.23, size=11.5,
+            color=accent, bold=True, margin=0)
+        line(slide,x,0.79,x+0.62,0.79,accent,1.5)
     return slide
 
 def page_num(slide, n, color=TEAL, x=12.70, y=0.32):
     txt(slide, f"{n:02d}", x, 0.245, 0.32, 0.20, size=9.5,
-        color=ACADEMIC_MUTED, bold=True, align=PP_ALIGN.CENTER, margin=0)
+        color=accent_for_slide(n), bold=True, align=PP_ALIGN.CENTER, margin=0)
 
 def source(slide, value, color=MUTED, x=0.72, y=7.12, w=11.6):
     txt(slide, value, x, y, w, 0.18, size=10.5, color=color, margin=0)
@@ -213,7 +244,8 @@ def pill(slide, value, x, y, w, fill, color, size=11):
 def setup_slide(bg):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = rgb("FFFFFF")
+    slide_no=len(prs.slides)
+    slide.background.fill.fore_color.rgb = rgb(PALETTES["backgrounds"][slide_no-1])
     return slide
 
 def attach_notes(slide, n):
@@ -280,7 +312,7 @@ page_num(s,2,color=INK)
 label(s,"Presentation Content & Structure",0.72,0.42,5.3,color=INK,size=12)
 txt(s,"Presentation Content & Structure",0.74,0.78,11.8,0.48,
     size=29,color=INK,bold=True,font=FONT_HEAD,margin=0)
-line(s,0.75,1.46,6.28,1.46,ACADEMIC_RULE,1.2)
+line(s,0.75,1.46,6.28,1.46,LINE,1.2)
 txt(s,"Recommended order for the 20-minute assessment presentation:",0.76,1.55,11.8,0.25,
     size=14,color=INK,margin=0)
 agenda=[
@@ -288,14 +320,14 @@ agenda=[
     ("2.","Forensic Process and Methodology (3–4 minutes)","Explain the forensic stages, tool choices, evidence integrity and chain of custody."),
     ("3.","Key Findings and Evidence Correlation (6–7 minutes)","Compare email, network, memory, files and logs; separate observed facts from interpretation and explain uncertainty."),
     ("4.","Incident Response and Recommendations (3–4 minutes)","Review containment and evidence preservation; give prioritised, evidence-based improvements."),
-    ("5.","Ethical, Legal and Professional Reflection (2–3 minutes)","Address privacy, confidentiality, integrity, proportionality, admissibility, professional duty and other reasonable interpretations."),
+    ("5.","Ethical, Legal and Professional Reflection (2–3 minutes)","Address privacy, confidentiality, integrity, proportionality, admissibility and professional duty."),
     ("6.","Conclusion (1–2 minutes)","Summarise the most defensible incident reconstruction and the key organisational lessons."),
 ]
 for i,(n,title,body) in enumerate(agenda):
-    y=1.90+i*0.78
-    txt(s,n,0.82,y,0.38,0.26,size=16,color=INK,bold=True,margin=0)
-    txt(s,title,1.30,y,11.1,0.26,size=15.5,color=INK,bold=True,margin=0)
-    txt(s,"○  "+body,1.58,y+0.31,10.75,0.37,size=13.2,color=INK,margin=0)
+    y=1.88+i*0.78
+    txt(s,n,0.82,y,0.38,0.26,size=16,color=GOLD,bold=True,margin=0)
+    txt(s,title,1.30,y,11.1,0.26,size=15.5,color=WHITE,bold=True,margin=0)
+    txt(s,"○  "+body,1.58,y+0.31,10.75,0.32,size=12.8,color=MUTED,margin=0)
     if i < len(agenda)-1:
         line(s,1.30,y+0.73,12.25,y+0.73,"D5D9DD",0.55)
 txt(s,"Section timings follow the assessment brief; the reference slide is a short close.",0.82,6.86,11.3,0.22,
@@ -917,7 +949,8 @@ image_count=sum(shape.shape_type==13 for sl in check.slides for shape in sl.shap
 assert image_count >= 13, f"Only {image_count} screenshot images embedded."
 for idx in range(1,24):
     bg=check.slides[idx-1].background.fill.fore_color.rgb
-    assert bg is not None and str(bg) == "FFFFFF", f"Slide {idx} does not use the consistent white academic canvas."
+    assert bg is not None and str(bg) == PALETTES["backgrounds"][idx-1], f"Slide {idx} has the wrong planned section background."
+    assert str(bg) not in {"FFFFFF","FAFAFA","FDFDFD"}, f"Slide {idx} has a white background."
 for slide_num,filename in (
     (1,"Thunderbird_email_zoom.png"),
     (6,"HashMyFiles_zoom.png"),

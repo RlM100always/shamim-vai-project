@@ -2,9 +2,9 @@
 
 ## Design intent
 
-Follow the assessment brief's academic document style consistently across all 23 slides: white canvas, the same grey strip reading “CPS6004 - Cybercrime and Digital Forensics - Assessment Brief”, dark charcoal typography, underlined section headings, restrained grey rules and pale-grey diagram fills. The agenda reproduces the brief's six numbered sections, timing ranges and nested bullet structure. There are no alternating coloured slide backgrounds.
+Use a deliberately varied nocturne palette: midnight blue for the cover, petrol for method, rust and blue-green for findings, plum for uncertainty, and forest for the close. The colours repeat by narrative group, so transitions have meaning without making every slide look alike. No slide has a white background or a repeated grey banner. Section labels sit as small editorial running heads; the six-section agenda keeps the assessment brief's exact numbering, order, timing ranges and nested bullets.
 
-Use the original application captures as evidence. Fixed, lossless crops only remove unused screen area; no screenshot is sharpened, redrawn or synthesised. Simple native diagrams explain chronology, network relationships, byte volumes, confidence and response decisions in the same neutral style.
+Use the original application captures as evidence. Fixed, lossless crops only remove unused screen area; no screenshot is sharpened, redrawn or synthesised. Use Georgia for display headlines, Aptos for narration and labels, and Consolas for commands and paths. Build each visual around its evidence: timelines, annotated captures, open relationship maps, scale comparisons and a stair-step response plan. Avoid repeating one card grid across the deck.
 
 ## Slide-by-slide composition
 
@@ -36,8 +36,8 @@ Use the original application captures as evidence. Fixed, lossless crops only re
 
 ## Typography and checks
 
-- Main headlines: 30–42 pt, one line where practical.
+- Main headlines: 30–42 pt, Georgia, one line where practical.
 - Main evidence statements: 18–24 pt. Tool labels and figure captions may be smaller; references remain readable at presentation size.
-- Use one sans-serif family with a bold display weight; reserve monospaced type for hashes, command lines and file paths.
+- Use Aptos for body copy and labels; reserve Consolas for hashes, command lines and file paths.
 - Keep fact, analyst interpretation and uncertainty in separate visual zones.
 - Render all 23 slides at presentation size, inspect the full contact sheet and review evidence-heavy slides individually for clipping, overlap and legibility.
