@@ -196,14 +196,19 @@ run_autopsy_gui() {
     xdotool key --clearmodifiers --repeat 4 --delay 120 Down
     xdotool key --clearmodifiers Right
     sleep 2
-    # File Views > File Types > By Extension
+    # File Views > File Types > By Extension > Documents.
+    # Expand both levels and select Documents so the right pane lists the
+    # actual tender files rather than only the category parent.
     xdotool key --clearmodifiers Down
+    xdotool key --clearmodifiers Right
+    sleep 2
+    xdotool key --clearmodifiers --repeat 6 --delay 120 Down
     xdotool key --clearmodifiers Return
     sleep 15
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
-    echo "Captured Autopsy File Views > File Types > By Extension result table: $window" >> "$gui_log"
+    echo "Captured Autopsy File Views > File Types > By Extension > Documents populated result table: $window" >> "$gui_log"
 
     # Collapse File Types, return to the tree root, then select Deleted Files.
     xdotool key --clearmodifiers Home
@@ -512,15 +517,15 @@ if command -v tesseract >/dev/null 2>&1; then
     echo
     echo "Deleted Files OCR:"
     cat "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"
-    if grep -Eiq 'html|zip|xlsx|docx|dwg|pdf' "$RUNNER_TEMP/autopsy_file_types_ocr.txt"; then
+    if grep -Eiq 'NSAE|WTG|Risk|Bid|Supplier|Public' "$RUNNER_TEMP/autopsy_file_types_ocr.txt"; then
       echo
-      echo "VISUAL CHECK PASS: populated file-extension results detected."
+      echo "VISUAL CHECK PASS: populated By Extension > Documents file rows detected."
     else
       echo
       echo "VISUAL CHECK FAIL: no recognisable extension results in Autopsy File Types."
       exit 19
     fi
-    if grep -Eiq 'YNC|TelemetrySync|OneDrive|Update' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"; then
+    if grep -Eiq 'YNC|TelemetrySync' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"; then
       echo
       echo "VISUAL CHECK PASS: deleted-file result names detected."
     else
