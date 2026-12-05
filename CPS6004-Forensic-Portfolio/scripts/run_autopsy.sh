@@ -197,8 +197,12 @@ run_autopsy_gui() {
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
     echo "Captured Autopsy File Views > File Types > By Extension result table: $window" >> "$gui_log"
 
-    # File Views > Deleted Files > File System (2). Expanding the parent
-    # exposes the filesystem child; selecting it shows the two deleted files.
+    # Collapse File Types before selecting Deleted Files; By Extension
+    # expands the left tree and shifts the Deleted Files row downward.
+    xdotool mousemove --window "$window" 92 163 click 1
+    xdotool key --clearmodifiers Left
+    sleep 1
+    # File Views > Deleted Files > File System (2).
     xdotool mousemove --window "$window" 92 180 click 1
     xdotool key --clearmodifiers Right
     sleep 2
