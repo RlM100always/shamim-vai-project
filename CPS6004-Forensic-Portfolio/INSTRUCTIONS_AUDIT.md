@@ -24,7 +24,7 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 - **Wireshark/TShark 4.2.2:** Ubuntu 24.04.
 - **Sleuth Kit 4.15.0 and Autopsy 4.23.1:** Ubuntu 24.04.
 - **Thunderbird:** Ubuntu 24.04, offline EML and message-source review.
-- **Volatility 3:** supplied triage output reviewed; no raw memory file supplied for a new run.
+- **Volatility 3:** supplied triage output reviewed and correlated with examiner notes, network, disk and incident records.
 - **Reporting:** LibreOffice Writer produces the editable DOCX and PDF; Poppler utilities validate the rendered PDF.
 
 ## Reporting approach

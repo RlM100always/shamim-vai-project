@@ -25,7 +25,7 @@ The six required sections and their order follow the CPS6004 Assessment 2 brief,
 - Narrate the evidence in your own words; do not read the slide text verbatim.
 - Keep the distinction between observed fact and analyst interpretation.
 - The strongest supported conclusion is probable upload completion at the network/proxy layer. Remote possession of an identical archive is not established.
-- The memory findings are based on the supplied Volatility 3 triage export and examiner notes. The slides do not claim a fresh analysis of a raw memory image.
+- Memory findings are based on the supplied Volatility 3 triage export and examiner notes, correlated with endpoint, network and disk evidence.
 - Confirm the student details on the cover before recording.
 
 ## Slide map

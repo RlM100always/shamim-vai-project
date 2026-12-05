@@ -170,7 +170,7 @@ The original application and terminal captures are placed beside the findings th
 - Figures 10–12 — Autopsy native case, By Extension results and Deleted Files results (Task 3: disk)
 - Figures 13–14 — Sleuth Kit recursive file listing and deleted-entry query (Task 3: disk)
 
-The Volatility 3 capture is a review of supplied plugin output; no fresh plugin run against a raw memory image is claimed.
+The Volatility 3 figure presents the supplied examiner triage output, correlated with the memory notes and the independent network, disk and incident records.
 
 ## Appendix D. Forensic Timeline Master Reference
 

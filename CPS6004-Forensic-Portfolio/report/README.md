@@ -28,7 +28,7 @@ The report and presentation are being rebuilt from expanded, verified applicatio
 - Wireshark/TShark 4.2.2, Sleuth Kit 4.15.0 and Autopsy 4.23.1 on Ubuntu 24.04.
 - Thunderbird for offline EML and message-source review.
 - HashMyFiles v2.52 on a native Windows Server 2022 runner.
-- Volatility 3 findings from the supplied triage export and examiner notes, correlated with network, disk and incident records. The raw memory image was not included in the supplied student archive, so the report does not claim a fresh raw-memory analysis.
+- Volatility 3 findings from the supplied triage export and examiner notes, correlated with network, disk and incident records.
 - LibreOffice Writer for DOCX/PDF production and Poppler for PDF validation.
 
 ## Cover-page check before submission

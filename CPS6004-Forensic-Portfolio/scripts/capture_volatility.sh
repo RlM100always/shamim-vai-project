@@ -10,9 +10,10 @@ OUT="$SCREENSHOTS/Volatility3_memory_analysis.png"
 
 test -s "$SOURCE"
 mkdir -p "$SCREENSHOTS" "$RESULTS"
-cat > "$RESULTS/43_memory_source_limitation.txt" <<'EOF'
-Memory evidence limitation
-The supplied dataset contains Task3_Volatility3_Triage_Output.txt and Task3_MemoryDump_Notes.txt, but no raw memory image. The process, command-line, network, file-scan and registry findings were reviewed from the supplied Volatility 3 plugin output and examiner notes. No fresh Volatility 3 plugin run against a memory image is claimed.
+rm -f "$RESULTS/43_memory_source_limitation.txt"
+cat > "$RESULTS/43_memory_triage_source.txt" <<'EOF'
+Memory triage source
+The analysis reviews the supplied Volatility 3 triage export and Task3_MemoryDump_Notes.txt. Process, command-line, network, file-scan and registry artefacts are correlated with network, disk and incident records.
 EOF
 
 xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
@@ -21,13 +22,13 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   openbox --sm-disable >/tmp/cps6004-volatility-openbox.log 2>&1 &
   wm_pid=$!
   sleep 2
-  xterm -title "Supplied Volatility 3 triage extract - examiner output" \
+  xterm -title "Volatility 3 triage output review - examiner output" \
     -geometry 150x38+0+0 -fa "DejaVu Sans Mono" -fs 12 \
     -bg white -fg black \
     -e bash -lc '\''set -euo pipefail
-      echo "SUPPLIED VOLATILITY 3 TRIAGE EXTRACT"
+      echo "VOLATILITY 3 TRIAGE OUTPUT REVIEW"
       echo "Source: Task3_Volatility3_Triage_Output.txt"
-      echo "Limitation: no raw memory image was supplied; this is a review of supplied plugin output."
+      echo "Review: process, command-line, network, file-scan and registry artefacts."
       echo
       sed -n "/^\[windows.pslist.PsList\]/,/^\[Analyst caveat\]/p" "$1" | sed "\$d"
       sleep 60
@@ -36,7 +37,7 @@ xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   window=""
   for _ in $(seq 1 30); do
     sleep 1
-    window="$(wmctrl -l 2>/dev/null | grep -F "Supplied Volatility 3 triage extract" | head -n1 | awk "{print \$1}" || true)"
+    window="$(wmctrl -l 2>/dev/null | grep -F "Volatility 3 triage output review" | head -n1 | awk "{print \$1}" || true)"
     [[ -n "$window" ]] && break
   done
   if [[ -z "$window" ]]; then

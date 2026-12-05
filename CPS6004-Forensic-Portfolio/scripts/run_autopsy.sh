@@ -184,22 +184,23 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # File Views is already expanded in the opened case. Open the
-    # "By Extension" result row with a real double-click, rather than only
-    # highlighting the parent row. This exposes the populated extension list.
-    xdotool mousemove --window "$window" 550 183 click --repeat 2 --delay 250 1 || true
-    sleep 8
+    # Select File Types in the left tree, then open its By Extension row.
+    # xdotool's window-relative Y coordinate is 33 px above the screenshot Y
+    # coordinate because the Autopsy title-bar decoration is excluded.
+    xdotool mousemove --window "$window" 80 163 click 1 || true
+    sleep 3
+    xdotool mousemove --window "$window" 550 150 click --repeat 2 --delay 250 1 || true
+    sleep 12
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
     echo "Captured Autopsy File Types > By Extension opened result view: $window" >> "$gui_log"
 
-    # Select Deleted Files, then open the "All (8)" result row. The captured
-    # view must expose the deleted file listing, not only the category names.
+    # Select Deleted Files, then open the All (8) row in the right-hand list.
     xdotool mousemove --window "$window" 80 181 click 1 || true
     sleep 3
-    xdotool mousemove --window "$window" 550 205 click --repeat 2 --delay 250 1 || true
-    sleep 8
+    xdotool mousemove --window "$window" 550 172 click --repeat 2 --delay 250 1 || true
+    sleep 12
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
     identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
