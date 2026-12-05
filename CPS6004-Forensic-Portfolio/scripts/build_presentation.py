@@ -500,9 +500,9 @@ rect(s,6.78,5.12,5.74,0.90,PALE_RED,radius=True)
 text(s,"WHAT IS NOT PROVEN",7.02,5.30,5.12,0.22,size=12,color=RED,bold=True,margin=0)
 text(s,"Remote retention of an identical archive",7.02,5.64,5.12,0.22,size=13,color=INK,bold=True,margin=0)
 text(s,"EDR archive: 48.37 MB  •  277,744-byte difference may reflect transport overhead / retries.",0.82,6.42,11.7,0.25,size=11,color=MUTED,margin=0)
-notes(s,"0:48","The upload destination was vaultshare-files.example at 192.0.2.145. Wireshark identifies the TCP control packets, while TLS payloads remain encrypted. Two wired sessions carried 32,505,856 and 16,143,832 payload bytes. The first reset. The second resumed, ended with FIN and had proxy HTTP 200. This supports probable completion at the network/proxy layer. The EDR archive record differs by 277,744 bytes. A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it. Without a remote receipt or matching hash, remote possession is unconfirmed.)
+notes(s,"0:48","The upload destination was vaultshare-files.example at 192.0.2.145. Wireshark identifies the TCP control packets, while TLS payloads remain encrypted. Two wired sessions carried 32,505,856 and 16,143,832 payload bytes. The first reset. The second resumed, ended with FIN and had proxy HTTP 200. This supports probable completion at the network/proxy layer. The EDR archive record differs by 277,744 bytes. A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it. Without a remote receipt or matching hash, remote possession is unconfirmed.")
 
-# 14. Evidence correlation
+# 18. Evidence correlation
 s=base_slide("03  Key findings & evidence correlation","The conclusion is built across evidence sources",18,"Source: final portfolio Task 3; Appendix D chronology; Appendix E IOC validation.")
 rows=[
 ("EMAIL","From / Reply-To mismatch • DMARC fail • review link",CYAN),
@@ -525,7 +525,7 @@ text(s,"ANALYST INTERPRETATION",7.05,5.73,2.20,0.23,size=11,color="8C5B00",bold=
 text(s,"Phishing-led compromise • C2-like • probable upload",9.22,5.68,3.00,0.36,size=11,color=INK,margin=0)
 notes(s,"0:48","The reconstruction is strongest because independent sources converge. Email headers and attachment details identify the initial lure. Memory triage links hidden PowerShell to the suspicious endpoints and persistence task. Network records show regular TLS sessions and large upload flows. Disk records contain the cached HTML, viewer ZIP, archive and task entries. Incident logs show the timing and limits of containment. Direct observations include headers, timestamps, byte counts, process records and file entries. The interpretation is that these events form a phishing-led compromise with C2-like traffic and a probable upload. The conclusion is stronger than any single artefact, but it remains qualified where encrypted payloads and missing remote confirmation prevent certainty.")
 
-# 15. Incident response
+# 19. Incident response
 s=base_slide("04  Incident response & recommendations","Response: containment worked in stages",19,"Source: Task4 incident log and final portfolio Task 4; times shown in BST.")
 # timeline left
 rect(s,0.62,1.50,7.15,4.90,WHITE,radius=True,line=LINE)
@@ -556,7 +556,7 @@ bullet(s,"Wired-only isolation left Wi-Fi active",8.34,5.16,3.85,size=13,dot=RED
 bullet(s,"Process / task removed before memory capture",8.34,5.66,3.85,size=13,dot=RED,h=0.42)
 notes(s,"1:30","DLP raised a high-severity alert at 09:20, but it was alert-only and the wired upload had already started. At 09:31 the wired port was quarantined, but Wi-Fi renewed its lease and a further two-megabyte attempt continued until DLP reset it. This shows why isolation must cover every interface. EDR then terminated PowerShell and deleted the scheduled task before memory acquisition, reducing volatile and persistence evidence. Later actions were stronger: sessions were revoked, the password reset, and all-adapter EDR containment applied. Memory was acquired and hash-verified, followed by E01 imaging through a hardware write blocker with verification passed. The response was effective eventually, but earlier preservation and complete isolation would have improved the evidence.")
 
-# 16. Recommendations
+# 20. Recommendations
 s=base_slide("04  Incident response & recommendations","Prioritised improvements for St Mary’s",20,"Recommendations are derived from the incident findings and NIST SP 800-61 Rev. 3 [2].")
 recs=[
 ("P1  PREVENT EXFILTRATION","Block or hold confidential archive uploads to unapproved services.\nRetain proxy receipts and DLP decision logs.",RED),
@@ -589,7 +589,7 @@ text(s,"Critical reflection",1.10,5.65,2.0,0.25,size=13,color="7DE0D0",bold=True
 text(s,"Containment was necessary — but deleting the task and terminating PowerShell before memory capture reduced evidence.",3.15,5.58,9.00,0.42,size=14,color=WHITE,bold=True,margin=0)
 notes(s,"2:30","This case still requires professional care even though the dataset is synthetic. Confidential tender and engineering material should be collected only for an approved purpose, with access restricted and retention controlled. UK GDPR Article 5 principles include minimisation, accuracy, storage limitation, integrity and confidentiality, alongside the Data Protection Act 2018. The report distinguishes malicious indicators from legitimate lookalikes: OneDrive and Teams were normal corporate services, LAB-ENG07 was an approved test service, and the WmiPrvSE memory heuristic mapped to a signed EDR plugin. The strongest uncertainty concerns exfiltration: TLS content is encrypted and proxy HTTP 200 does not prove remote retention of an identical file. There are also PID and timestamp differences. In hindsight, immediate containment was necessary, but terminating PowerShell and deleting the task before memory acquisition reduced volatile evidence. Another analyst could reasonably describe the upload as probable at the proxy layer rather than confirmed at the recipient.")
 
-# 18. Conclusion
+# 22. Conclusion
 s=base_slide("06  Conclusion","The most defensible reconstruction",22,"Conclusion drawn from the correlated email, memory, network, disk and incident-response evidence.")
 chain=[
 ("PHISH","Supplier-themed email",CYAN),
@@ -614,7 +614,7 @@ text(s,"Upload completed at network / proxy level; remote possession of an ident
 text(s,"Organisational lesson: prevent unapproved egress, isolate every interface and preserve volatile evidence before remediation where safe.",0.90,5.88,11.55,0.46,size=16,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
 notes(s,"1:30","The most defensible reconstruction is a supplier-themed phishing email followed by a review-page visit and viewer ZIP download. Hidden PowerShell executed and created scheduled-task persistence. Five confidential files were collected and archived. Regular encrypted sessions support C2-like activity, and two wired upload sessions with a resume marker, FIN and proxy HTTP 200 support probable upload completion. The later Wi-Fi attempt was reset after wired quarantine. The evidence does not establish remote retention of an identical archive. The main organisational lessons are to prevent unapproved egress, isolate every interface and preserve volatile evidence before remediation wherever it is safe to do so.")
 
-# 19. References
+# 23. References
 s=base_slide("Sources","References & evidence base",23,"The investigation findings are from the committed Assessment 1 portfolio and supplied St Mary’s dataset.")
 refs_left=[
 ("[1]","Kent, K. et al. (2006). Guide to Integrating Forensic Techniques into Incident Response. NIST SP 800-86. doi:10.6028/NIST.SP.800-86"),
