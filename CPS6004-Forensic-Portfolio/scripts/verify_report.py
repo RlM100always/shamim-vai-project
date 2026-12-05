@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from docx import Document
+from PIL import Image
 
 report_dir = Path(sys.argv[1]).resolve()
 md_path = report_dir / "CPS6004_Forensic_Portfolio_Final.md"
@@ -69,6 +70,30 @@ for name, caption in required_screenshots.items():
         errors.append(f"Screenshot is not placed in the main report source: {name}")
     if caption not in main:
         errors.append(f"Missing in-context figure caption: {caption}")
+
+# Verify the two Autopsy screenshots show populated result tables, not parent rows.
+autopsy_checks = {
+    "Autopsy_file_types_view_report.png": r"(xlsx|html|zip|docx|dwg|pdf)",
+    "Autopsy_deleted_files_view_report.png": r"(YNC|TelemetrySync|EdgeUpdate)",
+}
+for name, pattern in autopsy_checks.items():
+    path = screens / name
+    if not path.is_file():
+        continue
+    try:
+        with Image.open(path) as image:
+            width, height = image.size
+        print(f"Autopsy screenshot dimensions — {name}: {width}x{height}")
+        if width < 1500 or height < 900:
+            errors.append(f"Autopsy screenshot is cropped or undersized: {name} ({width}x{height})")
+        ocr = subprocess.check_output(
+            ["tesseract", str(path), "stdout", "--psm", "6"],
+            text=True, errors="replace"
+        )
+        if not re.search(pattern, ocr, re.I):
+            errors.append(f"Autopsy screenshot OCR does not show populated result rows: {name}")
+    except (OSError, subprocess.CalledProcessError) as exc:
+        errors.append(f"Could not inspect Autopsy screenshot {name}: {exc}")
 
 pdf_text = subprocess.check_output(
     ["pdftotext", "-layout", str(pdf_path), "-"], text=True, errors="replace"
