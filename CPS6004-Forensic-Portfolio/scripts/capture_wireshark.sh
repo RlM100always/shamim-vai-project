@@ -62,7 +62,8 @@ dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
   if [[ -z "$window" ]]; then
     {
       echo "Wireshark GUI did not expose a visible window in the current Xvfb session."
-      echo "PCAP SHA-256: $(sha256sum "$PCAP" | awk "{print \$1}")"
+      pcap_sha=$(sha256sum "$PCAP" | cut -c1-64)
+      echo "PCAP SHA-256: $pcap_sha"
       echo "===== Wireshark startup log ====="
       cat /tmp/wireshark-session.log || true
       echo "===== Window inventory ====="
@@ -90,7 +91,8 @@ dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" bash -euc '
     {
       echo "Wireshark GUI startup was unavailable in this runner."
       echo "Reused three previously captured native Wireshark application screenshots."
-      echo "PCAP SHA-256: $(sha256sum "$PCAP" | awk '{print $1}')"
+      pcap_sha=$(sha256sum "$PCAP" | cut -c1-64)
+      echo "PCAP SHA-256: $pcap_sha"
       echo "All three screenshots passed OCR checks for their expected display filters."
       sha256sum "$OUT/Wireshark_C2_beacon_filter.png" "$OUT/Wireshark_upload_endpoint_filter.png" "$OUT/Wireshark_upload_stream_8.png"
     } > "$RESULTS/20_wireshark_gui_capture_status.txt"
@@ -169,7 +171,8 @@ test -s "$OUT/Wireshark_upload_stream_8.png"
 test -s "$OUT/TShark_tcp_conversations.png"
 {
   echo "Wireshark GUI capture verification"
-  echo "PCAP SHA-256: $(sha256sum "$PCAP" | awk '{print $1}')"
+  pcap_sha=$(sha256sum "$PCAP" | cut -c1-64)
+  echo "PCAP SHA-256: $pcap_sha"
   for image in \
     "$OUT/Wireshark_C2_beacon_filter.png" \
     "$OUT/Wireshark_upload_endpoint_filter.png" \
