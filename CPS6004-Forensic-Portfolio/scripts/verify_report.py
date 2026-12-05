@@ -127,8 +127,8 @@ nonempty_tables = [
     if any(cell.text.strip() for row in table.rows for cell in row.cells)
 ]
 print(f"Word document tables with content: {len(nonempty_tables)}")
-if len(doc.inline_shapes) < 15:
-    errors.append(f"Expected the cover logo plus fourteen embedded screenshots in Word; found {len(doc.inline_shapes)} inline images.")
+if len(doc.inline_shapes) < 14:
+    errors.append(f"Expected fourteen embedded forensic screenshots in Word; found {len(doc.inline_shapes)} inline images.")
 if len(nonempty_tables) < 5:
     errors.append(f"Expected at least five populated Word tables; found {len(nonempty_tables)}")
 
