@@ -37,12 +37,14 @@ jobs:
         run: |
           test -s CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.pdf
           test -s CPS6004-Forensic-Portfolio/screenshots/HashMyFiles_Task1_hash_verification.png
+          test -s CPS6004-Forensic-Portfolio/screenshots/HashVerification_terminal.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Thunderbird_phishing_email.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Thunderbird_message_source.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Wireshark_C2_beacon_filter.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Wireshark_upload_endpoint_filter.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_case_open_in_gui.png
           test -s CPS6004-Forensic-Portfolio/screenshots/SleuthKit_file_listing.png
+          test -s CPS6004-Forensic-Portfolio/screenshots/SleuthKit_deleted_entries.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Volatility3_memory_analysis.png
 
       - name: Build presentation and validate notes / visuals
