@@ -184,27 +184,40 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # Select File Types in the left tree, then open its By Extension row.
-    # xdotool's window-relative Y coordinate is 33 px above the screenshot Y
-    # coordinate because the Autopsy title-bar decoration is excluded.
+    # Navigate the Autopsy Swing tree by keyboard so the capture selects result
+    # nodes rather than their parent categories or the Data Sources root.
+    # First focus the tree; Home then gives a stable starting point.
     xdotool mousemove --window "$window" 80 163 click 1 || true
-    sleep 3
-    xdotool mousemove --window "$window" 550 150 click --repeat 2 --delay 250 1 || true
-    sleep 12
+    xdotool key --clearmodifiers Home
+    xdotool key --clearmodifiers --repeat 4 --delay 120 Down
+    xdotool key --clearmodifiers Right
+    sleep 2
+    # File Views > File Types > By Extension
+    xdotool key --clearmodifiers Down
+    xdotool key --clearmodifiers Return
+    sleep 15
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
-    echo "Captured Autopsy File Types > By Extension opened result view: $window" >> "$gui_log"
+    echo "Captured Autopsy File Views > File Types > By Extension result table: $window" >> "$gui_log"
 
-    # Select Deleted Files, then open the All (8) row in the right-hand list.
-    xdotool mousemove --window "$window" 80 181 click 1 || true
-    sleep 3
-    xdotool mousemove --window "$window" 550 172 click --repeat 2 --delay 250 1 || true
-    sleep 12
+    # Collapse File Types, return to the tree root, then select Deleted Files.
+    xdotool key --clearmodifiers Home
+    xdotool key --clearmodifiers --repeat 4 --delay 120 Down
+    xdotool key --clearmodifiers Left
+    sleep 1
+    xdotool key --clearmodifiers Home
+    xdotool key --clearmodifiers --repeat 5 --delay 120 Down
+    xdotool key --clearmodifiers Right
+    sleep 2
+    # Deleted Files > All (8), not the Deleted Files parent or File System (2).
+    xdotool key --clearmodifiers --repeat 2 --delay 120 Down
+    xdotool key --clearmodifiers Return
+    sleep 15
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
     identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
-    echo "Captured Autopsy Deleted Files > All opened result view: $window" >> "$gui_log"
+    echo "Captured Autopsy Deleted Files > All (8) populated result table: $window" >> "$gui_log"
 
     xdotool key --clearmodifiers alt+F4 || true
     sleep 3
