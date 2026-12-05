@@ -57,7 +57,7 @@ jobs:
           git add -f "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.md" \
             "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.docx" \
             "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.pdf" \
-            "CPS6004-Forensic-Portfolio/results/02_case_description_extracted.txt" \\
+            "CPS6004-Forensic-Portfolio/results/02_case_description_extracted.txt" \
             CPS6004-Forensic-Portfolio/screenshots/*_report.png
           git commit -m "[bot] build final CPS6004 Word and PDF portfolio" || echo "No report changes to commit"
           git pull --rebase origin main
