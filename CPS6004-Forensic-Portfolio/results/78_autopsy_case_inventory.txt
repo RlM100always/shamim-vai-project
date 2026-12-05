@@ -16,18 +16,22 @@ Command Output/listAllDataSources_2026_12_04_18_33_53.json	85 bytes
 Command Output/listAllDataSources_2026_12_05_04_24_11.json	85 bytes
 Command Output/listAllDataSources_2026_12_05_04_32_48.json	85 bytes
 Command Output/listAllDataSources_2026_12_05_04_42_09.json	85 bytes
+Command Output/listAllDataSources_2026_12_05_05_47_18.json	85 bytes
+Command Output/listAllDataSources_2026_12_05_08_40_27.json	85 bytes
+Command Output/listAllDataSources_2026_12_05_08_53_32.json	85 bytes
+Command Output/listAllDataSources_2026_12_05_09_04_23.json	85 bytes
 Config/CasePreferences.properties	56 bytes
-Log/autopsy.log.0	4794 bytes
+Log/autopsy.log.0	4789 bytes
 Log/autopsy.log.0.lck	0 bytes
-Log/autopsy.log.1	26082 bytes
-Log/autopsy.log.2	7163 bytes
-Log/autopsy.log.3	7167 bytes
-Log/autopsy.log.4	7157 bytes
-Log/autopsy.log.5	4795 bytes
-Log/autopsy.log.6	7161 bytes
-Log/autopsy.log.7	4796 bytes
-Log/autopsy.log.8	6929 bytes
-Log/autopsy.log.9	4798 bytes
+Log/autopsy.log.1	7165 bytes
+Log/autopsy.log.2	4797 bytes
+Log/autopsy.log.3	7162 bytes
+Log/autopsy.log.4	4796 bytes
+Log/autopsy.log.5	7163 bytes
+Log/autopsy.log.6	4795 bytes
+Log/autopsy.log.7	7164 bytes
+Log/autopsy.log.8	4794 bytes
+Log/autopsy.log.9	26082 bytes
 ModuleOutput/EFE/19_0_0	133 bytes
 ModuleOutput/EFE/19_0_1	132 bytes
 ModuleOutput/EFE/30_0_0	117 bytes

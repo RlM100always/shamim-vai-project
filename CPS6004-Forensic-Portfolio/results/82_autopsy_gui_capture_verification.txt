@@ -30,27 +30,38 @@ Data Content
 Application | File Metadata | OS Account | Data Artifacts | Analysis Results Other Occurrences
 
 Deleted Files OCR:
-ff isting [Di
-ye 1 imanes 0 Result
-(©) Fle Views
-@ File Types File Type
-® By Extension
-B images (0)]
-Videos (0)
-[Audio (0)
-LL Archives (2)
-LL batabases (0)
-® Documents
-® Executable
+Case View Tools Window Help
+= me rR
+‘bsiomnee Krmcrice jennie, Q ewnaee Ear jonny emmnent (gencan + [ocr ccm
+DirectoryTree | (i if=ifo)
+leli> Filesystem 2 Recut
+(Table [Thumnal [Summer |
+ata Sources "
+© File Views Save Table as CSV
+& File Types Name s| clo Modified Time Change Time Access Time Created Time, Size Flags(Dir) | Flags(Meta) | Known
+& By Extension Xe _YNC.PSL 2026-09-17 06:50:18 UTC 0000-00-00 00:00:00 2026-08-17 OMOHOOUTE 2026-09-17 OBSOI8UTC 352 Unallocated Unallocated unknawn mg. Task
+images Telemetrysync 2026-09-17 06:51:02 UTC 0000-00-00 00:00:00 2026-08-17 OmOHOOUTC 2026-09-17 oB:51:02 UTC 427 Unallocated Unallocated unknown img_ Task
+Bw! xs :
+Audio (0)
+BE archives (2)
+Ep Databases (0)
+& Documents
+© executable
 ® By MIME Type
-Deleted Fes
+x Deleted Files
+~ x Eiesvstemia]
+Alla)
 MB File Size
 Bi pata artifacts
 Q Analysis Results
 Bq 05 Accounts
-(@ Tass
+& Taos
 © score
+i Reports
+a a
+Data Content EEE
+‘Application | File Metadata | OS Account | Data Ariacts | Analysis Results Cer Occurrences
 
 VISUAL CHECK PASS: populated By Extension results detected.
 
-VISUAL CHECK FAIL: deleted-file result listing was not detected.
+VISUAL CHECK PASS: deleted filesystem result names detected.
