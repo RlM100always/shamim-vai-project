@@ -184,11 +184,8 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # Use coordinates relative to the Autopsy client window. Expand File Views,
-    # open File Types, then select the actual "By Extension" result rather than
-    # capturing the category chooser.
-    xdotool mousemove --window "$window" 50 144 click 1 || true
-    sleep 3
+    # File Views is already expanded in the opened case. Select the visible
+    # File Types child directly, then open its By Extension result.
     xdotool mousemove --window "$window" 80 163 click 1 || true
     sleep 3
     xdotool mousemove --window "$window" 550 183 click 1 || true
@@ -222,7 +219,7 @@ timeout --signal=TERM --kill-after=30s 7m dbus-run-session -- xvfb-run -a -s "-s
   openbox --sm-disable >/tmp/cps6004-openbox-probe.log 2>&1 &
   wm_pid=$!
   sleep 2
-  "$AUTOPSY_BIN" --userdir "$USERDIR" "$CASE_FILE" --listAllIngestProfiles > "$RESULTS/61_autopsy_cli_probe.txt" 2>&1 &
+  "$AUTOPSY_BIN" --userdir "$USERDIR" --listAllIngestProfiles > "$RESULTS/61_autopsy_cli_probe.txt" 2>&1 &
   pid=$!
   for i in $(seq 1 90); do
     dialog=$(xdotool search --onlyvisible --name "^Information$" 2>/dev/null | head -n1 || true)
@@ -394,6 +391,26 @@ for log_file in sorted(log_dir.glob("autopsy.log.*")):
         pass
 
 if not available:
+    # A completed ingest can be reused even when the archived case logs no
+    # longer contain the module-factory startup lines. Do not rerun modules
+    # merely to reconstruct a profile that is no longer needed.
+    completed = False
+    for log_file in sorted(log_dir.glob("autopsy.log.*")):
+        try:
+            if "Finished all ingest tasks for ingest job" in log_file.read_text(encoding="utf-8", errors="replace"):
+                completed = True
+                break
+        except OSError:
+            pass
+    if completed:
+        props.setdefault("Enabled_Ingest_Modules", "")
+        props["Disabled_Ingest_Modules"] = ", ".join(sorted(disabled))
+        path.write_text(
+            "\n".join(f"{key}={value}" for key, value in sorted(props.items())) + "\n",
+            encoding="utf-8",
+        )
+        print("No module-factory inventory in archived logs; completed ingest will be reused.")
+        raise SystemExit(0)
     raise SystemExit(f"No Autopsy ingest module inventory found in {log_dir}")
 enabled = sorted(available - disabled)
 props["Enabled_Ingest_Modules"] = ", ".join(enabled)
