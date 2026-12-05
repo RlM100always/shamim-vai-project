@@ -16,3 +16,6 @@ These are original captures from the actual applications or terminals used in th
 - \`SleuthKit_deleted_entries.png\` — actual Sleuth Kit fls deleted-entry listing
 
 The screenshot pixels are not recreated, composited or substituted with mock application windows. The original captures and supporting text outputs are retained in this folder and \`results/\`.
+
+
+For the report and PowerPoint, matching `*_report.png` display copies are generated from these original captures. The crops remove unused blank desktop space to make the actual application text easier to read; original screenshots remain unchanged in this folder.
