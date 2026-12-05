@@ -38,7 +38,7 @@ jobs:
       - name: Install report tools
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pandoc libreoffice-writer unzip fonts-liberation python3-docx poppler-utils librsvg2-bin
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends pandoc libreoffice-writer unzip fonts-liberation python3-docx python3-pil poppler-utils librsvg2-bin
 
       - name: Restore supplied template and appendices
         run: |
@@ -57,7 +57,8 @@ jobs:
           git add -f "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.md" \
             "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.docx" \
             "CPS6004-Forensic-Portfolio/report/CPS6004_Forensic_Portfolio_Final.pdf" \
-            "CPS6004-Forensic-Portfolio/results/02_case_description_extracted.txt"
+            "CPS6004-Forensic-Portfolio/results/02_case_description_extracted.txt" \\
+            CPS6004-Forensic-Portfolio/screenshots/*_report.png
           git commit -m "[bot] build final CPS6004 Word and PDF portfolio" || echo "No report changes to commit"
           git pull --rebase origin main
           git push origin HEAD:main
