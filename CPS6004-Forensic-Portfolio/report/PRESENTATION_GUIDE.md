@@ -2,7 +2,7 @@
 
 **PowerPoint:** [CPS6004_Forensic_Portfolio_Presentation.pptx](CPS6004_Forensic_Portfolio_Presentation.pptx)
 
-The deck contains 19 widescreen slides, with large headings, concise on-slide text, six embedded genuine application screenshots, native diagrams and a timed narration script in each slide's speaker notes.
+The deck contains 19 widescreen slides, with large headings, concise on-slide text, ten embedded genuine application screenshots, native diagrams and a timed narration script in each slide's speaker notes.
 
 ## 20-minute timing plan
 
