@@ -61,8 +61,8 @@ The workflows retain source archives, working copies, hashes, tool versions, raw
 - [Assessment 2 presentation](report/CPS6004_Forensic_Portfolio_Presentation.pptx)
 - [Presentation guide and 20-minute timing plan](report/PRESENTATION_GUIDE.md)
 
-The main report is 2,784 words, excluding references and appendices, and passed the automated checks for required sections, ten in-context screenshots, populated tables, PDF text and page flow. Appendix D and Appendix E are included.
+The current report source is 2,964 words before the references and appendices are added. The final build checks the 3,000-word limit, required sections, fourteen in-context screenshots, populated tables, PDF text, image placement and page flow. Appendix D and Appendix E are included.
 
-The 19-slide presentation has speaker notes on every slide and a 20:00 narration plan. It uses the same ten evidence screenshots as the report. The original application captures remain in the screenshots folder; matching _report.png copies remove blank desktop space for legibility without recreating or altering the application content.
+The 23-slide presentation has speaker notes on every slide and a 20-minute narration plan. It uses the same fourteen evidence screenshots as the report. The original application captures remain in the screenshots folder; matching _report.png copies retain the application pixels and remove unused blank desktop area for legibility.
 
-The report workflow starts after the forensic evidence workflow succeeds. The presentation workflow starts after the report build succeeds, so both deliverables use the latest committed screenshot set.
+The report workflow starts after the forensic evidence workflow succeeds. The presentation workflow starts after the report build succeeds, so both deliverables use the latest committed screenshot set. The PPTX is the editable recording deck; Lecture 9 requires the Assessment 2 presentation to be recorded as a 20-minute MP4, uploaded to Panopto, and submitted through its Moodle link.
