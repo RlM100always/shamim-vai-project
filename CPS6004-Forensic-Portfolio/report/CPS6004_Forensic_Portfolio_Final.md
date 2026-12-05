@@ -160,9 +160,9 @@ The workstation image has an MBR signature of 55 AA and a type 0x0E FAT16 LBA pa
 
 By Extension groups ingested files for review; candidate paths and names were cross-checked against Sleuth Kit.
 
-**Figure 12. Autopsy 4.23.1: Deleted Files results opened to All.**
+**Figure 12. Autopsy 4.23.1: Deleted Files > File System (2) results.**
 
-![Figure 12. Autopsy Deleted Files All result listing](../screenshots/Autopsy_deleted_files_view_report.png)
+![Figure 12. Autopsy Deleted Files File System (2) result listing](../screenshots/Autopsy_deleted_files_view_report.png)
 
 Deleted-file results were cross-checked with Sleuth Kit; the script marker was assessed by recovered content and hash, not its name.
 
