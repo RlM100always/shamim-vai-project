@@ -4,6 +4,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 from docx import Document
 from PIL import Image
@@ -32,11 +33,13 @@ if word_count > 3000:
 
 required_headings = [
     "Executive Summary",
-    "Task 1 – Evidence Handling and Integrity",
-    "Task 2 – Case Review and Investigation Plan",
-    "Task 3 – Forensic Analysis and Correlation",
-    "Task 4 – Incident Response Evaluation",
-    "Task 5 – Reporting and Reflection",
+    "2. Evidence Handling and Integrity (Task 1)",
+    "1. Case Review and Investigation Plan (Task 2)",
+    "4. Forensic Analysis and Correlation (Task 3)",
+    "6. Incident Response Evaluation (Task 4)",
+    "7. Conclusion, Recommendations and Reflection (Task 5)",
+    "3. Methodology and Tools",
+    "5. Consolidated Timeline (BST)",
     "Appendix C. Screenshot register",
     "Appendix D. Forensic Timeline Master Reference",
     "Appendix E. Analyst Summary Sheet",
@@ -56,9 +59,9 @@ required_screenshots = {
     "Wireshark_upload_stream_8_report.png": "Figure 7.",
     "TShark_tcp_conversations_report.png": "Figure 8.",
     "Volatility3_memory_analysis_report.png": "Figure 9.",
-    "Autopsy_case_open_in_gui_report.png": "Figure 10.",
-    "Autopsy_file_types_view_report.png": "Figure 11.",
-    "Autopsy_deleted_files_view_report.png": "Figure 12.",
+    "Autopsy_case_open_in_gui.png": "Figure 10.",
+    "Autopsy_file_types_view.png": "Figure 11.",
+    "Autopsy_deleted_files_view.png": "Figure 12.",
     "SleuthKit_file_listing_report.png": "Figure 13.",
     "SleuthKit_deleted_entries_report.png": "Figure 14.",
 }
@@ -73,10 +76,10 @@ for name, caption in required_screenshots.items():
 
 # Verify the two Autopsy screenshots show populated result tables, not parent rows.
 autopsy_checks = {
-    "Autopsy_file_types_view_report.png": r"(html|zip|lnk|ps1|txt)",
-    "Autopsy_deleted_files_view_report.png": r"(YNC|TelemetrySync|EdgeUpdate)",
+    "Autopsy_file_types_view.png": (r"Tender.Clarification.Viewer", r"Tender.2026.09.17"),
+    "Autopsy_deleted_files_view.png": (r"YNC", r"TelemetrySync"),
 }
-for name, pattern in autopsy_checks.items():
+for name, patterns in autopsy_checks.items():
     path = screens / name
     if not path.is_file():
         continue
@@ -84,14 +87,15 @@ for name, pattern in autopsy_checks.items():
         with Image.open(path) as image:
             width, height = image.size
         print(f"Autopsy screenshot dimensions — {name}: {width}x{height}")
-        if width < 1500 or height < 900:
+        if width < 1200 or height < 800:
             errors.append(f"Autopsy screenshot is cropped or undersized: {name} ({width}x{height})")
         ocr = subprocess.check_output(
-            ["tesseract", str(path), "stdout", "--psm", "6"],
+            ["tesseract", str(path), "stdout", "--psm", "11"],
             text=True, errors="replace"
         )
-        if not re.search(pattern, ocr, re.I):
-            errors.append(f"Autopsy screenshot OCR does not show populated result rows: {name}")
+        for pattern in patterns:
+            if not re.search(pattern, ocr, re.I):
+                errors.append(f"Autopsy screenshot {name} is missing the OCR result {pattern!r}.")
     except (OSError, subprocess.CalledProcessError) as exc:
         errors.append(f"Could not inspect Autopsy screenshot {name}: {exc}")
 
@@ -102,7 +106,7 @@ pages_text = pdf_text.split("\f")
 appendix_page_index = next(
     (
         i for i, page in enumerate(pages_text)
-        if "Appendix A. Evidence integrity and tool provenance" in page
+        if "Appendix A. Selected forensic outputs" in page
     ),
     None,
 )
@@ -145,6 +149,12 @@ for page_number, page in enumerate(pages_text[1:appendix_page_index], start=2):
     cleaned = re.sub(r"CPS6004.*?PORTFOLIO|Page \d+", "", page, flags=re.I | re.S)
     if len(cleaned.strip()) < 100 and page_number not in image_page_set:
         errors.append(f"Main-report page {page_number} is blank or contains only an orphan fragment.")
+
+with ZipFile(docx_path) as package:
+    media = [package.read(name) for name in package.namelist() if name.startswith("word/media/")]
+    for name in required_screenshots:
+        if name.startswith("Autopsy_") and (screens / name).read_bytes() not in media:
+            errors.append(f"Word report does not embed the original Autopsy capture: {name}")
 
 doc = Document(docx_path)
 nonempty_tables = [

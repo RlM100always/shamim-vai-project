@@ -2,6 +2,7 @@
 import re
 import sys
 import subprocess
+import shutil
 from pathlib import Path
 
 from docx import Document
@@ -193,25 +194,22 @@ for paragraph in doc.paragraphs:
 # placing the source table cell text outside the visible table grid.
 TABLE_WIDTH = 9360  # 6.5 inches in twips
 TABLE_COLUMN_WIDTHS = {
-    0: [1450, 2450, 5460],  # filename, MD5, SHA-256
-    1: [2200, 4300, 2860],  # evidence source, method, limitation
-    2: [2400, 6960],        # forensic process model
-    3: [1550, 1950, 2100, 3760],  # upload sessions
-    4: [2000, 3900, 3460],  # finding, support, confidence
-    5: [1200, 1800, 3200, 3160],  # response evaluation
-    6: [1200, 5000, 3160],  # consolidated timeline
+    "Item": [1450, 2450, 5460],  # filename, MD5, SHA-256
+    "Evidence source": [2200, 4300, 2860],  # evidence source, method, limitation
+    "Stage": [2400, 6960],        # forensic process model
+    "Session": [1550, 1950, 2100, 3760],  # upload sessions
+    "Finding": [2000, 3900, 3460],  # finding, support, confidence
+    "Time (BST)": [1200, 1800, 3200, 3160],  # response evaluation
+    "Time": [1200, 5000, 3160],  # consolidated timeline
 }
 
 original_tables = list(doc.tables)
-for table_index, old_table in enumerate(original_tables):
+for old_table in original_tables:
     rows = [[cell.text for cell in row.cells] for row in old_table.rows]
     if not rows:
         continue
     column_count = len(rows[0])
-    widths = TABLE_COLUMN_WIDTHS.get(
-        table_index,
-        [TABLE_WIDTH // column_count] * column_count,
-    )
+    widths = TABLE_COLUMN_WIDTHS.get(rows[0][0], [TABLE_WIDTH // column_count] * column_count).copy()
     widths[-1] += TABLE_WIDTH - sum(widths)
 
     new_table = doc.add_table(rows=len(rows), cols=column_count)
@@ -312,11 +310,14 @@ svg_text = logo_svg.read_text(encoding="utf-8")
 svg_text = re.sub(r"<svg\b", '<svg fill="#102B57"', svg_text, count=1)
 temporary_svg = logo_png.with_suffix(".navy.svg")
 temporary_svg.write_text(svg_text, encoding="utf-8")
-subprocess.run(
-    ["rsvg-convert", "--format", "png", "--width", "1200", "--output", str(logo_png), str(temporary_svg)],
-    check=True,
-)
-temporary_svg.unlink(missing_ok=True)
+if shutil.which("rsvg-convert"):
+    render_logo = ["rsvg-convert", "--format", "png", "--width", "1200", "--output", str(logo_png), str(temporary_svg)]
+else:
+    render_logo = ["inkscape", str(temporary_svg), "--export-width=1200", f"--export-filename={logo_png}"]
+try:
+    subprocess.run(render_logo, check=True)
+finally:
+    temporary_svg.unlink(missing_ok=True)
 
 logo_paragraph = insert_paragraph(
     align=WD_ALIGN_PARAGRAPH.CENTER, before=12, after=24
@@ -351,7 +352,8 @@ add_bottom_rule(details_heading, MID, 4)
 
 details = [
     ("Assessment", "Digital Forensics Portfolio"),
-    ("Module", "Cybercrime and Digital Forensics"),
+    ("Module", "CPS6004 · Cybercrime and Digital Forensics"),
+    ("Case ID", "SMR-FOR26-0917"),
     ("Lecturer", "Harshil Joshi"),
     ("Student name", "Wahid Tausif Islam"),
 ]

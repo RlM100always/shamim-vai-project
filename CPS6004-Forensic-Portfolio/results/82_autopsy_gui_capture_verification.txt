@@ -1,67 +1,339 @@
-Autopsy GUI screenshot QA
-Case: StMarys_INC_2026_441
-File Types OCR:
-Case View Tools Window Help
-= = mo
-Ore es Se = a
-Directory Tree | ing] (ia)
-ie by Extension 7 Result
-(Cable | Tumba [Summa]
-@ pata Sources "
-i rie views Save Table 5 (57
-& File Types File Type File Extensions
-© By Extension TP images 0) jp, pe, png, ped, net, tf, bmp, t,t, webp
-images 0) W Videos (0) dat. Sap. ast av, mv, mv, m4, mp4, mov, mpeg. mpg. mpe, mpd, «m, wm, mpy, fv, swf
-BW Audio (0) W Ausio (0) aiff flac, wav, mda, ape, wma,mp2, mpl, mp, aac, mpd, map, mia, m2a, mar, mpa, mu, .mid, mig
-I Archives (2) Wh Archives (2) Zip, rar, 72ip,.72, ar), tar, gzip, beip, bp .cab, jar, cpio, ar, 92, tg, 22
-IL Databases (0) WE Databases (0) ab, .db3, sqlite, salite3
-© Documents & Documents “nt stmt, doe’ doc’, od als, xlsx’, ppt ppt’ pa txt th
-Executable
-& ByMIME Type ® Executable exe!, Lmsi', cmd’, com! bat!, reg’, scr’, ‘ll, “ini
-4 Deleted Files
-MB File Size
-GD bata artifacts
-Q Analysis Results
-EH os accounts
-@& Taos
-© score
-TE Reports
-Data Content
-Application | File Metadata | OS Account | Data Artifacts | Analysis Results Other Occurrences
+Autopsy 4.23.1 GUI capture verification
+Case: StMarys_INC_2026_441 (working copy of the ingested native case; workstation image path relinked)
+Visual inspection: Archives (2) displays Tender_Clarification_Viewer.zip and SMR_Tender_2026-09-17.zip.
+Visual inspection: File System (2) displays _YNC.PS1 and TelemetrySync.
+Full application windows saved at 1219 × 806 pixels. No cropping. Original capture pixels stored as PNG.
+screenshots/Autopsy_case_open_in_gui.png PNG 1219x806 1219x806+0+0 8-bit sRGB 157184B 0.000u 0:00.000
+screenshots/Autopsy_file_types_view.png PNG 1219x806 1219x806+0+0 8-bit sRGB 223545B 0.000u 0:00.000
+screenshots/Autopsy_deleted_files_view.png PNG 1219x806 1219x806+0+0 8-bit sRGB 227308B 0.000u 0:00.000
+35fcbf9fb0e316c931f4eb6db0f74c5592efef2445a5a050fe0228d205eb1a3c  screenshots/Autopsy_case_open_in_gui.png
+d5f729703b90d707902096abf76d5a915b97a7b9b9c8277c5832aff87849b381  screenshots/Autopsy_file_types_view.png
+c9baa3361beca36a36a49b19a04f8889c0173c3a4777bf39ba011daf7ae63f11  screenshots/Autopsy_deleted_files_view.png
 
-Deleted Files OCR:
-Case View Tools Window Help
-= me rR
-‘bsiomnee Krmcrice jennie, Q ewnaee Ear jonny emmnent (gencan + [ocr ccm
-DirectoryTree | (i if=ifo)
-leli> Filesystem 2 Recut
-(Table [Thumnal [Summer |
-ata Sources "
-© File Views Save Table as CSV
-& File Types Name s| clo Modified Time Change Time Access Time Created Time, Size Flags(Dir) | Flags(Meta) | Known
-& By Extension Xe _YNC.PSL 2026-09-17 06:50:18 UTC 0000-00-00 00:00:00 2026-08-17 OMOHOOUTE 2026-09-17 OBSOI8UTC 352 Unallocated Unallocated unknawn mg. Task
-images Telemetrysync 2026-09-17 06:51:02 UTC 0000-00-00 00:00:00 2026-08-17 OmOHOOUTC 2026-09-17 oB:51:02 UTC 427 Unallocated Unallocated unknown img_ Task
-Bw! xs :
+OCR of screenshots/Autopsy_file_types_view.png (Tesseract PSM 11)
+Case View Tools
+
+Window Help
+
+=
+
+3
+
+S
+
+ob ce oat sauce ABH iasesveas iG communicate eaten
+
+om
+
+Timeline EA) discovery lic) Generate Repart
+
+D]
+
+TES RES | Qe Keyword Search
+
+bear 2 (| pie
+
+“Archives
+
+2 Results,
+
+bod
+
+jt
+
+| Table [Thumbnail [Summary
+
+& BB Data Sources
+
+> [| File views
+
+Name
+
+|s|clo|
+
+Maditied Time
+
+Change Time
+
+Access Time
+
+|
+
+Created Time
+
+& & Fite Types
+
+{
+
+|
+
+‘BB Tender Clarification Viewer.zip
+
+2026-09-17 08:48:20 UTC
+
+‘0000-00-00 90:00:00
+
+2026-08-17 00:00:00 UTC
+
+2026-09-17 08:49:10 UTC |
+
+& By Extension
+
+1s
+
+BB se Tender_2026-09-17.2i9
+
+2026-09-17 09:11:32 UTC
+
+‘0000-00-00 00:00:00
+
+2026-09-17 00:00:00 UTC
+
+2026-09-17 09:11:32 UTC
+
+w
+
+Images (0)
+
+|
+
+-
+
+i
+
+Videos (0)
+
+-o
+
 Audio (0)
-BE archives (2)
-Ep Databases (0)
-& Documents
-© executable
-® By MIME Type
-x Deleted Files
-x Elevate]
-x Allo)
-MB File Size
-Bi pata artifacts
-Q Analysis Results
-Bq 05 Accounts
-& Taos
-© score
-i Reports
-a a
-Data Content EEE
-‘Application | File Metadata | OS Account | Data Ariacts | Analysis Results Cer Occurrences
 
-VISUAL CHECK PASS: populated By Extension results detected.
+Drcives 2]
 
-VISUAL CHECK PASS: deleted filesystem result names detected.
+i
+
+5
+
+Databases (0)
+
+& & Documents
+
+& executable
+
+© & By MIME Type
+
+YX Deleted Files
+
+& MB File size
+
+~ bata artifacts
+
+~ Q& analysis Results
+
+~ B08 Accounts
+
+&
+
+Bi tos
+
+@ score
+
+t
+
+‘
+
+Reports
+
+i i
+
+[>]
+
+Data Content
+
+He
+
+Text
+
+File Metadata
+
+TS AccaunE
+
+Data Artifacts
+
+antext
+
+“Aanatation=
+
+‘ther Occurrences
+
+‘Application
+
+‘alysis Results
+
+OCR of screenshots/Autopsy_deleted_files_view.png (Tesseract PSM 11)
+Case View Tools
+
+Window Help
+
+=
+
+3
+
+S
+
+ob ce oat sauce ABH iasesveas iG communicate eaten
+
+om
+
+Timeline EA) discovery lic) Generate Repart
+
+D]
+
+TES RES | Qe Keyword Search
+
+bear 3 (ism | pie
+
+File System
+
+2 Results,
+
+kod
+
+jt
+
+|Table | Thumb / Simin
+
+& BB Data Sources
+
+> [| File views
+
+Name
+
+sje
+
+9 |
+
+Maditied Time
+
+Change Time
+
+Access Time
+
+Created Time
+
+|
+
+Sie
+
+& & Fite Types
+
+{
+
+|
+
+ _YNC.PSL
+
+2026-09-17 08:90:18 UTC
+
+‘0000-00-00 90:00:00
+
+2026-09-17 00:00:00 UTC
+
+2026-08-17 08:50:28 UTE
+
+382
+
+& By Extension
+
+1s
+
+X TelemetrySync
+
+2026-09-17 08:91:02 UTC
+
+‘2000-00-00 0:00:00
+
+2026-09-17 00:00:00 UTC
+
+2026-09-17 08:51:02 UTC
+
+427
+
+w
+
+Images (0)
+
+|
+
+-
+
+i
+
+Videos (0)
+
+-o
+
+Audio (0)
+
+Archives 2)
+
+i
+
+5
+
+Databases (0)
+
+& & Documents
+
+& executable
+
+© & By MIME Type
+
+» X Deleted Files
+
+i
+
+Fiesysema]
+
+pie
+
+~ Alle)
+
+& MB File size
+
+~ Bh bata artitacts
+
+] Analysis Results
+
+88 osacouns
+
+> & tas
+
+S|
+
+[>]
+
+im Score
+
+Data Content
+
+Reports
+
+He
+
+Text
+
+File Metadata
+
+TS AccaunE
+
+Data Artifacts
+
+antext
+
+“Aanatation=
+
+‘ther Occurrences
+
+‘Application
+
+‘alysis Results

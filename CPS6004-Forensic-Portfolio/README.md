@@ -59,10 +59,11 @@ The workflows retain source archives, working copies, hashes, tool versions, raw
 - [Final portfolio PDF](report/CPS6004_Forensic_Portfolio_Final.pdf)
 - [Editable Word portfolio](report/CPS6004_Forensic_Portfolio_Final.docx)
 - [Assessment 2 presentation](report/CPS6004_Forensic_Portfolio_Presentation.pptx)
+- [Simple spoken-English presentation script](report/PRESENTATION_SPEECH_SIMPLE.md)
 - [Presentation guide and 20-minute timing plan](report/PRESENTATION_GUIDE.md)
 
-The current report source is 2,966 words before the references and appendices are added. The final build checks the 3,000-word limit, required sections, fourteen in-context screenshots, populated tables, PDF text, image placement and page flow. Appendix D and Appendix E are included.
+The current report source is 2,990 words before the references and appendices are added. The final build checks the 3,000-word limit, required sections, fourteen in-context screenshots, populated tables, PDF text, image placement and page flow. Appendix D and Appendix E are included.
 
-The 23-slide presentation has speaker notes on every slide and a 20-minute narration plan. It uses the same fourteen evidence screenshots as the report. The original application captures remain in the screenshots folder; matching _report.png copies retain the application pixels and remove unused blank desktop area for legibility.
+The 23-slide presentation has speaker notes on every slide and a 20-minute narration plan. It embeds thirteen genuine evidence screenshots; selected details use fixed, lossless crops from the unchanged originals in `screenshots/` so that result rows and forensic output are easier to read. The report includes fourteen in-context figures.
 
 The report workflow starts after the forensic evidence workflow succeeds. The presentation workflow starts after the report build succeeds, so both deliverables use the latest committed screenshot set. The PPTX is the editable recording deck; Lecture 9 requires the Assessment 2 presentation to be recorded as a 20-minute MP4, uploaded to Panopto, and submitted through its Moodle link.

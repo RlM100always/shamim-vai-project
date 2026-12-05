@@ -191,11 +191,14 @@ run_autopsy_gui() {
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_tree_expanded_debug.png"
     xdotool mousemove --window "$window" 550 184
     xdotool click --repeat 2 --delay 120 1
-    sleep 12
+    sleep 4
+    # Open the Archives child so the right-hand table displays file names.
+    xdotool mousemove --window "$window" 145 255 click 1
+    sleep 8
     wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
     import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
     identify "$SCREENSHOTS/Autopsy_file_types_view.png"
-    echo "Captured Autopsy File Views > File Types > By Extension result table: $window" >> "$gui_log"
+    echo "Captured Autopsy File Views > File Types > By Extension > Archives result table: $window" >> "$gui_log"
 
     # File Types > By Extension is expanded in the tree, so Deleted Files
     # now sits below its seven category rows. Select that visible parent row.
@@ -486,8 +489,8 @@ fi
 
 # OCR is a QA aid only. The captured PNG files remain the original application pixels.
 if command -v tesseract >/dev/null 2>&1; then
-  tesseract "$SCREENSHOTS/Autopsy_file_types_view.png" "$RUNNER_TEMP/autopsy_file_types_ocr" --psm 6 2>/dev/null
-  tesseract "$SCREENSHOTS/Autopsy_deleted_files_view.png" "$RUNNER_TEMP/autopsy_deleted_files_ocr" --psm 6 2>/dev/null
+  tesseract "$SCREENSHOTS/Autopsy_file_types_view.png" "$RUNNER_TEMP/autopsy_file_types_ocr" --psm 11 2>/dev/null
+  tesseract "$SCREENSHOTS/Autopsy_deleted_files_view.png" "$RUNNER_TEMP/autopsy_deleted_files_ocr" --psm 11 2>/dev/null
   {
     echo "Autopsy GUI screenshot QA"
     echo "Case: $CASE_NAME"
@@ -496,15 +499,15 @@ if command -v tesseract >/dev/null 2>&1; then
     echo
     echo "Deleted Files OCR:"
     cat "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"
-    if grep -Eiq 'html|zip|lnk|ps1|txt' "$RUNNER_TEMP/autopsy_file_types_ocr.txt"; then
+    if grep -Eiq 'Tender.Clarification.Viewer' "$RUNNER_TEMP/autopsy_file_types_ocr.txt"; then
       echo
-      echo "VISUAL CHECK PASS: populated By Extension results detected."
+      echo "VISUAL CHECK PASS: viewer ZIP filename detected in the Archives results."
     else
       echo
-      echo "VISUAL CHECK FAIL: no recognisable file extensions in Autopsy File Types."
+      echo "VISUAL CHECK FAIL: viewer ZIP filename missing from the Archives results."
       exit 19
     fi
-    if grep -Eiq 'YNC|TelemetrySync' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"; then
+    if grep -Eiq 'YNC' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt" && grep -Eiq 'TelemetrySync' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt"; then
       echo
       echo "VISUAL CHECK PASS: deleted filesystem result names detected."
     else

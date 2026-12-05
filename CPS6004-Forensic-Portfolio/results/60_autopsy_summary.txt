@@ -10,6 +10,6 @@ Data-source object ID: 1
   86642653e7260df019e0f137d665398f888e597a23ce8e54a2a3bd18918a9ed3
 - The returned SHA-256 matches the dataset manifest.
 - The native case inventory contains ingest module output, file-system artefacts and PhotoRec carver reports.
-- The GUI case view was captured for Figure 6. Sleuth Kit file and deleted-entry output is shown separately in Figure 7.
+- Autopsy GUI results appear in Figures 10–12. Sleuth Kit file and deleted-entry output appears in Figures 13–14.
 
 Autopsy case, data-source and ingest records were cross-checked with the independent Sleuth Kit partition and filesystem examination.

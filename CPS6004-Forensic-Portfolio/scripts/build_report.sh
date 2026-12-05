@@ -38,7 +38,7 @@ from PIL import Image
 
 root = Path(__import__("sys").argv[1])
 # These display copies retain the original application pixels while removing
-# unused blank desktop area. Unmodified captures remain beside them.
+# unused blank desktop area. Autopsy figures use the original captures directly.
 crops = {
     "HashMyFiles_Task1_hash_verification.png": 180,
     "HashVerification_terminal.png": 300,
@@ -49,9 +49,6 @@ crops = {
     "Wireshark_upload_stream_8.png": 981,
     "TShark_tcp_conversations.png": 600,
     "Volatility3_memory_analysis.png": 850,
-    "Autopsy_case_open_in_gui.png": 981,
-    "Autopsy_file_types_view.png": 981,
-    "Autopsy_deleted_files_view.png": 981,
     "SleuthKit_file_listing.png": 720,
     "SleuthKit_deleted_entries.png": 180,
 }
@@ -82,9 +79,9 @@ for screenshot in \
   Wireshark_upload_stream_8_report.png \
   TShark_tcp_conversations_report.png \
   Volatility3_memory_analysis_report.png \
-  Autopsy_case_open_in_gui_report.png \
-  Autopsy_file_types_view_report.png \
-  Autopsy_deleted_files_view_report.png \
+  Autopsy_case_open_in_gui.png \
+  Autopsy_file_types_view.png \
+  Autopsy_deleted_files_view.png \
   SleuthKit_file_listing_report.png \
   SleuthKit_deleted_entries_report.png; do
   test -s "$SCREENSHOTS/$screenshot"
@@ -119,7 +116,7 @@ append_block() {
   local file="$2"
   if [[ -s "$file" ]]; then
     printf "\n**%s**\n\n~~~text\n" "$title" >> "$FINAL_MD"
-    cat "$file" >> "$FINAL_MD"
+    sed 's/\r$//' "$file" >> "$FINAL_MD"
     printf "\n~~~\n" >> "$FINAL_MD"
   fi
 }
@@ -131,12 +128,28 @@ append_block() {
 
 # Appendices
 
-## Appendix A. Evidence integrity and tool provenance
+## Appendix A. Selected forensic outputs
+
+The extracts below provide the supporting email, memory, network and disk findings used in the report.
+
+EOF
+} >> "$FINAL_MD"
+append_block "Email header and attachment analysis" "$RESULTS/30_email_header_and_attachment_analysis.txt"
+append_block "Volatility 3 memory artefact analysis" "$RESULTS/40_volatility3_analysis_summary.txt"
+append_block "PCAPNG capture metadata" "$RESULTS/10_pcap_capinfos.txt"
+append_block "Upload flow summary" "$RESULTS/17_upload_flow_summary.csv"
+append_block "Beacon interval analysis" "$RESULTS/18_beacon_intervals.txt"
+append_block "Disk partition layout" "$RESULTS/20_disk_partition_layout.txt"
+append_block "Deleted disk entries" "$RESULTS/24_disk_deleted_file_entries.txt"
+append_block "Autopsy case and ingest summary" "$RESULTS/60_autopsy_summary.txt"
+
+cat <<'EOF' >> "$FINAL_MD"
+
+## Appendix B. Evidence integrity and tool provenance
 
 Full raw tool transcripts, packet extracts, machine-readable CSVs and the native Autopsy case are retained in the project evidence repository. This appendix contains selected verification records relevant to the report.
 
 EOF
-} >> "$FINAL_MD"
 
 append_block "Original archive integrity verification" "$RESULTS/05_archive_hashes.txt"
 append_block "Tool versions and source/working-copy hash verification" "$RESULTS/00_tool_versions_and_hashes.txt"
@@ -149,22 +162,6 @@ append_block "Evidence register" "$RESULTS/06_evidence_register.csv"
 
 cat <<'EOF' >> "$FINAL_MD"
 
-## Appendix B. Selected forensic outputs
-
-The extracts below provide the supporting email, memory, network and disk findings used in the report.
-
-EOF
-append_block "Email header and attachment analysis" "$RESULTS/30_email_header_and_attachment_analysis.txt"
-append_block "Volatility 3 memory artefact analysis" "$RESULTS/40_volatility3_analysis_summary.txt"
-append_block "PCAPNG capture metadata" "$RESULTS/10_pcap_capinfos.txt"
-append_block "Upload flow summary" "$RESULTS/17_upload_flow_summary.csv"
-append_block "Beacon interval analysis" "$RESULTS/18_beacon_intervals.txt"
-append_block "Disk partition layout" "$RESULTS/20_disk_partition_layout.txt"
-append_block "Deleted disk entries" "$RESULTS/24_disk_deleted_file_entries.txt"
-append_block "Autopsy case and ingest summary" "$RESULTS/60_autopsy_summary.txt"
-
-cat <<'EOF' >> "$FINAL_MD"
-
 ## Appendix C. Screenshot register
 
 The original application and terminal captures are placed beside the findings they support:
@@ -174,7 +171,7 @@ The original application and terminal captures are placed beside the findings th
 - Figures 3–4 — Thunderbird phishing email and original message source (Task 3: email)
 - Figures 5–8 — Wireshark C2 beaconing, upload endpoint, focused TCP stream and TShark conversation table (Task 3: network)
 - Figure 9 — Supplied Volatility 3 process, command-line, network, file-scan and registry triage output (Task 3: memory)
-- Figures 10–12 — Autopsy native case, By Extension results and Deleted Files results (Task 3: disk)
+- Figures 10–12 — Autopsy native case, archive filenames and deleted filesystem entries (Task 3: disk)
 - Figures 13–14 — Sleuth Kit recursive file listing and deleted-entry query (Task 3: disk)
 
 The Volatility 3 figure presents the supplied examiner triage output, correlated with the memory notes and the independent network, disk and incident records.
@@ -222,7 +219,7 @@ pandoc "$(basename "$FINAL_MD")" \
 python3 "$FORMATTER" "$FINAL_DOCX" "$FINAL_MD"
 
 rm -f "$FINAL_PDF"
-libreoffice --headless --convert-to pdf --outdir "$REPORT" "$FINAL_DOCX" >/tmp/cps6004-libreoffice.log 2>&1
+libreoffice --headless --convert-to 'pdf:writer_pdf_Export:{"UseLosslessCompression":{"type":"boolean","value":"true"},"ReduceImageResolution":{"type":"boolean","value":"false"}}' --outdir "$REPORT" "$FINAL_DOCX" >/tmp/cps6004-libreoffice.log 2>&1
 
 test -s "$FINAL_MD"
 test -s "$FINAL_DOCX"

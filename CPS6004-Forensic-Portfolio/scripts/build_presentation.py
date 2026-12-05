@@ -1,83 +1,105 @@
 #!/usr/bin/env python3
-"""Build the 20-minute CPS6004 forensic portfolio presentation.
-
-All case facts and conclusions are sourced from the committed final portfolio,
-its result files and the CPS6004 Assessment 2 presentation brief.
-"""
+"""Build the CPS6004 forensic case-reconstruction presentation."""
 from pathlib import Path
-# Final evidence refresh: all fourteen report screenshots are embedded and checked.
+import json
 from PIL import Image
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-from pptx.enum.dml import MSO_LINE_DASH_STYLE
-from pptx.oxml.xmlchemy import OxmlElement
 
 ROOT = Path(__file__).resolve().parents[1]
 SHOT = ROOT / "screenshots"
+SLIDE_CROPS = ROOT / "report" / "slide_crops"
+NOTES_FILE = ROOT / "report" / "presentation_notes.json"
 OUT = ROOT / "report" / "CPS6004_Forensic_Portfolio_Presentation.pptx"
 
-# Palette
-NAVY = "10233F"
-NAVY2 = "183657"
-INK = "172B45"
-TEAL = "00A995"
-CYAN = "3AA6C8"
-MINT = "DDF5F0"
-PAPER = "F3F6FA"
-WHITE = "FFFFFF"
-MUTED = "64758B"
-LINE = "D9E2EC"
-AMBER = "F2B84B"
-RED = "D85C66"
-GREEN = "2E9B76"
-PALE_RED = "FBEAEC"
-PALE_AMBER = "FFF4DB"
-PALE_BLUE = "E7F1F8"
-GREY = "EEF2F6"
+# Evidence-case palette: dark jewel backgrounds, warm sand, and three accents.
+NIGHT = "0B1722"
+NAVY = "142A3C"
+PETROL = "103A3D"
+BLUE = "1C3651"
+FOREST = "183B35"
+PLUM = "2B2440"
+SLATE = "263649"
+CLAY = "75473D"
+OLIVE = "3D432D"
+TEAL_DARK = "123843"
+INDIGO = "202B43"
+PURPLE = "382C43"
+MOSS = "24423B"
+SAND = "D7B36E"
+WARM = "D7C29A"
+STEEL = "304154"
+WINE = "482B34"
+DEEP_TEAL = "0E3634"
+BRICK = "522C2A"
+AMBER_DARK = "43331F"
+VIOLET = "302642"
+EMERALD = "103A34"
+CHARCOAL = "1B2730"
+
+INK = "132632"
+PAPER = "F2EEE3"
+WHITE = "F4F1E8"
+MUTED = "B9C5C7"
+DARK_MUTED = "56646A"
+TEAL = "4ED7C4"
+MINT = "9BE2CE"
+GOLD = "F1B74E"
+CORAL = "FF786B"
+LILAC = "B6A5FF"
+BLUE_ACCENT = "85C9F2"
+GREEN = "70D1A5"
+LINE = "647884"
 FONT = "Aptos"
 FONT_HEAD = "Aptos Display"
+MONO = "Consolas"
 
 SW, SH = 13.333, 7.5
-
 prs = Presentation()
 prs.slide_width = Inches(SW)
 prs.slide_height = Inches(SH)
 prs.core_properties.title = "CPS6004 – Digital Forensics and Cybercrime Investigation"
-prs.core_properties.subject = "20-minute individual presentation: St Mary's Renewables incident"
+prs.core_properties.subject = "20-minute evidence-led reconstruction of the St Mary's Renewables incident"
 prs.core_properties.author = "Wahid Tausif Islam"
 prs.core_properties.keywords = "CPS6004, digital forensics, St Mary's Renewables, incident investigation"
 
-def rgb(h):
-    return RGBColor.from_string(h)
+def rgb(value):
+    return RGBColor.from_string(value)
 
-def rect(slide, x, y, w, h, fill, radius=True, line=None, transparency=0):
-    shape = slide.shapes.add_shape(
-        MSO_SHAPE.ROUNDED_RECTANGLE if radius else MSO_SHAPE.RECTANGLE,
-        Inches(x), Inches(y), Inches(w), Inches(h)
-    )
-    shape.fill.solid()
-    shape.fill.fore_color.rgb = rgb(fill)
+def rect(slide, x, y, w, h, fill, line_color=None, line_width=0.8,
+         transparency=0, shape_type=MSO_SHAPE.RECTANGLE):
+    sh = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
+    sh.fill.solid()
+    sh.fill.fore_color.rgb = rgb(fill)
     if transparency:
-        shape.fill.transparency = transparency
-    if line:
-        shape.line.color.rgb = rgb(line)
-        shape.line.width = Pt(0.8)
+        sh.fill.transparency = transparency
+    if line_color:
+        sh.line.color.rgb = rgb(line_color)
+        sh.line.width = Pt(line_width)
     else:
-        shape.line.fill.background()
-    if radius:
-        try:
-            shape.adjustments[0] = 0.12
-        except Exception:
-            pass
-    return shape
+        sh.line.fill.background()
+    return sh
 
-def text(slide, value, x, y, w, h, size=18, color=INK, bold=False,
-         font=FONT, align=PP_ALIGN.LEFT, valign=MSO_ANCHOR.TOP,
-         margin=0.03, italic=False, fit=True):
+def circle(slide, x, y, diameter, fill, line_color=None, line_width=0.8, transparency=0):
+    return rect(slide, x, y, diameter, diameter, fill, line_color, line_width,
+                transparency, MSO_SHAPE.OVAL)
+
+def line(slide, x1, y1, x2, y2, color=LINE, width=1.4, dash=None):
+    sh = slide.shapes.add_connector(1, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
+    sh.line.color.rgb = rgb(color)
+    sh.line.width = Pt(width)
+    if dash:
+        sh.line.dash_style = dash
+    return sh
+
+def txt(slide, value, x, y, w, h, size=18, color=WHITE, bold=False,
+        font=FONT, align=PP_ALIGN.LEFT, valign=MSO_ANCHOR.TOP,
+        margin=0.02, italic=False, rotation=0):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    box.rotation = rotation
     tf = box.text_frame
     tf.clear()
     tf.word_wrap = True
@@ -90,569 +112,797 @@ def text(slide, value, x, y, w, h, size=18, color=INK, bold=False,
     p.alignment = align
     p.space_before = Pt(0)
     p.space_after = Pt(0)
-    run = p.add_run()
-    run.text = value
-    run.font.name = font
-    run.font.size = Pt(size)
-    run.font.bold = bold
-    run.font.italic = italic
-    run.font.color.rgb = rgb(color)
-    if fit:
-        try:
-            tf.fit_text(font_family=font, max_size=size)
-        except Exception:
-            pass
+    r = p.add_run()
+    r.text = value
+    r.font.name = font
+    r.font.size = Pt(size)
+    r.font.bold = bold
+    r.font.italic = italic
+    r.font.color.rgb = rgb(color)
     return box
 
-def bullet(slide, value, x, y, w, size=17, color=INK, dot=TEAL, h=0.58):
-    circ = slide.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y+0.13), Inches(0.11), Inches(0.11))
-    circ.fill.solid()
-    circ.fill.fore_color.rgb = rgb(dot)
-    circ.line.fill.background()
-    return text(slide, value, x+0.22, y, w-0.22, h, size=size, color=color)
+def label(slide, value, x, y, w=3.5, color=TEAL, size=12):
+    return txt(slide, value.upper(), x, y, w, 0.24, size=size, color=color,
+               bold=True, margin=0)
 
-def line(slide, x1, y1, x2, y2, color=LINE, width=1.5, dash=None):
-    sh = slide.shapes.add_connector(1, Inches(x1), Inches(y1), Inches(x2), Inches(y2))
-    sh.line.color.rgb = rgb(color)
-    sh.line.width = Pt(width)
-    if dash:
-        sh.line.dash_style = dash
-    return sh
+def page_num(slide, n, color=TEAL, x=12.38, y=0.32):
+    circle(slide, x, y, 0.36, color)
+    txt(slide, f"{n:02d}", x, y+0.015, 0.36, 0.28, size=10, color=NIGHT,
+        bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, margin=0)
 
-def pill(slide, label, x, y, w, fill=MINT, color=TEAL, size=10):
-    rect(slide, x, y, w, 0.31, fill, radius=True)
-    text(slide, label, x+0.06, y+0.015, w-0.12, 0.27, size=size, color=color, bold=True,
-         align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, margin=0)
+def source(slide, value, color=MUTED, x=0.72, y=7.12, w=11.6):
+    txt(slide, value, x, y, w, 0.18, size=10.5, color=color, margin=0)
 
-def card(slide, x, y, w, h, title, body=None, accent=TEAL, fill=WHITE,
-         title_size=17, body_size=14, border=LINE):
-    rect(slide, x, y, w, h, fill, radius=True, line=border)
-    rect(slide, x, y, 0.07, h, accent, radius=False)
-    text(slide, title, x+0.22, y+0.16, w-0.4, 0.38, size=title_size, color=NAVY, bold=True)
-    if body:
-        text(slide, body, x+0.22, y+0.62, w-0.42, h-0.72, size=body_size, color=MUTED)
-    return
-
-def metric(slide, x, y, w, h, value, label, accent=TEAL, fill=WHITE, value_size=29):
-    rect(slide, x, y, w, h, fill, radius=True, line=LINE)
-    text(slide, value, x+0.12, y+0.10, w-0.24, 0.52, size=value_size, color=accent, bold=True,
-         align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
-    text(slide, label, x+0.12, y+0.67, w-0.24, h-0.75, size=12, color=MUTED, bold=True,
-         align=PP_ALIGN.CENTER)
-
-def add_image(slide, filename, x, y, w, h, caption=None):
+def image(slide, filename, x, y, w, h, frame=None):
     path = SHOT / filename
     if not path.exists():
+        path = SLIDE_CROPS / filename
+    if not path.exists():
         raise FileNotFoundError(path)
-    rect(slide, x, y, w, h, WHITE, radius=True, line=LINE)
-    pad = 0.10
-    maxw, maxh = w-2*pad, h-2*pad-(0.34 if caption else 0)
     with Image.open(path) as im:
         iw, ih = im.size
-    scale = min(maxw/iw, maxh/ih)
-    pw, ph = iw*scale, ih*scale
-    px = x+(w-pw)/2
-    py = y+pad+(maxh-ph)/2
-    slide.shapes.add_picture(str(path), Inches(px), Inches(py), width=Inches(pw), height=Inches(ph))
-    if caption:
-        text(slide, caption, x+0.12, y+h-0.30, w-0.24, 0.20, size=9, color=MUTED,
-             italic=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE, margin=0)
-    return
+    pad = 0.035
+    maxw, maxh = w - 2*pad, h - 2*pad
+    scale = min(maxw / iw, maxh / ih)
+    pw, ph = iw * scale, ih * scale
+    px = x + (w - pw) / 2
+    py = y + (h - ph) / 2
+    rect(slide, px-0.035, py-0.035, pw+0.07, ph+0.07,
+         frame or "F0EEE8", line_color="94A0A0", line_width=0.65)
+    slide.shapes.add_picture(str(path), Inches(px), Inches(py),
+                             width=Inches(pw), height=Inches(ph))
+    return (px, py, pw, ph)
 
-def notes(slide, timing, script):
-    slide.notes_slide.notes_text_frame.text = f"TARGET TIME: {timing}\n\n{script.strip()}"
+def caption(slide, value, x, y, w, color=MUTED):
+    txt(slide, value, x, y, w, 0.22, size=10.5, color=color, italic=True, margin=0)
 
-def base_slide(section, title, number, source=None, subtitle=None):
+def pill(slide, value, x, y, w, fill, color, size=11):
+    rect(slide, x, y, w, 0.30, fill, shape_type=MSO_SHAPE.ROUNDED_RECTANGLE)
+    txt(slide, value, x+0.07, y+0.015, w-0.14, 0.24, size=size, color=color,
+        bold=True, valign=MSO_ANCHOR.MIDDLE, margin=0)
+
+def setup_slide(bg):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     slide.background.fill.solid()
-    slide.background.fill.fore_color.rgb = rgb(PAPER)
-    rect(slide, 0, 0, SW, 1.08, NAVY, radius=False)
-    text(slide, section.upper(), 0.48, 0.13, 3.2, 0.20, size=9, color="7DE0D0", bold=True, margin=0)
-    text(slide, title, 0.48, 0.38, 12.2, 0.52, size=27, color=WHITE, bold=True, font=FONT_HEAD, margin=0)
-    rect(slide, 0.48, 1.16, 0.68, 0.045, TEAL, radius=False)
-    line(slide, 0.48, 7.18, 12.86, 7.18, LINE, 0.7)
-    if source:
-        text(slide, source, 0.50, 7.22, 10.9, 0.16, size=8, color=MUTED, margin=0)
-    text(slide, f"{number:02d} / 23", 11.85, 7.21, 0.98, 0.18, size=8, color=MUTED,
-         align=PP_ALIGN.RIGHT, margin=0)
-    if subtitle:
-        text(slide, subtitle, 0.50, 1.30, 12.0, 0.30, size=13, color=MUTED, margin=0)
+    slide.background.fill.fore_color.rgb = rgb(bg)
     return slide
 
-# 1. Cover
-s = prs.slides.add_slide(prs.slide_layouts[6])
-s.background.fill.solid()
-s.background.fill.fore_color.rgb = rgb(NAVY)
-# subtle abstract network pattern
-for x,y,r in [(9.6,1.0,1.5),(11.3,2.0,0.85),(8.7,4.1,1.0),(11.7,5.1,1.25),(7.5,6.2,0.48)]:
-    sh=s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(r), Inches(r))
-    sh.fill.solid(); sh.fill.fore_color.rgb=rgb(NAVY2); sh.fill.transparency=24
-    sh.line.color.rgb=rgb("2D5C78"); sh.line.transparency=25
-for a,b,c,d in [(9.9,1.8,11.5,2.3),(9.6,2.4,8.9,4.4),(9.5,4.8,11.8,5.5),(8.8,4.8,7.7,6.3),(11.7,2.8,12.1,5.2)]:
-    line(s,a,b,c,d,"2B6578",1.2)
-for x,y in [(9.9,1.8),(11.5,2.3),(8.9,4.4),(11.8,5.5),(7.7,6.3)]:
-    dot=s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x-0.07), Inches(y-0.07), Inches(0.14), Inches(0.14))
-    dot.fill.solid(); dot.fill.fore_color.rgb=rgb(TEAL); dot.line.fill.background()
-pill(s,"ASSESSMENT 2  •  INDIVIDUAL PRESENTATION",0.78,0.72,3.45,fill="1D3A57",color="8BE6D8",size=10)
-text(s,"FROM PHISHING TO\nDATA EXFILTRATION",0.78,1.55,8.7,1.75,size=34,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
-rect(s,0.80,3.55,1.05,0.07,TEAL,radius=False)
-text(s,"Digital Forensics Investigation\nSt Mary’s Renewables Ltd.  |  WS-LPATEL",0.80,3.90,7.5,0.90,size=21,color="D8E5F0",margin=0)
-text(s,"Wahid Tausif Islam",0.80,5.55,4.5,0.38,size=17,color=WHITE,bold=True,margin=0)
-text(s,"CPS6004  •  Cybercrime and Digital Forensics  •  20 minutes",0.80,6.08,7.4,0.30,size=12,color="9FB4C8",margin=0)
-text(s,"17 SEPTEMBER 2026  |  CASE INC-2026-441",8.6,6.78,4.0,0.22,size=9,color="7DE0D0",bold=True,align=PP_ALIGN.RIGHT,margin=0)
-notes(s,"0:20","Introduce the presentation and the incident in one sentence: this is the reconstruction of a phishing-led compromise affecting the St Mary’s Renewables workstation WS-LPATEL on 17 September 2026. Explain that the presentation follows the six areas in the Assessment 2 brief and focuses on what the evidence supports, including what remains uncertain.")
+def attach_notes(slide, n):
+    records = json.loads(NOTES_FILE.read_text(encoding="utf-8"))
+    item = records[n-1]
+    slide.notes_slide.notes_text_frame.text = (
+        f"TARGET TIME: {item['timing']}\n\n{item['narration'].strip()}"
+    )
 
-# 2. Roadmap
-s=base_slide("Presentation route","A 20-minute investigation story",2,"Structure and timings follow the CPS6004 Assessment 2 brief, pp. 5–6.")
-sections=[
-("01","CASE OVERVIEW","2:40","What happened and what was examined",TEAL),
-("02","METHOD & INTEGRITY","3:00","How evidence was handled and tested",CYAN),
-("03","KEY FINDINGS","7:00","Email • memory • network • disk",AMBER),
-("04","RESPONSE","3:00","Containment, trade-offs and fixes",RED),
-("05","REFLECTION","2:30","Ethics, uncertainty and judgement",CYAN),
-("06","CONCLUSION","1:30","Most defensible reconstruction",GREEN),
+def build_slide_crops():
+    """Regenerate fixed, lossless crops from untouched original captures."""
+    specs = {
+        "HashMyFiles_zoom.png": ("HashMyFiles_Task1_hash_verification.png", (0, 0, 1616, 205)),
+        "HashVerification_terminal_zoom.png": ("HashVerification_terminal_report.png", (0, 0, 1600, 285)),
+        "Thunderbird_email_zoom.png": ("Thunderbird_phishing_email_report.png", (0, 0, 1200, 560)),
+        "Thunderbird_message_source_zoom.png": ("Thunderbird_message_source_report.png", (0, 0, 1070, 580)),
+        "Volatility3_memory_zoom.png": ("Volatility3_memory_analysis_report.png", (0, 0, 1250, 690)),
+        "Wireshark_C2_beacon_zoom.png": ("Wireshark_C2_beacon_filter_report.png", (0, 0, 1370, 330)),
+        "Wireshark_upload_stream_8_zoom.png": ("Wireshark_upload_stream_8_report.png", (0, 0, 1370, 440)),
+        "Wireshark_upload_endpoint_zoom.png": ("Wireshark_upload_endpoint_filter_report.png", (0, 0, 1370, 350)),
+        "TShark_tcp_conversations_zoom.png": ("TShark_tcp_conversations_report.png", (0, 0, 1260, 500)),
+        "SleuthKit_file_listing_zoom.png": ("SleuthKit_file_listing_report.png", (0, 0, 850, 680)),
+        "Autopsy_file_types_zoom.png": ("Autopsy_file_types_view.png", (360, 75, 1219, 230)),
+        "Autopsy_deleted_files_zoom.png": ("Autopsy_deleted_files_view.png", (360, 75, 1219, 230)),
+    }
+    SLIDE_CROPS.mkdir(parents=True, exist_ok=True)
+    for out_name, (source_name, bounds) in specs.items():
+        src = SHOT / source_name
+        dst = SLIDE_CROPS / out_name
+        if not src.is_file():
+            raise FileNotFoundError(src)
+        with Image.open(src) as original:
+            if not (0 <= bounds[0] < bounds[2] <= original.width and
+                    0 <= bounds[1] < bounds[3] <= original.height):
+                raise ValueError(f"Bad crop {bounds} for {source_name}: {original.size}")
+            original.crop(bounds).save(dst, format="PNG", optimize=True)
+
+build_slide_crops()
+assert NOTES_FILE.is_file(), "Timed narration source is missing."
+NOTES = json.loads(NOTES_FILE.read_text(encoding="utf-8"))
+assert len(NOTES) == 23
+
+# 1 — Cover: oversized title and genuine source email.
+s = setup_slide(NIGHT)
+rect(s, 7.55, 0, SW-7.55, SH, NAVY)
+# restrained node-and-link motif; the circles sit behind the evidence plate.
+for x,y,r in [(8.15,0.58,0.09),(9.45,0.78,0.11),(11.20,0.52,0.08),
+              (12.55,1.03,0.10),(8.72,6.48,0.08),(10.60,6.75,0.09),
+              (12.12,6.30,0.08)]:
+    circle(s,x,y,r,"477083",transparency=25)
+line(s,8.2,0.66,9.5,0.85,"477083",0.8)
+line(s,9.55,0.82,11.24,0.60,"477083",0.8)
+line(s,11.27,0.61,12.62,1.10,"477083",0.8)
+line(s,8.77,6.52,10.67,6.79,"477083",0.8)
+line(s,10.68,6.78,12.18,6.34,"477083",0.8)
+label(s,"CPS6004  /  Assessment 2",0.78,0.64,4.8,color=TEAL,size=12)
+txt(s,"From the lure\nto a probable\n data transfer",0.76,1.35,6.25,2.75,
+    size=43,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"St Mary’s Renewables",0.82,4.42,5.8,0.35,size=21,color=MINT,bold=True,margin=0)
+txt(s,"WS-LPATEL   •   INC-2026-441",0.82,4.95,5.8,0.28,size=15,color=MUTED,bold=True,margin=0)
+txt(s,"Wahid Tausif Islam",0.82,6.22,5.7,0.32,size=16,color=WHITE,bold=True,margin=0)
+txt(s,"20-minute forensic case reconstruction",0.82,6.62,5.7,0.25,size=13,color=MUTED,margin=0)
+image(s,"Thunderbird_email_zoom.png",7.85,1.52,4.90,3.35,frame="EAE8E0")
+caption(s,"ORIGINAL THUNDERBIRD CAPTURE  /  supplied EML",7.90,5.02,4.8)
+txt(s,"17 SEP 2026",7.90,5.56,2.5,0.30,size=15,color=GOLD,bold=True,margin=0)
+txt(s,"PHISHING  →  EXECUTION  →  TRANSFER?",7.90,5.99,4.85,0.42,
+    size=16,color=WHITE,bold=True,margin=0)
+page_num(s,1,color=GOLD)
+attach_notes(s,1)
+
+# 2 — Agenda: warm field, one flowing route, large time anchor.
+s = setup_slide(SAND)
+page_num(s,2,color=INK)
+label(s,"The route through the case",0.72,0.42,5.3,color=INK,size=12)
+txt(s,"A 20-minute\nevidence story",0.72,1.15,3.95,1.34,size=37,color=INK,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"Six sections. One central question:\ndid the archive leave the organisation?",0.82,2.86,3.95,0.95,
+    size=21,color=INK,margin=0)
+# Route bends through six timed stops.
+line(s,5.72,1.88,12.05,1.88,INK,2.0)
+line(s,12.05,1.88,12.05,4.95,INK,2.0)
+line(s,12.05,4.95,5.72,4.95,INK,2.0)
+agenda_top=[
+    ("01","CASE OVERVIEW","2:40",TEAL,5.05),
+    ("02","METHOD & INTEGRITY","3:00",BLUE_ACCENT,7.43),
+    ("03","KEY FINDINGS","7:00",CORAL,9.82),
 ]
-for i,(n,t,tm,b,c) in enumerate(sections):
-    x=0.55+(i%3)*4.12
-    y=1.62+(i//3)*2.22
-    rect(s,x,y,3.82,1.82,WHITE,radius=True,line=LINE)
-    pill(s,n,x+0.18,y+0.16,0.55,fill=c,color=WHITE,size=10)
-    text(s,t,x+0.88,y+0.16,2.72,0.28,size=15,color=NAVY,bold=True,margin=0)
-    text(s,tm,x+0.20,y+0.65,1.10,0.48,size=25,color=c,bold=True,margin=0)
-    text(s,b,x+0.20,y+1.20,3.35,0.38,size=12,color=MUTED,margin=0)
-notes(s,"0:35","Set expectations. The brief asks for six sections and a 20-minute individual recording. This presentation allocates about two minutes forty seconds to the case overview, three minutes to methodology, seven minutes to findings, three minutes to response, two and a half minutes to reflection, and one and a half minutes to the conclusion. The final reference slide is a short source acknowledgement. Explain that the slides are prompts for narration, not a script to read aloud.")
-
-# 3. Case overview
-s=base_slide("01  Case overview","The incident at a glance",3,"Source: final portfolio, Executive Summary and Task 2; incident scenario in Assessment Brief, p. 3.")
-metric(s,0.58,1.52,2.75,1.18,"17 SEP 2026","Incident date",TEAL)
-metric(s,3.52,1.52,2.75,1.18,"WS-LPATEL","Affected workstation",CYAN,value_size=25)
-metric(s,6.46,1.52,2.75,1.18,"5 FILES","Confidential files staged",AMBER)
-metric(s,9.40,1.52,2.75,1.18,"48.65 MB","Wired TCP payload",RED)
-text(s,"THE RECONSTRUCTED ATTACK PATH",0.68,3.02,4.2,0.25,size=12,color=MUTED,bold=True,margin=0)
-steps=[
-("01","Supplier-themed\nemail", "08:44"),
-("02","Review page +\nviewer ZIP","08:47–49"),
-("03","Hidden PowerShell\n+ persistence","08:50–54"),
-("04","Tender files\narchived","09:09–11"),
-("05","Encrypted upload\nattempts","09:13–34"),
+agenda_bottom=[
+    ("06","CONCLUSION","1:30","2C8065",5.05),
+    ("05","REFLECTION","2:30","7259A2",7.43),
+    ("04","RESPONSE","3:00","A74435",9.82),
 ]
-for i,(n,t,tm) in enumerate(steps):
-    x=0.62+i*2.48
-    rect(s,x,3.55,2.12,1.50,WHITE,radius=True,line=LINE)
-    pill(s,n,x+0.16,3.70,0.48,fill=PALE_BLUE,color=NAVY,size=9)
-    text(s,t,x+0.16,4.10,1.80,0.56,size=15,color=NAVY,bold=True,margin=0)
-    text(s,tm,x+0.16,4.75,1.80,0.18,size=10,color=TEAL,bold=True,margin=0)
-    if i<4:
-        text(s,"›",x+2.15,4.05,0.28,0.45,size=26,color=TEAL,bold=True,align=PP_ALIGN.CENTER,margin=0)
-rect(s,0.65,5.45,11.95,0.85,NAVY,radius=True)
-text(s,"Core question",0.90,5.66,1.55,0.25,size=13,color="7DE0D0",bold=True,margin=0)
-text(s,"Did the confidential tender archive leave the organisation — and how certain can we be?",2.45,5.62,9.75,0.35,size=18,color=WHITE,bold=True,margin=0)
-notes(s,"1:00","The case concerns St Mary’s Renewables, a UK renewable-energy consultancy, and workstation WS-LPATEL used by project manager Leena Patel. Security monitoring found recurring encrypted connections after a supplier-themed email. The investigation links that email to a review page, a viewer ZIP, hidden PowerShell, a scheduled task, collection of five confidential tender files, archive creation and outbound upload sessions. The central question is not simply whether traffic occurred. It is whether the evidence supports a defensible conclusion about the upload and its limits. The strongest conclusion is probable completion at the network or proxy layer, while remote possession of an identical archive remains unproven.")
+for row,items in enumerate([agenda_top,agenda_bottom]):
+    node_y=1.64 if row==0 else 4.71
+    title_y=2.25 if row==0 else 5.28
+    for n,title,duration,c,x in items:
+        circle(s,x+0.77,node_y,0.48,c)
+        txt(s,n,x+0.77,node_y+0.08,0.48,0.28,size=12,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+        txt(s,title,x,title_y,2.02,0.28,size=13.2,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
+        txt(s,duration,x,title_y+0.34,2.02,0.25,size=16,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
+txt(s,"TIMINGS FOLLOW THE ASSESSMENT BRIEF",0.82,6.45,4.9,0.24,size=11,color=INK,bold=True,margin=0)
+source(s,"Sections total 19:40; references and close use the final 0:20.",color=INK,x=0.82,y=7.12)
+attach_notes(s,2)
 
-# 4. Scope and objectives
-s=base_slide("01  Case overview","Investigation objectives & evidence scope",4,"Source: final portfolio, Task 2; evidence register EV-01 to EV-13.")
+# 3 — Case profile: large incident metrics and a clear attack-path ribbon.
+s = setup_slide(PETROL)
+page_num(s,3,color=GOLD)
+label(s,"01  /  Case overview",0.76,0.38,4.8,color=MINT)
+txt(s,"A workstation. Five files. One disputed outcome.",0.76,0.79,11.5,0.58,
+    size=32,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"48.65",0.72,1.83,5.0,1.32,size=76,color=GOLD,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"MB",4.55,2.50,1.5,0.55,size=29,color=MINT,bold=True,margin=0)
+txt(s,"wired TCP payload",0.83,3.20,4.6,0.30,size=19,color=MUTED,bold=True,margin=0)
+line(s,6.25,1.72,6.25,3.95,"55767A",1.2)
+txt(s,"17 SEP 2026",6.76,1.90,2.55,0.36,size=20,color=WHITE,bold=True,margin=0)
+txt(s,"WS-LPATEL",9.90,1.90,2.35,0.36,size=20,color=WHITE,bold=True,margin=0)
+txt(s,"INC-2026-441",6.76,2.43,2.55,0.30,size=15,color=MINT,margin=0)
+txt(s,"5 confidential files staged",9.90,2.43,2.65,0.42,size=17,color=GOLD,bold=True,margin=0)
+txt(s,"THE RECONSTRUCTED PATH",0.82,4.20,4.4,0.24,size=12,color=MINT,bold=True,margin=0)
+line(s,1.18,5.22,12.18,5.22,"718C8E",2.0)
+path=[
+    ("08:44","PHISH","Email lure",TEAL),
+    ("08:47","OPEN","Review page",BLUE_ACCENT),
+    ("08:50","EXECUTE","Hidden PowerShell",CORAL),
+    ("09:09","STAGE","Tender ZIP",GOLD),
+    ("09:13","TRANSFER","TLS upload",MINT),
+]
+for i,(tm,tag,desc,c) in enumerate(path):
+    x=0.88+i*2.60
+    circle(s,x+0.18,5.04,0.36,c)
+    txt(s,tm,x,4.55,1.75,0.25,size=14,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,tag,x-0.08,5.56,2.00,0.26,size=15,color=c,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,desc,x-0.18,5.94,2.20,0.36,size=14,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
+txt(s,"Question: probable completion at the proxy layer — but can we prove remote possession?",0.82,6.64,11.65,0.30,
+    size=17,color=WHITE,bold=True,margin=0)
+source(s,"Source: final portfolio Executive Summary / Task 2; all incident times shown in BST.",x=0.82,y=7.12)
+attach_notes(s,3)
+
+# 4 — Scope: four questions surround the evidence lens.
+s = setup_slide(BLUE)
+page_num(s,4,color=GOLD)
+label(s,"01  /  Scope and evidence",0.74,0.38,4.9,color=BLUE_ACCENT)
+txt(s,"Four questions framed the investigation",0.74,0.78,11.4,0.58,
+    size=32,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+circle(s,5.73,2.73,1.75,"E7B44E")
+txt(s,"EVIDENCE\nLENS",5.88,3.23,1.45,0.50,size=16,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
+# Connector rays distinguish this from a repeated card layout.
+for x1,y1,x2,y2,c in [
+    (4.38,2.50,5.92,3.08,TEAL),(8.97,2.50,7.28,3.08,BLUE_ACCENT),
+    (4.38,4.45,5.93,4.10,GOLD),(8.97,4.45,7.27,4.10,CORAL)
+]:
+    line(s,x1,y1,x2,y2,c,1.6)
 objectives=[
-("TRACE INITIAL ACCESS","Email identity, attachment, review URL and browser activity",TEAL),
-("TEST EXECUTION & PERSISTENCE","PowerShell, process records, scheduled task and file artefacts",CYAN),
-("RECONSTRUCT COLLECTION & TRANSFER","Five tender files, archive, beaconing and upload sessions",AMBER),
-("EVALUATE RESPONSE & INTEGRITY","Containment sequence, acquisition, hashes and custody",RED),
+    (0.82,1.80,"01","TRACE INITIAL ACCESS","Email identity, review URL, browser activity",TEAL),
+    (8.75,1.80,"02","TEST EXECUTION","PowerShell, process records, scheduled task",BLUE_ACCENT),
+    (0.82,4.05,"03","RECONSTRUCT TRANSFER","Five files, archive and upload sessions",GOLD),
+    (8.75,4.05,"04","EVALUATE RESPONSE","Containment, acquisition, hashes and custody",CORAL),
 ]
-for i,(t,b,c) in enumerate(objectives):
-    x=0.60+(i%2)*3.55
-    y=1.55+(i//2)*1.48
-    card(s,x,y,3.28,1.18,t,b,accent=c,title_size=14,body_size=14)
-rect(s,7.95,1.55,4.72,3.02,WHITE,radius=True,line=LINE)
-text(s,"EVIDENCE SOURCES",8.20,1.78,3.7,0.28,size=16,color=NAVY,bold=True,margin=0)
-source_items=["Phishing EML + mail headers","PCAPNG + network / proxy / DNS logs","Volatility 3 triage export + memory notes","Workstation image + Autopsy / Sleuth Kit","Incident log + Appendices D and E"]
-for i,v in enumerate(source_items):
-    bullet(s,v,8.22,2.22+i*0.43,4.15,size=14,h=0.36)
-rect(s,0.62,4.88,12.02,1.15,PALE_BLUE,radius=True)
-text(s,"SYSTEMS CORRELATED",0.86,5.07,2.0,0.25,size=11,color=NAVY,bold=True,margin=0)
-text(s,"MAIL-GW1  •  DNS-SRV1  •  PROXY-SVR1  •  FILES-SRV1  •  DLP01  •  EDR-SRV1  •  IDP01  •  FIREWALL-EDGE1",2.82,5.02,9.45,0.40,size=13,color=NAVY,bold=True,margin=0)
-text(s,"Host interfaces: wired 10.24.16.57  |  Wi-Fi 10.24.17.57",0.88,5.57,8.4,0.22,size=12,color=MUTED,margin=0)
-notes(s,"0:45","The investigation had four linked objectives: trace the initial access route, test execution and persistence, reconstruct collection and transfer, and evaluate response and evidence integrity. The source set spans email, packet capture, proxy and DNS records, memory triage and examiner notes, the workstation image, incident-response records, and the supplied timeline and analyst summary. The investigation also correlates multiple enterprise systems rather than relying on one alert. Both workstation interfaces matter: wired address 10.24.16.57 and Wi-Fi address 10.24.17.57. This becomes important when evaluating the first containment action.")
+for x,y,n,title,body,c in objectives:
+    txt(s,n,x,y,0.45,0.36,size=23,color=c,bold=True,margin=0)
+    txt(s,title,x+0.53,y,3.75,0.32,size=16,color=WHITE,bold=True,margin=0)
+    txt(s,body,x+0.53,y+0.48,3.65,0.60,size=16,color=MUTED,margin=0)
+line(s,0.82,6.13,12.42,6.13,"5D7187",0.9)
+txt(s,"SOURCES",0.84,6.33,1.15,0.26,size=12,color=GOLD,bold=True,margin=0)
+txt(s,"EML + mail headers  •  PCAPNG / DNS / proxy  •  Volatility triage  •  workstation image  •  IR logs",2.05,6.29,10.05,0.40,
+    size=15,color=WHITE,margin=0)
+txt(s,"Correlated systems: MAIL-GW1  /  DNS-SRV1  /  PROXY-SVR1  /  DLP01  /  EDR-SRV1  /  IDP01  /  FIREWALL-EDGE1",0.84,6.78,11.65,0.23,
+    size=11.5,color=MUTED,margin=0)
+source(s,"Host interfaces: wired 10.24.16.57 • Wi-Fi 10.24.17.57.",x=0.84,y=7.13)
+attach_notes(s,4)
 
-# 5. Forensic process
-s=base_slide("02  Forensic process & methodology","A repeatable forensic workflow",5,"Method aligned to NIST SP 800-86 [1] and recognised digital-evidence practice.")
+# 5 — Method: a connected evidence lifecycle, not six repeated tiles.
+s = setup_slide(FOREST)
+page_num(s,5,color=GOLD)
+label(s,"02  /  Forensic process",0.74,0.38,4.8,color=MINT)
+txt(s,"Six stages. One auditable evidence trail.",0.74,0.78,11.6,0.58,
+    size=32,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+# Serpentine lifecycle across two levels.
+line(s,1.25,2.36,11.98,2.36,"698A77",1.7)
+line(s,11.98,2.36,11.98,4.48,"698A77",1.7)
+line(s,11.98,4.48,1.25,4.48,"698A77",1.7)
 stages=[
-("01","IDENTIFY","Define host, incident,\nscope and evidence"),
-("02","PRESERVE","Protect originals;\nrecord custody"),
-("03","COLLECT","Acquire copies;\nrecord hashes"),
-("04","EXAMINE","Review email, network,\nmemory and disk"),
-("05","ANALYSE","Normalise time;\ncorrelate sources"),
-("06","REPORT","Separate facts,\ninference and confidence"),
+    ("01","IDENTIFY","Host • incident • scope",TEAL),
+    ("02","PRESERVE","Protect originals • log custody",BLUE_ACCENT),
+    ("03","COLLECT","Acquire copies • verify hashes",GOLD),
+    ("04","EXAMINE","Email • network • memory • disk",CORAL),
+    ("05","ANALYSE","Normalise time • correlate sources",LILAC),
+    ("06","REPORT","Facts • inference • confidence",MINT),
 ]
-for i,(n,t,b) in enumerate(stages):
-    x=0.52+i*2.13
-    rect(s,x,2.05,1.82,2.08,WHITE,radius=True,line=LINE)
-    pill(s,n,x+0.16,2.22,0.48,fill=MINT,color=TEAL,size=9)
-    text(s,t,x+0.16,2.77,1.5,0.28,size=13,color=NAVY,bold=True,margin=0)
-    text(s,b,x+0.16,3.18,1.5,0.68,size=12,color=MUTED,margin=0)
-    if i<5:
-        text(s,"→",x+1.82,2.78,0.28,0.38,size=18,color=TEAL,bold=True,align=PP_ALIGN.CENTER,margin=0)
-rect(s,0.72,4.72,11.88,1.12,NAVY,radius=True)
-text(s,"CONTROL THROUGHOUT",0.98,4.95,2.2,0.26,size=12,color="7DE0D0",bold=True,margin=0)
-text(s,"Document actions  •  preserve originals  •  verify copies  •  retain raw outputs  •  record timezones",3.10,4.91,9.0,0.35,size=16,color=WHITE,bold=True,margin=0)
-notes(s,"1:00","The process follows six stages. Identification defined the incident, workstation and sources. Preservation meant retaining the original archive and avoiding unnecessary changes. Collection used separate working copies and recorded hashes. Examination applied tools suited to each artefact type: email headers and MIME, packet and flow analysis, supplied memory triage records, and filesystem analysis. Analysis normalised timestamps and correlated independent sources. Reporting then separated direct observations from interpretations and stated confidence. The workflow is consistent with NIST SP 800-86, which integrates forensic techniques into incident response. The key point is that documentation and integrity controls apply throughout, not only at acquisition.")
+pos=[(0.90,2.10),(5.10,2.10),(9.80,2.10),(9.80,4.22),(5.10,4.22),(0.90,4.22)]
+for i,((n,t,b,c),(x,y)) in enumerate(zip(stages,pos)):
+    circle(s,x,y,0.52,c)
+    txt(s,n,x,y+0.09,0.52,0.28,size=13,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    tx=x+0.72
+    tw=2.10 if x>9.0 else 3.45
+    align=PP_ALIGN.LEFT
+    txt(s,t,tx,y-0.04,tw,0.30,size=18,color=WHITE,bold=True,align=align,margin=0)
+    txt(s,b,tx,y+0.45,tw,0.52,size=15.5,color=MUTED,align=align,margin=0)
+rect(s,0.82,6.14,11.66,0.70,"0D2B28",line_color="4B7770",line_width=0.7)
+txt(s,"CONTROL THROUGHOUT",1.02,6.34,2.30,0.23,size=13,color=MINT,bold=True,margin=0)
+txt(s,"Document actions  •  preserve originals  •  retain raw outputs  •  record timezones",3.55,6.30,8.55,0.31,
+    size=16,color=WHITE,bold=True,margin=0)
+source(s,"Method aligned to NIST SP 800-86 [1] and recognised digital-evidence practice.",x=0.84,y=7.13)
+attach_notes(s,5)
 
-# 6. Tools and frameworks
-s=base_slide("02  Forensic process & methodology","Tools chosen for the evidence type",6,"Tool versions and use are documented in the final portfolio, Appendix A.")
-tools=[
-("HASH","GNU coreutils 9.7\nHashMyFiles 2.52","Independent MD5 / SHA-256 checks",TEAL),
-("MAIL","Thunderbird 161.0","Offline EML, headers and MIME review",CYAN),
-("NETWORK","Wireshark / TShark 4.2.2","DNS, TLS sessions, beacon intervals and flows",AMBER),
-("MEMORY","Volatility 3 triage records","Process, command line, sockets, files and registry",RED),
-("DISK","Autopsy 4.23.1\nSleuth Kit 4.15.0","Case ingest, partition and filesystem artefacts",GREEN),
+# 6 — Tools mapped directly to evidence, with native HashMyFiles capture.
+s = setup_slide(PLUM)
+page_num(s,6,color=TEAL)
+label(s,"02  /  Tool selection",0.74,0.38,4.8,color=LILAC)
+txt(s,"Use the tool that answers the evidence question",0.74,0.78,11.7,0.58,
+    size=30,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"HashMyFiles_zoom.png",0.77,1.55,11.80,1.44,frame="E7E7E2")
+caption(s,"NATIVE HASHMYFILES CAPTURE  /  source and working-copy hashes",0.84,3.04,11.5)
+tool_rows=[
+    ("HASH","GNU coreutils 9.7  +  HashMyFiles 2.52","Independent MD5 / SHA-256 comparison",TEAL),
+    ("MAIL","Thunderbird 161.0","Offline EML, headers and MIME review",BLUE_ACCENT),
+    ("NETWORK","Wireshark / TShark 4.2.2","DNS, TLS sessions, beacon timing and flow",GOLD),
+    ("MEMORY","Volatility 3 triage export","Processes, command lines, sockets and files",CORAL),
+    ("DISK","Autopsy 4.23.1 / Sleuth Kit 4.15.0","Ingest, partition and filesystem artefacts",MINT),
 ]
-for i,(tag,name,desc,c) in enumerate(tools):
-    x=0.55+(i%3)*4.15
-    y=1.50+(i//3)*1.65
-    w=3.85 if i<3 else 3.85
-    rect(s,x,y,w,1.38,WHITE,radius=True,line=LINE)
-    pill(s,tag,x+0.16,y+0.16,1.08,fill=PALE_BLUE,color=NAVY,size=9)
-    text(s,name,x+0.16,y+0.55,w-0.32,0.34,size=15,color=NAVY,bold=True,margin=0)
-    text(s,desc,x+0.16,y+0.96,w-0.32,0.28,size=13,color=MUTED,margin=0)
-rect(s,0.58,5.08,8.15,0.82,NAVY,radius=True)
-text(s,"FRAMEWORKS",0.82,5.31,1.35,0.22,size=11,color="7DE0D0",bold=True,margin=0)
-text(s,"NIST SP 800-86  •  ACPO Good Practice Guide v5  •  NIST SP 800-61 Rev. 3",2.23,5.27,6.18,0.30,size=13,color=WHITE,bold=True,margin=0)
-add_image(s,"HashMyFiles_Task1_hash_verification.png",8.82,3.00,3.95,2.80,"Native HashMyFiles source / working-copy comparison")
-notes(s,"1:05","Tool selection was based on the evidence type. GNU coreutils and the native HashMyFiles application independently calculated hashes. Thunderbird opened the supplied EML offline, without connecting an external mailbox. Wireshark and TShark examined DNS, TLS session timing and upload flows. Volatility 3 findings were reviewed from the supplied triage export and examiner notes, including process, command-line, network, file-scan and registry artefacts. Autopsy created the native case and ingested the workstation image; Sleuth Kit independently checked partition and file entries. The methods are framed by NIST SP 800-86, ACPO digital-evidence principles and NIST SP 800-61 Revision 3 for incident response. The screenshot shows the actual HashMyFiles comparison.")
+for i,(tag,name,desc,c) in enumerate(tool_rows):
+    col=0 if i<3 else 1
+    row=i if i<3 else i-3
+    x=0.84+col*6.05
+    y=3.60+row*0.84
+    txt(s,tag,x,y,1.22,0.24,size=12,color=c,bold=True,margin=0)
+    txt(s,name,x+1.22,y-0.02,4.62,0.27,size=16,color=WHITE,bold=True,margin=0)
+    txt(s,desc,x+1.22,y+0.33,4.70,0.30,size=14.5,color=MUTED,margin=0)
+txt(s,"FRAMEWORKS",0.86,6.48,1.55,0.24,size=12,color=GOLD,bold=True,margin=0)
+txt(s,"NIST SP 800-86  •  ACPO Guide v5  •  NIST SP 800-61 Rev. 3",2.50,6.44,9.60,0.30,size=15,color=WHITE,bold=True,margin=0)
+source(s,"Tool versions and use are documented in the portfolio, Appendix B.",x=0.84,y=7.13)
+attach_notes(s,6)
 
-# 7. Integrity and chain of custody
-s=base_slide("02  Forensic process & methodology","Integrity: prove the working copy matches",7,"Source: results/05_archive_hashes.txt, results/06_evidence_register.csv and Figure 1.")
-metric(s,0.62,1.52,2.55,1.15,"14","Evidence register items",TEAL)
-metric(s,3.35,1.52,2.55,1.15,"MATCH","Source ↔ working copy",GREEN,value_size=24)
-metric(s,6.08,1.52,2.55,1.15,"SHA-256","Primary integrity check",CYAN,value_size=22)
-metric(s,8.81,1.52,2.55,1.15,"UTC + BST","Time normalisation",AMBER,value_size=21)
-rect(s,0.65,3.02,7.30,2.20,WHITE,radius=True,line=LINE)
-text(s,"TASK 1 SAMPLE — SHA-256",0.92,3.28,4.4,0.25,size=13,color=MUTED,bold=True,margin=0)
-text(s,"32fa2d8537d2a1479fc0d25c5a9d4bd2\n601d961a1750e76144e0296efab293d5",0.92,3.75,6.7,0.68,size=18,color=NAVY,bold=True,font="Consolas",margin=0)
-pill(s,"SOURCE HASH = WORKING-COPY HASH",0.92,4.64,3.65,fill=MINT,color=GREEN,size=9)
-add_image(s,"HashVerification_terminal_report.png",8.22,2.85,4.38,2.65,"GNU coreutils: independent MD5 and SHA-256 check")
-text(s,"Chain of custody: original retained • verified working copy • logged actions • signed amendment",0.82,5.48,11.7,0.22,size=12,color=MUTED,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"A hash proves equality at check time — it does not prove who created a file or whether it was altered before receipt.",0.82,5.82,11.7,0.32,size=13,color=RED,bold=True,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"0:55","The original assessment archive was retained unchanged and extracted into a separate working area. HashMyFiles and GNU coreutils independently calculated MD5 and SHA-256 for the sample and working copy; both pairs matched. The terminal screenshot shows the GNU comparison, while the preceding tool slide shows the native HashMyFiles GUI. The evidence register contains fourteen items and records source, size, hashes and examination. A hostname error was corrected by a signed, timestamped amendment while retaining the original entry. Network sources used UTC, while endpoint and incident logs used BST, so the timeline was normalised. A hash confirms equality at check time, but does not prove origin or pre-receipt integrity.")
+# 7 — Integrity: wide terminal evidence, oversized match verdict.
+s = setup_slide(SLATE)
+page_num(s,7,color=GOLD)
+label(s,"02  /  Integrity and custody",0.74,0.38,5.0,color=BLUE_ACCENT)
+txt(s,"Source and working copy: MATCH",0.74,0.78,10.8,0.58,
+    size=34,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"HashVerification_terminal_zoom.png",0.72,1.55,11.88,2.24,frame="EAE9E3")
+caption(s,"GNU COREUTILS  /  independent MD5 and SHA-256 verification",0.79,3.84,11.4)
+txt(s,"MATCH",0.78,4.32,3.20,0.75,size=45,color=GREEN,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"14",4.45,4.33,1.10,0.65,size=37,color=GOLD,bold=True,margin=0)
+txt(s,"registered evidence items",5.58,4.54,2.55,0.35,size=16,color=MUTED,margin=0)
+txt(s,"UTC  →  BST",8.62,4.40,3.10,0.48,size=24,color=BLUE_ACCENT,bold=True,margin=0)
+txt(s,"cross-source time normalisation",8.62,4.91,3.35,0.30,size=14.5,color=MUTED,margin=0)
+line(s,0.82,5.58,12.42,5.58,"607889",1.0)
+steps=[("ORIGINAL","retained"),("COPY","verified"),("ACTIONS","logged"),("AMENDMENT","signed")]
+for i,(a,b) in enumerate(steps):
+    x=0.84+i*3.02
+    txt(s,a,x,5.86,1.55,0.22,size=11.5,color=TEAL,bold=True,margin=0)
+    txt(s,b,x,6.20,2.40,0.28,size=17,color=WHITE,bold=True,margin=0)
+txt(s,"A matching hash proves equality at check time; it does not establish provenance or pre-receipt integrity.",0.84,6.68,11.5,0.26,
+    size=14,color=CORAL,bold=True,margin=0)
+source(s,"Sources: evidence register, results/05_archive_hashes.txt, GNU coreutils Task 1 record.",x=0.84,y=7.13)
+attach_notes(s,7)
 
-# 8. Timeline
-s=base_slide("03  Key findings & evidence correlation","One timeline, multiple independent sources",8,"All displayed times are BST (UTC+1); original UTC source times were retained.")
+# 8 — Timeline: ten events across a two-row time rail.
+s = setup_slide(CLAY)
+page_num(s,8,color=GOLD)
+label(s,"03  /  Cross-source chronology",0.72,0.38,5.2,color=GOLD)
+txt(s,"The incident moved faster than containment",0.72,0.80,11.8,0.56,
+    size=32,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
 events=[
-("08:44:58","Email delivered","EMAIL",CYAN),
-("08:47:52","Edge launched","BROWSER",CYAN),
-("08:50:18","Hidden PowerShell","MEMORY",RED),
-("08:54:11","TelemetrySync task","PERSIST",RED),
-("09:09:12","7z archive process","STAGING",AMBER),
-("09:13:17","Wired upload begins","NETWORK",AMBER),
-("09:20:05","DLP high alert","DLP",RED),
-("09:31:02","Wired port quarantined","RESPONSE",GREEN),
-("09:34:44","Wi-Fi attempt blocked","RESPONSE",GREEN),
-("09:47:30","All-adapter isolation","RESPONSE",GREEN),
+    ("08:44:58","Email delivered","EMAIL",TEAL),
+    ("08:47:52","Edge launched","BROWSER",BLUE_ACCENT),
+    ("08:50:18","Hidden PowerShell","MEMORY",CORAL),
+    ("08:54:11","TelemetrySync task","PERSIST",CORAL),
+    ("09:09:12","7z archive process","STAGING",GOLD),
+    ("09:13:17","Wired upload begins","NETWORK","B7443A"),
+    ("09:20:05","DLP alert only","DLP","B7443A"),
+    ("09:31:02","Wired quarantined","RESPONSE",GREEN),
+    ("09:34:44","Wi-Fi attempt blocked","RESPONSE",CORAL),
+    ("09:47:30","All-adapter isolation","RESPONSE",GREEN),
 ]
-# two-row timeline with five events each
 for row in range(2):
-    y=2.10+row*2.05
-    line(s,0.95,y+0.40,12.38,y+0.40,LINE,2)
+    yline=2.52+row*2.18
+    line(s,0.92,yline,12.42,yline,"C28E78",2.0)
     for col in range(5):
-        idx=row*5+col
-        tm,label,tag,c=events[idx]
-        x=0.72+col*2.47
-        dot=s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x+0.76), Inches(y+0.27), Inches(0.25), Inches(0.25))
-        dot.fill.solid(); dot.fill.fore_color.rgb=rgb(c); dot.line.fill.background()
-        text(s,tm,x,y-0.02,1.80,0.24,size=14,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-        text(s,label,x-0.08,y+0.70,1.98,0.42,size=13,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
-        pill(s,tag,x+0.35,y+1.23,1.10,fill=PALE_BLUE,color=NAVY,size=8)
-rect(s,0.80,6.28,11.75,0.48,NAVY,radius=True)
-text(s,"Key transition: wired-only isolation did not stop the Wi-Fi path.",1.00,6.38,11.3,0.22,size=14,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"0:48","This timeline is built from email, endpoint, DNS, network, DLP and incident-response sources. The email was delivered at 08:44:58 BST. Edge launched at 08:47:52. Hidden PowerShell appears at approximately 08:50:18 to 08:50:22, followed by the TelemetrySync task at 08:54:11. The archive process starts at 09:09:12 and the first large upload session begins at 09:13:17. DLP alerts at 09:20:05. The wired port is quarantined at 09:31:02, but Wi-Fi renews and a further attempt is blocked at 09:34:44. Full all-adapter containment is recorded at 09:47:30. This cross-source sequence is more reliable than any single log.")
+        tm,desc,tag,c=events[row*5+col]
+        x=0.82+col*2.46
+        circle(s,x+0.72,yline-0.17,0.34,c)
+        if row==0:
+            txt(s,tm,x,yline-0.68,1.95,0.27,size=15,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+            txt(s,desc,x-0.06,yline+0.34,2.10,0.52,size=16,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+            txt(s,tag,x+0.23,yline+0.94,1.20,0.21,size=10.5,color=MUTED,bold=True,align=PP_ALIGN.CENTER,margin=0)
+        else:
+            txt(s,tm,x,yline-0.70,1.95,0.27,size=15,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+            txt(s,desc,x-0.06,yline+0.35,2.10,0.54,size=16,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+            txt(s,tag,x+0.23,yline+0.98,1.20,0.21,size=10.5,color=MUTED,bold=True,align=PP_ALIGN.CENTER,margin=0)
+rect(s,0.88,6.47,11.72,0.42,"B98E52")
+txt(s,"KEY GAP   Wired-only quarantine left the Wi-Fi path active until DLP reset it.",1.08,6.56,11.3,0.25,
+    size=15,color=INK,bold=True,margin=0)
+source(s,"Times normalised to BST (UTC+1); source timezones retained.",color="E6D6C7",x=0.82,y=7.13)
+attach_notes(s,8)
 
-# 9. Email evidence
-s=base_slide("03  Key findings & evidence correlation","Initial access: the supplier-themed email",9,"Source: EML, Thunderbird message source and results/30_email_header_and_attachment_analysis.txt.")
-add_image(s,"Thunderbird_phishing_email_report.png",0.62,1.48,7.35,3.82,"Genuine Thunderbird view of the supplied EML")
-add_image(s,"Thunderbird_message_source_report.png",8.25,1.48,4.38,2.35,"Thunderbird Message Source: original headers")
-rect(s,8.25,3.98,4.38,1.32,WHITE,radius=True,line=LINE)
-text(s,"IDENTITY DOES NOT ALIGN",8.48,4.13,3.85,0.22,size=13,color=NAVY,bold=True,margin=0)
-bullet(s,"From: greengrid-energy.co.uk; Reply-To: greengrid-docs.example",8.48,4.45,3.90,size=10.5,h=0.34)
-bullet(s,"SPF / DKIM pass for docs domain; DMARC fails for visible From",8.48,4.82,3.90,size=10.5,dot=RED,h=0.36)
-rect(s,0.66,5.60,11.98,0.78,NAVY,radius=True)
-text(s,"08:47:46",0.92,5.79,1.25,0.25,size=17,color="7DE0D0",bold=True,margin=0)
-text(s,"HTML opened",2.12,5.80,1.65,0.22,size=13,color=WHITE,margin=0)
-text(s,"→",3.80,5.77,0.32,0.30,size=20,color=TEAL,bold=True,margin=0)
-text(s,"08:47:52",4.18,5.79,1.25,0.25,size=17,color="7DE0D0",bold=True,margin=0)
-text(s,"Edge launched",5.42,5.80,1.55,0.22,size=13,color=WHITE,margin=0)
-text(s,"→",7.04,5.77,0.32,0.30,size=20,color=TEAL,bold=True,margin=0)
-text(s,"08:49:11",7.43,5.79,1.25,0.25,size=17,color="7DE0D0",bold=True,margin=0)
-text(s,"Viewer ZIP downloaded",8.70,5.80,3.55,0.22,size=13,color=WHITE,margin=0)
-notes(s,"0:48","The email impersonated GreenGrid Procurement and asked the recipient to review a revised cable schedule. The main Thunderbird view shows the supplied EML; the adjacent Message Source capture exposes the original header fields. The visible From address used greengrid-energy.co.uk, but Return-Path, Reply-To and Message-ID used greengrid-docs.example. SPF and DKIM passed for the docs domain, while DMARC failed for the visible From domain. This is why SPF or DKIM passing does not authenticate the displayed sender. Endpoint and proxy records show the HTML opened, Edge launched, and a viewer ZIP downloaded within roughly two minutes. This supports phishing-led initial access, but does not prove credentials were entered.")
+# 9 — Email: a genuine message with forensic callouts.
+s = setup_slide(OLIVE)
+page_num(s,9,color=CORAL)
+label(s,"03  /  Initial access",0.74,0.38,4.4,color=GOLD)
+txt(s,"A familiar supplier name. An unfamiliar route.",0.74,0.78,11.8,0.55,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"Thunderbird_email_zoom.png",0.68,1.58,7.40,4.34,frame="E7E8E4")
+caption(s,"ORIGINAL THUNDERBIRD VIEW  /  supplied EML",0.76,5.96,7.15)
+image(s,"Thunderbird_message_source_zoom.png",8.45,1.58,4.20,2.25,frame="E7E8E4")
+caption(s,"MESSAGE SOURCE  /  original headers",8.48,3.86,4.1)
+# forensic annotation column
+line(s,8.55,4.38,12.45,4.38,CORAL,2.4)
+txt(s,"FROM",8.58,4.56,0.86,0.22,size=11,color=GOLD,bold=True,margin=0)
+txt(s,"greengrid-energy.co.uk",9.46,4.50,3.10,0.32,size=16,color=WHITE,bold=True,margin=0)
+txt(s,"REPLY-TO",8.58,4.98,0.95,0.22,size=11,color=GOLD,bold=True,margin=0)
+txt(s,"greengrid-docs.example",9.55,4.92,3.02,0.32,size=16,color=WHITE,bold=True,margin=0)
+txt(s,"SPF / DKIM passed for the docs domain;\nDMARC failed for the visible From domain.",8.58,5.47,3.88,0.66,
+    size=16,color=CORAL,bold=True,margin=0)
+txt(s,"08:47 HTML opened  →  08:47 Edge launched  →  08:49 viewer ZIP downloaded",0.78,6.50,11.8,0.34,
+    size=16,color=WHITE,bold=True,margin=0)
+source(s,"Source: supplied EML, Thunderbird message source and email-header analysis.",x=0.78,y=7.13)
+attach_notes(s,9)
 
-# 10. Execution and persistence
-s=base_slide("03  Key findings & evidence correlation","Execution & persistence: hidden PowerShell",10,"Source: supplied Volatility 3 triage export, memory notes and results/40_volatility3_analysis_summary.txt.")
-add_image(s,"Volatility3_memory_analysis_report.png",0.58,1.48,7.55,4.90,"Supplied Volatility 3 triage output reviewed and correlated")
-metric(s,8.42,1.52,1.86,1.18,"PID 6124","powershell.exe",RED,value_size=23)
-metric(s,10.48,1.52,1.86,1.18,"08:54","Task created",AMBER,value_size=23)
-rect(s,8.42,2.96,3.92,1.14,WHITE,radius=True,line=LINE)
-text(s,"HIDDEN / ENCODED EXECUTION",8.66,3.16,3.40,0.25,size=12,color=NAVY,bold=True,margin=0)
-text(s,"-WindowStyle Hidden\n-ExecutionPolicy Bypass\n-EncodedCommand",8.66,3.53,3.3,0.52,size=13,color=MUTED,font="Consolas",margin=0)
-rect(s,8.42,4.34,3.92,1.45,PALE_AMBER,radius=True)
-text(s,"PERSISTENCE",8.66,4.56,3.20,0.25,size=13,color="8C5B00",bold=True,margin=0)
-text(s,"TelemetrySync scheduled task\nEvery 15 minutes for 4 hours\nRuns sync.ps1 at user logon",8.66,4.94,3.25,0.62,size=12,color=INK,margin=0)
-text(s,"7z archive process: 09:09:12 BST  •  PID differs between sources; time and artefacts corroborate the event.",0.82,6.52,11.8,0.28,size=12,color=RED,bold=True,margin=0)
-notes(s,"0:48","The supplied Volatility 3 triage records show powershell.exe PID 6124 starting at about 08:50:18 to 08:50:22 BST. Its command line used no profile, hidden window style, execution-policy bypass and an encoded command. The recovered script fragment checks telemetry-sync.example, tests for the archive and sends it to vaultshare-files.example using HTTP PUT. The TelemetrySync scheduled task was created at 08:54:11, runs hidden PowerShell from sync.ps1, and repeats every fifteen minutes for four hours. The 7z process starts at 09:09:12. Its PID differs between the triage export and examiner notes, so the conclusion relies on command line, timestamp and corroborating archive and network evidence rather than PID alone.")
-
-# 11. Network beaconing
-s=base_slide("03  Key findings & evidence correlation","Network: regular encrypted beaconing",11,"Source: PCAPNG, results/18_beacon_intervals.txt and Wireshark Figure 4.")
-add_image(s,"Wireshark_C2_beacon_filter_report.png",0.58,1.52,7.55,4.72,"Wireshark display filter: ip.addr == 203.0.113.44")
-metric(s,8.48,1.58,1.78,1.20,"12","TLS sessions",TEAL,value_size=29)
-metric(s,10.48,1.58,1.78,1.20,"300.27s","Mean interval",CYAN,value_size=22)
-rect(s,8.48,3.03,3.78,1.12,WHITE,radius=True,line=LINE)
-text(s,"295–308 seconds",8.73,3.26,3.2,0.36,size=22,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Observed interval range",8.73,3.70,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-rect(s,8.48,4.43,3.78,1.18,PALE_BLUE,radius=True)
-text(s,"203.0.113.44",8.73,4.63,3.2,0.30,size=19,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"telemetry-sync.example  •  PID 6124",8.73,5.06,3.2,0.22,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Interpretation: high-confidence C2-like pattern. TLS application data is encrypted; commands are not visible.",0.82,6.50,11.9,0.30,size=14,color=RED,bold=True,margin=0)
-
-notes(s,"0:48","Wireshark and TShark identified twelve initial TLS sessions to 203.0.113.44, mapped by DNS to telemetry-sync.example. The mean interval is 300.27 seconds, ranging from 295 to 308 seconds. The first nine used wired networking and the final three used Wi-Fi. Supplied process and socket records associate the endpoint with PowerShell PID 6124. This supports high-confidence C2-like activity. TLS encryption and the 128-byte capture snap length prevent inspection of application commands.")
-
-# 12. Focused upload stream
-s=base_slide("03  Key findings & evidence correlation","Network: inspect the first wired upload stream",12,"Source: Wireshark TCP stream 8 and results/17_upload_flow_summary.csv.")
-add_image(s,"Wireshark_upload_stream_8_report.png",0.58,1.48,7.55,4.82,"Wireshark: tcp.stream eq 8, first wired upload")
-metric(s,8.48,1.62,1.78,1.20,"32.51 MB","TCP payload",AMBER,value_size=22)
-metric(s,10.48,1.62,1.78,1.20,"22,265","Payload packets",CYAN,value_size=22)
-rect(s,8.48,3.10,3.78,1.12,WHITE,radius=True,line=LINE)
-text(s,"225 seconds",8.73,3.34,3.2,0.34,size=22,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Observed stream duration",8.73,3.77,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-rect(s,8.48,4.52,3.78,1.18,PALE_AMBER,radius=True)
-text(s,"TLS APPLICATION DATA",8.73,4.73,3.2,0.24,size=13,color="8C5B00",bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Encrypted; content not readable",8.73,5.10,3.2,0.22,size=12,color=INK,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"0:21","This focused Wireshark view isolates TCP stream 8, the first wired upload. TShark records 32,505,856 payload bytes across 22,265 payload packets over about 225 seconds. Packet direction and metadata are visible; TLS application content remains encrypted.")
-
-# 13. TCP conversation summary
-s=base_slide("03  Key findings & evidence correlation","TShark: compare the three upload conversations",13,"Source: TShark 4.2.2 conversation table and results/17_upload_flow_summary.csv.")
-add_image(s,"TShark_tcp_conversations_report.png",0.58,1.48,7.55,4.82,"TShark: TCP conversation summary from the original PCAPNG")
-rect(s,8.48,1.62,3.78,1.12,PALE_BLUE,radius=True)
-text(s,"32.51 MB",8.73,1.82,3.2,0.32,size=22,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"First wired upload • stream 8",8.73,2.22,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-rect(s,8.48,2.98,3.78,1.12,PALE_BLUE,radius=True)
-text(s,"16.14 MB",8.73,3.18,3.2,0.32,size=22,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Resumed wired upload • stream 10",8.73,3.58,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-rect(s,8.48,4.34,3.78,1.12,PALE_RED,radius=True)
-text(s,"2.10 MB",8.73,4.54,3.2,0.32,size=22,color=RED,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Later Wi-Fi attempt • stream 16",8.73,4.94,3.2,0.20,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Conversation totals corroborate the packet-level flow summary.",0.82,6.35,11.7,0.26,size=13,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"0:21","The TShark conversation table independently shows three large connections to 192.0.2.145. The first two used the wired address and carried about 32.51 and 16.14 megabytes. The later Wi-Fi connection carried about 2.10 megabytes. These totals corroborate the flow analysis; they do not reveal encrypted file contents.")
-
-# 14. Disk and file artefacts
-s=base_slide("03  Key findings & evidence correlation","Disk: browser, archive and persistence artefacts",14,"Source: workstation image, Autopsy case summary and Sleuth Kit file listing / deleted-entry query.")
-add_image(s,"SleuthKit_file_listing_report.png",0.58,1.48,5.65,4.95,"Sleuth Kit: recursive filesystem listing")
-add_image(s,"SleuthKit_deleted_entries_report.png",6.42,1.48,2.92,2.15,"Sleuth Kit: deleted entries")
-add_image(s,"Autopsy_case_open_in_gui_report.png",9.52,1.48,3.02,2.15,"Autopsy 4.23.1: case and data source")
-rect(s,6.42,3.85,6.12,1.75,WHITE,radius=True,line=LINE)
-text(s,"FILESYSTEM FINDINGS",6.68,4.05,5.55,0.24,size=14,color=NAVY,bold=True,margin=0)
-bullet(s,"Cached review HTML and viewer ZIP",6.68,4.42,5.45,size=12.5,h=0.30)
-bullet(s,"Archive artefact and TelemetrySync task",6.68,4.80,5.45,size=12.5,h=0.30)
-bullet(s,"Deleted _YNC.PS1 is an inert training marker",6.68,5.18,5.45,size=12.5,h=0.30)
-rect(s,6.42,5.78,6.12,0.52,PALE_AMBER,radius=True)
-text(s,"Autopsy ingest completed; Data Source Integrity SHA-256 matched the manifest.",6.62,5.90,5.72,0.24,size=10.5,color="805700",bold=True,margin=0)
-
-notes(s,"0:48","The workstation image was imported into a native Autopsy case. The case view shows the registered data source; the case summary records successful completion of ingest job zero and a Data Source Integrity SHA-256 matching the supplied manifest. Sleuth Kit independently confirmed the partition and FAT16 filesystem. Its recursive listing shows the cached review HTML, viewer ZIP, archive artefact, deleted script entry and TelemetrySync task. The deleted script entry is an inert synthetic training marker with a different hash; it is not the malicious script.")
-
-# 15. Autopsy file-type results
-s=base_slide("03  Key findings & evidence correlation","Autopsy: inspect file types by extension",15,"Source: genuine Autopsy 4.23.1 GUI capture after opening File Views > File Types > By Extension.")
-add_image(s,"Autopsy_file_types_view_report.png",0.58,1.48,7.55,4.82,"Autopsy: populated File Types > By Extension result view")
-rect(s,8.48,1.62,3.78,1.12,WHITE,radius=True,line=LINE)
-text(s,"INGEST OUTPUT",8.73,1.84,3.2,0.25,size=14,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"File-type index grouped by extension",8.73,2.20,3.2,0.25,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-bullet(s,"Used to locate candidate HTML and ZIP artefacts",8.48,3.10,3.75,size=12,h=0.54)
-bullet(s,"Cross-checked with Sleuth Kit paths and names",8.48,3.90,3.75,size=12,h=0.54)
-bullet(s,"File type alone does not establish maliciousness",8.48,4.70,3.75,size=12,dot=AMBER,h=0.60)
-notes(s,"0:21","This is the populated Autopsy File Types view after opening By Extension. It groups ingested files by extension and helps locate candidate HTML and ZIP artefacts. The candidate paths and names were checked against the independent Sleuth Kit listing; an extension alone does not establish maliciousness.")
-
-# 16. Autopsy deleted-file results
-s=base_slide("03  Key findings & evidence correlation","Autopsy: inspect the deleted-file results",16,"Source: genuine Autopsy 4.23.1 GUI capture after selecting Deleted Files > File System (2).")
-add_image(s,"Autopsy_deleted_files_view_report.png",0.58,1.48,7.55,4.82,"Autopsy: populated Deleted Files > File System (2) result view")
-rect(s,8.48,1.62,3.78,1.12,PALE_BLUE,radius=True)
-text(s,"CROSS-CHECK",8.73,1.84,3.2,0.25,size=14,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-text(s,"Autopsy results compared with fls -d",8.73,2.20,3.2,0.25,size=11,color=MUTED,align=PP_ALIGN.CENTER,margin=0)
-bullet(s,"Deleted script marker: _YNC.PS1",8.48,3.10,3.75,size=12,h=0.42)
-bullet(s,"TelemetrySync task entry also appears",8.48,3.80,3.75,size=12,h=0.42)
-bullet(s,"Recovered content identifies the script marker as inert",8.48,4.50,3.75,size=12,dot=AMBER,h=0.60)
-notes(s,"0:21","The Deleted Files > File System (2) view shows the two deleted filesystem entries in Autopsy. The listing is cross-checked against Sleuth Kit's independent fls deleted-entry output. The _YNC.PS1 item is a synthetic inert training marker according to its recovered content and hash, not the malicious PowerShell script.")
-
-# 17. Exfiltration
-s=base_slide("03  Key findings & evidence correlation","Exfiltration: probable completion, not proof of possession",17,"Source: upload flow summary, DLP / proxy logs, EDR archive record and Wireshark Figure 5.")
-text(s,"WIRED UPLOAD FLOWS TO 192.0.2.145",0.72,1.48,5.8,0.26,size=13,color=NAVY,bold=True,margin=0)
-bars=[
-    ("VS-7781  •  09:13–09:17",32.51,TEAL),
-    ("VS-7782  •  09:17–09:19",16.14,CYAN),
-    ("Wi-Fi  •  09:34–09:34",2.10,RED),
+# 10 — Memory: connect process, command, task and destination.
+s = setup_slide(INDIGO)
+page_num(s,10,color=CORAL)
+label(s,"03  /  Execution and persistence",0.74,0.38,5.4,color=BLUE_ACCENT)
+txt(s,"Hidden PowerShell created a recurring route",0.74,0.78,11.8,0.55,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"Volatility3_memory_zoom.png",0.67,1.55,7.38,4.77,frame="E6E7E4")
+caption(s,"SUPPLIED VOLATILITY 3 TRIAGE  /  process, network, file and registry records",0.73,6.36,7.20)
+txt(s,"PID 6124",8.48,1.64,3.72,0.64,size=37,color=CORAL,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"powershell.exe  •  08:50 BST",8.51,2.31,3.85,0.30,size=16,color=MUTED,bold=True,margin=0)
+line(s,8.64,2.83,8.64,5.76,"7890A0",1.7)
+process=[
+    ("COMMAND","Hidden  •  ExecutionPolicy Bypass  •  EncodedCommand",CORAL),
+    ("PERSISTENCE","TelemetrySync scheduled task  •  15-minute repeat",GOLD),
+    ("DESTINATION","telemetry-sync.example  →  vaultshare-files.example",TEAL),
 ]
-for i,(lab,val,c) in enumerate(bars):
-    y=2.05+i*0.86
-    text(s,lab,0.78,y,2.55,0.26,size=11.5,color=INK,bold=True,margin=0)
-    rect(s,3.42,y+0.02,2.65,0.26,GREY,radius=True)
-    rect(s,3.42,y+0.02,2.65*(val/35),0.26,c,radius=True)
-    text(s,f"{val:.2f} MB",6.12,y-0.01,1.05,0.30,size=14,color=c,bold=True,margin=0)
-text(s,"48.65 MB total wired TCP payload",0.82,4.66,6.70,0.25,size=14,color=AMBER,bold=True,margin=0)
-add_image(s,"Wireshark_upload_endpoint_filter_report.png",7.72,1.48,4.82,3.18,"Wireshark: upload endpoint control packets")
-rect(s,0.78,5.12,5.70,0.90,PALE_BLUE,radius=True)
-text(s,"WHY COMPLETION IS PROBABLE",1.02,5.30,5.15,0.22,size=12,color=NAVY,bold=True,margin=0)
-text(s,"Resume marker + FIN + proxy HTTP 200",1.02,5.64,5.15,0.22,size=13,color=INK,bold=True,margin=0)
-rect(s,6.78,5.12,5.74,0.90,PALE_RED,radius=True)
-text(s,"WHAT IS NOT PROVEN",7.02,5.30,5.12,0.22,size=12,color=RED,bold=True,margin=0)
-text(s,"Remote retention of an identical archive",7.02,5.64,5.12,0.22,size=13,color=INK,bold=True,margin=0)
-text(s,"EDR archive: 48.37 MB  •  277,744-byte difference may reflect transport overhead / retries.",0.82,6.42,11.7,0.25,size=11,color=MUTED,margin=0)
-notes(s,"0:48","The upload destination was vaultshare-files.example at 192.0.2.145. Wireshark identifies the TCP control packets, while TLS payloads remain encrypted. Two wired sessions carried 32,505,856 and 16,143,832 payload bytes. The first reset. The second resumed, ended with FIN and had proxy HTTP 200. This supports probable completion at the network/proxy layer. The EDR archive record differs by 277,744 bytes. A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it. Without a remote receipt or matching hash, remote possession is unconfirmed.")
+for i,(head,body,c) in enumerate(process):
+    y=2.93+i*0.92
+    circle(s,8.47,y+0.03,0.32,c)
+    txt(s,head,8.98,y,3.30,0.22,size=11.5,color=c,bold=True,margin=0)
+    txt(s,body,8.98,y+0.31,3.45,0.45,size=15,color=WHITE,bold=True,margin=0)
+txt(s,"7z archive begins 09:09 BST. Conflicting process IDs are weighed against command, time and corroborating artefacts.",8.48,5.97,3.90,0.74,
+    size=14.5,color=GOLD,bold=True,margin=0)
+source(s,"Source: supplied Volatility 3 triage export and results/40_volatility3_analysis_summary.txt.",x=0.74,y=7.13)
+attach_notes(s,10)
 
-# 18. Evidence correlation
-s=base_slide("03  Key findings & evidence correlation","The conclusion is built across evidence sources",18,"Source: final portfolio Task 3; Appendix D chronology; Appendix E IOC validation.")
-rows=[
-("EMAIL","From / Reply-To mismatch • DMARC fail • review link",CYAN),
-("MEMORY","Hidden PowerShell • PID 6124 • TelemetrySync task",RED),
-("NETWORK","12 regular TLS sessions • 2 wired uploads • Wi-Fi retry",AMBER),
-("DISK","Cached HTML • viewer ZIP • archive / task entries",GREEN),
-("IR LOGS","DLP alert • wired-only quarantine • later full isolation",TEAL),
+# 11 — Beaconing: interval plot and genuine packet evidence.
+s = setup_slide(TEAL_DARK)
+page_num(s,11,color=TEAL)
+label(s,"03  /  Network behaviour",0.74,0.38,4.8,color=MINT)
+txt(s,"A five-minute rhythm across two interfaces",0.74,0.78,11.5,0.55,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"300.27",0.74,1.62,4.0,0.90,size=53,color=TEAL,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"seconds mean interval",0.82,2.53,3.7,0.30,size=18,color=MUTED,bold=True,margin=0)
+# Custom interval pulse plot.
+line(s,0.90,4.16,7.05,4.16,"587B87",1.2)
+intervals=[-0.05,0.02,-0.02,0.08,0.00,-0.08,0.05,-0.01,0.09,-0.04,0.03,-0.06]
+for i,delta in enumerate(intervals):
+    x=1.05+i*0.49
+    y=3.16+delta
+    line(s,x,4.15,x,y,TEAL,2.4)
+    circle(s,x-0.055,y-0.055,0.11,TEAL)
+txt(s,"12 TLS sessions",0.84,4.53,2.55,0.34,size=18,color=WHITE,bold=True,margin=0)
+txt(s,"295–308 seconds",3.64,4.53,2.90,0.34,size=18,color=GOLD,bold=True,margin=0)
+txt(s,"203.0.113.44",0.84,5.08,2.8,0.32,size=17,color=BLUE_ACCENT,bold=True,margin=0)
+txt(s,"DNS: telemetry-sync.example  •  PowerShell PID 6124",0.84,5.52,5.95,0.42,size=15,color=MUTED,margin=0)
+image(s,"Wireshark_C2_beacon_zoom.png",7.42,1.73,5.12,2.55,frame="E6E7E4")
+caption(s,"WIRESHARK PACKET-LIST CROP",7.50,4.33,4.9)
+rect(s,7.52,4.80,4.98,1.10,"0B2C33",line_color="2A6F73",line_width=0.8)
+txt(s,"HIGH-CONFIDENCE C2-LIKE PATTERN",7.76,5.02,4.45,0.27,size=14,color=MINT,bold=True,margin=0)
+txt(s,"TLS hides application commands.",7.76,5.42,4.45,0.28,size=16,color=WHITE,margin=0)
+source(s,"Source: PCAPNG and results/18_beacon_intervals.txt.",x=0.84,y=7.13)
+attach_notes(s,11)
+
+# 12 — Upload stream: one flow, three visible measurements.
+s = setup_slide(BLUE)
+page_num(s,12,color=GOLD)
+label(s,"03  /  First wired upload",0.74,0.38,5.0,color=BLUE_ACCENT)
+txt(s,"22,265 packets carried 32.51 MB",0.74,0.78,11.6,0.56,
+    size=33,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"Wireshark_upload_stream_8_zoom.png",0.65,1.55,12.02,3.30,frame="E7E8E4")
+caption(s,"WIRESHARK  /  TCP stream 8 from the original PCAPNG",0.73,4.90,11.6)
+metrics=[
+    ("32.51 MB","TCP payload",GOLD),
+    ("22,265","payload packets",BLUE_ACCENT),
+    ("225 s","observed duration",TEAL),
+    ("TLS","application remains encrypted",CORAL),
 ]
-for i,(lab,detail,c) in enumerate(rows):
-    y=1.52+i*0.76
-    rect(s,0.72,y,2.10,0.55,c,radius=True)
-    text(s,lab,0.86,y+0.12,1.82,0.25,size=12,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
-    rect(s,3.05,y,9.40,0.55,WHITE,radius=True,line=LINE)
-    text(s,detail,3.30,y+0.12,8.85,0.26,size=15,color=NAVY,bold=True,margin=0)
-rect(s,0.80,5.55,5.70,0.80,MINT,radius=True)
-text(s,"OBSERVED FACTS",1.05,5.73,1.85,0.23,size=12,color=GREEN,bold=True,margin=0)
-text(s,"Headers • timestamps • byte counts • file entries",2.75,5.72,3.50,0.25,size=12,color=INK,margin=0)
-rect(s,6.80,5.55,5.65,0.80,PALE_AMBER,radius=True)
-text(s,"ANALYST INTERPRETATION",7.05,5.73,2.20,0.23,size=11,color="8C5B00",bold=True,margin=0)
-text(s,"Phishing-led compromise • C2-like • probable upload",9.22,5.68,3.00,0.36,size=11,color=INK,margin=0)
-notes(s,"0:48","The reconstruction is strongest because independent sources converge. Email headers and attachment details identify the initial lure. Memory triage links hidden PowerShell to the suspicious endpoints and persistence task. Network records show regular TLS sessions and large upload flows. Disk records contain the cached HTML, viewer ZIP, archive and task entries. Incident logs show the timing and limits of containment. Direct observations include headers, timestamps, byte counts, process records and file entries. The interpretation is that these events form a phishing-led compromise with C2-like traffic and a probable upload. The conclusion is stronger than any single artefact, but it remains qualified where encrypted payloads and missing remote confirmation prevent certainty.")
+for i,(val,lab,c) in enumerate(metrics):
+    x=0.78+i*3.02
+    txt(s,val,x,5.42,2.66,0.48,size=27,color=c,bold=True,margin=0)
+    txt(s,lab,x,5.99,2.70,0.38,size=15,color=MUTED,margin=0)
+    if i<3:
+        line(s,x+2.74,5.45,x+2.74,6.47,"58718B",0.8)
+txt(s,"Packet metadata is visible; TLS application content is not.",0.82,6.62,11.2,0.28,size=16,color=WHITE,bold=True,margin=0)
+source(s,"Source: Wireshark TCP stream 8 and results/17_upload_flow_summary.csv.",x=0.82,y=7.13)
+attach_notes(s,12)
 
-# 19. Incident response
-s=base_slide("04  Incident response & recommendations","Response: containment worked in stages",19,"Source: Task4 incident log and final portfolio Task 4; times shown in BST.")
-# timeline left
-rect(s,0.62,1.50,7.15,4.90,WHITE,radius=True,line=LINE)
-text(s,"RESPONSE SEQUENCE",0.90,1.75,3.0,0.26,size=14,color=NAVY,bold=True,margin=0)
-response=[
-("09:20","DLP alert — alert only",RED),
-("09:31","Wired port quarantined",AMBER),
-("09:32–34","Wi-Fi renewed; 2 MiB attempt blocked",RED),
-("09:38–40","PowerShell terminated; task deleted",AMBER),
-("09:47","All-adapter EDR containment",GREEN),
-("10:02–06","Memory acquired and hash-verified",TEAL),
-("10:28–11:41","E01 imaging with write blocker; verified",TEAL),
+# 13 — TShark: compare flows with proportional bars.
+s = setup_slide(PURPLE)
+page_num(s,13,color=GOLD)
+label(s,"03  /  Transfer comparison",0.74,0.38,5.0,color=LILAC)
+txt(s,"Three conversations. A clear size gradient.",0.74,0.78,11.8,0.56,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"TShark_tcp_conversations_zoom.png",0.65,1.62,6.05,4.58,frame="E6E7E4")
+caption(s,"TSHARK CONVERSATION TABLE",0.74,6.24,5.9)
+flow_rows=[
+    ("VS-7781  •  WIRED","32.51 MB",32.51,GOLD),
+    ("VS-7782  •  RESUME","16.14 MB",16.14,BLUE_ACCENT),
+    ("WI-FI RETRY","2.10 MB",2.10,CORAL),
 ]
-for i,(tm,desc,c) in enumerate(response):
-    y=2.20+i*0.55
-    pill(s,tm,0.92,y,1.18,fill=PALE_BLUE,color=NAVY,size=9)
-    text(s,desc,2.30,y+0.02,5.05,0.27,size=14,color=INK,bold=(i in [2,3,4]),margin=0)
-    if i<6: line(s,1.50,y+0.34,1.50,y+0.55,LINE,1.2)
-rect(s,8.05,1.50,4.55,2.20,MINT,radius=True)
-text(s,"WHAT WORKED",8.34,1.77,3.8,0.27,size=15,color=GREEN,bold=True,margin=0)
-bullet(s,"Sessions revoked and password reset",8.34,2.25,3.85,size=13,dot=GREEN,h=0.38)
-bullet(s,"All-adapter containment applied",8.34,2.76,3.85,size=13,dot=GREEN,h=0.38)
-bullet(s,"Write-blocked image later verified",8.34,3.23,3.85,size=13,dot=GREEN,h=0.34)
-rect(s,8.05,3.94,4.55,2.44,PALE_RED,radius=True)
-text(s,"WHAT WEAKENED EVIDENCE",8.34,4.20,3.95,0.27,size=14,color=RED,bold=True,margin=0)
-bullet(s,"DLP alert did not block first upload",8.34,4.67,3.85,size=13,dot=RED,h=0.38)
-bullet(s,"Wired-only isolation left Wi-Fi active",8.34,5.16,3.85,size=13,dot=RED,h=0.38)
-bullet(s,"Process / task removed before memory capture",8.34,5.66,3.85,size=13,dot=RED,h=0.42)
-notes(s,"1:30","DLP raised a high-severity alert at 09:20, but it was alert-only and the wired upload had already started. At 09:31 the wired port was quarantined, but Wi-Fi renewed its lease and a further two-megabyte attempt continued until DLP reset it. This shows why isolation must cover every interface. EDR then terminated PowerShell and deleted the scheduled task before memory acquisition, reducing volatile and persistence evidence. Later actions were stronger: sessions were revoked, the password reset, and all-adapter EDR containment applied. Memory was acquired and hash-verified, followed by E01 imaging through a hardware write blocker with verification passed. The response was effective eventually, but earlier preservation and complete isolation would have improved the evidence.")
+for i,(name,val,num,c) in enumerate(flow_rows):
+    y=2.03+i*1.28
+    txt(s,name,7.10,y,4.95,0.26,size=13,color=c,bold=True,margin=0)
+    txt(s,val,7.10,y+0.33,2.0,0.42,size=25,color=WHITE,bold=True,margin=0)
+    rect(s,7.10,y+0.83,5.10*(num/32.51),0.15,c)
+txt(s,"The first two flows used wired networking; the later attempt used Wi-Fi.",7.08,6.03,5.25,0.55,
+    size=16,color=MUTED,bold=True,margin=0)
+source(s,"Source: TShark 4.2.2 TCP conversation table and upload-flow summary.",x=0.82,y=7.13)
+attach_notes(s,13)
 
-# 20. Recommendations
-s=base_slide("04  Incident response & recommendations","Prioritised improvements for St Mary’s",20,"Recommendations are derived from the incident findings and NIST SP 800-61 Rev. 3 [2].")
-recs=[
-("P1  PREVENT EXFILTRATION","Block or hold confidential archive uploads to unapproved services.\nRetain proxy receipts and DLP decision logs.",RED),
-("P1  ISOLATE COMPLETELY","Check wired, Wi-Fi, VPN and secondary interfaces.\nVerify containment from network telemetry.",AMBER),
-("P1  PRESERVE BEFORE CLEAN-UP","Where safe, capture memory and export EDR data first.\nRetain scripts, task XML and hashes before remediation.",TEAL),
-("P2  REDUCE INITIAL ACCESS","Enforce DMARC alignment; quarantine lookalike domains and risky HTML / ZIP attachments.",CYAN),
-("P2  HARDEN EXECUTION & IDENTITY","Restrict encoded PowerShell; enable Script Block Logging, Module Logging and AMSI. Enforce phishing-resistant MFA.",GREEN),
-("P3  IMPROVE READINESS","Synchronise clocks; rehearse multi-interface isolation; document emergency-rule approval and rollback.",NAVY2),
+# 14 — Disk: actual listing and a readable path tree.
+s = setup_slide(MOSS)
+page_num(s,14,color=GOLD)
+label(s,"03  /  Disk artefacts",0.74,0.38,4.2,color=MINT)
+txt(s,"The archive and task persist in the filesystem",0.74,0.78,11.7,0.56,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"SleuthKit_file_listing_zoom.png",0.66,1.60,5.25,4.68,frame="E5E8E2")
+caption(s,"GENUINE SLEUTH KIT OUTPUT",0.72,6.32,5.1)
+txt(s,"PATHS OF INTEREST",6.35,1.68,3.4,0.24,size=12,color=GOLD,bold=True,margin=0)
+# Hand-built directory tree emphasizes location without pretending to be a screenshot.
+line(s,6.58,2.26,6.58,5.65,"698A77",1.6)
+tree=[
+    ("Downloads","Tender_Clarification_Viewer.zip",BLUE_ACCENT),
+    ("AppData / Local / Temp","SMR_Tender_2026-09-17.zip",GOLD),
+    ("AppData / Roaming","_YNC.PS1  •  inert training marker",CORAL),
+    ("Windows / Tasks","TelemetrySync scheduled task",TEAL),
 ]
-for i,(title,body,c) in enumerate(recs):
-    x=0.62+(i%2)*6.08
-    y=1.52+(i//2)*1.53
-    card(s,x,y,5.72,1.28,title,body,accent=c,title_size=14,body_size=13)
-notes(s,"1:30","The recommendations follow directly from the response gaps. First, confidential archive uploads to unapproved destinations should be blocked or held for approval rather than merely alerted, with proxy receipts retained. Second, containment must verify wired, Wi-Fi, VPN and other interfaces before the endpoint is declared isolated. Third, where safe, volatile evidence and EDR records should be preserved before automated remediation removes processes, scripts or scheduled tasks. For prevention, enforce DMARC alignment and quarantine lookalike review domains and risky HTML or archive attachments. Restrict hidden or encoded PowerShell and enable Script Block Logging, Module Logging and AMSI. Enforce phishing-resistant MFA and session revocation. Finally, synchronise clocks and rehearse the response sequence, including approval and rollback for emergency blocking rules.")
+for i,(root,name,c) in enumerate(tree):
+    y=2.12+i*0.91
+    circle(s,6.44,y+0.09,0.27,c)
+    line(s,6.58,y+0.23,7.05,y+0.23,c,1.2)
+    txt(s,root,7.18,y,4.85,0.22,size=12,color=c,bold=True,margin=0)
+    txt(s,name,7.18,y+0.30,5.03,0.33,size=16,color=WHITE,bold=True,margin=0)
+rect(s,6.42,6.06,6.06,0.50,"102E2C",line_color="437367",line_width=0.7)
+txt(s,"Ingest complete  •  source SHA-256 matched manifest",6.62,6.18,5.62,0.25,size=14,color=MINT,bold=True,margin=0)
+source(s,"Source: workstation image, Autopsy case summary and Sleuth Kit file listing.",x=0.82,y=7.13)
+attach_notes(s,14)
 
-# 17. Ethical / legal reflection
-s=base_slide("05  Ethical, legal & professional reflection","Professional judgement: accuracy over certainty",21,"Source: final portfolio Task 5; UK GDPR Article 5 [4]; Data Protection Act 2018 [5].")
-cards=[
-("CONFIDENTIALITY & PROPORTIONALITY","Collect only evidence relevant to the approved incident purpose. Restrict access, protect tender material and apply retention limits.",CYAN),
-("INTEGRITY & ADMISSIBILITY","Preserve originals, verify copies, log actions and retain signed amendments. A hash supports integrity; it does not prove provenance.",TEAL),
-("FALSE-POSITIVE CONTROL","OneDrive and Teams were treated as known-good. LAB-ENG07 was an approved test service. WmiPrvSE RWX was linked to a signed EDR plugin.",AMBER),
-("UNCERTAINTY & ALTERNATIVES","TLS content is encrypted; proxy HTTP 200 is not a remote file hash. PID / timestamp conflicts and pre-capture remediation limit certainty.",RED),
+# 15 — Autopsy file types: archive results as the visual evidence.
+s = setup_slide(WARM)
+page_num(s,15,color=INK)
+label(s,"03  /  Autopsy result",0.72,0.38,4.2,color=INK)
+txt(s,"Two ZIP files indexed as archives",0.72,0.78,11.8,0.56,
+    size=33,color=INK,bold=True,font=FONT_HEAD,margin=0)
+image(s,"Autopsy_file_types_zoom.png",0.70,1.55,11.95,2.05,frame="ECEAE2")
+caption(s,"GENUINE AUTOPSY 4.23.1  /  File Views → File Types → By Extension → Archives",0.78,3.66,11.6,color=DARK_MUTED)
+for x,filename,desc in [
+    (0.84,"Tender_Clarification_Viewer.zip","downloaded viewer archive"),
+    (6.82,"SMR_Tender_2026-09-17.zip","tender archive artefact"),
+]:
+    line(s,x,4.36,x+5.28,4.36,"907746",1.0)
+    txt(s,"ZIP",x,4.63,0.85,0.40,size=23,color="926519",bold=True,margin=0)
+    txt(s,filename,x+1.02,4.60,4.35,0.48,size=17,color=INK,bold=True,font=MONO,margin=0)
+    txt(s,desc,x+1.02,5.24,4.30,0.30,size=15,color=DARK_MUTED,margin=0)
+txt(s,"Extension classification confirms type, not maliciousness.",0.86,6.26,11.2,0.36,
+    size=19,color=INK,bold=True,margin=0)
+source(s,"Sleuth Kit independently lists both files.",color=DARK_MUTED,x=0.86,y=7.13)
+attach_notes(s,15)
+
+# 16 — Autopsy deleted-file view: distinguish record from interpretation.
+s = setup_slide(STEEL)
+page_num(s,16,color=CORAL)
+label(s,"03  /  Deleted-file results",0.74,0.38,4.8,color=BLUE_ACCENT)
+txt(s,"Two entries. Different evidential meaning.",0.74,0.78,11.6,0.56,
+    size=32,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"Autopsy_deleted_files_zoom.png",0.70,1.54,11.95,2.08,frame="E7E8E4")
+caption(s,"GENUINE AUTOPSY 4.23.1  /  Deleted Files → File System",0.78,3.69,11.6)
+line(s,6.63,4.20,6.63,6.44,"62778A",1.0)
+txt(s,"_YNC.PS1",0.88,4.35,5.15,0.48,size=24,color=CORAL,bold=True,font=MONO,margin=0)
+txt(s,"352 bytes  •  inert training marker",0.90,4.94,5.3,0.30,size=16,color=WHITE,bold=True,margin=0)
+txt(s,"RECOVERED CONTENT DOES NOT MATCH THE MALICIOUS SCRIPT",0.90,5.42,5.3,0.60,size=13,color=MUTED,bold=True,margin=0)
+txt(s,"TelemetrySync",7.03,4.35,5.15,0.48,size=24,color=GOLD,bold=True,margin=0)
+txt(s,"427 bytes  •  scheduled-task entry",7.05,4.94,5.2,0.30,size=16,color=WHITE,bold=True,margin=0)
+txt(s,"CROSS-CHECKED WITH SLEUTH KIT fls -d",7.05,5.42,5.25,0.40,size=13,color=MUTED,bold=True,margin=0)
+rect(s,0.90,6.23,11.48,0.44,"202F3D")
+txt(s,"Interpret entries in context; a deleted-file label alone does not identify malicious content.",1.08,6.33,11.05,0.24,
+    size=15,color=WHITE,bold=True,margin=0)
+source(s,"Source: genuine Autopsy capture and Sleuth Kit deleted-entry output.",x=0.90,y=7.13)
+attach_notes(s,16)
+
+# 17 — Exfiltration: show transfer volume and the evidential limit separately.
+s = setup_slide(WINE)
+page_num(s,17,color=GOLD)
+label(s,"03  /  Exfiltration assessment",0.74,0.38,5.2,color=CORAL)
+txt(s,"Probable completion. Remote possession unknown.",0.74,0.78,11.7,0.56,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+image(s,"Wireshark_upload_endpoint_zoom.png",0.70,1.52,7.12,2.68,frame="E8E8E2")
+caption(s,"WIRESHARK CONTROL-PACKET VIEW",0.76,4.23,6.9)
+txt(s,"32.51 MB",8.20,1.62,3.8,0.67,size=36,color=GOLD,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"wired upload  •  VS-7781",8.22,2.32,3.8,0.28,size=15,color=MUTED,margin=0)
+txt(s,"16.14 MB",8.20,2.82,3.8,0.67,size=36,color=BLUE_ACCENT,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"resumed wired flow  •  VS-7782",8.22,3.51,3.8,0.28,size=15,color=MUTED,margin=0)
+# evidence signals are drawn as a three-part transfer path.
+for i,(word,c) in enumerate([("RESUME",GOLD),("FIN",TEAL),("PROXY 200",MINT)]):
+    x=0.86+i*2.20
+    circle(s,x,4.91,0.34,c)
+    txt(s,word,x+0.46,4.96,1.62,0.24,size=13,color=WHITE,bold=True,margin=0)
+    if i<2:
+        line(s,x+1.85,5.09,x+2.06,5.09,"A88076",1.2)
+rect(s,7.15,4.84,5.20,1.02,"2D1C23",line_color="9C5B59",line_width=0.8)
+txt(s,"NO REMOTE RECEIPT OR MATCHING HASH",7.39,5.02,4.70,0.25,size=12,color=CORAL,bold=True,margin=0)
+txt(s,"Completion at proxy layer is probable;\nrecipient retention is not proven.",7.39,5.36,4.70,0.42,
+    size=16,color=WHITE,bold=True,margin=0)
+txt(s,"Wi-Fi retry: 2.10 MB before DLP reset  •  EDR archive: 48.37 MB  •  difference: 277,744 bytes",0.86,6.29,11.7,0.30,
+    size=14,color=MUTED,bold=True,margin=0)
+source(s,"Source: upload flow summary, DLP / proxy logs, EDR archive record and portfolio Figures 6–7.",x=0.86,y=7.13)
+attach_notes(s,17)
+
+# 18 — Evidence correlation: one central chronology, five independent anchors.
+s = setup_slide(DEEP_TEAL)
+page_num(s,18,color=GOLD)
+label(s,"03  /  Evidence correlation",0.74,0.38,5.0,color=MINT)
+txt(s,"Independent records converge on one sequence",0.74,0.78,11.7,0.56,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+# Evidence sources orbit the timeline rail; each source contributes a different fact.
+line(s,1.10,3.42,12.20,3.42,"5F8981",2.0)
+evidence=[
+    ("EMAIL","From / Reply-To mismatch\nDMARC fail",TEAL),
+    ("MEMORY","Hidden PowerShell\nPID 6124",CORAL),
+    ("NETWORK","12 TLS sessions\n2 wired uploads",GOLD),
+    ("DISK","Cached HTML\narchive / task entries",BLUE_ACCENT),
+    ("IR LOGS","DLP alert\nlate full isolation",MINT),
 ]
-for i,(t,b,c) in enumerate(cards):
-    x=0.62+(i%2)*6.08
-    y=1.55+(i//2)*1.78
-    card(s,x,y,5.72,1.52,t,b,accent=c,title_size=14,body_size=14)
-rect(s,0.84,5.42,11.65,0.85,NAVY,radius=True)
-text(s,"Critical reflection",1.10,5.65,2.0,0.25,size=13,color="7DE0D0",bold=True,margin=0)
-text(s,"Containment was necessary — but deleting the task and terminating PowerShell before memory capture reduced evidence.",3.15,5.58,9.00,0.42,size=14,color=WHITE,bold=True,margin=0)
-notes(s,"2:30","This case still requires professional care even though the dataset is synthetic. Confidential tender and engineering material should be collected only for an approved purpose, with access restricted and retention controlled. UK GDPR Article 5 principles include minimisation, accuracy, storage limitation, integrity and confidentiality, alongside the Data Protection Act 2018. The report distinguishes malicious indicators from legitimate lookalikes: OneDrive and Teams were normal corporate services, LAB-ENG07 was an approved test service, and the WmiPrvSE memory heuristic mapped to a signed EDR plugin. The strongest uncertainty concerns exfiltration: TLS content is encrypted and proxy HTTP 200 does not prove remote retention of an identical file. There are also PID and timestamp differences. In hindsight, immediate containment was necessary, but terminating PowerShell and deleting the task before memory acquisition reduced volatile evidence. Another analyst could reasonably describe the upload as probable at the proxy layer rather than confirmed at the recipient.")
+for i,(head,body,c) in enumerate(evidence):
+    x=0.87+i*2.47
+    circle(s,x+0.69,3.20,0.44,c)
+    txt(s,head,x,2.10,1.82,0.26,size=13,color=c,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,body,x-0.10,2.48,2.02,0.54,size=14.5,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,f"0{i+1}",x+0.73,3.79,0.36,0.24,size=11,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
+# Facts and inferences are visually separated.
+rect(s,0.83,4.64,5.52,1.16,"123F3A",line_color="3B7369",line_width=0.7)
+txt(s,"OBSERVED",1.08,4.85,1.45,0.26,size=13,color=MINT,bold=True,margin=0)
+txt(s,"Headers  •  timestamps  •  bytes  •  file entries",2.55,4.81,3.48,0.45,size=15,color=WHITE,bold=True,margin=0)
+rect(s,6.78,4.64,5.64,1.16,"2B252B",line_color="81584B",line_width=0.7)
+txt(s,"INTERPRETED",7.03,4.85,1.65,0.26,size=13,color=GOLD,bold=True,margin=0)
+txt(s,"Phishing-led  •  C2-like  •  probable upload",8.72,4.81,3.40,0.45,size=15,color=WHITE,bold=True,margin=0)
+txt(s,"Strength comes from convergence; encryption and missing remote confirmation still limit certainty.",0.86,6.27,11.7,0.35,
+    size=16,color=WHITE,bold=True,margin=0)
+source(s,"Source: Task 3 findings, Appendix D chronology and Appendix E IOC validation.",x=0.86,y=7.13)
+attach_notes(s,18)
 
-# 22. Conclusion
-s=base_slide("06  Conclusion","The most defensible reconstruction",22,"Conclusion drawn from the correlated email, memory, network, disk and incident-response evidence.")
+# 19 — Response: a swimlane puts the Wi-Fi containment gap at the centre.
+s = setup_slide(BRICK)
+page_num(s,19,color=GOLD)
+label(s,"04  /  Incident response",0.74,0.38,4.8,color=CORAL)
+txt(s,"Containment worked in stages — with a costly gap",0.74,0.78,11.8,0.56,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"NETWORK / RESPONSE",0.84,1.93,2.15,0.23,size=11.5,color=BLUE_ACCENT,bold=True,margin=0)
+line(s,0.92,2.62,12.40,2.62,"805D5A",1.5)
+events=[
+    ("09:20","DLP alert\nonly",CORAL,1.08),
+    ("09:31","Wired port\nquarantined",GOLD,3.32),
+    ("09:34","Wi-Fi retry\nblocked",CORAL,5.56),
+    ("09:38–40","PowerShell ended;\ntask deleted",CORAL,7.80),
+    ("09:47","All adapters\nisolated",GREEN,10.04),
+]
+for tm,desc,c,x in events:
+    circle(s,x,2.45,0.34,c)
+    txt(s,tm,x-0.45,2.12,1.26,0.22,size=12.5,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,desc,x-0.65,2.96,1.66,0.55,size=13.5,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+txt(s,"EVIDENCE PRESERVATION",0.84,4.15,2.50,0.23,size=11.5,color=MINT,bold=True,margin=0)
+line(s,0.92,4.84,12.40,4.84,"805D5A",1.5)
+for tm,desc,c,x in [
+    ("10:02","Memory acquired;\nhashes verified",MINT,4.05),
+    ("10:28–11:41","E01 image via write blocker;\nverification passed",TEAL,8.42),
+]:
+    circle(s,x,4.67,0.34,c)
+    txt(s,tm,x-0.52,4.34,1.56,0.22,size=12.5,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,desc,x-1.02,5.16,2.38,0.55,size=13.5,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+# Explicit impact note, no duplicated content cards.
+rect(s,0.85,6.28,11.55,0.46,"311D20",line_color="9D524C",line_width=0.7)
+txt(s,"09:31 wired quarantine did not isolate Wi-Fi; remediation also preceded volatile-memory capture.",1.06,6.38,11.1,0.24,
+    size=15,color=CORAL,bold=True,margin=0)
+source(s,"What worked later: session revocation, password reset, all-adapter EDR containment and verified imaging.",x=0.85,y=7.13)
+attach_notes(s,19)
+
+# 20 — Recommendations as a priority staircase.
+s = setup_slide(AMBER_DARK)
+page_num(s,20,color=GOLD)
+label(s,"04  /  Evidence-led improvements",0.74,0.38,5.0,color=GOLD)
+txt(s,"Three priorities from one response review",0.74,0.78,11.5,0.56,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+# Rising terraces signal sequence and priority rather than six identical cards.
+rect(s,0.82,4.86,3.73,1.45,"5A3328")
+txt(s,"01",1.06,5.05,0.65,0.42,size=28,color=CORAL,bold=True,margin=0)
+txt(s,"PREVENT / CONTAIN",1.82,5.09,2.45,0.28,size=14,color=WHITE,bold=True,margin=0)
+txt(s,"Block unapproved uploads.\nVerify every interface is isolated.",1.06,5.58,3.20,0.54,size=16,color=WHITE,bold=True,margin=0)
+rect(s,4.73,3.49,3.73,2.82,"6C4B28")
+txt(s,"02",4.98,3.74,0.65,0.42,size=28,color=GOLD,bold=True,margin=0)
+txt(s,"PRESERVE / HARDEN",5.75,3.78,2.35,0.28,size=14,color=WHITE,bold=True,margin=0)
+txt(s,"Capture memory and EDR data when safe.\nEnforce DMARC; restrict encoded PowerShell.\nUse AMSI and phishing-resistant MFA.",4.98,4.34,3.18,1.18,size=15.5,color=WHITE,bold=True,margin=0)
+rect(s,8.64,2.12,3.73,4.19,"75633D")
+txt(s,"03",8.90,2.38,0.65,0.42,size=28,color=WHITE,bold=True,margin=0)
+txt(s,"PREPARE / LEARN",9.65,2.42,2.40,0.28,size=14,color=WHITE,bold=True,margin=0)
+txt(s,"Synchronise clocks.\nRehearse multi-interface isolation.\nRetain proxy receipts and DLP decisions.\nDocument approvals and rollback.",8.90,2.98,3.14,1.63,size=15.5,color=WHITE,bold=True,margin=0)
+txt(s,"P1  →  P2  →  P3",0.92,6.55,4.2,0.30,size=17,color=GOLD,bold=True,margin=0)
+source(s,"Priorities are derived from the incident and NIST SP 800-61 Rev. 3 [2].",x=0.92,y=7.13)
+attach_notes(s,20)
+
+# 21 — Reflection: place confidence between fact and uncertainty.
+s = setup_slide(VIOLET)
+page_num(s,21,color=LILAC)
+label(s,"05  /  Ethical, legal and professional reflection",0.74,0.38,7.4,color=LILAC)
+txt(s,"Accuracy requires a visible uncertainty boundary",0.74,0.78,11.7,0.56,
+    size=31,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+# Confidence spectrum.
+txt(s,"OBSERVED",0.84,1.77,1.5,0.24,size=12,color=MINT,bold=True,margin=0)
+txt(s,"HIGH CONFIDENCE",4.12,1.77,2.3,0.24,size=12,color=GREEN,bold=True,margin=0)
+txt(s,"PROBABLE",7.77,1.77,1.55,0.24,size=12,color=GOLD,bold=True,margin=0)
+txt(s,"UNCONFIRMED",10.72,1.77,1.72,0.24,size=12,color=CORAL,bold=True,margin=0)
+line(s,0.90,2.30,12.28,2.30,"6A637F",2.0)
+for i,c in enumerate([MINT,GREEN,GOLD,CORAL]):
+    circle(s,0.96+i*3.76,2.13,0.34,c)
+circle(s,8.37,2.02,0.56,GOLD,line_color=WHITE,line_width=1.1)
+txt(s,"TRANSFER COMPLETION AT PROXY LAYER",6.78,2.67,3.36,0.27,size=11.5,color=GOLD,bold=True,align=PP_ALIGN.CENTER,margin=0)
+txt(s,"Remote retention of an identical archive remains unproven.",6.78,3.03,3.36,0.50,size=14.5,color=WHITE,align=PP_ALIGN.CENTER,margin=0)
+line(s,0.82,3.85,12.45,3.85,"6A637F",0.9)
+reflection=[
+    ("CONFIDENTIALITY & PRIVACY","Approved scope • restricted access • retention limits",TEAL),
+    ("INTEGRITY & ADMISSIBILITY","Originals • verified copies • signed corrections",BLUE_ACCENT),
+    ("PROPORTIONALITY & DUTY","Minimise data • document limits • report impartially",CORAL),
+]
+for i,(head,body,c) in enumerate(reflection):
+    x=0.86+i*4.05
+    txt(s,head,x,4.18,3.56,0.28,size=14,color=c,bold=True,margin=0)
+    txt(s,body,x,4.66,3.56,0.76,size=17,color=WHITE,bold=True,margin=0)
+txt(s,"Critical reflection: containment was necessary; early clean-up reduced volatile and persistence evidence.",0.86,5.88,11.58,0.55,
+    size=18,color=WHITE,bold=True,margin=0)
+source(s,"UK GDPR Article 5 [4] • Data Protection Act 2018 [5] • final portfolio Task 5.",x=0.86,y=7.13)
+attach_notes(s,21)
+
+# 22 — Closing reconstruction: a continuous attack chain and calibrated conclusion.
+s = setup_slide(EMERALD)
+page_num(s,22,color=GOLD)
+label(s,"06  /  Conclusion",0.74,0.38,4.2,color=MINT)
+txt(s,"The most defensible reconstruction",0.74,0.78,11.8,0.56,
+    size=34,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
 chain=[
-("PHISH","Supplier-themed email",CYAN),
-("EXECUTE","Hidden PowerShell",RED),
-("PERSIST","TelemetrySync task",AMBER),
-("STAGE","Five files → ZIP",TEAL),
-("TRANSFER","Probable proxy completion",GREEN),
+    ("PHISH","supplier\nthemed email",TEAL),
+    ("EXECUTE","hidden\nPowerShell",CORAL),
+    ("PERSIST","TelemetrySync\ntask",GOLD),
+    ("STAGE","five files\n→ ZIP",BLUE_ACCENT),
+    ("TRANSFER","probable proxy\ncompletion",MINT),
 ]
-for i,(t,b,c) in enumerate(chain):
-    x=0.58+i*2.53
-    rect(s,x,2.00,2.12,1.32,WHITE,radius=True,line=LINE)
-    pill(s,t,x+0.16,2.18,1.10,fill=PALE_BLUE,color=NAVY,size=9)
-    text(s,b,x+0.16,2.67,1.80,0.44,size=14,color=NAVY,bold=True,margin=0)
-    if i<4:
-        text(s,"→",x+2.15,2.43,0.30,0.34,size=20,color=TEAL,bold=True,align=PP_ALIGN.CENTER,margin=0)
-rect(s,0.78,3.92,5.68,1.35,MINT,radius=True)
-text(s,"HIGH CONFIDENCE",1.05,4.18,2.25,0.25,size=13,color=GREEN,bold=True,margin=0)
-text(s,"Phishing-led compromise, hidden execution, persistence and archive staging.",1.05,4.57,5.02,0.45,size=15,color=NAVY,bold=True,margin=0)
-rect(s,6.80,3.92,5.70,1.35,PALE_AMBER,radius=True)
-text(s,"PROBABLE — NOT PROVEN",7.08,4.18,3.15,0.25,size=13,color="8C5B00",bold=True,margin=0)
-text(s,"Upload completed at network / proxy level; remote possession of an identical archive is unconfirmed.",7.08,4.55,5.00,0.50,size=14,color=NAVY,bold=True,margin=0)
-text(s,"Organisational lesson: prevent unapproved egress, isolate every interface and preserve volatile evidence before remediation where safe.",0.90,5.88,11.55,0.46,size=16,color=NAVY,bold=True,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"1:30","The most defensible reconstruction is a supplier-themed phishing email followed by a review-page visit and viewer ZIP download. Hidden PowerShell executed and created scheduled-task persistence. Five confidential files were collected and archived. Regular encrypted sessions support C2-like activity, and two wired upload sessions with a resume marker, FIN and proxy HTTP 200 support probable upload completion. The later Wi-Fi attempt was reset after wired quarantine. The evidence does not establish remote retention of an identical archive. The main organisational lessons are to prevent unapproved egress, isolate every interface and preserve volatile evidence before remediation wherever it is safe to do so.")
+line(s,1.18,2.88,12.10,2.88,"5D8A7D",2.1)
+for i,(head,body,c) in enumerate(chain):
+    x=0.72+i*2.53
+    circle(s,x+0.70,2.62,0.52,c)
+    txt(s,f"{i+1:02d}",x+0.70,2.73,0.52,0.24,size=11,color=INK,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,head,x+0.04,3.46,1.98,0.25,size=13,color=c,bold=True,align=PP_ALIGN.CENTER,margin=0)
+    txt(s,body,x-0.02,3.84,2.12,0.62,size=16,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+rect(s,0.82,4.92,5.62,0.95,"19463E")
+txt(s,"HIGH CONFIDENCE",1.05,5.08,2.05,0.24,size=12,color=MINT,bold=True,margin=0)
+txt(s,"Phishing, execution, persistence, staging",1.05,5.43,5.08,0.27,size=15,color=WHITE,bold=True,margin=0)
+rect(s,6.78,4.92,5.62,0.95,"463D2B")
+txt(s,"PROBABLE  /  NOT PROVEN",7.02,5.08,2.72,0.24,size=12,color=GOLD,bold=True,margin=0)
+txt(s,"Upload completion; remote possession",7.02,5.43,5.05,0.27,size=15,color=WHITE,bold=True,margin=0)
+txt(s,"Prevent unapproved egress. Isolate every interface. Preserve volatile evidence when safe.",0.90,6.34,11.52,0.38,
+    size=18,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
+source(s,"Conclusion drawn from correlated email, memory, network, disk and response evidence.",x=0.90,y=7.13)
+attach_notes(s,22)
 
-# 23. References
-s=base_slide("Sources","References & evidence base",23,"The investigation findings are from the committed Assessment 1 portfolio and supplied St Mary’s dataset.")
-refs_left=[
-("[1]","Kent, K. et al. (2006). Guide to Integrating Forensic Techniques into Incident Response. NIST SP 800-86. doi:10.6028/NIST.SP.800-86"),
-("[2]","Nelson, A. et al. (2025). Incident Response Recommendations and Considerations for Cybersecurity Risk Management. NIST SP 800-61 Rev. 3. doi:10.6028/NIST.SP.800-61r3"),
-("[3]","ACPO (2012). Good Practice Guide for Digital Evidence, Version 5. College of Policing Library."),
-("[4]","UK GDPR, Article 5 — Principles relating to processing of personal data."),
+# 23 — Readable reference spread and deliberate Q&A close.
+s = setup_slide(CHARCOAL)
+page_num(s,23,color=TEAL)
+label(s,"Sources  /  evidence base",0.74,0.38,5.0,color=TEAL)
+txt(s,"References",0.74,0.82,6.0,0.58,size=38,color=WHITE,bold=True,font=FONT_HEAD,margin=0)
+refs=[
+    ("01","Kent et al. (2006). NIST SP 800-86: Forensic techniques in incident response.","doi:10.6028/NIST.SP.800-86"),
+    ("02","Nelson et al. (2025). NIST SP 800-61 Rev. 3: Incident Response Recommendations.","doi:10.6028/NIST.SP.800-61r3"),
+    ("03","ACPO (2012). Good Practice Guide for Digital Evidence (Version 5).","College of Policing"),
+    ("04","UK GDPR, Article 5: Principles for processing personal data.","legislation.gov.uk"),
+    ("05","Data Protection Act 2018.","legislation.gov.uk/ukpga/2018/12"),
+    ("06","NirSoft (2026). HashMyFiles v2.52.","nirsoft.net/utils/hash_my_files.html"),
+    ("07","Mozilla. Install Thunderbird on Linux.","support.mozilla.org"),
+    ("08","St Mary’s University. CPS6004 Assessment 2 Brief, pp. 5–6.","Issued 21 September 2026"),
 ]
-refs_right=[
-("[5]","Data Protection Act 2018. legislation.gov.uk/ukpga/2018/12/contents"),
-("[6]","NirSoft (2026). HashMyFiles v2.52. nirsoft.net/utils/hash_my_files.html"),
-("[7]","Mozilla (2026). Install Thunderbird on Linux. support.mozilla.org"),
-("[8]","St Mary’s University. CPS6004 Assessment 2 Brief, issued 21 September 2026, pp. 5–6."),
-]
-for col,arr in enumerate([refs_left,refs_right]):
-    x=0.66+col*6.18
-    for i,(num,body) in enumerate(arr):
-        y=1.55+i*1.16
-        rect(s,x,y,5.72,0.94,WHITE,radius=True,line=LINE)
-        text(s,num,x+0.18,y+0.18,0.52,0.28,size=13,color=TEAL,bold=True,margin=0)
-        text(s,body,x+0.82,y+0.14,4.68,0.66,size=12,color=INK,margin=0)
-rect(s,0.85,6.35,11.60,0.40,NAVY,radius=True)
-text(s,"Questions",1.05,6.44,11.20,0.18,size=13,color=WHITE,bold=True,align=PP_ALIGN.CENTER,margin=0)
-notes(s,"0:20","Close by acknowledging the main forensic and legal references and the supplied CPS6004 Assessment 2 brief. The detailed case evidence, hashes, tool outputs and screenshots are retained in the project repository. Thank the audience and invite questions.")
+for i,(n,cite,site) in enumerate(refs):
+    col=0 if i<4 else 1
+    row=i if i<4 else i-4
+    x=0.82+col*6.20
+    y=1.68+row*1.10
+    txt(s,n,x,y,0.46,0.32,size=14,color=TEAL if col==0 else GOLD,bold=True,margin=0)
+    txt(s,cite,x+0.58,y,5.25,0.50,size=13.2,color=WHITE,bold=True,margin=0)
+    txt(s,site,x+0.58,y+0.54,5.25,0.22,size=10.8,color=MUTED,margin=0)
+txt(s,"Questions?",0.82,6.23,4.05,0.60,size=35,color=GOLD,bold=True,font=FONT_HEAD,margin=0)
+txt(s,"Evidence, interpretation, uncertainty.",5.18,6.40,6.80,0.28,size=17,color=WHITE,bold=True,align=PP_ALIGN.RIGHT,margin=0)
+attach_notes(s,23)
 
-# Save and verify
+# Build and verify the editable deck.
 OUT.parent.mkdir(parents=True, exist_ok=True)
 prs.save(OUT)
-
-# Re-open to verify slide count, speaker notes and embedded images.
 check = Presentation(OUT)
-assert len(check.slides) == 23, f"Expected 23 slides, found {len(check.slides)}"
-for idx, slide in enumerate(check.slides, start=1):
-    assert slide.has_notes_slide, f"Slide {idx} has no speaker notes"
-    assert len(slide.notes_slide.notes_text_frame.text.strip()) > 20, f"Slide {idx} notes missing"
-image_count = sum(1 for slide in check.slides for shape in slide.shapes if shape.shape_type == 13)
-assert image_count >= 14, f"Expected all fourteen report screenshots embedded; found {image_count}"
-size = OUT.stat().st_size
-assert size > 500_000, f"Presentation unexpectedly small: {size}"
-print(f"Created: {OUT}")
-print(f"Slides: {len(check.slides)} | Speaker-note slides: {sum(1 for x in check.slides if x.has_notes_slide)}")
-print(f"Embedded screenshots: {image_count} | File size: {size:,} bytes")
+assert len(check.slides) == 23
+assert len(NOTES) == 23
+total_seconds = 0
+for idx,slide in enumerate(check.slides,1):
+    assert slide.has_notes_slide, f"Slide {idx} lacks notes."
+    raw=slide.notes_slide.notes_text_frame.text.strip().splitlines()
+    assert raw and raw[0].startswith("TARGET TIME: ")
+    mm,ss=map(int,raw[0].split(": ")[1].split(":"))
+    total_seconds += mm*60+ss
+    assert len(raw)>2 and len("\n".join(raw[2:]))>20
+assert total_seconds == 1200, f"Speaker note timings total {total_seconds} seconds."
+assert len(list(SLIDE_CROPS.glob("*.png"))) == 12, "Expected 12 lossless evidence crops."
+image_count=sum(shape.shape_type==13 for sl in check.slides for shape in sl.shapes)
+assert image_count >= 13, f"Only {image_count} screenshot images embedded."
+for idx in range(1,24):
+    bg=check.slides[idx-1].background.fill.fore_color.rgb
+    assert bg is not None and str(bg) not in {"FFFFFF","FAFAFA","FDFDFD"}, f"Slide {idx} has a plain white canvas."
+for slide_num,filename in (
+    (1,"Thunderbird_email_zoom.png"),
+    (6,"HashMyFiles_zoom.png"),
+    (7,"HashVerification_terminal_zoom.png"),
+    (9,"Thunderbird_email_zoom.png"),
+    (10,"Volatility3_memory_zoom.png"),
+    (11,"Wireshark_C2_beacon_zoom.png"),
+    (12,"Wireshark_upload_stream_8_zoom.png"),
+    (13,"TShark_tcp_conversations_zoom.png"),
+    (14,"SleuthKit_file_listing_zoom.png"),
+    (15,"Autopsy_file_types_zoom.png"),
+    (16,"Autopsy_deleted_files_zoom.png"),
+    (17,"Wireshark_upload_endpoint_zoom.png"),
+):
+    path=SLIDE_CROPS/filename
+    assert any(sh.shape_type==13 and sh.image.blob==path.read_bytes()
+               for sh in check.slides[slide_num-1].shapes), f"Missing evidence on slide {slide_num}."
+size=OUT.stat().st_size
+assert size>500_000
+print(f"Created {OUT}")
+print(f"Slides: {len(check.slides)} | notes: 23 | total narrated time: {total_seconds//60}:{total_seconds%60:02d}")
+print(f"Original evidence screenshots: {image_count} | file: {size:,} bytes")

@@ -2,7 +2,7 @@
 
 **PowerPoint:** [CPS6004_Forensic_Portfolio_Presentation.pptx](CPS6004_Forensic_Portfolio_Presentation.pptx)
 
-The deck contains 23 widescreen slides, with large headings, concise on-slide text, fourteen embedded genuine application screenshots, native diagrams and a timed narration script in each slide's speaker notes.
+The deck contains 23 widescreen slides with a varied dark jewel and warm field palette, composition-specific native graphics, thirteen genuine application screenshots and simple spoken-English narration in every slide's speaker notes. The same 1,707-word script is available as [plain text for recording](PRESENTATION_SPEECH_SIMPLE.md). Evidence captures use fixed, lossless crops of the unchanged originals. The full visual rationale and slide-by-slide composition map are in the [presentation art direction](PRESENTATION_DESIGN_PLAN.md).
 
 ## 20-minute timing plan
 
@@ -21,8 +21,9 @@ The six required sections and their order follow the CPS6004 Assessment 2 brief,
 
 ## Recording notes
 
-- Use PowerPoint Presenter View to read the speaker notes and timing prompts.
-- Narrate the evidence in your own words; do not read the slide text verbatim.
+- Use PowerPoint Presenter View or the [simple speech script](PRESENTATION_SPEECH_SIMPLE.md) while recording.
+- Speak at a steady pace and pause briefly between slides; the notes keep the total target at 20 minutes.
+- Explain the evidence in your own words; do not read the slide text verbatim.
 - Keep the distinction between observed fact and analyst interpretation.
 - The strongest supported conclusion is probable upload completion at the network/proxy layer. Remote possession of an identical archive is not established.
 - Memory findings are based on the supplied Volatility 3 triage export and examiner notes, correlated with endpoint, network and disk evidence.
@@ -44,8 +45,8 @@ The six required sections and their order follow the CPS6004 Assessment 2 brief,
 12. Focused Wireshark view of the first wired upload
 13. TShark TCP conversation comparison
 14. Disk overview: Sleuth Kit and Autopsy
-15. Autopsy File Types results by extension
-16. Autopsy Deleted Files results
+15. Autopsy Archives (2) showing the two ZIP filenames
+16. Autopsy File System (2) showing the two deleted entries
 17. Wired and Wi-Fi upload flows; confidence of exfiltration
 18. Evidence correlation and fact-versus-inference distinction
 19. Containment sequence and evidential trade-offs
@@ -56,4 +57,4 @@ The six required sections and their order follow the CPS6004 Assessment 2 brief,
 
 ## Build
 
-The presentation is generated from `scripts/build_presentation.py` by `.github/workflows/cps6004-presentation.yml`. The workflow validates 23 slides, speaker notes on every slide, fourteen embedded screenshots and the generated file before committing the PPTX to this folder.
+The presentation is generated from `scripts/build_presentation.py` by `.github/workflows/cps6004-presentation.yml`. The workflow validates 23 slides, speaker notes on every slide, at least thirteen embedded screenshots and the generated file before committing the PPTX to this folder.

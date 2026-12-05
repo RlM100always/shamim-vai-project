@@ -1,6 +1,6 @@
 # CPS6004 Assessment 1 — instruction and evidence audit
 
-Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio guidance.
+Assessment 1 was checked against the uploaded brief and supplied Task 5 report template. The PPTX was reviewed against the presentation guide in this repository.
 
 ## Requirement coverage
 
@@ -12,11 +12,11 @@ Checked against the uploaded CPS6004 assessment brief and Lecture 9 portfolio gu
 | Task 3: email/header and attachment examination | Thunderbird offline EML review, genuine email and Message Source screenshots, MIME/header analysis | Complete |
 | Task 3: network examination | Wireshark/TShark outputs, beacon and upload analysis, screenshots | Complete |
 | Task 3: disk examination | Sleuth Kit filesystem/deleted-entry outputs; Autopsy native case, data-source registration and ingest logs; genuine GUI and terminal screenshots | Completed on the supplied workstation image; partition, filesystem, file entries and recovered artefacts examined |
-| Task 3: memory examination | Volatility 3 process, command-line, network, file-scan and registry findings; memory examiner notes; cross-correlation with network and incident records | Completed using the supplied Volatility 3 triage evidence and memory notes; findings and source differences are documented |
+| Task 3: memory examination | Volatility 3 process, command-line, network, file-scan and registry findings; memory examiner notes; cross-correlation with network and incident records | Correlated supplied Volatility 3 triage output and examiner notes. Raw memory image unavailable for a fresh plugin run. |
 | Task 4: incident response evaluation | Containment timeline/table, evidence-preservation assessment, ACPO/NIST references | Complete |
 | Task 5: final report and reflection | Executive summary, findings, timeline, conclusion, recommendations, legal/ethical reflection, references | Complete |
 | Appendices D and E | Original timeline master and analyst summary sheet | Included |
-| Screenshots, logs and hash evidence | Figures 1–14 placed beside Task 1 and Task 3 findings; supporting outputs retained in `results/`, `screenshots/` and `cases/` | Complete. Fourteen in-context screenshots, full-size Autopsy results, OCR checks, page flow and PDF text passed final QA |
+| Screenshots, logs and hash evidence | Figures 1–14 placed beside Task 1 and Task 3 findings; supporting outputs retained in `results/`, `screenshots/` and `cases/` | Complete. Fourteen in-context figures. Visual inspection and OCR checked both Autopsy result views. The three uncropped captures match the report and deck. |
 
 ## Assessment 2 presentation
 
