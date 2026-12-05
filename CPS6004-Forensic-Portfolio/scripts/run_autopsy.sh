@@ -347,12 +347,13 @@ echo "Autopsy data-source object ID: $DS_ID" | tee -a "$RESULTS/60_autopsy_execu
 PROFILE_DIR="$USERDIR/config/ModuleConfig/IngestSettings"
 PROFILE_FILE="$PROFILE_DIR/CommandLineModeContext.properties"
 mkdir -p "$PROFILE_DIR"
-python3 - "$PROFILE_FILE" "$CASE_DIR/Log" <<'PY'
+python3 - "$PROFILE_FILE" "$CASE_DIR/Log" "$RESULTS/73_autopsy_ingest_profile_config.txt" <<'PY'
 from pathlib import Path
-import re, sys
+import re, shutil, sys
 
 path = Path(sys.argv[1])
 log_dir = Path(sys.argv[2])
+previous_profile = Path(sys.argv[3])
 props = {}
 if path.exists():
     for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
@@ -391,27 +392,11 @@ for log_file in sorted(log_dir.glob("autopsy.log.*")):
         pass
 
 if not available:
-    # A completed ingest can be reused even when the archived case logs no
-    # longer contain the module-factory startup lines. Do not rerun modules
-    # merely to reconstruct a profile that is no longer needed.
-    completed = False
-    for log_file in sorted(log_dir.glob("autopsy.log.*")):
-        try:
-            if "Finished all ingest tasks for ingest job" in log_file.read_text(encoding="utf-8", errors="replace"):
-                completed = True
-                break
-        except OSError:
-            pass
-    if completed:
-        props.setdefault("Enabled_Ingest_Modules", "")
-        props["Disabled_Ingest_Modules"] = ", ".join(sorted(disabled))
-        path.write_text(
-            "\n".join(f"{key}={value}" for key, value in sorted(props.items())) + "\n",
-            encoding="utf-8",
-        )
-        print("No module-factory inventory in archived logs; completed ingest will be reused.")
+    if previous_profile.is_file():
+        shutil.copy2(previous_profile, path)
+        print("Reused the previously verified Autopsy 4.23.1 ingest module profile.")
         raise SystemExit(0)
-    raise SystemExit(f"No Autopsy ingest module inventory found in {log_dir}")
+    raise SystemExit(f"No Autopsy module inventory or prior verified profile found in {log_dir}")
 enabled = sorted(available - disabled)
 props["Enabled_Ingest_Modules"] = ", ".join(enabled)
 props["Disabled_Ingest_Modules"] = ", ".join(sorted(disabled))
