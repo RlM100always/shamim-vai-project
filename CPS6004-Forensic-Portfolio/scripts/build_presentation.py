@@ -368,13 +368,11 @@ notes(s,"1:00","This timeline is built from email, endpoint, DNS, network, DLP a
 # 9. Email evidence
 s=base_slide("03  Key findings & evidence correlation","Initial access: the supplier-themed email",9,"Source: EML, Thunderbird message source and results/30_email_header_and_attachment_analysis.txt.")
 add_image(s,"Thunderbird_phishing_email.png",0.62,1.48,7.35,3.82,"Genuine Thunderbird view of the supplied EML")
-rect(s,8.25,1.48,4.38,3.82,WHITE,radius=True,line=LINE)
-text(s,"IDENTITY DOES NOT ALIGN",8.52,1.74,3.85,0.28,size=15,color=NAVY,bold=True,margin=0)
-bullet(s,"Visible From: greengrid-energy.co.uk",8.52,2.20,3.75,size=14,h=0.36)
-bullet(s,"Return-Path / Reply-To: greengrid-docs.example",8.52,2.68,3.75,size=14,h=0.48)
-bullet(s,"SPF + DKIM pass for the docs domain",8.52,3.24,3.75,size=14,h=0.36)
-bullet(s,"DMARC fails for the visible From domain",8.52,3.72,3.75,size=14,dot=RED,h=0.42)
-pill(s,"512-BYTE HTML ATTACHMENT",8.52,4.44,2.75,fill=PALE_AMBER,color="8C5B00",size=9)
+add_image(s,"Thunderbird_message_source.png",8.25,1.48,4.38,2.35,"Thunderbird Message Source: original headers")
+rect(s,8.25,3.98,4.38,1.32,WHITE,radius=True,line=LINE)
+text(s,"IDENTITY DOES NOT ALIGN",8.48,4.13,3.85,0.22,size=13,color=NAVY,bold=True,margin=0)
+bullet(s,"From: greengrid-energy.co.uk; Reply-To: greengrid-docs.example",8.48,4.45,3.90,size=10.5,h=0.34)
+bullet(s,"SPF / DKIM pass for docs domain; DMARC fails for visible From",8.48,4.82,3.90,size=10.5,dot=RED,h=0.36)
 rect(s,0.66,5.60,11.98,0.78,NAVY,radius=True)
 text(s,"08:47:46",0.92,5.79,1.25,0.25,size=17,color="7DE0D0",bold=True,margin=0)
 text(s,"HTML opened",2.12,5.80,1.65,0.22,size=13,color=WHITE,margin=0)
@@ -384,7 +382,7 @@ text(s,"Edge launched",5.42,5.80,1.55,0.22,size=13,color=WHITE,margin=0)
 text(s,"→",7.04,5.77,0.32,0.30,size=20,color=TEAL,bold=True,margin=0)
 text(s,"08:49:11",7.43,5.79,1.25,0.25,size=17,color="7DE0D0",bold=True,margin=0)
 text(s,"Viewer ZIP downloaded",8.70,5.80,3.55,0.22,size=13,color=WHITE,margin=0)
-notes(s,"1:00","The email impersonated GreenGrid Procurement and asked the recipient to review a revised cable schedule. The visible From address used greengrid-energy.co.uk, but Return-Path, Reply-To and Message-ID used greengrid-docs.example. SPF and DKIM passed for the docs domain, while DMARC failed for the visible From domain. This is why SPF or DKIM passing does not authenticate the displayed sender. The HTML attachment contained a review URL. Endpoint and proxy records show the attachment opened, Edge launched, and a viewer ZIP downloaded within roughly two minutes. This sequence supports phishing-led initial access, but it does not prove that credentials were entered.")
+notes(s,"1:00","The email impersonated GreenGrid Procurement and asked the recipient to review a revised cable schedule. The main Thunderbird view shows the supplied EML; the adjacent Message Source capture exposes the original header fields. The visible From address used greengrid-energy.co.uk, but Return-Path, Reply-To and Message-ID used greengrid-docs.example. SPF and DKIM passed for the docs domain, while DMARC failed for the visible From domain. This is why SPF or DKIM passing does not authenticate the displayed sender. Endpoint and proxy records show the HTML opened, Edge launched, and a viewer ZIP downloaded within roughly two minutes. This supports phishing-led initial access, but does not prove credentials were entered.")
 
 # 10. Execution and persistence
 s=base_slide("03  Key findings & evidence correlation","Execution & persistence: hidden PowerShell",10,"Source: supplied Volatility 3 triage export, memory notes and results/40_volatility3_analysis_summary.txt.")
@@ -432,28 +430,28 @@ notes(s,"1:00","The workstation image was imported into a native Autopsy case. T
 
 # 13. Exfiltration
 s=base_slide("03  Key findings & evidence correlation","Exfiltration: probable completion, not proof of possession",13,"Source: upload flow summary, DLP / proxy logs, EDR archive record and Wireshark Figure 5.")
-# flow bars
-text(s,"WIRED UPLOAD FLOWS TO 192.0.2.145",0.72,1.48,5.4,0.26,size=13,color=NAVY,bold=True,margin=0)
+text(s,"WIRED UPLOAD FLOWS TO 192.0.2.145",0.72,1.48,5.8,0.26,size=13,color=NAVY,bold=True,margin=0)
 bars=[
-("VS-7781  •  09:13–09:17",32.51,TEAL),
-("VS-7782  •  09:17–09:19",16.14,CYAN),
-("Wi-Fi  •  09:34–09:34",2.10,RED),
+    ("VS-7781  •  09:13–09:17",32.51,TEAL),
+    ("VS-7782  •  09:17–09:19",16.14,CYAN),
+    ("Wi-Fi  •  09:34–09:34",2.10,RED),
 ]
 for i,(lab,val,c) in enumerate(bars):
-    y=2.05+i*0.92
-    text(s,lab,0.78,y,3.20,0.26,size=13,color=INK,bold=True,margin=0)
-    rect(s,4.02,y+0.02,5.45,0.26,GREY,radius=True)
-    rect(s,4.02,y+0.02,5.45*(val/35),0.26,c,radius=True)
-    text(s,f"{val:.2f} MB",9.70,y-0.01,1.45,0.30,size=16,color=c,bold=True,margin=0)
-metric(s,11.12,1.88,1.42,1.20,"48.65","MB wired",AMBER,value_size=24)
-rect(s,0.78,4.95,5.70,1.10,PALE_BLUE,radius=True)
-text(s,"WHY COMPLETION IS PROBABLE",1.02,5.17,5.15,0.25,size=13,color=NAVY,bold=True,margin=0)
-text(s,"Resume marker + FIN + proxy HTTP 200",1.02,5.57,5.15,0.24,size=14,color=INK,bold=True,margin=0)
-rect(s,6.78,4.95,5.74,1.10,PALE_RED,radius=True)
-text(s,"WHAT IS NOT PROVEN",7.02,5.17,5.12,0.25,size=13,color=RED,bold=True,margin=0)
-text(s,"Remote retention of an identical archive",7.02,5.57,5.12,0.24,size=14,color=INK,bold=True,margin=0)
-text(s,"EDR archive: 48.37 MB  •  wired payload: 48.65 MB  •  277,744-byte difference may reflect overhead / retries.",0.82,6.42,11.7,0.25,size=11,color=MUTED,margin=0)
-notes(s,"1:00","The upload destination was vaultshare-files.example at 192.0.2.145. Two wired sessions carried 32,505,856 and 16,143,832 TCP payload bytes, totalling 48,649,688 bytes. The first session reset. The second showed a resume marker and ended with FIN, and the proxy recorded HTTP 200. This supports probable completion at the network or proxy layer. The EDR archive record is 48,371,944 bytes, a difference of 277,744 bytes that may reflect transport overhead or retransmissions. A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it. Because TLS payloads were encrypted and there is no remote receipt or matching remote hash, the evidence does not prove that the destination retained an identical archive.")
+    y=2.05+i*0.86
+    text(s,lab,0.78,y,2.55,0.26,size=11.5,color=INK,bold=True,margin=0)
+    rect(s,3.42,y+0.02,2.65,0.26,GREY,radius=True)
+    rect(s,3.42,y+0.02,2.65*(val/35),0.26,c,radius=True)
+    text(s,f"{val:.2f} MB",6.12,y-0.01,1.05,0.30,size=14,color=c,bold=True,margin=0)
+text(s,"48.65 MB total wired TCP payload",0.82,4.66,6.70,0.25,size=14,color=AMBER,bold=True,margin=0)
+add_image(s,"Wireshark_upload_endpoint_filter.png",7.72,1.48,4.82,3.18,"Wireshark: upload endpoint control packets")
+rect(s,0.78,5.12,5.70,0.90,PALE_BLUE,radius=True)
+text(s,"WHY COMPLETION IS PROBABLE",1.02,5.30,5.15,0.22,size=12,color=NAVY,bold=True,margin=0)
+text(s,"Resume marker + FIN + proxy HTTP 200",1.02,5.64,5.15,0.22,size=13,color=INK,bold=True,margin=0)
+rect(s,6.78,5.12,5.74,0.90,PALE_RED,radius=True)
+text(s,"WHAT IS NOT PROVEN",7.02,5.30,5.12,0.22,size=12,color=RED,bold=True,margin=0)
+text(s,"Remote retention of an identical archive",7.02,5.64,5.12,0.22,size=13,color=INK,bold=True,margin=0)
+text(s,"EDR archive: 48.37 MB  •  277,744-byte difference may reflect transport overhead / retries.",0.82,6.42,11.7,0.25,size=11,color=MUTED,margin=0)
+notes(s,"1:00","The upload destination was vaultshare-files.example at 192.0.2.145. The Wireshark screenshot shows the endpoint filter and connection-control packets; it does not expose encrypted TLS content. Two wired sessions carried 32,505,856 and 16,143,832 TCP payload bytes, totalling 48,649,688 bytes. The first session reset. The second showed a resume marker and ended with FIN, and the proxy recorded HTTP 200. This supports probable completion at the network or proxy layer. The EDR archive record is 48,371,944 bytes, a difference of 277,744 bytes that may reflect transport overhead or retransmissions. A later Wi-Fi attempt transferred 2,097,152 bytes before DLP reset it. Because TLS payloads were encrypted and there is no remote receipt or matching remote hash, the evidence does not prove that the destination retained an identical archive.")
 
 # 14. Evidence correlation
 s=base_slide("03  Key findings & evidence correlation","The conclusion is built across evidence sources",14,"Source: final portfolio Task 3; Appendix D chronology; Appendix E IOC validation.")
@@ -603,7 +601,7 @@ for idx, slide in enumerate(check.slides, start=1):
     assert slide.has_notes_slide, f"Slide {idx} has no speaker notes"
     assert len(slide.notes_slide.notes_text_frame.text.strip()) > 20, f"Slide {idx} notes missing"
 image_count = sum(1 for slide in check.slides for shape in slide.shapes if shape.shape_type == 13)
-assert image_count >= 6, f"Expected genuine screenshots embedded; found {image_count}"
+assert image_count >= 8, f"Expected all eight report screenshots embedded; found {image_count}"
 size = OUT.stat().st_size
 assert size > 500_000, f"Presentation unexpectedly small: {size}"
 print(f"Created: {OUT}")
