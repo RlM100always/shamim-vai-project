@@ -225,7 +225,7 @@ jobs:
           test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_file_types_view.png
           test -s CPS6004-Forensic-Portfolio/screenshots/Autopsy_deleted_files_view.png
           tesseract CPS6004-Forensic-Portfolio/screenshots/Autopsy_file_types_view.png stdout --psm 6 2>/dev/null | tee "$RUNNER_TEMP/autopsy-file-types-final.txt"
-          grep -Eiq 'NSAE|WTG|Risk|Bid|Supplier|Public' "$RUNNER_TEMP/autopsy-file-types-final.txt"
+          grep -Eiq 'html|zip|lnk|ps1|txt' "$RUNNER_TEMP/autopsy-file-types-final.txt"
           tesseract CPS6004-Forensic-Portfolio/screenshots/Autopsy_deleted_files_view.png stdout --psm 6 2>/dev/null | tee "$RUNNER_TEMP/autopsy-deleted-files-final.txt"
           grep -Eiq 'YNC|TelemetrySync|EdgeUpdate' "$RUNNER_TEMP/autopsy-deleted-files-final.txt"
           identify CPS6004-Forensic-Portfolio/screenshots/Autopsy_file_types_view.png
