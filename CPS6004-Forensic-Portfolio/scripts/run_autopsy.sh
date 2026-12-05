@@ -184,32 +184,28 @@ run_autopsy_gui() {
     identify "$screenshot"
     echo "Captured visible Autopsy case window: $window" >> "$gui_log"
 
-    # Expand the File Views parent first. Without this click the child rows are
-    # hidden and the later coordinates capture the unchanged Data Sources view.
-    xdotool mousemove 35 144 click 1 || true
+    # Use coordinates relative to the Autopsy client window. Expand File Views,
+    # open File Types, then select the actual "By Extension" result rather than
+    # capturing the category chooser.
+    xdotool mousemove --window "$window" 50 144 click 1 || true
     sleep 3
-    # In the expanded tree, File Types is the first child row (y=162).
-    xdotool mousemove 78 162 click 1 || true
+    xdotool mousemove --window "$window" 80 163 click 1 || true
+    sleep 3
+    xdotool mousemove --window "$window" 550 183 click 1 || true
     sleep 6
-    filetypes_window="$window"
-    if [[ -n "$filetypes_window" ]]; then
-      wmctrl -ir "$filetypes_window" -b add,maximized_vert,maximized_horz || true
-      import -window "$filetypes_window" "$SCREENSHOTS/Autopsy_file_types_view.png"
-      identify "$SCREENSHOTS/Autopsy_file_types_view.png"
-      echo "Captured visible Autopsy File Types view: $filetypes_window" >> "$gui_log"
-    fi
+    wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
+    import -window "$window" "$SCREENSHOTS/Autopsy_file_types_view.png"
+    identify "$SCREENSHOTS/Autopsy_file_types_view.png"
+    echo "Captured Autopsy File Types > By Extension result view: $window" >> "$gui_log"
 
-    # Capture Deleted Files separately so the screenshot label matches the
-    # selected Autopsy node rather than duplicating the File Types view.
-    xdotool mousemove 78 181 click 1 || true
-    sleep 6
-    deleted_window="$window"
-    if [[ -n "$deleted_window" ]]; then
-      wmctrl -ir "$deleted_window" -b add,maximized_vert,maximized_horz || true
-      import -window "$deleted_window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
-      identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
-      echo "Captured visible Autopsy Deleted Files view: $deleted_window" >> "$gui_log"
-    fi
+    # Select the Deleted Files node in the left tree and capture the actual
+    # result list. The view must show filesystem artefacts, not just its label.
+    xdotool mousemove --window "$window" 80 181 click 1 || true
+    sleep 7
+    wmctrl -ir "$window" -b add,maximized_vert,maximized_horz || true
+    import -window "$window" "$SCREENSHOTS/Autopsy_deleted_files_view.png"
+    identify "$SCREENSHOTS/Autopsy_deleted_files_view.png"
+    echo "Captured Autopsy Deleted Files result view: $window" >> "$gui_log"
 
     xdotool key --clearmodifiers alt+F4 || true
     sleep 3
@@ -474,9 +470,31 @@ gui_rc=$?
 set -e
 echo "Autopsy GUI capture exit code: $gui_rc" | tee -a "$RESULTS/60_autopsy_execution.txt"
 if [[ "$gui_rc" -ne 0 || ! -s "$SCREENSHOTS/Autopsy_case_open_in_gui.png" ]]; then
-  echo "Autopsy GUI case screenshot was not verified; no blank screenshot is retained. Native case and completed ingest evidence remain valid." | tee -a "$RESULTS/60_autopsy_execution.txt"
+  echo "Autopsy GUI case screenshot was not verified; native case and ingest records are retained." | tee -a "$RESULTS/60_autopsy_execution.txt"
 else
   echo "Autopsy GUI case screenshot verified: $SCREENSHOTS/Autopsy_case_open_in_gui.png" | tee -a "$RESULTS/60_autopsy_execution.txt"
+fi
+
+# OCR is a QA aid only. The captured PNG files remain the original application pixels.
+if command -v tesseract >/dev/null 2>&1; then
+  tesseract "$SCREENSHOTS/Autopsy_file_types_view.png" "$RUNNER_TEMP/autopsy_file_types_ocr" --psm 6 2>/dev/null || true
+  tesseract "$SCREENSHOTS/Autopsy_deleted_files_view.png" "$RUNNER_TEMP/autopsy_deleted_files_ocr" --psm 6 2>/dev/null || true
+  {
+    echo "Autopsy GUI screenshot QA"
+    echo "Case: $CASE_NAME"
+    echo "File Types OCR:"
+    cat "$RUNNER_TEMP/autopsy_file_types_ocr.txt" 2>/dev/null || true
+    echo
+    echo "Deleted Files OCR:"
+    cat "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt" 2>/dev/null || true
+    if grep -Eiq 'YNC[.]PS1|TelemetrySync' "$RUNNER_TEMP/autopsy_deleted_files_ocr.txt" 2>/dev/null; then
+      echo
+      echo "VISUAL CHECK: expected deleted-entry name detected in the Autopsy Deleted Files view."
+    else
+      echo
+      echo "VISUAL CHECK: manual review required; expected deleted-entry text was not reliably read by OCR."
+    fi
+  } > "$RESULTS/82_autopsy_gui_capture_verification.txt"
 fi
 
 find "$CASE_DIR" -maxdepth 7 -type f -printf '%P\t%s bytes\n' | sort > "$RESULTS/78_autopsy_case_inventory.txt"
