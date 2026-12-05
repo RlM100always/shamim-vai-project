@@ -315,7 +315,7 @@ for i,(tag,name,desc,c) in enumerate(tools):
 rect(s,0.58,5.08,8.15,0.82,NAVY,radius=True)
 text(s,"FRAMEWORKS",0.82,5.31,1.35,0.22,size=11,color="7DE0D0",bold=True,margin=0)
 text(s,"NIST SP 800-86  •  ACPO Good Practice Guide v5  •  NIST SP 800-61 Rev. 3",2.23,5.27,6.18,0.30,size=13,color=WHITE,bold=True,margin=0)
-add_image(s,"HashMyFiles_Task1_hash_verification.png",9.00,1.50,3.60,3.25,"Native HashMyFiles source / working-copy comparison")
+add_image(s,"HashMyFiles_Task1_hash_verification_report.png",9.00,1.50,3.60,3.25,"Native HashMyFiles source / working-copy comparison")
 notes(s,"1:05","Tool selection was based on the evidence type. GNU coreutils and the native HashMyFiles application independently calculated hashes. Thunderbird opened the supplied EML offline, without connecting an external mailbox. Wireshark and TShark examined DNS, TLS session timing and upload flows. Volatility 3 findings were reviewed from the supplied triage export and examiner notes, including process, command-line, network, file-scan and registry artefacts. Autopsy created the native case and ingested the workstation image; Sleuth Kit independently checked partition and file entries. The methods are framed by NIST SP 800-86, ACPO digital-evidence principles and NIST SP 800-61 Revision 3 for incident response. The screenshot shows the actual HashMyFiles comparison.")
 
 # 7. Integrity and chain of custody
@@ -328,7 +328,7 @@ rect(s,0.65,3.02,7.30,2.20,WHITE,radius=True,line=LINE)
 text(s,"TASK 1 SAMPLE — SHA-256",0.92,3.28,4.4,0.25,size=13,color=MUTED,bold=True,margin=0)
 text(s,"32fa2d8537d2a1479fc0d25c5a9d4bd2\n601d961a1750e76144e0296efab293d5",0.92,3.75,6.7,0.68,size=18,color=NAVY,bold=True,font="Consolas",margin=0)
 pill(s,"SOURCE HASH = WORKING-COPY HASH",0.92,4.64,3.65,fill=MINT,color=GREEN,size=9)
-add_image(s,"HashVerification_terminal.png",8.22,2.85,4.38,2.65,"GNU coreutils: independent MD5 and SHA-256 check")
+add_image(s,"HashVerification_terminal_report.png",8.22,2.85,4.38,2.65,"GNU coreutils: independent MD5 and SHA-256 check")
 text(s,"Chain of custody: original retained • verified working copy • logged actions • signed amendment",0.82,5.48,11.7,0.22,size=12,color=MUTED,bold=True,align=PP_ALIGN.CENTER,margin=0)
 text(s,"A hash proves equality at check time — it does not prove who created a file or whether it was altered before receipt.",0.82,5.82,11.7,0.32,size=13,color=RED,bold=True,align=PP_ALIGN.CENTER,margin=0)
 notes(s,"0:55","The original assessment archive was retained unchanged and extracted into a separate working area. HashMyFiles and GNU coreutils independently calculated MD5 and SHA-256 for the sample and working copy; both pairs matched. The terminal screenshot shows the GNU comparison, while the preceding tool slide shows the native HashMyFiles GUI. The evidence register contains fourteen items and records source, size, hashes and examination. A hostname error was corrected by a signed, timestamped amendment while retaining the original entry. Network sources used UTC, while endpoint and incident logs used BST, so the timeline was normalised. A hash confirms equality at check time, but does not prove origin or pre-receipt integrity.")
@@ -366,8 +366,8 @@ notes(s,"1:00","This timeline is built from email, endpoint, DNS, network, DLP a
 
 # 9. Email evidence
 s=base_slide("03  Key findings & evidence correlation","Initial access: the supplier-themed email",9,"Source: EML, Thunderbird message source and results/30_email_header_and_attachment_analysis.txt.")
-add_image(s,"Thunderbird_phishing_email.png",0.62,1.48,7.35,3.82,"Genuine Thunderbird view of the supplied EML")
-add_image(s,"Thunderbird_message_source.png",8.25,1.48,4.38,2.35,"Thunderbird Message Source: original headers")
+add_image(s,"Thunderbird_phishing_email_report.png",0.62,1.48,7.35,3.82,"Genuine Thunderbird view of the supplied EML")
+add_image(s,"Thunderbird_message_source_report.png",8.25,1.48,4.38,2.35,"Thunderbird Message Source: original headers")
 rect(s,8.25,3.98,4.38,1.32,WHITE,radius=True,line=LINE)
 text(s,"IDENTITY DOES NOT ALIGN",8.48,4.13,3.85,0.22,size=13,color=NAVY,bold=True,margin=0)
 bullet(s,"From: greengrid-energy.co.uk; Reply-To: greengrid-docs.example",8.48,4.45,3.90,size=10.5,h=0.34)
@@ -385,7 +385,7 @@ notes(s,"1:00","The email impersonated GreenGrid Procurement and asked the recip
 
 # 10. Execution and persistence
 s=base_slide("03  Key findings & evidence correlation","Execution & persistence: hidden PowerShell",10,"Source: supplied Volatility 3 triage export, memory notes and results/40_volatility3_analysis_summary.txt.")
-add_image(s,"Volatility3_memory_analysis.png",0.58,1.48,7.55,4.90,"Supplied Volatility 3 triage output reviewed and correlated")
+add_image(s,"Volatility3_memory_analysis_report.png",0.58,1.48,7.55,4.90,"Supplied Volatility 3 triage output reviewed and correlated")
 metric(s,8.42,1.52,1.86,1.18,"PID 6124","powershell.exe",RED,value_size=23)
 metric(s,10.48,1.52,1.86,1.18,"08:54","Task created",AMBER,value_size=23)
 rect(s,8.42,2.96,3.92,1.14,WHITE,radius=True,line=LINE)
@@ -399,7 +399,7 @@ notes(s,"1:00","The supplied Volatility 3 triage records show powershell.exe PID
 
 # 11. Network beaconing
 s=base_slide("03  Key findings & evidence correlation","Network: regular encrypted beaconing",11,"Source: PCAPNG, results/18_beacon_intervals.txt and Wireshark Figure 4.")
-add_image(s,"Wireshark_C2_beacon_filter.png",0.58,1.52,7.55,4.72,"Wireshark display filter: ip.addr == 203.0.113.44")
+add_image(s,"Wireshark_C2_beacon_filter_report.png",0.58,1.52,7.55,4.72,"Wireshark display filter: ip.addr == 203.0.113.44")
 metric(s,8.48,1.58,1.78,1.20,"12","TLS sessions",TEAL,value_size=29)
 metric(s,10.48,1.58,1.78,1.20,"300.27s","Mean interval",CYAN,value_size=22)
 rect(s,8.48,3.03,3.78,1.12,WHITE,radius=True,line=LINE)
@@ -413,9 +413,9 @@ notes(s,"1:00","Wireshark and TShark identified twelve initial TLS sessions to 2
 
 # 12. Disk and file artefacts
 s=base_slide("03  Key findings & evidence correlation","Disk: browser, archive and persistence artefacts",12,"Source: workstation image, Autopsy case summary and Sleuth Kit file listing / deleted-entry query.")
-add_image(s,"SleuthKit_file_listing.png",0.58,1.48,5.65,4.95,"Sleuth Kit: recursive filesystem listing")
-add_image(s,"SleuthKit_deleted_entries.png",6.42,1.48,2.92,2.15,"Sleuth Kit: deleted entries")
-add_image(s,"Autopsy_case_open_in_gui.png",9.52,1.48,3.02,2.15,"Autopsy 4.23.1: case and data source")
+add_image(s,"SleuthKit_file_listing_report.png",0.58,1.48,5.65,4.95,"Sleuth Kit: recursive filesystem listing")
+add_image(s,"SleuthKit_deleted_entries_report.png",6.42,1.48,2.92,2.15,"Sleuth Kit: deleted entries")
+add_image(s,"Autopsy_case_open_in_gui_report.png",9.52,1.48,3.02,2.15,"Autopsy 4.23.1: case and data source")
 rect(s,6.42,3.85,6.12,1.75,WHITE,radius=True,line=LINE)
 text(s,"FILESYSTEM FINDINGS",6.68,4.05,5.55,0.24,size=14,color=NAVY,bold=True,margin=0)
 bullet(s,"Cached review HTML and viewer ZIP",6.68,4.42,5.45,size=12.5,h=0.30)
@@ -440,7 +440,7 @@ for i,(lab,val,c) in enumerate(bars):
     rect(s,3.42,y+0.02,2.65*(val/35),0.26,c,radius=True)
     text(s,f"{val:.2f} MB",6.12,y-0.01,1.05,0.30,size=14,color=c,bold=True,margin=0)
 text(s,"48.65 MB total wired TCP payload",0.82,4.66,6.70,0.25,size=14,color=AMBER,bold=True,margin=0)
-add_image(s,"Wireshark_upload_endpoint_filter.png",7.72,1.48,4.82,3.18,"Wireshark: upload endpoint control packets")
+add_image(s,"Wireshark_upload_endpoint_filter_report.png",7.72,1.48,4.82,3.18,"Wireshark: upload endpoint control packets")
 rect(s,0.78,5.12,5.70,0.90,PALE_BLUE,radius=True)
 text(s,"WHY COMPLETION IS PROBABLE",1.02,5.30,5.15,0.22,size=12,color=NAVY,bold=True,margin=0)
 text(s,"Resume marker + FIN + proxy HTTP 200",1.02,5.64,5.15,0.22,size=13,color=INK,bold=True,margin=0)
