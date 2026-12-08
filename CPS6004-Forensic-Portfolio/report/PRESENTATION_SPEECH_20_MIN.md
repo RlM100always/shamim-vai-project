@@ -4,7 +4,7 @@
 **Slides:** 23  
 **Target duration:** 20:00  
 **Delivery:** Plain, spoken English  
-**Suggested pace:** Around 130–135 words per minute, with short pauses. The slide timings below add up to exactly 20 minutes.
+**Suggested pace:** Around 115–125 words per minute, with short pauses. The slide timings below add up to exactly 20 minutes.
 
 Use the slide titles and timings as your guide. Speak naturally, pause briefly when pointing to screenshots or diagrams, and keep observed facts separate from your interpretation. Do not claim that the remote party definitely retained the files.
 
@@ -18,7 +18,7 @@ Good morning. My presentation examines the St Mary’s Renewables incident on 17
 ## Slide 2 — Presentation structure
 **Time: 0:35**
 
-I have organised the presentation into the six parts required by the assessment. I will begin with the case and investigation objectives, then explain the forensic method and tools. The main section presents the findings from email, memory, network and disk evidence. After that, I will evaluate the incident response, discuss ethical and legal duties, and finish with the conclusion and recommendations. I will spend most of the time on the evidence and how the different sources support one another.
+I have organised this talk into the six parts required by the assessment. I will introduce the case and investigation objectives, explain the forensic method and tools, then present findings from email, memory, network and disk evidence. I will evaluate the response, discuss ethical and legal duties, and finish with the conclusion and recommendations. Most of the time is given to the findings and their limits.
 
 ## Slide 3 — Incident summary and reconstructed attack path
 **Time: 1:00**
@@ -53,12 +53,12 @@ This timeline combines records from email, the endpoint, network monitoring, DLP
 ## Slide 9 — Phishing email and initial access
 **Time: 0:48**
 
-The email appeared to come from GreenGrid Procurement and asked Leena to review a cable schedule. I checked the original message headers rather than relying only on the sender name displayed on screen. The visible From domain was different from the Return-Path, Reply-To and Message-ID domains. SPF and DKIM passed for the other domain, but DMARC failed to align it with the visible sender. In plain terms, the technical checks did not confirm the identity shown to the user. The HTML attachment contained a review-page link. The page opened, Edge launched, and the viewer ZIP downloaded soon afterwards. This supports phishing as the initial access route, but there is no evidence proving that Leena entered a password.
+The email appeared to come from GreenGrid Procurement and asked Leena to review a cable schedule. I checked the original headers, not just the displayed sender. The From domain differed from the Return-Path, Reply-To and Message-ID domains. SPF and DKIM passed for the other domain, but DMARC failed alignment with the visible sender. The HTML attachment linked to a review page. Records show it opened, Edge launched, and a viewer ZIP downloaded soon after. This supports phishing as the entry route, but does not prove that a password was entered.
 
 ## Slide 10 — Hidden PowerShell and persistence
 **Time: 0:48**
 
-The supplied memory findings show hidden PowerShell starting at about 08:50 with an encoded command. A recovered command fragment refers to the archive and to sending it to the file-sharing destination. The workstation also had a scheduled task named TelemetrySync. It used a hidden PowerShell action to run a script called sync.ps1 every fifteen minutes for up to four hours. This is evidence of persistence because the task could restart the activity without the user manually launching it each time. Some records disagree about the exact process ID and a few timestamps. I therefore rely on the command, process name, archive and network evidence together, rather than treating one disputed number as conclusive.
+Supplied memory findings show hidden PowerShell starting at about 08:50 with an encoded command. A recovered fragment refers to checking for the archive and sending it to the file-sharing site. The TelemetrySync scheduled task ran hidden PowerShell through sync.ps1 every fifteen minutes for up to four hours. This could restart the activity automatically. Process IDs and some timestamps differ between records, so I rely on the command, process name, archive and network evidence together.
 
 ## Slide 11 — Periodic encrypted network sessions
 **Time: 0:48**
@@ -68,12 +68,12 @@ The network capture contains twelve TLS sessions to 203.0.113.44 on port 443. DN
 ## Slide 12 — First wired upload in Wireshark
 **Time: 0:21**
 
-This view focuses on the first large wired upload. Wireshark records about 32.5 megabytes of TCP payload across the connection, which lasted just over three minutes and included more than twenty-two thousand packets. We can inspect packet direction, timing and volume. Because the session used TLS, the capture does not reveal the actual file contents.
+This Wireshark view focuses on the first wired upload. It carried about 32.5 megabytes of TCP payload across 22,265 packets in roughly 225 seconds. We can see direction, timing and volume, but TLS encryption hides the file contents.
 
 ## Slide 13 — Comparison of upload conversations
 **Time: 0:21**
 
-This table compares the three relevant upload conversations. The two wired sessions carried about 32.5 and 16.1 megabytes. The later Wi-Fi attempt carried about 2.1 megabytes before it was reset by DLP. The two wired sessions total about 48.65 megabytes, matching the DLP alert. These figures support the transfer analysis, but encrypted traffic does not show the exact files received at the remote end.
+Three upload conversations are shown here. The two wired sessions carried about 32.5 and 16.1 megabytes. The later Wi-Fi attempt carried about 2.1 megabytes before DLP reset it. The wired total matches the DLP alert, but encryption hides the files themselves.
 
 ## Slide 14 — Disk examination with Autopsy and Sleuth Kit
 **Time: 0:48**
@@ -83,12 +83,12 @@ I examined the workstation image using Autopsy and cross-checked the filesystem 
 ## Slide 15 — Archive files in Autopsy
 **Time: 0:21**
 
-The Autopsy Archives view shows two ZIP filenames: the downloaded Tender Clarification Viewer and the later tender archive. I checked these entries against the Sleuth Kit listing. The filenames help connect the download and staging stages. A ZIP file is only a file type, though; its presence alone does not prove that it is malicious.
+Autopsy lists two ZIP files: Tender_Clarification_Viewer.zip and SMR_Tender_2026-09-17.zip. I checked both names against the Sleuth Kit listing. They connect the download and staging stages, but a ZIP file is not automatically malicious.
 
 ## Slide 16 — Deleted filesystem entries
 **Time: 0:21**
 
-The Deleted Files view contains two entries: the script marker named YNC.PS1 and the TelemetrySync task entry. The recovered YNC.PS1 content identifies itself as an inert training artefact, and its hash differs from the quarantined malicious script. So I do not describe it as the malware. The task entry is relevant to persistence, but its timestamp does not perfectly match the memory notes.
+Autopsy lists YNC.PS1 and TelemetrySync as deleted entries. Recovered content identifies YNC.PS1 as an inert training marker, not the quarantined malicious script. The task entry supports persistence, although its timestamp differs from the memory notes.
 
 ## Slide 17 — Assessing the likely data transfer
 **Time: 0:48**
@@ -98,7 +98,7 @@ The two wired upload sessions carried 48,649,688 TCP payload bytes in total. The
 ## Slide 18 — Correlation and confidence
 **Time: 0:48**
 
-The main conclusion does not depend on one screenshot or one log. Email headers show a sender mismatch. Memory records show hidden PowerShell and the scheduled task. Network evidence shows repeated encrypted sessions and large uploads. Disk evidence shows the review page, viewer ZIP and task-related entries. Incident logs explain the containment gap. I also checked alternative explanations. OneDrive and Teams were normal work services, LAB-ENG07 was an approved engineering test service, and the WmiPrvSE memory warning came from a signed EDR component. These should not be labelled as attacks. I kept timestamp and process-ID differences visible. One network annotation says a connection preceded quarantine, but its timestamp is seven seconds after the wired port was quarantined, so that conflict remains unresolved.
+Several sources support the same sequence: email headers show sender mismatch, memory shows hidden PowerShell and a scheduled task, network records show regular encrypted sessions and large uploads, and disk records show the review page and archive artefacts. I also checked benign activity: OneDrive and Teams were normal, LAB-ENG07 was approved, and WmiPrvSE mapped to a signed EDR component. A network timestamp conflict remains unresolved, so I have not treated it as proof of pre-quarantine traffic.
 
 ## Slide 19 — Incident response evaluation
 **Time: 1:30**
@@ -121,29 +121,29 @@ Fifth, preserve memory, scripts and scheduled-task definitions before automated 
 ## Slide 21 — Ethical, legal and professional reflection
 **Time: 2:30**
 
-This case uses a synthetic training dataset, but the professional duties are the same ones that apply in a real investigation. An analyst must have an approved purpose and legal basis for collecting information. The investigation should collect only what is relevant, limit access to authorised people, protect confidential material and keep it only for the required retention period. The report refers to the UK GDPR, especially Article 5, and the Data Protection Act 2018. These frameworks include principles such as data minimisation, accuracy, storage limitation, integrity and confidentiality.
+This case uses synthetic training data, but professional duties remain the same. Collection needs an approved purpose and legal basis. The analyst should collect only relevant material, limit access to authorised people, protect confidential information and follow retention rules. The report refers to UK GDPR Article 5 and the Data Protection Act 2018, including data minimisation, accuracy, storage limitation, integrity and confidentiality.
 
-There is also a duty to protect the evidence itself. Original files should be preserved, working copies should be checked, and every transfer or examination should be recorded. Hashes and chain-of-custody records help another examiner understand what was handled and whether it changed during the process. They do not automatically guarantee that evidence will be accepted by a court. The analyst must still explain how it was collected and what the results can support.
+Evidence must also be protected. Preserve originals, check working copies and record each transfer and examination. Hashes and chain-of-custody records help another examiner understand what was handled and whether it changed. They do not guarantee court acceptance; the analyst must still explain the collection method and limits.
 
-Professional judgement matters just as much as technical skill. A forensic analyst should not label every unusual process or network connection as malicious. In this case, OneDrive and Teams were normal work services. LAB-ENG07 was later confirmed as an approved engineering test service. The WmiPrvSE warning was associated with a signed EDR sensor component. Treating those items as attacks would create a misleading report and could harm innocent users or disrupt normal work.
+Technical judgement must be fair. An unusual process or connection is not automatically malicious. Here, OneDrive and Teams were normal work services. LAB-ENG07 was an approved engineering test service. The WmiPrvSE warning came from a signed EDR sensor component. Calling these items malicious would make the report inaccurate and could disrupt legitimate work.
 
-The report also avoids claiming more than the evidence proves. The TLS payloads are encrypted, so I cannot identify every transferred byte from the packet capture. A proxy HTTP 200 response supports likely completion at the proxy, but it does not prove that a remote person retained an identical archive. Some process IDs and timestamps also differ between records. I have reported those conflicts instead of choosing whichever value best fits the theory. The deleted YNC.PS1 entry is an inert training marker, not the malicious script.
+The report also avoids overstating the result. TLS encryption prevents us from reading the payload. A proxy HTTP 200 supports likely completion at the proxy, but does not prove that a remote person kept an identical archive. Process IDs and timestamps differ in some records. I have reported those conflicts, and I have not described the deleted YNC.PS1 training marker as malware.
 
-Finally, there is a difficult balance between containment and preservation. Stopping suspicious activity is important, but terminating a process or deleting a scheduled task before collecting memory can remove useful evidence. If immediate containment is necessary, the responder should record why it could not wait, what was changed, and what evidence may have been affected. In my view, this is the main professional lesson: be careful, proportionate and transparent, and make conclusions that another examiner can independently review.
+Finally, containment and preservation can conflict. Stopping suspicious activity matters, but terminating a process or deleting a task before memory capture can remove evidence. If immediate action is necessary, responders should record why, what they changed and what evidence may have been affected. A professional analyst should be proportionate, transparent and careful to state only what the evidence supports.
 
 ## Slide 22 — Conclusion and organisational lessons
 **Time: 1:30**
 
-To conclude, the evidence supports a phishing-led compromise of workstation WS-LPATEL. A supplier-themed email led to a review-page visit and a viewer ZIP download. Hidden PowerShell then ran, and the TelemetrySync scheduled task provided a way for the activity to repeat. Five confidential tender files were accessed: pricing, cable-route engineering, risk-register, bid-strategy and supplier-discount material. The files were staged in an archive, and the network records show two large wired uploads to an unauthorised file-sharing destination.
+To conclude, the evidence supports a phishing-led compromise of WS-LPATEL. A supplier-themed email led to a review page and viewer ZIP download. Hidden PowerShell ran, and the TelemetrySync task could repeat it. Five confidential tender files covering pricing, cable routes, risk, bid strategy and supplier discounts were accessed and staged in an archive. Two large wired uploads went to an unauthorised file-sharing destination.
 
-The second wired session resumed and ended with a proxy HTTP 200 response. That makes completion at the network and proxy layer probable. The later Wi-Fi attempt was reset by DLP. However, because the traffic was encrypted and there is no remote receipt or matching hash, the investigation cannot prove that the remote party kept a complete copy of the archive.
+The second wired session resumed and ended with a proxy HTTP 200 response, so completion at the network and proxy layer is probable. The later Wi-Fi attempt was reset. However, encrypted traffic and the absence of a remote receipt or matching hash mean that remote retention of a complete archive is unproven.
 
-The incident could expose sensitive tender pricing, engineering plans and negotiation information. The organisation should therefore improve email controls, restrict risky scripts, block unapproved archive uploads, isolate every network interface and preserve volatile evidence before remediation whenever it is safe. The strongest conclusion is the one the evidence supports, with uncertainty stated clearly.
+The organisation should strengthen email and script controls, block unapproved uploads, isolate every interface and preserve volatile evidence before remediation when safe. The conclusion must remain limited to what the records support.
 
 ## Slide 23 — References and questions
 **Time: 0:20**
 
-The final slide lists the guidance and sources used, including NIST SP 800-86, NIST SP 800-61 Revision 3, the ACPO digital-evidence guide, UK data-protection law, and the tool documentation. The full evidence register and report are in the project folder. Thank you for listening. I am happy to answer your questions.
+The references include NIST SP 800-86, NIST SP 800-61 Revision 3, the ACPO digital-evidence guide, UK data-protection law and tool documentation. The full report and evidence register are in the project folder. Thank you. I am happy to take questions.
 
 ---
 
