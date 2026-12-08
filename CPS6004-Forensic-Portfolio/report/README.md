@@ -9,6 +9,7 @@
 - [Markdown report](CPS6004_Forensic_Portfolio_Final.md)
 - [Assessment 2 PowerPoint](CPS6004_Forensic_Portfolio_Presentation.pptx) — 23 slides, 13 genuine evidence screenshots, diagrams and speaker notes on every slide
 - [Full 20-minute presentation speech](PRESENTATION_SPEECH_20_MIN.md) — expanded, slide-by-slide narration for all 23 slides
+- [Download the full 20-minute presentation speech — Word document (.docx)](CPS6004_Forensic_Portfolio_20_Minute_Speech.docx) — 23 slides, editable in Microsoft Word
 - [Full 20-minute presentation speech — Word document (.docx)](https://docs.google.com/document/d/1A5KkP0L5PtyNr_BJkP43NyJfcn5NYlFr/edit?usp=drivesdk&ouid=106114926511237036080&rtpof=true&sd=true) — editable Word file stored in Google Drive
 - [Simple presentation speech](PRESENTATION_SPEECH_SIMPLE.md) — shorter plain-English speaking guide
 - [Presentation timing and recording guide](PRESENTATION_GUIDE.md)
