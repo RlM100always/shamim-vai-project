@@ -4,7 +4,7 @@
 **Slides:** 23  
 **Target duration:** 20:00  
 **Delivery:** Plain, spoken English  
-**Suggested pace:** Around 115–125 words per minute, with short pauses. The slide timings below add up to exactly 20 minutes.
+**Suggested pace:** Around 110–115 words per minute overall, with short pauses on evidence slides. The slide timings below add up to exactly 20 minutes.
 
 Use the slide titles and timings as your guide. Speak naturally, pause briefly when pointing to screenshots or diagrams, and keep observed facts separate from your interpretation. Do not claim that the remote party definitely retained the files.
 
