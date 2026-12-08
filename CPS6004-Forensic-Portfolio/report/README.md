@@ -8,7 +8,8 @@
 - [Editable Word portfolio](CPS6004_Forensic_Portfolio_Final.docx)
 - [Markdown report](CPS6004_Forensic_Portfolio_Final.md)
 - [Assessment 2 PowerPoint](CPS6004_Forensic_Portfolio_Presentation.pptx) — 23 slides, 13 genuine evidence screenshots, diagrams and speaker notes on every slide
-- [Simple presentation speech](PRESENTATION_SPEECH_SIMPLE.md) — plain spoken English, timed across all 23 slides
+- [Full 20-minute presentation speech](PRESENTATION_SPEECH_20_MIN.md) — expanded, slide-by-slide narration for all 23 slides
+- [Simple presentation speech](PRESENTATION_SPEECH_SIMPLE.md) — shorter plain-English speaking guide
 - [Presentation timing and recording guide](PRESENTATION_GUIDE.md)
 
 ## Final report checks
@@ -50,4 +51,4 @@
 
 The cover retains the student name shown in the supplied reference, **Wahid Tausif Islam**. Add or verify the student ID on the cover page before submitting if required by the assessment.
 
-The editable PPTX, 20-minute speaker notes and separate simple-English speech script are ready. The assessment's recorded 20-minute MP4 must still be narrated, uploaded to Panopto and submitted through the Moodle link by the presenter.
+The editable PPTX, slide speaker notes and full 20-minute slide-by-slide speech script are ready. The assessment's recorded 20-minute MP4 must still be narrated, uploaded to Panopto and submitted through the Moodle link by the presenter.
